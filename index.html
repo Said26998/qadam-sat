@@ -3343,6 +3343,8 @@ function accPct(r,n){ return n? Math.round(r/n*100) : null; }
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const escI=s=>esc(s).replace(/&lt;(\/?)i&gt;/g,'<$1i>');
 const fmt=s=>s.replace(/_{3,}/g,'<span class="blank" aria-label="blank"></span>');
+// Official explanations name choices by letter ("Choice B is the best answer"), so after shuffling, rename the letters to match what the student saw.
+const relab=(e,ord)=>String(e||'').replace(/\b(Choices?) ([ABCD](?:(?:,? and |, | or )[ABCD])*)\b/g,(m,w,l)=>w+' '+l.replace(/[ABCD]/g,x=>'ABCD'[ord.indexOf('ABCD'.indexOf(x))]));
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
 const toneOf=u=>SECTIONS[u.sec].tone;
 const ago=ts=>{ if(!ts) return 'never'; const m=Math.round((Date.now()-ts)/60000); if(m<1)return 'just now'; if(m<60)return m+' min ago'; const h=Math.round(m/60); if(h<24)return h+' h ago'; const d=Math.round(h/24); return d===1?'yesterday':d+' days ago'; };
@@ -3641,7 +3643,7 @@ function showItem(){
     SES.tokens=it.s.split(' '); SES.ans=SES.tokens.findIndex(w=>w.includes('*')); SES.tokens=SES.tokens.map(w=>w.replace(/\*/g,''));
     body=`<div class="qtype">${u.title}${dBadge(it)}</div><div class="qtext">${it.tq||Q_TAP}</div><div class="tokens">${SES.tokens.map((w,i)=>`<button class="tok" data-t="${i}" aria-pressed="false">${esc(w)}</button>`).join('')}</div>`;
   } else {
-    SES.order=it.fixed?[0,1,2,3]:shuffle([0,1,2,3]);
+    SES.order=shuffle([0,1,2,3]);
     body=`<div class="qtype">${u.title}${dBadge(it)}</div>${it.p?`<div class="passage">${it.p.startsWith('<')?fmt(it.p):'<p>'+fmt(it.p)+'</p>'}</div>`:''}<div class="qtext">${it.q}</div><div class="choices">${SES.order.map((ci,k)=>`<button class="choice" data-k="${k}" aria-pressed="false"><span class="letter">${'ABCD'[k]}</span><span>${escI(it.c[ci])}</span></button>`).join('')}</div>`;
   }
   LS.innerHTML=head()+`<div class="bd"><div class="in" style="--tone:var(--${tone})">${(S.relaxed&&!SES.forceT)||SES.mode==='speed'?'':`<div class="timer" id="tmr" role="timer"><span>${I.clock.replace('<svg','<svg width="18" height="18"')}</span><span class="tb"><i style="width:100%"></i></span><span id="tmrT"></span></div>`}${body}</div></div><div class="ft" id="lsFt"><div class="in">${it.t==='m'?'<p class="muted" style="margin:0;text-align:center">Tap a word, then its meaning.</p>':'<button class="btn" id="lsCheck" disabled>Check</button>'}</div></div>`;
@@ -3674,8 +3676,8 @@ function check(){
   if(SES.sel==null||SES.checked) return; SES.checked=true; const it=SES.item; let ok, ansText='';
   if(it.t==='type'){ const ti=document.getElementById('tIn'); ti.disabled=true; ok=spellOk(ti.value, it.ans); ti.style.borderColor=ok?'var(--good)':'var(--bad)'; ansText=ok?'':'The word is "'+it.ans+'".'; }
   else if(it.t==='tap'){ ok=SES.sel===SES.ans; LS.querySelectorAll('.tok').forEach((b,i)=>{ b.disabled=true; if(i===SES.ans)b.classList.add('right'); else if(i===SES.sel)b.classList.add('wrong'); }); ansText='The error is "'+SES.tokens[SES.ans]+'".'; }
-  else { const A=it.a||0; ok=SES.order[SES.sel]===A; LS.querySelectorAll('.choice').forEach((b,k)=>{ b.disabled=true; if(SES.order[k]===A)b.classList.add('right'); else if(k===SES.sel)b.classList.add('wrong'); }); ansText='Correct answer: '+(it.fixed?'ABCD'[A]+'. ':'')+it.c[A]; }
-  feedback(ok, it.e, ok?'':ansText);
+  else { const A=it.a||0; ok=SES.order[SES.sel]===A; LS.querySelectorAll('.choice').forEach((b,k)=>{ b.disabled=true; if(SES.order[k]===A)b.classList.add('right'); else if(k===SES.sel)b.classList.add('wrong'); }); ansText='Correct answer: '+(it.fixed?'ABCD'[SES.order.indexOf(A)]+'. ':'')+it.c[A]; }
+  feedback(ok, it.fixed?relab(it.e,SES.order):it.e, ok?'':ansText);
 }
 function feedback(ok, expl, ansText){
   stopTimer(); const it=SES.item; const first=!SES.wrongOnce.has(it.id);
@@ -4078,7 +4080,7 @@ function buildModule(key, taken, uof){ const used=new Set(S.mockUsed||[]); const
     pickD(unitPool(UNIT[uid],true), want, used, taken).sort((a,b)=>a.d-b.d).forEach(it=>{ ids.push(it.id); uof[it.id]=uid; }); });
   return ids; }
 function mockModule(M, key){ const taken=new Set(M.taken||[]); M.uof=M.uof||{}; const ids=buildModule(key, taken, M.uof); M.taken=[...taken];
-  M.ids=ids; M.ans={}; M.flag=[]; M.cur=0; M.ord={}; ids.forEach(id=>{ M.ord[id]=ITEM[id].fixed?[0,1,2,3]:shuffle([0,1,2,3]); }); M.deadline=Date.now()+MOCK_MIN*60000; }
+  M.ids=ids; M.ans={}; M.flag=[]; M.cur=0; M.ord={}; ids.forEach(id=>{ M.ord[id]=shuffle([0,1,2,3]); }); M.deadline=Date.now()+MOCK_MIN*60000; }
 function mockStartAsk(){ const lk=mockLock(); if(lk){ openModal(`<h2>Mock test ${lk.n} is locked</h2><p>${mockLockTxt(lk)}</p><div class="row">${unitDone(lk.low)?`<button class="btn" id="mkTo">Level up ${esc(lk.low.title)}</button>`:''}<button class="btn ghost" data-close>OK</button></div>`);
     const t=document.getElementById('mkTo'); if(t) t.onclick=()=>{ closeModal(); masterySheet(lk.low); }; return; }
   openModal(`<h2>Start mock test ${mockNo()}?</h2><p>Two modules, 27 questions each, with 32 minutes per module. That is about 65 minutes, just like the Reading and Writing section of the digital SAT.</p>
@@ -4172,7 +4174,7 @@ function mockReport(rec, extra){ const e=rec.entry, all=mockRows(rec); LS.hidden
    <div class="card"><p class="lbl">Review every question</p><div class="mkrev">${all.map((x,i)=>{ const u=UNIT[x.u]||UNIT[x.it.unit]; const L=k=>'ABCD'[x.ord.indexOf(k)];
       return `<details><summary><span class="${x.ok?'ok':'no'}">${x.ok?I.check:I.x}</span><span>M${x.mod} · Q${x.mod===1?i+1:i+1-(rec.m1?rec.m1.ids.length:0)} · ${esc(u?u.title:'')}</span>${x.it.d?`<span class="dbadge d${x.it.d}">${DNAME[x.it.d]}</span>`:''}</summary>
        ${x.it.p?`<div class="passage">${x.it.p.startsWith('<')?fmt(x.it.p):'<p>'+fmt(x.it.p)+'</p>'}</div>`:''}<div class="qtext">${x.it.q}</div>
-       <p class="ans">${x.a==null?'You did not answer.':`Your answer: ${L(x.a)}. ${escI(x.it.c[x.a])}`}</p>${x.ok?'':`<p class="ans" style="color:var(--good)">Correct answer: ${L(x.it.a||0)}. ${escI(x.it.c[x.it.a||0])}</p>`}${x.it.e?`<p class="muted">${esc(x.it.e)}</p>`:''}</details>`; }).join('')}</div></div>
+       <p class="ans">${x.a==null?'You did not answer.':`Your answer: ${L(x.a)}. ${escI(x.it.c[x.a])}`}</p>${x.ok?'':`<p class="ans" style="color:var(--good)">Correct answer: ${L(x.it.a||0)}. ${escI(x.it.c[x.it.a||0])}</p>`}${x.it.e?`<p class="muted">${esc(relab(x.it.e,x.ord))}</p>`:''}</details>`; }).join('')}</div></div>
    ${extra&&extra.bumped?`<p style="color:var(--saffron);font-weight:800;text-align:center;margin:0">${S.streak}-day streak!</p>`:''}
   </div></div><div class="ft"><div class="in"><button class="btn" id="mrC">Done</button></div></div>`;
   LS.querySelector('.bd').scrollTop=0;
