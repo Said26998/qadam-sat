@@ -452,6 +452,8 @@ const LESSON = Object.fromEntries(LESSONS.concat(VLESSONS).map(l=>[l.id,l]));
 const SKILLS = UNITS.concat([{id:'voc', title:'Vocabulary'}]);
 GRAMMAR.forEach(g=>{ UNIT[g.id]=g; g.items.forEach(it=>ITEM[it.id]=it); });
 UNIT.rd={id:'rd', sec:1, title:'Reading Gym', tip:''}; READS.forEach(r=>r.qs.forEach(q=>ITEM[q.id]=q));
+/* footer count: real SAT-style questions only (not vocab drill cards, not the private official bank) */
+const NQ = Object.values(ITEM).filter(it=>it.stat!=='voc').length; const NW = VSETS.reduce((n,s)=>n+s.words.length,0);
 
 /* ---------- state ---------- */
 const KEY='qadam-sat-v1'+(window.QADAM_UID?'-'+window.QADAM_UID:''), MAXE=25, EREGEN=6*60*1000, INTV=[0,1,3,7,14,30];
@@ -704,7 +706,7 @@ function vLearn(){
     html+=chestTile({id:u.id, attr:'data-chest', tone:toneOf(u), st:f.st, k:'Unit '+(u.n+1), title:u.title, done:f.done, total:f.ls.length, next:cur&&cur.unit===u,
       meta:f.st==='locked'?`${I.lock}Locked`:f.lv?`${I.crown}Level ${f.lv}${f.fresh?` · ${f.fresh} new`:''}`:`${f.done}/${f.ls.length} lessons`});
   });
-  html+=`</div>${climbCard()}${boardCard()}${wotdCard(true)}<p class="muted" style="text-align:center;font-size:14px">${UNITS.length} topic chests · ${LESSONS.length} lessons · ${Object.keys(ITEM).length} original SAT-style questions</p></div>`;
+  html+=`</div>${climbCard()}${boardCard()}${wotdCard(true)}<p class="muted" style="text-align:center;font-size:14px">${UNITS.length} topic chests · ${LESSONS.length} lessons · ${NQ} original SAT-style questions · ${NW.toLocaleString('en-US')} words</p></div>`;
   view.innerHTML=html;
   view.querySelectorAll('[data-chest]').forEach(b=>b.onclick=()=>chestOpen('u', b.dataset.chest));
   const lb=document.getElementById('lbAll'); if(lb) lb.onclick=()=>boardSheet('week');
