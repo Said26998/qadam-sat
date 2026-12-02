@@ -357,6 +357,17 @@ details.deck[open] summary{margin-bottom:10px}
 .mkkey .k1{background:var(--cobalt)}.mkkey .k2{border:2px dashed var(--muted)}.mkkey .k3{background:var(--coral);border-radius:50%}
 .mkscore{font-size:64px!important;color:var(--cobalt)!important;line-height:1}
 .srow{margin:0 0 10px;font-size:15px}.sbar{height:10px;border-radius:99px;background:var(--sunk);overflow:hidden;margin-top:4px}.sbar i{display:block;height:100%;border-radius:99px}
+.passage table{width:100%;border-collapse:collapse;font-family:var(--f-ui,inherit);font-size:14px;margin:0 0 10px;font-variant-numeric:tabular-nums}
+.passage th,.passage td{border:1px solid var(--line);padding:6px 8px;text-align:left}.passage th{background:var(--sunk);font-size:13px}
+.passage ul{margin:0 0 10px;padding-left:20px}.passage li{margin:0 0 4px}
+.ctgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(56px,1fr));gap:8px}
+.ctgrid button{border:2px solid var(--line);border-radius:10px;background:var(--surface);padding:6px 4px;display:flex;flex-direction:column;align-items:center;gap:2px;font-variant-numeric:tabular-nums}
+.ctgrid button span{font-size:12px;font-weight:700}.ctgrid .hi{border-color:var(--good)}.ctgrid .hi span{color:var(--good)}.ctgrid .mid{border-color:var(--saffron)}.ctgrid .lo{border-color:var(--bad)}.ctgrid .lo span{color:var(--bad)}
+.ctans{display:grid;grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:6px;margin:12px 0}
+.ctans span{position:relative;border-radius:10px;border:2px solid var(--line);padding:4px 2px;display:flex;flex-direction:column;align-items:center;font-variant-numeric:tabular-nums}
+.ctans small{font-size:11px;color:var(--muted)}.ctans b{font-size:16px}.ctans i{position:absolute;top:2px;right:4px;font-size:10px;font-style:normal;font-weight:800;color:var(--good)}
+.ctans .ok{border-color:var(--good);background:color-mix(in srgb,var(--good) 14%,transparent)}.ctans .no{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,transparent)}.ctans .skip{border-style:dashed}
+.choice.ctch{cursor:default}.choice.ctch.right{border-color:var(--good);background:color-mix(in srgb,var(--good) 14%,transparent)}
 .mkrev{display:flex;flex-direction:column;gap:8px}
 .mkrev details{border:2px solid var(--line);border-radius:12px;padding:10px 12px}
 .mkrev details[open]{display:flex;flex-direction:column;gap:10px}
@@ -566,7 +577,7 @@ async function connect(){
     else { await push(); }
     paintSync();
     if(OWNER){ renderNav(); watchClass(); loadAccess(); loadLogins(); }
-    loadBank(); watchBoard(); pushBoard(); loadClassDoc();
+    loadBank(); watchBoard(); pushBoard(); loadClassDoc(); watchTest();
   }catch(e){ SYNC='err'; paintSync(); }
 }
 const clean=s=>String(s||'').replace(/<\/?(script|iframe|object|embed|style|link|meta)[^>]*>/gi,'').replace(/\son\w+\s*=/gi,' data-x=');
@@ -698,7 +709,7 @@ function continueCard(){ const l=currentLesson(); if(!l) return '';
   return `<button class="cont" id="contGo" style="--tone:var(--${t});--toned:var(--${t}d)"><span class="ci">${chestSvg('closed')}</span><span class="ct"><small>${first?'Start here':'Continue'}</small><b>${l.unit.title}</b><span>Lesson ${l.li+1} of ${l.unit.lessons.length} · ${l.items.length} questions</span></span><span class="cgo">${I.star}</span></button>`; }
 function vLearn(){
   if(CHEST && UNIT[CHEST]) return vChest(UNIT[CHEST]);
-  const cur=currentLesson(); let html=`<div class="wrap stack">${annCard()}${hwCard()}${goalCard()}${continueCard()}${dailyCard()}`; let lastSec=-1;
+  const cur=currentLesson(); let html=`<div class="wrap stack">${annCard()}${ctCard()}${hwCard()}${goalCard()}${continueCard()}${dailyCard()}`; let lastSec=-1;
   UNITS.forEach(u=>{
     if(u.sec!==lastSec){ if(lastSec>=0) html+='</div>'; lastSec=u.sec; const s=SECTIONS[u.sec]; const us=UNITS.filter(x=>x.sec===u.sec); const dn=us.filter(x=>unitDone(x)).length;
       html+=`<div class="sechead"><h3>${s.name}</h3><span>${dn} of ${us.length} chests opened</span></div><div class="chests">`; }
@@ -712,7 +723,7 @@ function vLearn(){
   const lb=document.getElementById('lbAll'); if(lb) lb.onclick=()=>boardSheet('week');
   const on=(id,f)=>{ const e=document.getElementById(id); if(e) e.onclick=f; };
   on('contGo',()=>{ const l=currentLesson(); if(l) lessonSheet(l); });
-  on('frz',freezeSheet); on('dcGo',startDaily); on('dcRes',dailySheet); on('hwGo',startHw); on('annOk',()=>{ S.annSeen=CLS.ann.at; save(); vLearn(); });
+  on('frz',freezeSheet); on('dcGo',startDaily); on('dcRes',dailySheet); on('hwGo',startHw); wireCt(); on('annOk',()=>{ S.annSeen=CLS.ann.at; save(); vLearn(); });
   const cn=document.getElementById('clNext'); if(cn) cn.onclick=()=>{ const u=nextClimb().u; if(u) masterySheet(u); };
   const cm=document.getElementById('clMock'); if(cm) cm.onclick=()=>{ TAB='train'; render(); window.scrollTo(0,0); };
   const wg=document.getElementById('wotdGo'); if(wg) wg.onclick=()=>{ TAB='words'; render(); window.scrollTo(0,0); };
@@ -921,7 +932,7 @@ function avgAcc(st=S){ const l=(st.wpmLog||[]).slice(0,5); return l.length?Math.
 function vTrain(){
   const aw=avgWpm(), aa=avgAcc(); const rd=S.reads||{}; const gd=GRAMMAR.filter(g=>S.lessons['gr-'+g.id]).length;
   view.innerHTML=`<div class="wrap stack"><div><h1 style="font-size:28px">Train</h1><p class="muted" style="margin:4px 0 0">Build the skills under every SAT question: reading speed and understanding, and the grammar rules the test checks.</p></div>
-   ${mockCard()}
+   ${ctCard()}${mockCard()}
    <h2 style="font-size:20px;margin:6px 0 0">Reading Gym</h2>
    <div class="tiles"><div class="tile" style="color:var(--plum)">${I.clock}<div><b style="color:var(--ink)">${aw??'–'}</b><span>words per minute (last 5)</span></div></div><div class="tile" style="color:var(--good)">${I.target}<div><b style="color:var(--ink)">${aa==null?'–':aa+'%'}</b><span>comprehension</span></div></div></div>
    <p class="muted" style="margin:0;font-size:14px">Read the passage at your normal pace, then answer five questions. The goal is to get faster <b>without</b> losing understanding. Most SAT passages need about 200 to 250 words per minute with good comprehension.</p>
@@ -930,7 +941,7 @@ function vTrain(){
    <p class="muted" style="margin:0;font-size:14px">${gd} of ${GRAMMAR.length} topics practiced. Each topic explains the rule, shows examples, then gives you six practice questions.</p>
    ${GRP.map((gn,gi)=>`<p class="lbl" style="margin:6px 0 0">${gn}</p><div class="chests">${GRAMMAR.filter(g=>g.grp===gi).map(g=>{ const x=S.lessons['gr-'+g.id]; return chestTile({id:g.id, attr:'data-gr', tone:'s4', st:x?'open':'closed', k:g.rules.length+' rules', title:g.title, done:x?1:0, total:1, meta:x?'Best '+x.best+'%':g.items.length+' questions'}); }).join('')}</div>`).join('')}
   </div>`;
-  wireMock();
+  wireMock(); wireCt();
   view.querySelectorAll('[data-rd]').forEach(b=>b.onclick=()=>startReading(READS.find(r=>r.id===b.dataset.rd)));
   view.querySelectorAll('[data-gr]').forEach(b=>b.onclick=()=>grammarSheet(UNIT[b.dataset.gr]));
 }
@@ -1134,6 +1145,7 @@ function vClass(){
     <div class="tile" style="color:var(--plum)">${I.gauge}<div><b style="color:var(--ink)">${avgSc??'–'}</b><span>average est. SAT R&amp;W</span></div></div>
    </div>
    ${attentionCard(rows)}
+   ${ctTeachCard(rows)}
    ${teachCard(rows)}
    ${weakest?`<div class="card" style="border-color:var(--bad)"><p class="lbl" style="color:var(--bad)">Weakest skill right now</p><p style="margin:0"><b>${weakest.u.title}</b> at ${weakest.p}% class accuracy. A good candidate for your next lesson warm-up.</p></div>`:''}
    <div class="card"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px"><p class="lbl" style="margin:0">Students</p><div class="seg" id="cSort">${[['active','Recent'],['score','Score'],['xp','Week XP'],['acc','Lowest accuracy'],['name','Name']].map(([k,l])=>`<button data-s="${k}" aria-pressed="${CSORT===k}" style="padding:5px 9px;font-size:13px">${l}</button>`).join('')}</div></div>
@@ -1142,7 +1154,7 @@ function vClass(){
    ${loginCard()}
    ${window.QADAM_SIGNOUT?bankCard(rows):''}
    <div class="card"><p class="lbl">Class accuracy by skill</p>${skillRows(classUnit)}</div></div>`;
-  wireLogins(); wireTeach(rows);
+  wireLogins(); wireTeach(rows); wireCtTeach(rows);
   const bf=document.getElementById('bFile'); if(bf) bf.onchange=e=>{ if(e.target.files[0]) importBank(e.target.files[0]); };
   const ba=document.getElementById('bAll'); if(ba) ba.onclick=async()=>{ ba.disabled=true; for(const r of rows){ if(!(ACCESS&&ACCESS.has(r.id))) if(!await setAccess(r.id,true)) break; } BANK_MSG=BANK_MSG||'Every student on the list can now open the official questions.'; vClass(); };
   document.getElementById('cSort').onclick=e=>{const b=e.target.closest('[data-s]'); if(!b)return; CSORT=b.dataset.s; vClass();};
@@ -1518,6 +1530,163 @@ function wireTeach(rows){ const g=id=>document.getElementById(id); if(!g('tAnnS'
   g('tHwX').onclick=()=>saveClassDoc({hw:null});
   g('tGoalS').onclick=()=>{ const v=Math.max(0,Math.round(+g('tGoal').value||0)); saveClassDoc({goal:v||null}); };
 }
+
+/* ---------- Class test: a fixed test the teacher loads from a private file. Students take it on their own devices;
+   answers sync with their state (S.ct), the teacher marks them in the Class tab with the key kept in the teacher's own state (S.ctKey).
+   Questions live only in Firestore class/test (no answers until the teacher releases results). ---------- */
+let CT=null, CT_MSG='', CTT=null, CTHIDE=false, CT_SORT='score';
+function watchTest(){ const col=DB&&DB.collection&&DB.collection('class'); if(!col) return;
+  const take=docs=>{ const d=docs.find(x=>x.id==='test'); const t=d?d.data():null; CT=t&&t.id&&Array.isArray(t.items)&&t.items.length?t:null;
+    if(CT) CT.items.forEach(it=>{ it.p=clean(it.p||''); it.q=clean(it.q||''); });
+    if(CT&&!OWNER){ const R=(S.ct||{})[CT.id]; if(R&&!R.done&&!CT.open) ctSubmit(true,true); }
+    if(LS.hidden&&modal.hidden) render(); };
+  if(col.onSnapshot) col.onSnapshot(s=>take(s.docs), ()=>{}); else if(col.get) col.get().then(s=>take(s.docs)).catch(()=>{}); }
+const ctKey=()=>CT&&(S.ctKey||{})[CT.id];
+const ctRec=st=>CT?((st||S).ct||{})[CT.id]:null;
+function ctMark(R, key){ const out={r:0, n:CT.items.length, a:0, dom:{}}; if(!R) return out;
+  CT.items.forEach(it=>{ const s=(UNIT[it.unit]||{}).sec; const d=out.dom[s]||(out.dom[s]=[0,0]); d[1]++; const v=R.ans&&R.ans[it.id];
+    if(v!=null) out.a++; if(key&&v!=null&&v===key.a[it.id]){ out.r++; d[0]++; } }); return out; }
+const ctEst=(r,n)=>mockScale(r*2, n*2, r>=Math.ceil(n*.6)?'hard':'easy');
+const ctLeft=R=>R?Math.max(0,Math.ceil((R.dl-Date.now())/1000)):0;
+
+/* student side */
+function ctCard(){ if(!CT||OWNER) return ''; const R=ctRec(), n=CT.items.length;
+  const head=`<p class="lbl" style="margin:0;color:var(--plum)">Class test from your teacher</p><h2 style="font-size:20px;margin:0">${esc(CT.title||'Class test')}</h2>`;
+  if(R&&R.done){ if(CT.rel&&CT.rel.a){ const m=ctMark(R, CT.rel); return `<div class="card stack" style="gap:10px;border-color:var(--good)">${head}<p style="margin:0">Your result: <b>${m.r} of ${n}</b> right.</p><button class="btn" id="ctRv">See my answers</button></div>`; }
+    return `<div class="card stack" style="gap:8px;border-color:var(--good)">${head}<p style="margin:0;color:var(--good);font-weight:800">Submitted. ${ctMark(R).a} of ${n} answered.</p><p class="muted" style="margin:0;font-size:14px">Your teacher will mark it and share the results.</p></div>`; }
+  if(!CT.open) return '';
+  if(R) return `<div class="card stack" style="gap:10px;border-color:var(--plum)">${head}<button class="btn saff" id="ctGo">Resume test · ${mmss(ctLeft(R))} left</button></div>`;
+  return `<div class="card stack" style="gap:10px;border-color:var(--plum)">${head}<p style="margin:0" class="muted">${n} questions · ${CT.mins} minutes. The clock starts when you tap Start.</p><button class="btn" id="ctGo">Start the test</button></div>`; }
+function wireCt(){ const g=document.getElementById('ctGo'); if(g) g.onclick=()=>ctRec()?ctOpen():ctStartAsk(); const r=document.getElementById('ctRv'); if(r) r.onclick=ctReview; }
+function ctStartAsk(){ if(!CT||!CT.open) return;
+  openModal(`<h2>Start ${esc(CT.title||'the test')}?</h2><p>${CT.items.length} questions in ${CT.mins} minutes, just like one module of the digital SAT.</p>
+  <div class="tipbox" style="--tone:var(--plum)"><b>How it works</b>You can skip, go back, and mark questions for review. The clock keeps running if you leave the app, and your answers are sent in when time runs out. Your teacher marks the test and shares the results.</div>
+  <div class="row"><button class="btn ghost" data-close>Not now</button><button class="btn" id="ctYes">Start</button></div>`);
+  document.getElementById('ctYes').onclick=()=>{ closeModal(); const now=Date.now(); S.ct=S.ct||{}; S.ct[CT.id]={st:now, dl:now+CT.mins*60000, ans:{}, fl:[], cur:0}; save(); ctOpen(); }; }
+function ctOpen(){ const R=ctRec(); if(!R||R.done) return; LS.hidden=false; document.body.style.overflow='hidden'; clearInterval(CTT); CTT=setInterval(ctTick,500); ctShow(); ctTick(); }
+function ctTick(){ const R=ctRec(); if(!R||R.done||LS.hidden){ clearInterval(CTT); return; } const s=ctLeft(R); const el=document.getElementById('ctClk');
+  if(el){ el.textContent=CTHIDE?'Show time':mmss(s); el.classList.toggle('low', s<=300); }
+  if(s<=0){ clearInterval(CTT); ctSubmit(true); } }
+function ctHead(){ return `<div class="hd"><button class="x" id="ctX" aria-label="Leave for now">${I.x}</button><div style="flex:1;min-width:0;line-height:1.2"><b>${esc(CT.title||'Class test')}</b><small class="muted" style="display:block;font-size:12px">Reading and Writing</small></div><button class="mkclk" id="ctClk" aria-label="Time left. Tap to hide or show.">${CTHIDE?'Show time':mmss(ctLeft(ctRec()))}</button></div>`; }
+function ctWireHead(){ document.getElementById('ctX').onclick=()=>{ openModal(`<h2>Leave the test?</h2><p class="muted">Your answers are saved. Come back from the home screen. The clock keeps running while you are away.</p><div class="stack" style="gap:10px"><button class="btn" data-close>Keep going</button><button class="btn ghost" id="ctL">Leave for now</button></div>`);
+    document.getElementById('ctL').onclick=()=>{ closeModal(); clearInterval(CTT); save(); closeSession(); }; };
+  document.getElementById('ctClk').onclick=()=>{ CTHIDE=!CTHIDE; ctTick(); }; }
+function passageHtml(p){ return p?`<div class="passage">${p.startsWith('<')?fmt(p):'<p>'+fmt(p)+'</p>'}</div>`:''; }
+function ctShow(){ const R=ctRec(); if(!R) return; const n=CT.items.length; if(R.cur>=n) return ctReviewGrid(); const it=CT.items[R.cur], fl=R.fl.includes(it.id);
+  LS.innerHTML=ctHead()+`<div class="bd"><div class="in" style="--tone:var(--plum)"><div class="mkq"><span class="mknum">${R.cur+1}</span><button class="mkflag" id="ctF" aria-pressed="${fl}">${I.flag}<span>${fl?'Marked for review':'Mark for review'}</span></button></div>
+   ${passageHtml(it.p)}<div class="qtext">${it.q}</div>
+   <div class="choices">${it.c.map((t,k)=>`<button class="choice" data-c="${k}" aria-pressed="${R.ans[it.id]===k}"><span class="letter">${'ABCD'[k]}</span><span>${escI(t)}</span></button>`).join('')}</div></div></div>
+   <div class="ft"><div class="in"><div class="mkft"><button class="btn ghost" id="ctB" ${R.cur===0?'disabled':''}>Back</button><button class="mknav" id="ctN" aria-label="All questions">${R.cur+1} of ${n}</button><button class="btn" id="ctNx">Next</button></div></div></div>`;
+  LS.querySelector('.bd').scrollTop=0; ctWireHead();
+  LS.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{ const c=+b.dataset.c; if(R.ans[it.id]===c) delete R.ans[it.id]; else R.ans[it.id]=c; LS.querySelectorAll('[data-c]').forEach(x=>x.setAttribute('aria-pressed', String(R.ans[it.id]===+x.dataset.c))); sfx.tap(); save(false); });
+  document.getElementById('ctF').onclick=()=>{ const i=R.fl.indexOf(it.id); i>-1?R.fl.splice(i,1):R.fl.push(it.id); save(false); ctShow(); };
+  document.getElementById('ctB').onclick=()=>{ R.cur=Math.max(0,R.cur-1); save(); ctShow(); };
+  document.getElementById('ctNx').onclick=()=>{ R.cur++; save(); ctShow(); };
+  document.getElementById('ctN').onclick=()=>{ R.cur=n; save(); ctShow(); }; }
+function ctReviewGrid(){ const R=ctRec(), n=CT.items.length, a=ctMark(R).a;
+  LS.innerHTML=ctHead()+`<div class="bd"><div class="in"><h2>Check your work</h2><p class="muted" style="margin:0">${a} of ${n} answered. Tap a number to go back to that question. After you submit, you cannot change your answers.</p>
+   <div class="mkgrid">${CT.items.map((it,i)=>{ const d=R.ans[it.id]!=null, f=R.fl.includes(it.id); return `<button data-go="${i}" class="${d?'done':''}${f?' fl':''}" aria-label="Question ${i+1}, ${d?'answered':'not answered'}${f?', marked for review':''}">${i+1}</button>`; }).join('')}</div>
+   <div class="mkkey"><span><i class="k1"></i>Answered</span><span><i class="k2"></i>Not answered</span><span><i class="k3"></i>Marked for review</span></div></div></div>
+   <div class="ft"><div class="in"><div class="row"><button class="btn ghost" id="ctBk">Back</button><button class="btn" id="ctS">Submit test</button></div></div></div>`;
+  ctWireHead();
+  LS.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{ R.cur=+b.dataset.go; save(false); ctShow(); });
+  document.getElementById('ctBk').onclick=()=>{ R.cur=n-1; ctShow(); };
+  document.getElementById('ctS').onclick=()=>{ const left=n-a; if(!left) return ctSubmit(false);
+    openModal(`<h2>Submit with ${left} unanswered?</h2><p class="muted">There is no penalty for guessing on the SAT, so it is better to answer every question.</p><div class="row"><button class="btn ghost" data-close>Go back</button><button class="btn" id="ctS2">Submit</button></div>`);
+    document.getElementById('ctS2').onclick=()=>ctSubmit(false); }; }
+function ctSubmit(auto, closed){ const R=ctRec(); if(!R||R.done) return; clearInterval(CTT); closeModal();
+  R.done=Date.now(); R.secs=Math.round((Math.min(R.done,R.dl)-R.st)/1000); delete R.cur; save();
+  logEvent({k:'ctest', l:`${CT.title||'Class test'} submitted`, xp:0, dur:R.secs});
+  if(LS.hidden||!document.getElementById('ctClk')){ if(LS.hidden&&modal.hidden) render(); return; }
+  LS.innerHTML=`<div class="bd"><div class="in"><div class="done-hero"><div class="crown" style="color:var(--plum)">${I.flag}</div><h1 style="color:var(--plum)">Test submitted</h1>
+    <p class="muted" style="margin:0">${closed?'Your teacher closed the test, so your answers were sent in. ':auto?'Time ran out, so your answers were sent in. ':''}You answered ${ctMark(R).a} of ${CT.items.length} questions in ${mmss(R.secs)}.</p></div>
+    <div class="tipbox" style="--tone:var(--plum)"><b>What happens next</b>Your teacher marks the test. When the results are ready, they appear on your home screen with the right answers and explanations.</div></div></div>
+   <div class="ft"><div class="in"><button class="btn" id="ctDone">Done</button></div></div>`;
+  document.getElementById('ctDone').onclick=closeSession; }
+function ctReview(){ const R=ctRec(), rel=CT&&CT.rel; if(!R||!rel) return; const m=ctMark(R, rel); LS.hidden=false; document.body.style.overflow='hidden';
+  LS.innerHTML=`<div class="hd"><button class="x" id="crX" aria-label="Close">${I.x}</button><div style="flex:1;font-weight:800">${esc(CT.title||'Class test')}</div></div><div class="bd"><div class="in">
+   <div class="done-hero" style="padding-top:8px"><p class="lbl" style="margin:0">Your result</p><h1 class="mkscore" style="color:var(--plum)!important">${m.r}/${m.n}</h1></div>
+   <div class="card"><p class="lbl">By domain</p>${ctDomRows(m)}</div>
+   <div class="card"><p class="lbl">Every question</p><div class="mkrev">${CT.items.map((it,i)=>{ const a=R.ans[it.id], k=rel.a[it.id], ok=a===k;
+     return `<details><summary><span class="${ok?'ok':'no'}">${ok?I.check:I.x}</span><span>Q${i+1} · ${esc((UNIT[it.unit]||{}).title||'')}</span></summary>${passageHtml(it.p)}<div class="qtext">${it.q}</div>
+      <p class="ans">${a==null?'You did not answer.':`Your answer: ${'ABCD'[a]}. ${escI(it.c[a])}`}</p>${ok?'':`<p class="ans" style="color:var(--good)">Correct answer: ${'ABCD'[k]}. ${escI(it.c[k])}</p>`}${rel.e&&rel.e[it.id]?`<p class="muted">${clean(rel.e[it.id])}</p>`:''}</details>`; }).join('')}</div></div>
+  </div></div><div class="ft"><div class="in"><button class="btn" id="crC">Done</button></div></div>`;
+  LS.querySelector('.bd').scrollTop=0; document.getElementById('crX').onclick=closeSession; document.getElementById('crC').onclick=closeSession; }
+function ctDomRows(m){ return [1,0,3,2].filter(s=>m.dom[s]).map(s=>{ const [r,n]=m.dom[s]; const p=Math.round(r/n*100); const col=p>=80?'var(--good)':p>=60?'var(--saffron)':'var(--bad)';
+  return `<div class="srow"><div style="display:flex;justify-content:space-between;gap:8px"><span>${SECTIONS[s].name}</span><b>${r}/${n}</b></div><div class="sbar"><i style="width:${p}%;background:${col}"></i></div></div>`; }).join(''); }
+
+/* teacher side */
+async function importTest(file){ CT_MSG='Reading the file…'; vClass();
+  try{ const j=JSON.parse(await file.text()); const items=(j.items||[]).filter(x=>x&&x.id&&x.q&&Array.isArray(x.c)&&x.c.length===4&&UNIT[x.unit]&&[0,1,2,3].includes(+x.a));
+    if(j.type!=='qadam-class-test'||!items.length) throw {message:'this is not a class test file'};
+    const id=String(j.id||('t'+Date.now().toString(36))).replace(/[^\w-]/g,'');
+    const key={a:{}, e:{}}; const pub=items.map((x,n)=>{ const iid=String(x.id).replace(/[^\w-]/g,''); key.a[iid]=+x.a; key.e[iid]=clean(x.e||''); return {id:iid, n, unit:x.unit, d:[1,2,3].includes(+x.d)?+x.d:2, p:clean(x.p||''), q:clean(x.q), c:x.c.map(String)}; });
+    S.ctKey=S.ctKey||{}; S.ctKey[id]=key; save();
+    const same=CT&&CT.id===id;
+    const doc={id, title:String(j.title||'Class test').slice(0,80), mins:Math.max(5,Math.min(180,+j.mins||32)), items:pub, open:same?!!CT.open:false, at:same?CT.at:Date.now(), rel:same&&CT.rel?key:null};
+    await DB.doc('class/test').set(doc); CT=doc; CT_MSG=same?'Answer key loaded. You can mark the test now.':`Loaded ${pub.length} questions. Students cannot see it until you open it.`; }
+  catch(e){ CT_MSG='Could not load the test: '+((e&&(e.code||e.message))||'unknown error')+'.'; }
+  vClass(); }
+async function ctPatch(p){ const next=Object.assign({},CT,p); try{ await DB.doc('class/test').set(next); CT=next; CT_MSG=''; }catch(e){ CT_MSG='Could not save ('+((e&&e.code)||'error')+').'; } vClass(); }
+function ctRows(rows){ const key=ctKey(); return rows.map(r=>{ const R=ctRec(r.st); const m=ctMark(R,key); const st=!R?0:R.done?2:1;
+  return Object.assign({}, r, {R, m, cst:st, est:st===2&&key?ctEst(m.r,m.n):null}); }); }
+function ctTeachCard(rows){
+  const file=`<label class="btn ${CT?'ghost sm':''}" style="cursor:pointer">${CT?'Load a different test file':'Load a test file'}<input type="file" id="ctFile" accept=".json,application/json" hidden></label>`;
+  if(!CT) return `<div class="card stack" style="gap:10px;border-color:var(--plum)"><p class="lbl" style="margin:0;color:var(--plum)">Class test</p><p style="margin:0" class="muted">Give the whole class the same timed test during the lesson. Students take it on their phones; you see who has started, their answers, and the marks here. Load a class test file from your private folder to begin.</p>${file}${CT_MSG?`<p style="margin:0;font-weight:700">${esc(CT_MSG)}</p>`:''}</div>`;
+  const key=ctKey(), R=ctRows(rows), n=CT.items.length; const sub=R.filter(x=>x.cst===2), live=R.filter(x=>x.cst===1);
+  const sorted=R.slice().sort(CT_SORT==='name'?(a,b)=>a.name.localeCompare(b.name):(a,b)=>(b.cst===2)-(a.cst===2)||(b.m.r-a.m.r)||(b.cst-a.cst)||a.name.localeCompare(b.name));
+  const avg=sub.length&&key?Math.round(sub.reduce((s,x)=>s+x.m.r,0)/sub.length*10)/10:null;
+  const status=x=>x.cst===2?`<span class="pill good">Submitted</span>`:x.cst===1?`<span class="pill">${x.m.a}/${n} · ${mmss(ctLeft(x.R))}</span>`:'<span class="muted">Not started</span>';
+  const doms=[1,0,3,2].filter(s=>CT.items.some(it=>(UNIT[it.unit]||{}).sec===s));
+  return `<div class="card stack" style="gap:12px;border-color:var(--plum)" id="ctCard"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><p class="lbl" style="margin:0;color:var(--plum)">Class test</p><span class="pill ${CT.open?'good':''}">${CT.open?'Open to students':'Closed'}</span></div>
+   <h2 style="font-size:20px;margin:0">${esc(CT.title)}</h2><p class="muted" style="margin:0">${n} questions · ${CT.mins} minutes${CT.rel?' · results released to students':''}</p>
+   <div class="row" style="flex-wrap:wrap"><button class="btn sm" id="ctOpen">${CT.open?'Close test':'Open test'}</button><button class="btn sm ghost" id="ctPres">Review with class</button>${key?`<button class="btn sm ghost" id="ctRel">${CT.rel?'Hide results':'Release results'}</button>`:''}</div>
+   <p class="muted" style="margin:0;font-size:14px">${CT.open?'Students see the test on their home screen now. Closing it sends in the answers of anyone still working.':'Open it when the class is ready. Students see it on their home screen and the clock starts when each one taps Start.'}</p>
+   ${key?'':`<div class="tipbox" style="--tone:var(--bad)"><b>Answer key missing on this device</b>Load the same test file again to mark the answers. Students' answers are kept.</div>`}
+   <div class="tiles"><div class="tile" style="color:var(--good)">${I.check}<div><b style="color:var(--ink)">${sub.length}</b><span>submitted</span></div></div><div class="tile" style="color:var(--saffron)">${I.clock}<div><b style="color:var(--ink)">${live.length}</b><span>working now</span></div></div><div class="tile" style="color:var(--plum)">${I.target}<div><b style="color:var(--ink)">${avg??'–'}${avg!=null?'/'+n:''}</b><span>average score</span></div></div></div>
+   <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><p class="lbl" style="margin:0">Students</p><div class="seg" id="ctSort">${[['score','Score'],['name','Name']].map(([k,l])=>`<button data-s="${k}" aria-pressed="${CT_SORT===k}" style="padding:5px 9px;font-size:13px">${l}</button>`).join('')}</div></div>
+   ${R.length?`<div class="tblscroll"><table class="roster"><thead><tr><th>Student</th><th>Status</th><th>Score</th><th>Est.</th><th>Time</th>${doms.map(s=>`<th title="${SECTIONS[s].name}">${['Info','Craft','Expr','Conv'][s]}</th>`).join('')}</tr></thead><tbody>${sorted.map(x=>`<tr class="${x.R?'click':''}" ${x.R?`data-cts="${esc(x.id)}" tabindex="0"`:''}><td>${esc(x.name)}</td><td>${status(x)}</td><td><b>${x.cst===2&&key?x.m.r+'/'+n:'–'}</b></td><td>${x.est??'–'}</td><td>${x.R&&x.R.secs?mmss(x.R.secs):'–'}</td>${doms.map(s=>`<td>${x.cst===2&&key&&x.m.dom[s]?x.m.dom[s][0]+'/'+x.m.dom[s][1]:'–'}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`:'<p class="muted" style="margin:0">No students yet.</p>'}
+   ${key&&sub.length?`<p class="lbl" style="margin:6px 0 0">Question by question</p><p class="muted" style="margin:0;font-size:14px">Share of submitted students who got each one right. Tap a question to see who chose what.</p><div class="ctgrid">${CT.items.map((it,i)=>{ const ok=sub.filter(x=>x.R.ans[it.id]===key.a[it.id]).length; const p=Math.round(ok/sub.length*100);
+      return `<button data-cti="${i}" class="${p>=80?'hi':p>=50?'mid':'lo'}"><b>${i+1}</b><span>${p}%</span></button>`; }).join('')}</div>
+     <button class="btn sm ghost" id="ctCsv">Download results (CSV)</button>`:''}
+   <hr class="hr"><div class="row" style="flex-wrap:wrap;align-items:center">${file}<button class="btn sm ghost" id="ctDel" style="color:var(--bad)">Remove test</button></div>
+   ${CT_MSG?`<p style="margin:0;font-weight:700">${esc(CT_MSG)}</p>`:''}</div>`; }
+function wireCtTeach(rows){ const f=document.getElementById('ctFile'); if(f) f.onchange=e=>{ if(e.target.files[0]) importTest(e.target.files[0]); };
+  const c=document.getElementById('ctCard'); if(!c) return; const g=id=>document.getElementById(id); const R=ctRows(rows), key=ctKey();
+  g('ctOpen').onclick=()=>ctPatch({open:!CT.open});
+  g('ctPres').onclick=()=>ctPresent(0,false,R);
+  if(g('ctRel')) g('ctRel').onclick=()=>ctPatch({rel:CT.rel?null:key});
+  g('ctDel').onclick=()=>{ openModal(`<h2>Remove this test?</h2><p class="muted">Students will no longer see it. Their answers stay saved, and loading the same file again brings the results back.</p><div class="row"><button class="btn ghost" data-close>Cancel</button><button class="btn" id="ctDel2" style="background:var(--bad)">Remove</button></div>`);
+    g('ctDel2').onclick=async()=>{ closeModal(); try{ await DB.doc('class/test').delete(); CT=null; CT_MSG=''; }catch(e){ CT_MSG='Could not remove ('+((e&&e.code)||'error')+').'; } vClass(); }; };
+  g('ctSort').onclick=e=>{ const b=e.target.closest('[data-s]'); if(!b) return; CT_SORT=b.dataset.s; vClass(); };
+  c.querySelectorAll('[data-cts]').forEach(tr=>{ const go=()=>ctStudentSheet(R.find(x=>x.id===tr.dataset.cts)); tr.onclick=go; tr.onkeydown=e=>{ if(e.key==='Enter') go(); }; });
+  c.querySelectorAll('[data-cti]').forEach(b=>b.onclick=()=>ctPresent(+b.dataset.cti,true,R));
+  if(g('ctCsv')) g('ctCsv').onclick=()=>ctCsv(R); }
+function ctStudentSheet(x){ if(!x||!x.R) return; const key=ctKey(), n=CT.items.length;
+  openModal(`<h2>${esc(x.name)}</h2><p class="muted" style="margin:0">${x.cst===2?`Submitted${x.R.secs?' in '+mmss(x.R.secs):''}`:`Still working · ${x.m.a} of ${n} answered`}${x.cst===2&&key?` · <b style="color:var(--ink)">${x.m.r}/${n}</b> · est. ${x.est}`:''}</p>
+   <div class="ctans">${CT.items.map((it,i)=>{ const a=x.R.ans[it.id]; const k=key?key.a[it.id]:null; const cls=a==null?'skip':k==null?'':a===k?'ok':'no';
+     return `<span class="${cls}"><small>${i+1}</small><b>${a==null?'–':'ABCD'[a]}</b>${cls==='no'?`<i>${'ABCD'[k]}</i>`:''}</span>`; }).join('')}</div>
+   ${key?`<p class="muted" style="font-size:13px;margin:0">Green = right, red = wrong (the small letter is the right answer), grey = skipped.</p>`:''}
+   ${x.cst===2&&key?`<div>${ctDomRows(x.m)}</div>`:''}<button class="btn" data-close>Close</button>`); }
+function ctPresent(i, show, R){ const it=CT.items[i]; if(!it) return; const key=ctKey(), n=CT.items.length; const sub=(R||[]).filter(x=>x.cst===2);
+  const cnt=[0,1,2,3].map(k=>sub.filter(x=>x.R.ans[it.id]===k)); const k=key?key.a[it.id]:null;
+  LS.hidden=false; document.body.style.overflow='hidden';
+  LS.innerHTML=`<div class="hd"><button class="x" id="cpX" aria-label="Close">${I.x}</button><div style="flex:1;font-weight:800">Question ${i+1} of ${n}</div><span class="pill">${esc((UNIT[it.unit]||{}).title||'')}</span></div>
+   <div class="bd"><div class="in" style="--tone:var(--plum)">${passageHtml(it.p)}<div class="qtext">${it.q}</div>
+   <div class="choices">${it.c.map((t,j)=>`<div class="choice ctch${show&&key&&j===k?' right':''}"><span class="letter">${'ABCD'[j]}</span><span style="flex:1">${escI(t)}</span>${show&&sub.length?`<span class="pill">${cnt[j].length}</span>`:''}</div>`).join('')}</div>
+   ${show&&key?`<div class="tipbox" style="--tone:var(--good)"><b>Answer: ${'ABCD'[k]}</b>${clean(key.e[it.id]||'')}</div>${sub.length?`<div class="card stack" style="gap:4px"><p class="lbl" style="margin:0">Who chose what (teacher only)</p>${[0,1,2,3].filter(j=>cnt[j].length).map(j=>`<p style="margin:0;font-size:14px"><b style="color:${j===k?'var(--good)':'var(--bad)'}">${'ABCD'[j]}</b> · ${cnt[j].map(x=>esc(x.name)).join(', ')}</p>`).join('')}${sub.filter(x=>x.R.ans[it.id]==null).length?`<p style="margin:0;font-size:14px"><b>Skipped</b> · ${sub.filter(x=>x.R.ans[it.id]==null).map(x=>esc(x.name)).join(', ')}</p>`:''}</div>`:''}`:''}
+   </div></div>
+   <div class="ft"><div class="in"><div class="mkft"><button class="btn ghost" id="cpB" ${i===0?'disabled':''}>Back</button><button class="btn ${show?'ghost':'saff'}" id="cpS" ${key?'':'disabled'}>${show?'Hide answer':'Show answer'}</button><button class="btn" id="cpN" ${i>=n-1?'disabled':''}>Next</button></div></div></div>`;
+  LS.querySelector('.bd').scrollTop=0;
+  document.getElementById('cpX').onclick=closeSession;
+  document.getElementById('cpB').onclick=()=>ctPresent(i-1,false,R);
+  document.getElementById('cpN').onclick=()=>ctPresent(i+1,false,R);
+  document.getElementById('cpS').onclick=()=>ctPresent(i,!show,R); }
+function ctCsv(R){ const key=ctKey(); const q=s=>'"'+String(s).replace(/"/g,'""')+'"';
+  const head=['Student','Status','Score','Out of','Est. SAT R&W (rough)','Time (min)'].concat(CT.items.map((it,i)=>'Q'+(i+1)));
+  const lines=[head.map(q).join(','), ['Answer key','','','','',''].concat(CT.items.map(it=>key?'ABCD'[key.a[it.id]]:'')).map(q).join(',')];
+  R.forEach(x=>{ lines.push([x.name, ['Not started','Working','Submitted'][x.cst], x.cst===2?x.m.r:'', CT.items.length, x.est??'', x.R&&x.R.secs?Math.round(x.R.secs/6)/10:''].concat(CT.items.map(it=>{ const a=x.R&&x.R.ans[it.id]; return a==null?'':'ABCD'[a]; })).map(q).join(',')); });
+  const url=URL.createObjectURL(new Blob(['﻿'+lines.join('\n')],{type:'text/csv'})); const a=document.createElement('a'); a.href=url; a.download=(CT.title||'class-test').replace(/[^\w-]+/g,'-')+'-results.csv'; document.body.appendChild(a); a.click(); setTimeout(()=>{ URL.revokeObjectURL(url); a.remove(); },1000); }
 
 /* ---------- welcome ---------- */
 function welcome(){
