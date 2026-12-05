@@ -231,6 +231,16 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .look summary{cursor:pointer;font-family:var(--f-ui,inherit);font-weight:800;color:var(--cobalt);font-size:15px}.look[open] summary{margin-bottom:10px}
 .rtext{font-family:var(--f-read);font-size:18px;line-height:1.7}.rtext p{margin:0 0 14px}
 .rclock{font-variant-numeric:tabular-nums;font-weight:800;color:var(--muted)}
+.nav .ic{position:relative}.ndot{position:absolute;top:-4px;right:0;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--coral);color:#fff;font-size:11px;font-weight:800;line-height:18px;font-style:normal}
+.gsw{display:inline-grid;width:36px;flex:none;color:var(--tone,var(--coral))}.gsw svg{width:100%;height:auto}
+.gcard{border-left:6px solid var(--tone)}.gvs{display:flex;gap:12px;align-items:center}.gvs small{display:block;color:var(--muted);font-size:14px;margin-top:2px}
+.grow{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:12px;background:var(--sunk);border-left:4px solid var(--tone)}.grow>span:first-child{flex:1;min-width:0}.grow small{display:block;color:var(--muted);font-size:13px}.grow .pill{flex:none}
+.gcats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.gcat{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;background:var(--surface);border:2px solid var(--line);border-top:6px solid var(--tone);border-radius:14px;padding:10px 12px;font:inherit;color:inherit;cursor:pointer;min-height:92px}
+.gcat b{font-size:15px;line-height:1.2}.gcat small{font-size:13px;color:var(--muted)}.gcat .gtop{margin-top:auto;font-weight:800;color:var(--ink);display:flex;gap:4px;align-items:center}.gcat .gtop svg{width:14px;height:14px;color:var(--saffron)}
+.gseg button{font-size:14px;padding:6px 10px}
+.gscore{display:flex;align-items:center;justify-content:center;gap:14px;margin:14px 0 4px;width:100%}.gscore>div{flex:1;max-width:170px;padding:10px;border-radius:14px;background:var(--sunk);text-align:center;border:2px solid transparent}.gscore>div.w{border-color:var(--coral)}
+.gscore span{display:block;font-size:13px;font-weight:700;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.gscore b{display:block;font-family:var(--f-disp);font-size:30px}.gscore small{color:var(--muted);font-size:13px}.gscore i{font-weight:800;color:var(--muted)}
 .trow{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;text-align:left;background:var(--surface);border:2px solid var(--line);border-radius:14px;padding:12px 14px;font:inherit;color:inherit;cursor:pointer}
 .trow:hover{border-color:var(--tone,var(--cobalt))}.trow b{display:block;font-size:16px}.trow small{color:var(--muted);font-size:13px}
 .rulebox{border-left:4px solid var(--plum);background:var(--sunk);border-radius:0 12px 12px 0;padding:10px 12px;margin:0 0 8px;font-size:15px}.rulebox .rt{display:block;margin-bottom:2px;font-weight:800}
@@ -430,6 +440,7 @@ const I = {
   crown:'<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 7.5l4.5 3.5L12 4l4.5 7L21 7.5 19 18H5zM5 19.5h14V21H5z"/></svg>',
   flag:'<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M5 21V4m0 0h11l-2 4 2 4H5"/></svg>',
   medal:'<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" opacity=".55" d="M7 2h4l2 5-3 2zM17 2h-4l-1.2 3 2.2 4z"/><circle cx="12" cy="15" r="7" fill="currentColor"/><path fill="#fff" d="M12 10.8l1.3 2.7 2.9.4-2.1 2 .5 2.9-2.6-1.4-2.6 1.4.5-2.9-2.1-2 2.9-.4z"/></svg>',
+  swords:'<svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 17.5 3 6V3h3l11.5 11.5M13 19l6-6M16 16l4 4M19 21l2-2"/><path d="M9.5 17.5 21 6V3h-3L6.5 14.5M11 19l-6-6M8 16l-4 4M5 21l-2-2"/></g></svg>',
   clock:'<svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></g></svg>',
 };
 
@@ -536,8 +547,8 @@ function boardName(){ const n=String(S.nick||((window.QADAM_PROFILE||{}).name)||
 function boardDays(){ const o={}; for(let i=0;i<7;i++){ const d=new Date(); d.setDate(d.getDate()-i); const k=dkey(d); if(S.hist[k]) o[k]=S.hist[k]; } return o; }
 async function pushBoard(){ if(!DB||!UID||OWNER) return; const ref=DB.doc('board/'+UID);
   try{ if(S.board===false){ if(BOARD_LAST!=='off' && ref.delete){ await ref.delete(); BOARD_LAST='off'; } return; }
-    const d={name:boardName(), days:boardDays(), score:scoreShown(), streak:streakNow(), lastDay:S.lastDay, xp:S.xp, dc:S.dc||null}; const j=JSON.stringify(d); if(j===BOARD_LAST) return; d.at=Date.now(); await ref.set(d); BOARD_LAST=j; }catch(e){} }
-function watchBoard(){ try{ DB.collection('board').onSnapshot(s=>{ BOARD=s.docs.map(d=>Object.assign({id:d.id},d.data())); if(LS.hidden && TAB==='learn') vLearn(); }, ()=>{ BOARD=null; }); }catch(e){} }
+    const d={name:boardName(), days:boardDays(), score:scoreShown(), streak:streakNow(), lastDay:S.lastDay, xp:S.xp, dc:S.dc||null, ga:gBoardData()}; const j=JSON.stringify(d); if(j===BOARD_LAST) return; d.at=Date.now(); await ref.set(d); BOARD_LAST=j; }catch(e){} }
+function watchBoard(){ try{ DB.collection('board').onSnapshot(s=>{ BOARD=s.docs.map(d=>Object.assign({id:d.id},d.data())); if(LS.hidden && TAB==='learn') vLearn(); else if(LS.hidden && modal.hidden && TAB==='play') vPlay(); renderNav(); }, ()=>{ BOARD=null; }); }catch(e){} }
 function boardRows(kind){ const t=today(), y=yday(); const wk=weekKeys();
   return (BOARD||[]).map(b=>({id:b.id, name:b.name||'Student', week:Object.entries(b.days||{}).reduce((a,[k,v])=>a+(wk.has(k)?v:0),0), score:b.score, streak:(b.lastDay===t||b.lastDay===y)?(b.streak||0):0}))
     .filter(r=>kind==='score'?r.score!=null:kind==='streak'?r.streak>0:r.week>0)
@@ -647,9 +658,10 @@ function renderTop(){
   const cE=document.getElementById('cEnergy'); cE.className='chip energy'+(S.energy<5?' low':''); cE.innerHTML=I.battery+S.energy; cE.setAttribute('aria-label',S.energy+' of '+MAXE+' energy');
 }
 function renderNav(){
-  const tabs=[['learn','Learn',I.learn],['words','Words',I.cards],['train','Train',I.train],['review','Review',I.redo],['me','My stats',I.me]];
+  const tabs=[['learn','Learn',I.learn],['words','Words',I.cards],['train','Train',I.train],['play','Play',I.swords],['review','Review',I.redo],['me','My stats',I.me]];
+  const gb=BOARD&&!OWNER?gBadge():0;
   if(OWNER) tabs.push(['class','Class',I.cls]);
-  document.getElementById('nav').innerHTML = tabs.map(([k,l,ic])=>`<button data-tab="${k}" ${TAB===k?'aria-current="page"':''}><span class="ic">${ic}</span>${l}</button>`).join('');
+  document.getElementById('nav').innerHTML = tabs.map(([k,l,ic])=>`<button data-tab="${k}" ${TAB===k?'aria-current="page"':''}><span class="ic">${ic}${k==='play'&&gb?`<em class="ndot" aria-label="${gb} new">${gb}</em>`:''}</span>${l}</button>`).join('');
 }
 document.getElementById('nav').addEventListener('click',e=>{ const b=e.target.closest('[data-tab]'); if(!b)return; TAB=b.dataset.tab; if(CHEST||WCHEST){ CHEST=WCHEST=null; if(CH_PUSHED){ CH_PUSHED=false; try{ history.replaceState(null,''); }catch(e){} } } render(); window.scrollTo(0,0); });
 document.getElementById('cEnergy').onclick=()=>energySheet();
@@ -657,7 +669,7 @@ document.getElementById('cTheme').onclick=()=>{ setTheme(themeNow()==='dark'?'li
 document.getElementById('cScore').onclick=()=>scoreSheet();
 document.getElementById('cStreak').onclick=()=>{ const st=streakNow(); openModal(`<h2>${st} day streak</h2><p class="muted">${todayXp()>0?'You have practiced today. Come back tomorrow to keep it going.':'Earn XP today to extend your streak.'} Longest streak: ${S.best} days.</p><button class="btn" data-close>Got it</button>`); };
 document.getElementById('cXp').onclick=()=>{ TAB='me'; render(); };
-function render(){ renderTop(); renderNav(); ({learn:vLearn,words:vWords,train:vTrain,review:vReview,me:vMe,class:vClass}[TAB]||vLearn)(); paintSync(); }
+function render(){ renderTop(); renderNav(); ({learn:vLearn,words:vWords,train:vTrain,review:vReview,play:vPlay,me:vMe,class:vClass}[TAB]||vLearn)(); paintSync(); }
 
 /* ---------- modal ---------- */
 const modal=document.getElementById('modal');
@@ -698,7 +710,7 @@ function continueCard(){ const l=currentLesson(); if(!l) return '';
   return `<button class="cont" id="contGo" style="--tone:var(--${t});--toned:var(--${t}d)"><span class="ci">${chestSvg('closed')}</span><span class="ct"><small>${first?'Start here':'Continue'}</small><b>${l.unit.title}</b><span>Lesson ${l.li+1} of ${l.unit.lessons.length} · ${l.items.length} questions</span></span><span class="cgo">${I.star}</span></button>`; }
 function vLearn(){
   if(CHEST && UNIT[CHEST]) return vChest(UNIT[CHEST]);
-  const cur=currentLesson(); let html=`<div class="wrap stack">${annCard()}${hwCard()}${goalCard()}${continueCard()}${dailyCard()}`; let lastSec=-1;
+  const cur=currentLesson(); let html=`<div class="wrap stack">${annCard()}${BOARD&&!OWNER?gLearnCard():''}${hwCard()}${goalCard()}${continueCard()}${dailyCard()}`; let lastSec=-1;
   UNITS.forEach(u=>{
     if(u.sec!==lastSec){ if(lastSec>=0) html+='</div>'; lastSec=u.sec; const s=SECTIONS[u.sec]; const us=UNITS.filter(x=>x.sec===u.sec); const dn=us.filter(x=>unitDone(x)).length;
       html+=`<div class="sechead"><h3>${s.name}</h3><span>${dn} of ${us.length} chests opened</span></div><div class="chests">`; }
@@ -710,6 +722,7 @@ function vLearn(){
   view.innerHTML=html;
   view.querySelectorAll('[data-chest]').forEach(b=>b.onclick=()=>chestOpen('u', b.dataset.chest));
   const lb=document.getElementById('lbAll'); if(lb) lb.onclick=()=>boardSheet('week');
+  const gp=document.getElementById('gGoPlay'); if(gp) gp.onclick=()=>{ TAB='play'; render(); window.scrollTo(0,0); };
   const on=(id,f)=>{ const e=document.getElementById(id); if(e) e.onclick=f; };
   on('contGo',()=>{ const l=currentLesson(); if(l) lessonSheet(l); });
   on('frz',freezeSheet); on('dcGo',startDaily); on('dcRes',dailySheet); on('hwGo',startHw); on('annOk',()=>{ S.annSeen=CLS.ann.at; save(); vLearn(); });
@@ -779,7 +792,7 @@ function lessonSheet(l){
 let SES=null; const LS=document.getElementById('lesson');
 function startSession(mode, items, lesson, opts){
   SES={mode, lesson, queue:items.slice(), total:items.length, done:0, firstTry:0, tries:0, wrongOnce:new Set(), start:Date.now(), sel:null, checked:false, energy0:S.energy, score0:scoreShown(), sN0:S.sN, run:0, eBonus:0};
-  if(mode!=='lesson' && mode!=='reading') SES.queue=shuffle(SES.queue);
+  if(mode!=='lesson' && mode!=='reading' && mode!=='duel') SES.queue=shuffle(SES.queue);
   if(opts) Object.assign(SES, opts);
   LS.hidden=false; document.body.style.overflow='hidden'; showItem();
 }
@@ -793,7 +806,7 @@ function stopTimer(){ if(SES&&SES.tmr){ clearInterval(SES.tmr); SES.tmr=null; } 
 function stopAll(){ stopTimer(); if(SES){ clearInterval(SES.speedT); clearTimeout(SES.adv); } }
 function closeSession(){ stopAll(); LS.hidden=true; LS.innerHTML=''; document.body.style.overflow=''; SES=null; render(); setTimeout(()=>{ if(LS.hidden && modal.hidden) checkBadges(false); },350); }
 function head(){ const pct=Math.round(SES.done/SES.total*100);
-  return `<div class="hd"><button class="x" id="lsX" aria-label="Quit">${I.x}</button><div class="prog" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100"><i style="width:${pct}%"></i></div>${SES.mode==='speed'?`<span class="pill" id="spd" style="font-size:15px">${Math.max(0,Math.ceil((SES.deadline-Date.now())/1000))}s · ${SES.firstTry} ✓</span>`:SES.mode==='mastery'?`<span class="pill" style="font-size:14px">Level ${SES.lesson.mlv} · ${SES.pass}/${SES.need} ✓</span>`:SES.mode==='lesson'?`<span class="chip energy${S.energy<5?' low':''}">${I.battery}${S.energy}</span>`:`<span class="pill">${SES.mode==='mistakes'?'Mistakes':SES.mode==='daily'?'Daily challenge':SES.mode==='spaced'?'Review':SES.mode==='weak'?(SES.topic?'Practice: ':'Weak spot: ')+SES.weakU.title:SES.mode==='hw'?'Homework':SES.mode==='quiz'?'Word quiz':SES.mode==='official'?'Official SAT':SES.mode==='reading'?'Reading':'Practice'}</span>`}</div>`; }
+  return `<div class="hd"><button class="x" id="lsX" aria-label="Quit">${I.x}</button><div class="prog" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100"><i style="width:${pct}%"></i></div>${SES.mode==='duel'||SES.mode==='arena'?gHead():SES.mode==='speed'?`<span class="pill" id="spd" style="font-size:15px">${Math.max(0,Math.ceil((SES.deadline-Date.now())/1000))}s · ${SES.firstTry} ✓</span>`:SES.mode==='mastery'?`<span class="pill" style="font-size:14px">Level ${SES.lesson.mlv} · ${SES.pass}/${SES.need} ✓</span>`:SES.mode==='lesson'?`<span class="chip energy${S.energy<5?' low':''}">${I.battery}${S.energy}</span>`:`<span class="pill">${SES.mode==='mistakes'?'Mistakes':SES.mode==='daily'?'Daily challenge':SES.mode==='spaced'?'Review':SES.mode==='weak'?(SES.topic?'Practice: ':'Weak spot: ')+SES.weakU.title:SES.mode==='hw'?'Homework':SES.mode==='quiz'?'Word quiz':SES.mode==='official'?'Official SAT':SES.mode==='reading'?'Reading':'Practice'}</span>`}</div>`; }
 function showItem(){
   stopTimer(); const it=SES.queue[0]; SES.sel=null; SES.checked=false; SES.item=it; SES.qStart=Date.now(); SES.limit=Math.round(limitOf(it)*(SES.tf||1));
   const u=UNIT[it.unit]; const tone=toneOf(u);
@@ -848,6 +861,7 @@ function feedback(ok, expl, ansText){
   stopTimer(); const it=SES.item; const first=!SES.wrongOnce.has(it.id);
   const secs=Math.round((Date.now()-SES.qStart)/1000); const onTime=(S.relaxed&&!SES.forceT)||secs<=SES.limit; const meta=[];
   if(SES.mode==='mastery' && ok && first){ if(onTime) SES.pass++; else meta.push('Over time: does not count'); }
+  if(SES.mode==='duel'||SES.mode==='arena'){ const gp=gScore(ok, first, onTime, (Date.now()-SES.qStart)/1000); if(gp!=null) meta.push(gp?`+${gp} points`:'0 points'); }
   const sc=first?rate(it,ok):null;
   if(sc){ if(sc.d!=null) meta.push(`Score ${sc.d>=0?'+':''}${sc.d} → ${sc.after}`); else if(sc.after!=null) meta.push(`Your first score: ${sc.after}`); else meta.push(`Finding your level ${S.sN}/${CAL}`); }
   if(SES.mode==='lesson'){ useEnergy(1);
@@ -863,7 +877,7 @@ function feedback(ok, expl, ansText){
   if(ok){ sfx.good(); if(first) SES.firstTry++; SES.done++; SES.queue.shift();
     if(SES.mode==='mistakes'||first){ const mi=S.mistakes.indexOf(it.id); if(mi>-1){ S.mistakes.splice(mi,1); S.fixed=(S.fixed||0)+1; } }
     if(SES.mode==='spaced' && !first) qsMark(it, false);
-  } else if(SES.mode==='speed'||SES.mode==='mastery'||SES.mode==='daily'){ sfx.bad(); SES.done++; SES.queue.shift(); if(!S.mistakes.includes(it.id)) S.mistakes.unshift(it.id); S.mistakes=S.mistakes.slice(0,60);
+  } else if(SES.mode==='speed'||SES.mode==='mastery'||SES.mode==='daily'||SES.mode==='duel'||SES.mode==='arena'){ sfx.bad(); SES.done++; SES.queue.shift(); if(!S.mistakes.includes(it.id)) S.mistakes.unshift(it.id); S.mistakes=S.mistakes.slice(0,60);
   } else { sfx.bad(); SES.wrongOnce.add(it.id); SES.queue.push(SES.queue.shift()); if(!S.mistakes.includes(it.id)) S.mistakes.unshift(it.id); S.mistakes=S.mistakes.slice(0,60);
   }
   SES.tries++;
@@ -887,6 +901,7 @@ function finish(){
   if(SES.ended) return; SES.ended=true; stopAll();
   if(SES.mode==='mastery') return masteryDone();
   if(SES.mode==='daily') return dailyDone();
+  if(SES.mode==='duel'||SES.mode==='arena') return gDone();
   if(SES.mode==='speed'){ SES.total=Math.max(1,SES.done); }
   const secs=Math.round((Date.now()-SES.start)/1000); S.secs+=secs;
   const scored=SES.total-SES.queue.length; const acc=Math.round(SES.firstTry/Math.max(1,SES.total)*100);
@@ -1133,6 +1148,7 @@ function vClass(){
     <div class="tile" style="color:var(--good)">${I.target}<div><b style="color:var(--ink)">${accPct(tot.r,tot.n)??'–'}${tot.n?'%':''}</b><span>class accuracy</span></div></div>
     <div class="tile" style="color:var(--plum)">${I.gauge}<div><b style="color:var(--ink)">${avgSc??'–'}</b><span>average est. SAT R&amp;W</span></div></div>
    </div>
+   ${gClassCard()}
    ${attentionCard(rows)}
    ${teachCard(rows)}
    ${weakest?`<div class="card" style="border-color:var(--bad)"><p class="lbl" style="color:var(--bad)">Weakest skill right now</p><p style="margin:0"><b>${weakest.u.title}</b> at ${weakest.p}% class accuracy. A good candidate for your next lesson warm-up.</p></div>`:''}
@@ -1361,6 +1377,138 @@ function wireMock(){ const g=document.getElementById('mkGo'); if(g) g.onclick=()
 function growCard(st){ const h=st.mocks||[];
   return `<div class="card"><p class="lbl">Skill levels · ${totalLv(st)} of ${MAXLV}</p><div class="lvrows">${UNITS.map(u=>{ const lv=mLevel(u,st); return `<div class="lvrow"><span>${u.title}</span><span class="pips sm" style="--tone:var(--${toneOf(u)})" aria-label="Level ${lv} of 5">${pipsHtml(lv)}</span></div>`; }).join('')}</div>
    <p class="lbl" style="margin:14px 0 8px">Mock tests</p>${h.length?mockHist(h):`<p class="muted" style="margin:0;font-size:14px">No mock tests yet.</p>`}</div>`; }
+
+/* ---------- Play: 1v1 duels and the weekly category arena ----------
+   Everything travels through each student's own board/{uid} doc (field ga), so no database rule change is needed.
+   ga.out = duels I started (with the question ids and my points), ga.res = my answers to duels sent to me, ga.ar = my best arena points this week. */
+const GN={duel:6, arena:6, voc:10}, DUEL_DAYS=3, GKEEP=14;
+const GCATS=UNITS.map(u=>({id:u.id, title:u.title, tone:toneOf(u)})).concat([{id:'voc', title:'Vocabulary', tone:'jade'},{id:'mix', title:'Mixed SAT', tone:'saffron'}]);
+const GCAT={}; GCATS.forEach(c=>GCAT[c.id]=c);
+const G=()=>{ const g=S.games||(S.games={}); g.out=g.out||[]; g.res=g.res||{}; g.ar=g.ar||{}; g.seen=g.seen||{}; return g; };
+const wkKey=()=>dkey(monday());
+const gAge=at=>(Date.now()-(at||0))/864e5;
+function gPrune(){ const g=G(); g.out=g.out.filter(o=>gAge(o.at)<GKEEP).slice(0,25); Object.keys(g.res).forEach(k=>{ if(gAge(g.res[k].at)>=GKEEP) delete g.res[k]; }); Object.keys(g.seen).forEach(k=>{ if(gAge(g.seen[k])>=GKEEP) delete g.seen[k]; }); }
+function gBoardData(){ if(!S.games) return null; gPrune(); const g=G(); const wk=wkKey(); return {out:g.out, res:g.res, ar:g.ar.wk===wk?g.ar:{wk, b:{}}}; }
+function gItem(id){ if(String(id).startsWith('w:')){ const w=id.slice(2); return WORDS.some(x=>x[0]===w)?meanItem(w):null; } return ITEM[id]||null; }
+function gPick(cat){ if(cat==='voc') return shuffle(WORDS).slice(0,GN.voc).map(w=>'w:'+w[0]);
+  const us=cat==='mix'?UNITS:UNITS.filter(u=>u.id===cat); const seen=new Set(); const pool=us.flatMap(u=>unitPool(u,true,true)).filter(it=>!seen.has(it.id)&&seen.add(it.id));
+  return pickD(pool, [1,2,2,3,3,3].slice(0,GN.duel), new Set(S.mistakes)).map(it=>it.id); }
+function gPlay(mode, cat, ids, opts){ const items=ids.map(gItem).filter(Boolean);
+  if(items.length<Math.min(3,ids.length)){ openModal(`<h2>Update the app</h2><p class="muted">Some of these questions are not on your device yet. Reload the page (or reopen the app) to get the newest questions, then try again.</p><button class="btn" data-close>OK</button>`); return; }
+  closeModal(); startSession(mode, items, null, Object.assign({forceT:true, pts:0, gRun:0, cat, ids}, opts)); }
+const gName=id=>{ const b=(BOARD||[]).find(x=>x.id===id); return b?(b.name||'Student'):null; };
+/* Points: 100 for a right answer on time, up to 50 more for speed, 10 more for each right answer in a row (max 40). Right but over time: 50. */
+function gScore(ok, first, onTime, secs){ if(!first) return null; if(!ok){ SES.gRun=0; return 0; } SES.gRun++;
+  const p=onTime ? 100+Math.round(50*Math.max(0,SES.limit-secs)/SES.limit)+Math.min(40,10*(SES.gRun-1)) : 50; SES.pts+=p; return p; }
+
+/* ----- duel bookkeeping from the class board ----- */
+function gIncoming(){ const g=G(); const out=[]; (BOARD||[]).forEach(b=>{ if(b.id===UID||!b.ga) return; (b.ga.out||[]).forEach(o=>{ if(o.to===UID && !g.res[o.id] && gAge(o.at)<DUEL_DAYS) out.push(Object.assign({from:b.id, fn:b.name||'Student'}, o)); }); });
+  return out.sort((a,b)=>b.at-a.at); }
+function gTheirRes(uid, id){ const b=(BOARD||[]).find(x=>x.id===uid); return b&&b.ga&&b.ga.res?b.ga.res[id]||null:null; }
+const gWin=(a,b)=>a.p!==b.p?(a.p>b.p?1:-1):a.r!==b.r?(a.r>b.r?1:-1):(a.secs||0)!==(b.secs||0)?((a.secs||0)<(b.secs||0)?1:-1):0;
+// All my duels, newest first: {id, opp, on, cat, me, them, st:'wait'|'done'|'declined'|'expired', mine:true if I started it}
+function gMyDuels(){ const g=G(); const list=[];
+  g.out.forEach(o=>{ const r=gTheirRes(o.to,o.id); list.push({id:o.id, opp:o.to, on:gName(o.to)||o.tn||'Classmate', cat:o.cat, at:o.at, me:o, them:r&&r.p!=null?r:null, mine:true,
+    st:r?(r.x?'declined':'done'):gAge(o.at)>=DUEL_DAYS?'expired':'wait'}); });
+  (BOARD||[]).forEach(b=>{ if(b.id===UID||!b.ga) return; (b.ga.out||[]).forEach(o=>{ const r=g.res[o.id]; if(o.to===UID && r && !r.x) list.push({id:o.id, opp:b.id, on:b.name||'Student', cat:o.cat, at:r.at, me:r, them:o, mine:false, st:'done'}); }); });
+  return list.sort((a,b)=>b.at-a.at); }
+// Every finished duel in the class (last two weeks), for the duel leaderboard and the teacher.
+function gAllDuels(){ const all=[]; (BOARD||[]).forEach(b=>{ if(!b.ga) return; (b.ga.out||[]).forEach(o=>{ const r=gTheirRes(o.to,o.id); if(r&&r.p!=null) all.push({a:b.id, an:b.name||'Student', b:o.to, bn:gName(o.to)||o.tn||'Student', cat:o.cat, w:gWin(o,r), at:r.at, pa:o.p, pb:r.p}); }); }); return all; }
+function gDuelRows(){ const t={}; const row=(id,n)=>t[id]||(t[id]={id, name:n, w:0, l:0, d:0});
+  gAllDuels().forEach(x=>{ const A=row(x.a,x.an), B=row(x.b,x.bn); if(x.w>0){A.w++;B.l++;} else if(x.w<0){B.w++;A.l++;} else {A.d++;B.d++;} });
+  return Object.values(t).sort((a,b)=>b.w-a.w||a.l-b.l||a.name.localeCompare(b.name)); }
+function gNewResults(){ const g=G(); return gMyDuels().filter(d=>d.mine&&d.st==='done'&&!g.seen[d.id]); }
+function gBadge(){ return gIncoming().length+gNewResults().length; }
+
+/* ----- arena ----- */
+function gArenaRows(cat){ const wk=wkKey(); return (BOARD||[]).filter(b=>b.ga&&b.ga.ar&&b.ga.ar.wk===wk&&b.ga.ar.b&&b.ga.ar.b[cat]!=null).map(b=>({id:b.id, name:b.name||'Student', p:b.ga.ar.b[cat]})).sort((a,b)=>b.p-a.p); }
+function gMyBest(cat){ const a=G().ar; return a.wk===wkKey()&&a.b?a.b[cat]??null:null; }
+function gCrowns(uid=UID){ return GCATS.filter(c=>{ const r=gArenaRows(c.id); return r.length&&r[0].id===uid; }).length; }
+
+/* ----- views ----- */
+const gTone=c=>`--tone:var(--${(GCAT[c]||{}).tone||'cobalt'})`;
+const gCatT=c=>esc((GCAT[c]||{}).title||'Mixed');
+function gInviteCards(){ return gIncoming().map(o=>`<div class="card stack gcard" style="gap:10px;${gTone(o.cat)}"><div class="gvs"><span class="gsw">${I.swords}</span><div><b>${esc(o.fn)} challenged you</b><small>${gCatT(o.cat)} · ${o.q.length} questions · ${o.p} points to beat</small></div></div>
+   <div class="row"><button class="btn ghost" data-gno="${o.id}">Not now</button><button class="btn" data-gyes="${o.id}">Play duel</button></div></div>`).join(''); }
+function gResultCards(){ const g=G(); return gMyDuels().filter(d=>d.mine&&d.st==='done'&&(!g.seen[d.id]||Date.now()-g.seen[d.id]<6e5)).slice(0,3).map(d=>{ const w=gWin(d.me,d.them); return `<div class="card gcard" style="${gTone(d.cat)}"><div class="gvs"><span class="gsw" style="color:var(--${w>0?'good':w<0?'coral':'muted'})">${w>0?I.crown:I.swords}</span><div><b>${esc(d.on)} answered your duel: ${w>0?'you won!':w<0?'you lost':'a draw'}</b><small>${gCatT(d.cat)} · you ${d.me.p} · ${esc(d.on)} ${d.them.p}</small></div></div></div>`; }).join(''); }
+function gLearnCard(){ const n=gIncoming().length, r=gNewResults().length; if(!n&&!r) return '';
+  return `<button class="trow" id="gGoPlay" style="--tone:var(--coral);border-color:var(--coral)"><span style="display:flex;gap:10px;align-items:center"><span class="gsw" style="width:30px">${I.swords}</span><span><b>${n?`${n} duel${n>1?'s':''} waiting for you`:`${r} duel result${r>1?'s':''} in`}</b><small>Open Play to ${n?'answer the challenge':'see who won'}.</small></span></span><span class="pill" style="background:var(--coral);color:#fff">Play</span></button>`; }
+function gDuelRow(d){ const w=d.st==='done'?gWin(d.me,d.them):null;
+  const right=d.st==='wait'?'<span class="pill">Waiting</span>':d.st==='declined'?'<span class="pill">Declined</span>':d.st==='expired'?'<span class="pill">Expired</span>'
+    :`<span class="pill ${w>0?'good':''}" style="${w<0?'background:var(--bad-bg);color:var(--bad)':''}">${w>0?'Won':w<0?'Lost':'Draw'} ${d.me.p}–${d.them.p}${w&&d.me.p===d.them.p?' on time':''}</span>`;
+  return `<div class="grow" style="${gTone(d.cat)}"><span><b>${d.mine?'You vs ':''}${esc(d.on)}${d.mine?'':' vs you'}</b><small>${gCatT(d.cat)} · ${ago(d.at)}</small></span>${right}${d.st!=='wait'&&d.opp&&gName(d.opp)?`<button class="glink2" data-grm="${d.opp}|${d.cat}">Rematch</button>`:''}</div>`; }
+function vPlay(){
+  const g=G(); const duels=gMyDuels(); const rec=duels.filter(d=>d.st==='done').reduce((a,d)=>{ const w=gWin(d.me,d.them); w>0?a.w++:w<0?a.l++:a.d++; return a; },{w:0,l:0,d:0});
+  const can=!!BOARD && !OWNER && S.board!==false; const mates=(BOARD||[]).filter(b=>b.id!==UID).length; const dr=gDuelRows();
+  view.innerHTML=`<div class="wrap stack"><div><h1 style="font-size:28px">Play</h1><p class="muted" style="margin:4px 0 0">Challenge a classmate to a duel, or top this week's board in your favourite question type.</p></div>
+   ${gInviteCards()}${gResultCards()}
+   <div class="card stack" style="gap:10px;--tone:var(--coral)"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><p class="lbl" style="margin:0;color:var(--coral)">Duels</p>${rec.w+rec.l+rec.d?`<span class="pill">${rec.w} won · ${rec.l} lost${rec.d?` · ${rec.d} drawn`:''}</span>`:''}</div>
+    <p style="margin:0">Pick a classmate and a question type. You both answer the same ${GN.duel} questions against the clock. Right answers score 100 points, plus up to 50 for speed and a bonus for answers in a row.</p>
+    ${can?`<button class="btn" id="gNew" style="background:var(--coral);box-shadow:0 4px 0 var(--coral-d)" ${mates?'':'disabled'}>${mates?'Challenge a classmate':'No classmates on the board yet'}</button>`
+      :`<p class="muted" style="margin:0;font-size:14px">${OWNER?'Teachers are not on the class board, so you can watch the games here but not duel.':S.board===false?'Duels use the class leaderboard. Turn on "Show me on the class leaderboard" in My stats › Settings to duel.':'Duels need a connection to your class.'}</p>`}
+    ${duels.length?`<div class="stack" style="gap:6px">${duels.slice(0,8).map(gDuelRow).join('')}</div>`:''}</div>
+   <div><h2 style="font-size:20px;margin:6px 0 0">Category arena</h2><p class="muted" style="margin:4px 0 0;font-size:14px">Play ${GN.arena} quick questions in one category. Your best score this week goes on that category's board, and the leader wears the crown. ${leagueLeft()}.${!OWNER&&BOARD?` You hold <b>${gCrowns()}</b> crown${gCrowns()===1?'':'s'}.`:''}</p></div>
+   <div class="gcats">${GCATS.map(c=>{ const rows=gArenaRows(c.id), mb=gMyBest(c.id), top=rows[0];
+     return `<button class="gcat" data-gar="${c.id}" style="${gTone(c.id)}"><b>${esc(c.title)}</b><small>${mb!=null?`Your best ${mb}`:'Not played this week'}</small><small class="gtop">${top?`${I.crown}${esc(top.id===UID?'You lead':top.name)} · ${top.p}`:'No leader yet'}</small></button>`; }).join('')}</div>
+   ${dr.length?`<div class="card"><p class="lbl" style="margin:0">Top duelists · last 2 weeks</p><ol class="lb">${dr.slice(0,5).map((r,i)=>`<li class="${r.id===UID?'me':''}"><span class="rk" style="${i<3?`background:${MEDAL[i]};color:#fff`:''}">${i+1}</span><span class="nm">${esc(r.name)}${r.id===UID?' (you)':''}</span><b>${r.w}–${r.l}${r.d?'–'+r.d:''}</b></li>`).join('')}</ol></div>`:''}
+  </div>`;
+  // Seeing the Play tab counts as seeing new results.
+  let ch=false; gNewResults().forEach(d=>{ g.seen[d.id]=Date.now(); ch=true; }); if(ch){ save(); renderNav(); }
+  const n=document.getElementById('gNew'); if(n) n.onclick=()=>gNewSheet();
+  view.querySelectorAll('[data-gyes]').forEach(b=>b.onclick=()=>gAccept(b.dataset.gyes));
+  view.querySelectorAll('[data-gno]').forEach(b=>b.onclick=()=>{ G().res[b.dataset.gno]={x:1, at:Date.now()}; save(); vPlay(); renderNav(); });
+  view.querySelectorAll('[data-grm]').forEach(b=>b.onclick=()=>{ const [o,c]=b.dataset.grm.split('|'); gNewSheet(o,c); });
+  view.querySelectorAll('[data-gar]').forEach(b=>b.onclick=()=>gArenaSheet(b.dataset.gar));
+}
+function gNewSheet(opp, cat){ const mates=(BOARD||[]).filter(b=>b.id!==UID).sort((a,b)=>(a.name||'').localeCompare(b.name||''));
+  let pick={opp:opp&&mates.some(m=>m.id===opp)?opp:null, cat:cat||null};
+  const draw=()=>{ openModal(`<h2>New duel</h2><p class="lbl" style="margin:4px 0 6px">1 · Who do you challenge?</p>
+    <div class="seg gseg">${mates.length>1?`<button data-gop="*" aria-pressed="false">Surprise me</button>`:''}${mates.map(m=>`<button data-gop="${m.id}" aria-pressed="${pick.opp===m.id}">${esc(m.name||'Student')}</button>`).join('')}</div>
+    <p class="lbl" style="margin:12px 0 6px">2 · Which question type?</p><div class="seg gseg">${GCATS.map(c=>`<button data-gct="${c.id}" aria-pressed="${pick.cat===c.id}">${esc(c.title)}</button>`).join('')}</div>
+    <p class="muted" style="font-size:14px;margin:10px 0">You play first. Your classmate sees the challenge next time they open Qadam and has ${DUEL_DAYS} days to answer.</p>
+    <div class="row"><button class="btn ghost" data-close>Cancel</button><button class="btn" id="gGo" ${pick.opp&&pick.cat?'':'disabled'} style="background:var(--coral);box-shadow:0 4px 0 var(--coral-d)">Start duel</button></div>`);
+    modal.querySelectorAll('[data-gop]').forEach(b=>b.onclick=()=>{ pick.opp=b.dataset.gop==='*'?mates[Math.floor(Math.random()*mates.length)].id:b.dataset.gop; draw(); });
+    modal.querySelectorAll('[data-gct]').forEach(b=>b.onclick=()=>{ pick.cat=b.dataset.gct; draw(); });
+    document.getElementById('gGo').onclick=()=>{ const ids=gPick(pick.cat); gPlay('duel', pick.cat, ids, {duel:{id:UID.slice(0,6)+Date.now().toString(36), to:pick.opp, tn:gName(pick.opp)||'Classmate'}}); }; };
+  draw(); }
+function gAccept(id){ const o=gIncoming().find(x=>x.id===id); if(!o) return;
+  openModal(`<div style="${gTone(o.cat)}"><div class="qtype">Duel · ${gCatT(o.cat)}</div></div><h2>${esc(o.fn)} scored ${o.p}</h2><p>${o.r} of ${o.n} right in ${mmss(o.secs||0)}. Answer the same ${o.q.length} questions and beat ${o.p} points.</p><div class="tipbox" style="--tone:var(--coral)"><b>Scoring</b>100 points for each right answer on time, up to 50 more for speed, and a bonus for answers in a row. A wrong answer moves you on, so there is one try per question.</div>
+   <div class="row"><button class="btn ghost" data-close>Later</button><button class="btn" id="gGo" style="background:var(--coral);box-shadow:0 4px 0 var(--coral-d)">Start</button></div>`);
+  document.getElementById('gGo').onclick=()=>gPlay('duel', o.cat, o.q, {reply:o}); }
+function gArenaSheet(cat){ const rows=gArenaRows(cat), mb=gMyBest(cat);
+  openModal(`<div style="${gTone(cat)}"><div class="qtype">Category arena · ${leagueLeft()}</div></div><h2>${gCatT(cat)}</h2>
+   ${rows.length?`<ol class="lb">${rows.slice(0,10).map((r,i)=>`<li class="${r.id===UID?'me':''}"><span class="rk" style="${i<3?`background:${MEDAL[i]};color:#fff`:''}">${i===0?I.crown.replace('<svg','<svg width="16" height="16"'):i+1}</span><span class="nm">${esc(r.name)}${r.id===UID?' (you)':''}</span><b>${r.p}</b></li>`).join('')}</ol>`:'<p class="muted">Nobody has played this category this week. Take the crown!</p>'}
+   <p class="muted" style="font-size:14px">${mb!=null?`Your best this week: <b>${mb}</b>. `:''}${cat==='voc'?GN.voc:GN.arena} questions, new ones each time. Only your best round counts. Boards start over every Monday.</p>
+   <div class="row"><button class="btn ghost" data-close>Close</button><button class="btn" id="gGo">Play</button></div>`);
+  document.getElementById('gGo').onclick=()=>{ const ids=cat==='voc'?gPick('voc'):gPick(cat).slice(0,GN.arena); gPlay('arena', cat, ids); }; }
+function gHead(){ return `<span class="pill" style="font-size:14px">${SES.mode==='duel'?'Duel'+(SES.reply?' vs '+esc(SES.reply.fn):SES.duel?' vs '+esc(SES.duel.tn):''):gCatT(SES.cat)} · ${SES.pts} pts</span>`; }
+function gDone(){ const secs=Math.round((Date.now()-SES.start)/1000); S.secs+=secs; const g=G(); const r=SES.firstTry, n=SES.total, p=SES.pts; const now=Date.now();
+  let title='', sub='', extra='', xp=5+r, win=null;
+  if(SES.mode==='duel' && SES.reply){ const o=SES.reply; g.res[o.id]={p, r, n, secs, at:now}; win=gWin({p,r,secs},o); if(win>0) xp+=5;
+    title=win>0?'You win!':win<0?`${esc(o.fn)} wins`:'A draw!'; sub=`${gCatT(o.cat)} duel`;
+    extra=`<div class="gscore"><div class="${win>=0?'w':''}"><span>You</span><b>${p}</b><small>${r}/${n} · ${mmss(secs)}</small></div><i>vs</i><div class="${win<=0?'w':''}"><span>${esc(o.fn)}</span><b>${o.p}</b><small>${o.r}/${o.n} · ${mmss(o.secs||0)}</small></div></div>`; }
+  else if(SES.mode==='duel'){ const d=SES.duel; g.out.unshift({id:d.id, to:d.to, tn:d.tn, cat:SES.cat, q:SES.ids, p, r, n, secs, at:now});
+    title='Challenge sent!'; sub=`${esc(d.tn)} has ${DUEL_DAYS} days to beat your score. You will see the result on the Play tab.`;
+    extra=`<div class="gscore"><div class="w"><span>Your score</span><b>${p}</b><small>${r}/${n} · ${mmss(secs)}</small></div></div>`; }
+  else { const wk=wkKey(); if(g.ar.wk!==wk) g.ar={wk, b:{}}; const prev=g.ar.b[SES.cat]; const best=prev==null||p>prev; if(best) g.ar.b[SES.cat]=p;
+    const others=gArenaRows(SES.cat).filter(x=>x.id!==UID); const rank=others.filter(x=>x.p>(best?p:prev)).length+1;
+    title=best&&prev!=null?'New best!':'Round done'; sub=`${gCatT(SES.cat)} · ${BOARD&&!OWNER?(rank===1?'You lead this category this week!':`#${rank} this week · ${others[0].p} leads`):''}`;
+    extra=`<div class="gscore"><div class="w"><span>Points</span><b>${p}</b><small>${r}/${n} right · ${mmss(secs)}</small></div>${prev!=null?`<div><span>Best before</span><b>${prev}</b></div>`:''}</div>`; }
+  const before=todayXp(); const bumped=addXp(xp); const hitGoal=before<S.goal&&todayXp()>=S.goal;
+  logEvent({k:SES.mode, l:(SES.mode==='duel'?'Duel: ':'Arena: ')+((GCAT[SES.cat]||{}).title||''), xp, acc:Math.round(r/Math.max(1,n)*100), dur:secs}); save(); sfx.done();
+  LS.innerHTML=`<div class="bd"><div class="in"><div class="done-hero"><div class="crown" style="color:var(--${win<0?'muted':'coral'})">${win>0||SES.mode==='arena'?I.crown:I.swords}</div><h1 style="color:var(--coral)">${title}</h1><p class="muted" style="margin:0">${sub}</p>${extra}
+   <div class="res"><div style="--c:var(--saffron)"><span>Total XP</span><b>+${xp}</b></div><div style="--c:var(--good)"><span>Right</span><b>${r}/${n}</b></div></div>
+   ${bumped?`<p style="color:var(--saffron);font-weight:800;margin:8px 0 0">${S.streak}-day streak!</p>`:''}${hitGoal?`<p style="font-weight:800;color:var(--good);margin:0">Daily goal reached</p>`:''}</div></div></div>
+   <div class="ft"><div class="in">${SES.mode==='arena'?`<button class="btn ghost" id="gAg">Play again</button>`:''}<button class="btn" id="fC">Continue</button></div></div>`;
+  const cat=SES.cat; document.getElementById('fC').onclick=()=>{ closeSession(); };
+  const ag=document.getElementById('gAg'); if(ag) ag.onclick=()=>{ closeSession(); gArenaSheet(cat); }; }
+/* Teacher: games summary in the Class tab. */
+function gClassCard(){ if(!BOARD) return ''; const wk=dnum(wkKey()); const duels=gAllDuels(); const week=duels.filter(d=>dnum(dkey(new Date(d.at)))>=wk); const dr=gDuelRows();
+  const champs=GCATS.map(c=>({c, r:gArenaRows(c.id)})).filter(x=>x.r.length);
+  return `<div class="card stack" style="gap:8px"><p class="lbl" style="margin:0">Games · this week</p>
+   <p style="margin:0">${week.length} duel${week.length===1?'':'s'} played this week. ${champs.reduce((a,x)=>a+x.r.length,0)} arena score${champs.length===1?'':'s'} posted.</p>
+   ${dr.length?`<p style="margin:0;font-size:14px"><b>Top duelists (2 weeks):</b> ${dr.slice(0,3).map(r=>`${esc(r.name)} ${r.w}–${r.l}`).join(' · ')}</p>`:''}
+   ${champs.length?`<div class="stack" style="gap:4px">${champs.map(x=>`<div class="grow" style="${gTone(x.c.id)}"><span><b>${esc(x.c.title)}</b><small>${x.r.length} player${x.r.length===1?'':'s'}</small></span><span class="pill">${I.crown.replace('<svg','<svg width="14" height="14" style="vertical-align:-2px"')} ${esc(x.r[0].name)} · ${x.r[0].p}</span></div>`).join('')}</div>`:'<p class="muted" style="margin:0;font-size:14px">No arena games yet this week. Students find them in the Play tab.</p>'}</div>`; }
 
 /* ---------- Streak freezes ---------- */
 const dnum=k=>Math.round(Date.parse(k+'T00:00:00Z')/864e5);
