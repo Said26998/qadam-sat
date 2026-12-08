@@ -1,0 +1,19 @@
+name = "qadam-tutor"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+compatibility_flags = ["nodejs_compat"]
+
+[vars]
+FIREBASE_PROJECT_ID = "qadam-sat"
+ALLOWED_ORIGINS = "https://said26998.github.io,capacitor://localhost,https://localhost"
+DAILY_LIMIT = "20"
+# Model used for explanations. claude-haiku-5-5 is about 40x cheaper if cost matters more than depth.
+MODEL = "claude-opus-5-5"
+
+# Saves each explanation so every student after the first gets it free, and counts the daily limit.
+# Create it with: npx wrangler kv namespace create TUTOR_KV   then paste the id below.
+[[kv_namespaces]]
+binding = "TUTOR_KV"
+id = "PASTE_KV_ID_HERE"
+
+# The API key is a secret, never in this file:  npx wrangler secret put ANTHROPIC_API_KEY

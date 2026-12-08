@@ -98,6 +98,7 @@
     if (isUser(u.email)) window.QADAM_PROFILE.username = u.email.slice(6, -UDOM.length);
     window.QADAM_VERIFIED = !!u.emailVerified || isUser(u.email);
     window.QADAM_VERIFY = () => u.sendEmailVerification();
+    window.QADAM_ID_TOKEN = () => auth.currentUser ? auth.currentUser.getIdToken() : Promise.reject(new Error('signed out'));
     window.QADAM_SIGNOUT = () => auth.signOut().then(() => location.reload());
     // The teacher is whoever the database rules let read the whole class list; no email is stored in the site.
     // Refresh the sign-in token first so a just-verified email counts.
