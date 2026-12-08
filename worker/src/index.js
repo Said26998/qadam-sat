@@ -1,6 +1,9 @@
 // Qadam SAT AI tutor: a small Cloudflare Worker that keeps the Anthropic API key on the server.
 // The app sends one question (passage, choices, the student's answer) plus the student's Firebase sign-in token.
-// The worker checks the token, applies a daily limit per student, reuses saved explanations, and asks Claude.
+// The worker checks the token, applies a daily limit per student, reuses saved explanations, and asks the AI model.
+// Two providers:
+//   free (default): Cloudflare Workers AI, an open model run by Cloudflare. No API key, no card: 10,000 free "neurons" a day.
+//   paid: Claude through the Anthropic API, when MODEL is a claude-* id and the ANTHROPIC_API_KEY secret is set.
 import Anthropic from '@anthropic-ai/sdk';
 
 const SYSTEM = `You are a patient tutor for the digital SAT Reading and Writing section. Your students are teenagers in Uzbekistan who are learning English.
@@ -61,6 +64,30 @@ function buildPrompt(q) {
   ].filter(Boolean).join('\n\n');
 }
 
+// Free: Cloudflare Workers AI. Over the daily free allowance the call fails, and the app says to try later.
+async function askWorkersAI(env, model, q) {
+  const r = await env.AI.run(model, {
+    messages: [{ role: 'system', content: SYSTEM }, { role: 'user', content: buildPrompt(q) }],
+    max_completion_tokens: 900,
+  });
+  const t = typeof r === 'string' ? r : r && (r.response ?? (r.choices && r.choices[0] && r.choices[0].message && r.choices[0].message.content));
+  return String(t || '').replace(/<think>[\s\S]*?<\/think>/g, '').trim();
+}
+
+// Paid: Claude.
+async function askClaude(env, model, q) {
+  const client = new Anthropic({ apiKey: env.ANTHROPIC_API_KEY });
+  const msg = await client.beta.messages.create({
+    model, max_tokens: 4000,
+    betas: ['server-side-fallback-2026-07-01'], fallbacks: 'default',
+    output_config: { effort: 'low' },
+    system: SYSTEM,
+    messages: [{ role: 'user', content: buildPrompt(q) }],
+  });
+  if (msg.stop_reason === 'refusal') throw new Error('refusal');
+  return msg.content.filter(c => c.type === 'text').map(c => c.text).join('\n').trim();
+}
+
 export default {
   async fetch(request, env) {
     const origin = request.headers.get('Origin') || '';
@@ -84,7 +111,9 @@ export default {
     };
     if (q.choices.length < 2 || q.correct < 0 || q.correct >= q.choices.length || !q.question) return json({ error: 'missing question' }, 400, cors);
 
-    const model = env.MODEL || 'claude-opus-5-5';
+    const model = env.MODEL || '@cf/google/gemma-4-26b-a4b-it';
+    const free = model.startsWith('@cf/');
+    if (free ? !env.AI : !env.ANTHROPIC_API_KEY) return json({ error: 'tutor not configured' }, 503, cors);
     // Same question + same language = same explanation for every student, so it is paid for once.
     // Choices are sorted so the shuffled order the student saw does not matter.
     const chosenWrong = q.chosen >= 0 && q.chosen !== q.correct ? q.choices[q.chosen] : '';
@@ -100,22 +129,13 @@ export default {
       await env.TUTOR_KV.put(rlKey, String(used + 1), { expirationTtl: 172800 });
     }
 
-    const client = new Anthropic({ apiKey: env.ANTHROPIC_API_KEY });
-    let msg;
-    try {
-      msg = await client.beta.messages.create({
-        model, max_tokens: 4000,
-        betas: ['server-side-fallback-2026-07-01'], fallbacks: 'default',
-        output_config: { effort: 'low' },
-        system: SYSTEM,
-        messages: [{ role: 'user', content: buildPrompt(q) }],
-      });
-    } catch (e) {
-      console.log('anthropic error', e && e.status, e && e.message);
+    let text;
+    try { text = free ? await askWorkersAI(env, model, q) : await askClaude(env, model, q); }
+    catch (e) {
+      console.log('model error', model, e && (e.status || ''), e && e.message);
+      if (env.TUTOR_KV) { const used = parseInt(await env.TUTOR_KV.get(rlKey) || '1', 10); await env.TUTOR_KV.put(rlKey, String(Math.max(0, used - 1)), { expirationTtl: 172800 }); }
       return json({ error: 'tutor unavailable' }, 502, cors);
     }
-    if (msg.stop_reason === 'refusal') return json({ error: 'tutor unavailable' }, 502, cors);
-    const text = msg.content.filter(c => c.type === 'text').map(c => c.text).join('\n').trim();
     if (!text) return json({ error: 'empty answer' }, 502, cors);
     if (env.TUTOR_KV) await env.TUTOR_KV.put(cacheKey, text, { expirationTtl: 60 * 60 * 24 * 90 });
     return json({ text }, 200, cors);
