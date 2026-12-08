@@ -402,6 +402,26 @@ details.deck[open] summary{margin-bottom:10px}
 .hr{border:0;border-top:2px solid var(--line);margin:2px 0;width:100%}
 .ann{border-color:var(--cobalt);background:color-mix(in srgb,var(--cobalt) 7%,var(--surface))}
 textarea.field{resize:vertical;min-height:70px}
+.tbtn{margin-bottom:8px}
+.tutor{display:flex;flex-direction:column;gap:12px}
+.tutor .thd{display:flex;flex-direction:column;gap:8px}
+.tlang{display:flex;gap:6px;flex-wrap:wrap}.tlang .chip{border:2px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-weight:800;font-size:13px;padding:4px 10px;border-radius:99px;cursor:pointer}.tlang .chip.on{border-color:var(--cobalt);color:var(--cobalt)}
+.tstep{display:flex;flex-direction:column;gap:6px;border-top:1px solid var(--line);padding-top:10px}
+.tstep .lbl{display:flex;align-items:center;gap:8px;margin:0}
+.tn{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--cobalt);color:var(--on);font-size:12px;font-weight:800}
+.tq{background:var(--sunk);border-left:4px solid var(--cobalt);padding:6px 10px;border-radius:6px;font-size:15px}
+.tq mark{background:color-mix(in srgb,var(--saffron) 35%,transparent);color:inherit;border-radius:3px;padding:0 2px}
+.tfill{color:var(--good)}
+.tcor{display:flex;gap:6px;align-items:flex-start;color:var(--good)}.tcor span{color:var(--ink)}
+.texp{font-size:15px}
+.twrong{border:2px solid var(--line);border-radius:12px;padding:8px 10px;display:flex;flex-direction:column;gap:4px}
+.twrong.mine{border-color:var(--bad)}
+.tch{font-weight:700}
+.tyou{font-size:12px;font-weight:800;color:var(--bad);white-space:nowrap}
+.ttrap{display:inline-block;font-size:12px;font-weight:800;padding:2px 8px;border-radius:99px;background:var(--bad-bg);color:var(--bad);margin-right:4px}
+.trule{font-weight:700}
+.tai{display:flex;flex-direction:column;gap:6px;border-top:1px solid var(--line);padding-top:10px}
+.taitxt{font-size:15px;display:flex;flex-direction:column;gap:6px}.taitxt p,.taitxt ul{margin:0}.taitxt ul{padding-left:20px}
 </style>
 <script>try{var qt=localStorage.getItem('qadam-theme');if(qt==='light'||qt==='dark')document.documentElement.setAttribute('data-theme',qt);}catch(e){}</script>
 
@@ -5365,12 +5385,188 @@ function feedback(ok, expl, ansText){
   save(false);
   const ft=document.getElementById('lsFt'); ft.className='ft '+(ok?'good':'bad');
   const praise=['Nice!','Correct!','Well done!','Exactly!','Great reading!'];
-  ft.innerHTML=`<div class="in"><div class="fb" role="status"><h3>${ok?I.check.replace('<svg','<svg width="26" height="26"'):I.x.replace('<svg','<svg width="26" height="26"')}${ok?praise[SES.tries%praise.length]:'Not quite'}</h3>${ansText?`<p class="ans">${escI(ansText)}</p>`:''}<p>${esc(expl||'')}</p>${meta.length?`<div class="meta">${meta.map(m=>`<span>${esc(m)}</span>`).join('')}</div>`:''}</div><button class="btn ${ok?'good':'bad'}" id="lsNext">Continue</button></div>`;
+  ft.innerHTML=`<div class="in"><div class="fb" role="status"><h3>${ok?I.check.replace('<svg','<svg width="26" height="26"'):I.x.replace('<svg','<svg width="26" height="26"')}${ok?praise[SES.tries%praise.length]:'Not quite'}</h3>${ansText?`<p class="ans">${escI(ansText)}</p>`:''}<p>${esc(expl||'')}</p>${meta.length?`<div class="meta">${meta.map(m=>`<span>${esc(m)}</span>`).join('')}</div>`:''}</div>${canTutor(it)&&SES.mode!=='speed'?`<button class="btn ghost tbtn" id="lsTut">${tt('btn')}</button>`:''}<button class="btn ${ok?'good':'bad'}" id="lsNext">Continue</button></div>`;
   LS.querySelector('.hd').outerHTML=head(); document.getElementById('lsX').onclick=quitAsk;
+  const tb=document.getElementById('lsTut'); if(tb){ const ord=it.t==='tap'?null:SES.order, sel=it.t==='tap'?SES.sel:(SES.order?SES.order[SES.sel]:null); tb.onclick=()=>openTutor(it, ord, sel); }
   const nb=document.getElementById('lsNext'); nb.focus({preventScroll:true});
   if(SES.mode==='speed'){ const s0=SES; SES.adv=setTimeout(()=>{ if(SES===s0 && !s0.ended) nb.click(); }, ok?650:1600); }
   nb.onclick=()=>{ if(!SES||SES.ended) return; if(SES.mode==='lesson' && S.energy<=0){ outOfEnergy(); return; } if(SES.queue.length) showItem(); else finish(); };
 }
+/* ---------- Tutor: step-by-step explanation of any question ----------
+   Built in and free: works offline, no server. Follows the method in sat-tutor.md:
+   1 question type + domain, 2 what it really asks, 3 proof in the text,
+   4 why each wrong choice is wrong + its trap name, 5 a one-line rule.
+   Optional AI tutor: shown only when config.js sets tutorUrl (see worker/README.md). */
+const TLANGS={en:'English',ru:'Русский',uz:"O'zbekcha"};
+let TLANG=(()=>{ try{ const v=localStorage.getItem('qadam-tutor-lang'); return TLANGS[v]?v:'en'; }catch(e){ return 'en'; } })();
+const TT={
+ en:{title:'Tutor', s1:'Question type', s2:'What it really asks', s3:'Proof in the text', s4:'Why the other choices are wrong', s5:'Rule to remember',
+   expl:'Explanation', your:'Your choice', right:'Correct answer', lang:'Language', close:'Got it', btn:'Explain step by step',
+   ai:'Ask the AI tutor', aiWait:'The AI tutor is thinking…', aiErr:'The AI tutor is not available right now. Try again later.', aiLimit:'You have used all of today\'s AI explanations. Try again tomorrow.', aiNote:'AI answers can contain mistakes. Check them against the text.',
+   noProof:'Read the sentence with the blank and the sentence before it.', errTok:'The error is here:', dom:'Domain',
+   a:{main:'Find the one idea that the whole text supports, not just one sentence.', purp:'Say why the author wrote the text: what job does the whole text do?', func:'Say what job this sentence does for the whole text.', struct:'Describe how the text is built, from start to end.', word:'Pick the word whose meaning fits the clues around the blank.', trans:'Pick the linking word that shows how the two ideas connect.', conv:'Pick the grammatically correct version. The meaning stays the same; only the grammar changes.', logic:'Finish the text with the conclusion that follows from what it says, with nothing extra.', evid:'Find the evidence that proves the claim: all of it, and nothing else.', data:'Use the exact numbers in the table or graph that support the claim.', ct:'Work out each author\'s view, then how one would react to the other.', rs:'Pick the sentence that does exactly the goal in the question.', vocab:'Pick the choice that matches the word\'s meaning in this sentence.', tap:'Find the one word or mark that breaks a grammar rule.', gen:'Find proof in the text for one choice.'},
+   r:{main:'The main idea is the point every sentence supports. One detail is too narrow; more than the text says is too broad.', purp:'Ask why the author wrote the whole text. The verb in the right choice (argue, describe, explain, challenge) must match what the text does.', func:'Ask what the sentence does (claims, explains, gives an example, objects), not just what it says.', struct:'Label each part of the text (claim, example, contrast, conclusion), then pick the choice that lists them in order.', word:'Cover the choices, predict a word from the clues around the blank, then pick the closest match.', trans:'Decide how the two sentences connect (contrast, cause, addition, example, time) before you read the choices.', conv:'Look at what changes between the choices. A comma alone cannot join two complete sentences; a semicolon or period needs a full sentence on both sides; a verb must agree with its real subject.', logic:'The right ending follows from the text with no extra assumptions. If you must imagine a new fact, it is wrong.', evid:'Restate the claim first. The right evidence proves that exact claim, all of it, and nothing more.', data:'Read the title, labels, and units first. A true fact about the data is still wrong if it does not support the claim.', ct:'Sum up each author\'s view in a few words, then ask how one would answer the other.', rs:'Ignore which note is most interesting. Read the goal and pick the choice that does exactly that.', vocab:'Check that the meaning fits the whole sentence, not just the word next to the blank.', tap:'Read the whole sentence and check each verb, pronoun, and punctuation mark against its rule.', gen:'Find proof in the text for your answer before you choose.'},
+   k:{extreme:['Too extreme','It uses a strong word, "{w}", that the text does not support.'], outside:['Not in the text','Most of its ideas do not appear in the text.'], narrow:['Too narrow','It is about one detail, not the point of the whole text.'], half:['Half right','It borrows words from the text, but the text does not say this.'], assume:['Needs an extra assumption','To accept it, you must imagine a fact the text never gives.'], offclaim:['True but off-claim','It may come from the text, but it does not prove this exact claim.'], offgoal:['True but off-goal','The information is in the notes, but it does not do what the goal asks.'], datax:['Misreads the data','It does not match the numbers, or it does not support the claim.'], ctx:['Misreads an author','It gets one author\'s view wrong, or mixes up the two texts.'], wordx:['Wrong meaning here','"{w}" does not fit the clues around the blank.'], near:['Close, wrong shade','"{w}" is close in meaning, but it is too strong, too weak, or the wrong tone here.'], vwrong:['Different meaning','That is the meaning of a different word.'], rel:['Wrong relationship','"{w}" signals {r1}, but the two ideas show {r2}.'], relsame:['Close, wrong fit','"{w}" also signals {r1}, but it does not fit as precisely.'], relx:['Wrong relationship','"{w}" does not match how the two ideas connect.'], splice:['Comma splice','A comma alone joins two complete sentences.'], missing:['Missing punctuation','It leaves out the "{b}" the sentence needs.'], extra:['Unneeded punctuation','It adds "{a}" where no punctuation belongs.'], punct:['Wrong punctuation','It uses "{a}" where the sentence needs "{b}".'], form:['Grammatically tempting','It has "{a}" where the correct answer has "{b}". Check agreement, tense, and form.'], gram:['Grammatically tempting','It sounds natural, but it breaks a grammar rule.'], place:['Misplaced punctuation','The punctuation is in the wrong place.'], missingw:['Missing word','It leaves out "{b}", which the sentence needs.'], extraw:['Extra word','It adds "{a}", which the sentence does not need.']},
+   rels:{contrast:'a contrast', cause:'a cause and result', add:'an added point', sim:'a similarity', ex:'an example', time:'time order', restate:'a restatement', conc:'a concession', sum:'a conclusion'}},
+ ru:{title:'Репетитор', s1:'Тип вопроса', s2:'Что на самом деле спрашивают', s3:'Доказательство в тексте', s4:'Почему другие варианты неверны', s5:'Правило, которое стоит запомнить',
+   expl:'Объяснение', your:'Ваш ответ', right:'Правильный ответ', lang:'Язык', close:'Понятно', btn:'Объяснить по шагам',
+   ai:'Спросить ИИ-репетитора', aiWait:'ИИ-репетитор думает…', aiErr:'ИИ-репетитор сейчас недоступен. Попробуйте позже.', aiLimit:'Вы использовали все объяснения ИИ на сегодня. Попробуйте завтра.', aiNote:'ИИ может ошибаться. Сверяйте ответ с текстом.',
+   noProof:'Прочитайте предложение с пропуском и предложение перед ним.', errTok:'Ошибка здесь:', dom:'Раздел',
+   a:{main:'Найдите одну идею, которую поддерживает весь текст, а не одно предложение.', purp:'Скажите, зачем автор написал текст: какую задачу выполняет весь текст?', func:'Скажите, какую роль это предложение играет во всём тексте.', struct:'Опишите, как построен текст от начала до конца.', word:'Выберите слово, значение которого подходит к подсказкам вокруг пропуска.', trans:'Выберите связующее слово, которое показывает связь двух мыслей.', conv:'Выберите грамматически правильный вариант. Смысл не меняется, меняется только грамматика.', logic:'Закончите текст выводом, который следует из сказанного, без лишнего.', evid:'Найдите доказательство, которое подтверждает всё утверждение и ничего лишнего.', data:'Используйте точные числа из таблицы или графика, которые поддерживают утверждение.', ct:'Поймите позицию каждого автора, затем как один ответил бы другому.', rs:'Выберите предложение, которое точно выполняет цель из вопроса.', vocab:'Выберите вариант, который совпадает со значением слова в этом предложении.', tap:'Найдите одно слово или знак, который нарушает правило грамматики.', gen:'Найдите в тексте доказательство для одного варианта.'},
+   r:{main:'Главная идея — это мысль, которую поддерживает каждое предложение. Одна деталь — слишком узко; больше, чем в тексте, — слишком широко.', purp:'Спросите, зачем автор написал весь текст. Глагол в правильном ответе (утверждать, описывать, объяснять, оспаривать) должен совпадать с тем, что делает текст.', func:'Спросите, что делает предложение (утверждает, объясняет, приводит пример, возражает), а не только что в нём сказано.', struct:'Назовите каждую часть текста (утверждение, пример, контраст, вывод) и выберите вариант с тем же порядком.', word:'Закройте варианты, предскажите слово по подсказкам вокруг пропуска и выберите самое близкое.', trans:'Сначала решите, как связаны два предложения (контраст, причина, дополнение, пример, время), потом читайте варианты.', conv:'Смотрите, что меняется между вариантами. Одна запятая не может соединить два полных предложения; точка с запятой или точка требуют полного предложения с обеих сторон; глагол согласуется с настоящим подлежащим.', logic:'Правильный конец следует из текста без лишних допущений. Если нужно придумать новый факт, ответ неверен.', evid:'Сначала перескажите утверждение. Правильное доказательство подтверждает именно его, полностью и не больше.', data:'Сначала прочитайте заголовок, подписи и единицы. Верный факт о данных всё равно неверен, если не поддерживает утверждение.', ct:'Кратко сформулируйте позицию каждого автора, затем спросите, как один ответил бы другому.', rs:'Не выбирайте самую интересную заметку. Прочитайте цель и выберите вариант, который выполняет именно её.', vocab:'Проверьте, что значение подходит ко всему предложению, а не только к соседнему слову.', tap:'Прочитайте всё предложение и проверьте каждый глагол, местоимение и знак препинания.', gen:'Найдите в тексте доказательство для ответа, прежде чем выбирать.'},
+   k:{extreme:['Слишком категорично','Использует сильное слово «{w}», которое текст не подтверждает.'], outside:['Нет в тексте','Большей части этих идей нет в тексте.'], narrow:['Слишком узко','Говорит об одной детали, а не о смысле всего текста.'], half:['Наполовину верно','Берёт слова из текста, но текст этого не говорит.'], assume:['Нужна лишняя догадка','Чтобы согласиться, нужно придумать факт, которого нет в тексте.'], offclaim:['Верно, но не о том','Может быть из текста, но не доказывает именно это утверждение.'], offgoal:['Верно, но не по цели','Информация есть в заметках, но не выполняет цель из вопроса.'], datax:['Неверно прочитаны данные','Не совпадает с числами или не поддерживает утверждение.'], ctx:['Неверно понят автор','Искажает позицию одного автора или путает два текста.'], wordx:['Не то значение','«{w}» не подходит к подсказкам вокруг пропуска.'], near:['Близко, но не тот оттенок','«{w}» близко по смыслу, но слишком сильно, слабо или не тот тон.'], vwrong:['Другое значение','Это значение другого слова.'], rel:['Не та связь','«{w}» означает {r1}, а здесь нужно {r2}.'], relsame:['Близко, но неточно','«{w}» тоже означает {r1}, но подходит менее точно.'], relx:['Не та связь','«{w}» не показывает, как связаны две мысли.'], splice:['Запятая вместо точки','Одна запятая соединяет два полных предложения.'], missing:['Не хватает знака','Пропущен «{b}», который нужен предложению.'], extra:['Лишний знак','Добавлен «{a}» там, где знак не нужен.'], punct:['Не тот знак','Стоит «{a}», а нужен «{b}».'], form:['Звучит правильно, но ошибка','Здесь «{a}», а в правильном ответе «{b}». Проверьте согласование, время и форму.'], gram:['Звучит правильно, но ошибка','Звучит естественно, но нарушает правило грамматики.'], place:['Знак не на месте','Знак препинания стоит не там.'], missingw:['Пропущено слово','Пропущено «{b}», которое нужно предложению.'], extraw:['Лишнее слово','Добавлено «{a}», которое предложению не нужно.']},
+   rels:{contrast:'противопоставление', cause:'причину и следствие', add:'дополнение', sim:'сходство', ex:'пример', time:'порядок во времени', restate:'пояснение', conc:'уступку', sum:'вывод'}},
+ uz:{title:'Ustoz', s1:'Savol turi', s2:'Savol aslida nimani so‘raydi', s3:'Matndagi dalil', s4:'Boshqa javoblar nega noto‘g‘ri', s5:'Eslab qolish uchun qoida',
+   expl:'Izoh', your:'Sizning javobingiz', right:'To‘g‘ri javob', lang:'Til', close:'Tushundim', btn:'Bosqichma-bosqich tushuntirish',
+   ai:'AI ustozdan so‘rash', aiWait:'AI ustoz o‘ylayapti…', aiErr:'AI ustoz hozir ishlamayapti. Keyinroq urinib ko‘ring.', aiLimit:'Bugungi AI izohlar tugadi. Ertaga urinib ko‘ring.', aiNote:'AI xato qilishi mumkin. Javobni matn bilan tekshiring.',
+   noProof:'Bo‘sh joyli gapni va undan oldingi gapni o‘qing.', errTok:'Xato shu yerda:', dom:'Bo‘lim',
+   a:{main:'Butun matn qo‘llab-quvvatlaydigan bitta fikrni toping, faqat bitta gapni emas.', purp:'Muallif matnni nega yozganini ayting: butun matn qanday vazifani bajaradi?', func:'Bu gap butun matnda qanday vazifa bajarishini ayting.', struct:'Matn boshidan oxirigacha qanday tuzilganini tasvirlang.', word:'Ma’nosi bo‘sh joy atrofidagi ishoralarga mos keladigan so‘zni tanlang.', trans:'Ikki fikr qanday bog‘langanini ko‘rsatadigan bog‘lovchini tanlang.', conv:'Grammatik jihatdan to‘g‘ri variantni tanlang. Ma’no o‘zgarmaydi, faqat grammatika o‘zgaradi.', logic:'Matnni undan kelib chiqadigan xulosa bilan tugating, ortiqcha narsasiz.', evid:'Da’voni to‘liq isbotlaydigan va ortiqcha bo‘lmagan dalilni toping.', data:'Jadval yoki grafikdagi da’voni qo‘llaydigan aniq raqamlardan foydalaning.', ct:'Har bir muallifning fikrini aniqlang, keyin biri ikkinchisiga qanday javob berishini o‘ylang.', rs:'Savoldagi maqsadni aynan bajaradigan gapni tanlang.', vocab:'So‘zning shu gapdagi ma’nosiga mos variantni tanlang.', tap:'Grammatika qoidasini buzadigan bitta so‘z yoki belgini toping.', gen:'Bitta variant uchun matndan dalil toping.'},
+   r:{main:'Asosiy fikr — har bir gap qo‘llaydigan fikr. Bitta detal juda tor; matndan ko‘p narsa juda keng.', purp:'Muallif butun matnni nega yozganini so‘rang. To‘g‘ri javobdagi fe’l (isbotlash, tasvirlash, tushuntirish, e’tiroz) matn qilayotgan ishga mos bo‘lishi kerak.', func:'Gap nima deyotganini emas, nima qilayotganini so‘rang (da’vo, izoh, misol, e’tiroz).', struct:'Matnning har bir qismini belgilang (da’vo, misol, qarama-qarshilik, xulosa), keyin shu tartibdagi variantni tanlang.', word:'Variantlarni yoping, bo‘sh joy atrofidagi ishoralardan so‘zni taxmin qiling, keyin eng yaqinini tanlang.', trans:'Variantlarni o‘qishdan oldin ikki gap qanday bog‘langanini aniqlang (qarama-qarshilik, sabab, qo‘shimcha, misol, vaqt).', conv:'Variantlar orasida nima o‘zgarishiga qarang. Bitta vergul ikki to‘liq gapni bog‘lay olmaydi; nuqtali vergul yoki nuqta ikki tomonda to‘liq gap talab qiladi; fe’l haqiqiy egaga mos bo‘lishi kerak.', logic:'To‘g‘ri yakun matndan ortiqcha taxminsiz kelib chiqadi. Yangi fakt o‘ylab topish kerak bo‘lsa, javob noto‘g‘ri.', evid:'Avval da’voni o‘z so‘zlaringiz bilan ayting. To‘g‘ri dalil aynan shu da’voni to‘liq isbotlaydi, ortig‘ini emas.', data:'Avval sarlavha, belgilar va birliklarni o‘qing. Ma’lumot haqidagi to‘g‘ri fakt ham da’voni qo‘llamasa, noto‘g‘ri.', ct:'Har bir muallif fikrini qisqa ayting, keyin biri ikkinchisiga qanday javob berishini so‘rang.', rs:'Eng qiziq eslatmani emas, maqsadni aynan bajaradigan variantni tanlang.', vocab:'Ma’no faqat yonidagi so‘zga emas, butun gapga mos kelishini tekshiring.', tap:'Butun gapni o‘qing va har bir fe’l, olmosh va tinish belgisini qoidaga solishtiring.', gen:'Tanlashdan oldin javobingiz uchun matndan dalil toping.'},
+   k:{extreme:['Haddan tashqari kuchli','Matn tasdiqlamaydigan kuchli so‘z ishlatilgan: "{w}".'], outside:['Matnda yo‘q','Fikrlarining ko‘pi matnda yo‘q.'], narrow:['Juda tor','Butun matn haqida emas, bitta detal haqida.'], half:['Yarim to‘g‘ri','Matndagi so‘zlarni oladi, lekin matnda bunday deyilmagan.'], assume:['Ortiqcha taxmin kerak','Qabul qilish uchun matnda yo‘q faktni o‘ylab topish kerak.'], offclaim:['To‘g‘ri, lekin da’vo haqida emas','Matndan bo‘lishi mumkin, lekin aynan shu da’voni isbotlamaydi.'], offgoal:['To‘g‘ri, lekin maqsadga mos emas','Ma’lumot eslatmalarda bor, lekin savoldagi maqsadni bajarmaydi.'], datax:['Ma’lumot noto‘g‘ri o‘qilgan','Raqamlarga mos emas yoki da’voni qo‘llamaydi.'], ctx:['Muallif noto‘g‘ri tushunilgan','Bir muallif fikrini buzadi yoki ikki matnni aralashtiradi.'], wordx:['Bu yerda boshqa ma’no','"{w}" bo‘sh joy atrofidagi ishoralarga mos emas.'], near:['Yaqin, lekin ohangi boshqa','"{w}" ma’nosi yaqin, lekin juda kuchli, juda kuchsiz yoki ohangi boshqa.'], vwrong:['Boshqa ma’no','Bu boshqa so‘zning ma’nosi.'], rel:['Bog‘lanish noto‘g‘ri','"{w}" {r1} bildiradi, lekin fikrlar orasida {r2} bor.'], relsame:['Yaqin, lekin aniq emas','"{w}" ham {r1} bildiradi, lekin kamroq mos.'], relx:['Bog‘lanish noto‘g‘ri','"{w}" ikki fikr qanday bog‘langanini ko‘rsatmaydi.'], splice:['Vergul bilan bog‘lash xatosi','Bitta vergul ikki to‘liq gapni bog‘layapti.'], missing:['Tinish belgisi yo‘q','Gapga kerak bo‘lgan "{b}" tushib qolgan.'], extra:['Ortiqcha belgi','Belgi kerak bo‘lmagan joyga "{a}" qo‘yilgan.'], punct:['Noto‘g‘ri belgi','"{b}" kerak joyda "{a}" ishlatilgan.'], form:['Grammatik tuzoq','Bu yerda "{a}", to‘g‘ri javobda esa "{b}". Moslik, zamon va shaklni tekshiring.'], gram:['Grammatik tuzoq','Tabiiy eshitiladi, lekin grammatika qoidasini buzadi.'], place:['Belgi noto‘g‘ri joyda','Tinish belgisi noto‘g‘ri joyga qo‘yilgan.'], missingw:['So‘z tushib qolgan','Gapga kerak bo‘lgan "{b}" tushib qolgan.'], extraw:['Ortiqcha so‘z','Gapga kerak bo‘lmagan "{a}" qo‘shilgan.']},
+   rels:{contrast:'qarama-qarshilik', cause:'sabab va natija', add:'qo‘shimcha fikr', sim:'o‘xshashlik', ex:'misol', time:'vaqt tartibi', restate:'izoh', conc:'yon berish', sum:'xulosa'}}
+};
+const tt=k=>(TT[TLANG]&&TT[TLANG][k])||TT.en[k];
+const ttk=(grp,k)=>((TT[TLANG]&&TT[TLANG][grp]&&TT[TLANG][grp][k])||TT.en[grp][k]);
+const TSTOP=new Set('the a an and or but of to in on at for with by from as is are was were be been being it its this that these those their there they them he she his her we our you your i not no can could would should will may might do does did has have had than then so such which who whom whose what when where while into about over under also more most some many much very just only one two text author passage'.split(' '));
+const tWords=s=>String(s||'').replace(/<[^>]+>/g,' ').toLowerCase().replace(/[’']/g,'').match(/[a-z0-9]+/g)||[];
+const tStem=w=>w.length>4?w.replace(/(ings|ing|edly|ed|es|s|ly|ies)$/,'').slice(0,7):w;
+const tKeys=s=>[...new Set(tWords(s).filter(w=>w.length>2&&!TSTOP.has(w)).map(tStem))];
+const tPlain=h=>String(h||'').replace(/<(br|\/p|\/li|\/tr|\/figcaption|\/h\d)[^>]*>/gi,' \n ').replace(/<[^>]+>/g,' ').replace(/&nbsp;/g,' ').replace(/&amp;/g,'&').replace(/[ \t]+/g,' ').trim();
+const tSents=t=>String(t).split(/\n|(?<=[.!?]["”’)]?)\s+(?=["“(]?[A-Z0-9])/).map(s=>s.trim()).filter(s=>s.length>2);
+function tKind(it){ const u=UNIT[it.unit]||{}; const q=String(it.q||'');
+  if(it.t==='tap') return 'tap';
+  if(it.t==='mean') return 'vocab';
+  if(/conforms to the conventions/.test(q)) return 'conv';
+  if(/most logical transition/.test(q)) return 'trans';
+  if(/logical and precise word/.test(q)) return 'word';
+  if(/information from the notes/.test(q)) return 'rs';
+  if(u.sec===3) return 'conv';
+  if(/main (idea|point)|central idea/i.test(q)) return 'main';
+  if(/main purpose/i.test(q)) return 'purp';
+  if(/function of/i.test(q)) return 'func';
+  if(/structure/i.test(q)) return 'struct';
+  if(/Text 1|Text 2/.test(q)||u.id==='ct') return 'ct';
+  if(/table|graph|chart|data/i.test(q)||u.id==='qe') return 'data';
+  if(/most logically completes/i.test(q)||u.id==='inf') return 'logic';
+  if(/quotation|finding|support|weaken|illustrate/i.test(q)||u.id==='ev') return 'evid';
+  if(u.id==='wic') return 'word'; if(u.id==='tr') return 'trans'; if(u.id==='rs') return 'rs'; if(u.id==='ci') return 'main'; if(u.id==='ts') return 'purp';
+  if(u.sec===4) return 'vocab';
+  return 'gen'; }
+const TREL={contrast:['however','but','yet','nevertheless','nonetheless','still','in contrast','by contrast','on the other hand','conversely','instead','even so','that said','rather','on the contrary','alternatively','regardless','despite this','meanwhile, however'],
+  cause:['therefore','thus','consequently','as a result','hence','accordingly','so','for this reason','because of this','as such','thereby'],
+  add:['moreover','furthermore','in addition','additionally','also','besides','what\'s more','further','plus','in fact, also'],
+  sim:['similarly','likewise','in the same way','by the same token','correspondingly','equally'],
+  ex:['for example','for instance','specifically','in particular','to illustrate','namely','notably','as an example'],
+  time:['then','next','finally','subsequently','later','afterward','afterwards','meanwhile','first','second','third','previously','earlier','eventually','at first','soon','currently','today','by then','until then','to begin','in the meantime','at the same time','before that','after that','at last','since then','now','once'],
+  restate:['in other words','that is','in fact','indeed','put differently','to put it another way','that is to say','actually'],
+  conc:['granted','admittedly','of course','to be sure','certainly','true'],
+  sum:['in conclusion','in short','in sum','overall','ultimately','in summary','to sum up','all in all','in the end','in brief']};
+function tRel(c){ const s=tPlain(c).toLowerCase().replace(/[’]/g,'\'').replace(/[,.;:]+$/,'').trim(); let best=null, bl=0;
+  for(const [r,list] of Object.entries(TREL)) for(const w of list){ if((s===w||s.startsWith(w+' ')||s.startsWith(w+','))&&w.length>bl){ best=r; bl=w.length; } }
+  return best; }
+const tTok=s=>tPlain(s).match(/[A-Za-z0-9'’-]+|[^\sA-Za-z0-9]/g)||[];
+function tDiff(a,b){ // tokens only in a, tokens only in b (LCS)
+  const n=a.length,m=b.length,L=Array.from({length:n+1},()=>new Array(m+1).fill(0));
+  for(let i=n-1;i>=0;i--) for(let j=m-1;j>=0;j--) L[i][j]=a[i].toLowerCase()===b[j].toLowerCase()?L[i+1][j+1]+1:Math.max(L[i+1][j],L[i][j+1]);
+  const oa=[],ob=[]; let i=0,j=0; while(i<n&&j<m){ if(a[i].toLowerCase()===b[j].toLowerCase()){i++;j++;} else if(L[i+1][j]>=L[i][j+1]) oa.push(a[i++]); else ob.push(b[j++]); }
+  while(i<n) oa.push(a[i++]); while(j<m) ob.push(b[j++]); return [oa,ob]; }
+const TPUN=/^[,;:.—–\-!?]$/;
+function tConvTrap(ch, cor){ const [a,b]=tDiff(tTok(ch),tTok(cor)); const ap=a.filter(x=>TPUN.test(x)), bp=b.filter(x=>TPUN.test(x)), aw=a.filter(x=>!TPUN.test(x)), bw=b.filter(x=>!TPUN.test(x));
+  const j=x=>x.join(' '), lc=x=>x.map(y=>y.toLowerCase()).sort().join(' ');
+  if(aw.length && lc(aw)===lc(bw)){ if(lc(ap)===lc(bp)) return ['place',{}]; aw.length=0; bw.length=0; }
+  if(!aw.length && bw.length && bw.every(x=>/^(and|but|so|or|yet|for|nor)$/i.test(x)) && ap.concat(tTok(ch)).includes(',')) return ['splice',{}];
+  if(!aw.length && !bw.length){
+    if(ap.length && ap.every(x=>x===',') && bp.some(x=>x===';'||x==='.')) return ['splice',{}];
+    if(!ap.length && bp.length) return ['missing',{b:j(bp)}];
+    if(ap.length && !bp.length) return ['extra',{a:j(ap)}];
+    if(ap.length && bp.length) return ['punct',{a:j(ap),b:j(bp)}];
+  }
+  if(aw.length && bw.length && aw.length<=4 && bw.length<=4) return ['form',{a:j(a),b:j(b)}];
+  if(!aw.length && bw.length && bw.length<=3) return ['missingw',{b:j(bw)}];
+  if(aw.length && !bw.length && aw.length<=3) return ['extraw',{a:j(aw)}];
+  return ['gram',{}]; }
+const tNear=(x,y)=>{ try{ const a=tPlain(x).toLowerCase(), b=tPlain(y).toLowerCase(); return NEAR.some(g=>g.includes(a)&&g.includes(b)); }catch(e){ return false; } };
+const TEXT=/\b(always|never|all|none|only|every|entirely|completely|totally|proves?|proven|must|impossible|certainly|solely|no one|nothing|everyone|everything|cannot|definitely|exclusively|universally|any)\b/i;
+function tTrap(kind, ch, cor, pas, sents){
+  if(kind==='conv'||kind==='tap') return tConvTrap(ch,cor);
+  if(kind==='vocab') return ['vwrong',{}];
+  if(kind==='word') return [tNear(ch,cor)?'near':'wordx',{w:tPlain(ch)}];
+  if(kind==='trans'){ const r1=tRel(ch), r2=tRel(cor), w=tPlain(ch).replace(/[,.;:]+$/,'');
+    if(!r1||!r2) return ['relx',{w}]; return r1===r2?['relsame',{w,r1:ttk('rels',r1)}]:['rel',{w,r1:ttk('rels',r1),r2:ttk('rels',r2)}]; }
+  if(kind==='rs') return ['offgoal',{}];
+  if(kind==='data') return ['datax',{}];
+  if(kind==='ct') return ['ctx',{}];
+  const m=tPlain(ch).match(TEXT); if(m && !new RegExp('\\b'+m[0]+'\\b','i').test(tPlain(cor)) && !new RegExp('\\b'+m[0]+'\\b','i').test(pas)) return ['extreme',{w:m[0].toLowerCase()}];
+  const ck=tKeys(ch), pk=new Set(tKeys(pas)); const hit=ck.filter(w=>pk.has(w)).length/Math.max(1,ck.length);
+  if(kind==='evid') return ['offclaim',{}];
+  if(hit<0.34) return [kind==='logic'?'assume':'outside',{}];
+  if((kind==='main'||kind==='purp'||kind==='struct') && sents.length>=3){ const per=sents.map(s=>{ const sk=new Set(tKeys(s)); return ck.filter(w=>sk.has(w)).length; }); const tot=ck.filter(w=>pk.has(w)).length; const ckc=tKeys(cor); const cbest=sents.map(s=>{ const sk=new Set(tKeys(s)); return ckc.filter(w=>sk.has(w)).length; }); const mi=per.indexOf(Math.max(...per));
+    if(hit>=0.5 && tot>=2 && per[mi]/tot>=0.8 && mi!==cbest.indexOf(Math.max(...cbest))) return ['narrow',{}]; }
+  return [kind==='logic'?'assume':'half',{}]; }
+const tFill=(s,o)=>s.replace(/\{(\w+)\}/g,(m,k)=>o[k]!=null?o[k]:'');
+function tMark(s, keys){ const ks=new Set(keys); return esc(s).replace(/[A-Za-z0-9’']+/g,w=>{ const k=tStem(w.toLowerCase().replace(/[’']/g,'')); return w.length>2&&ks.has(k)&&!TSTOP.has(w.toLowerCase())?`<mark>${w}</mark>`:w; }); }
+function tProof(kind, it, cor){ const pas=tPlain(it.p); const sents=tSents(pas); const out=[];
+  if(kind==='rs'){ const g=String(it.q||'').match(/The student wants to [^.]*\./); if(g) out.push(`<p class="tq">${esc(g[0])}</p>`); }
+  if(['conv','word','trans','logic','vocab'].includes(kind)){ const bi=sents.findIndex(s=>/_{3,}/.test(s));
+    if(bi>-1){ const pick=(kind==='trans'||kind==='logic')&&bi>0?[bi-1,bi]:[bi]; pick.forEach(i=>out.push(`<p class="tq">${esc(sents[i]).replace(/_{3,}/g,`<b class="tfill">${escI(tPlain(cor))}</b>`)}</p>`)); }
+    if(kind==='word'||kind==='vocab'||kind==='conv') return {html:out.join('')||'',sents};
+  }
+  if(!out.length || kind==='rs'){
+    const quotes=(String(it.e||'').match(/["“]([^"”]{6,})["”]/g)||[]).map(x=>x.slice(1,-1)).filter(x=>pas.toLowerCase().includes(x.toLowerCase())).slice(0,2);
+    const ck=tKeys(cor); let ranked=sents.map((s,i)=>({s,i,n:tKeys(s).filter(w=>ck.includes(w)).length})).filter(x=>x.n>0).sort((a,b)=>b.n-a.n).slice(0,kind==='main'||kind==='purp'||kind==='struct'?1:2).sort((a,b)=>a.i-b.i);
+    const keys=ck.concat(...quotes.map(tKeys));
+    if(quotes.length) quotes.forEach(q=>out.push(`<p class="tq">“${tMark(q,keys)}”</p>`));
+    else ranked.forEach(x=>out.push(`<p class="tq">${tMark(x.s,keys)}</p>`));
+    if(!out.length && (kind==='evid'||kind==='data'||kind==='gen')){ const cl=sents.filter(x=>/claim|hypothes|argue|suggest|conclude|propos/i.test(x)).slice(-1)[0]||sents[sents.length-1]; if(cl) out.push(`<p class="tq">${esc(cl)}</p>`); }
+  }
+  return {html:out.join(''),sents}; }
+function tutorHTML(it, ord, sel){ // ord: shown order of original choice indexes; sel: original index chosen (or token index for tap)
+  const u=UNIT[it.unit]||{}; const kind=tKind(it); const sec=SECTIONS[u.sec]||{};
+  const L=k=>ord?'ABCD'[ord.indexOf(k)]:'';
+  const tl=`<div class="tlang" role="group" aria-label="${tt('lang')}">${Object.entries(TLANGS).map(([k,v])=>`<button class="chip${k===TLANG?' on':''}" data-tl="${k}" aria-pressed="${k===TLANG}">${v}</button>`).join('')}</div>`;
+  let h=`<div class="thd"><h2>${tt('title')}</h2>${tl}</div>`;
+  const step=(n,t,body)=>body?`<section class="tstep"><p class="lbl"><span class="tn">${n}</span>${t}</p>${body}</section>`:'';
+  h+=step(1,tt('s1'),`<p><b>${esc(u.title||'')}</b>${sec.name&&!u.vocab?` · ${tt('dom')}: ${esc(sec.name)}`:''}</p>`);
+  h+=step(2,tt('s2'),`<p>${ttk('a',kind)}</p>`);
+  if(it.t==='tap'){ const toks=it.s.split(' '), ai=toks.findIndex(w=>w.includes('*'));
+    h+=step(3,tt('s3'),`<p class="tq">${toks.map((w,i)=>i===ai?`<mark>${esc(w.replace(/\*/g,''))}</mark>`:esc(w)).join(' ')}</p>`+(it.e?`<p>${esc(it.e)}</p>`:''));
+    h+=step(4,tt('s5'),`<p class="trule">${ttk('r','tap')}</p>`); return h; }
+  const A=it.a||0, cor=it.c[A]; const pr=tProof(kind,it,cor); const pas=tPlain(it.p);
+  const ex=it.e?`<p class="texp"><b>${tt('expl')}:</b> ${esc(it.fixed&&ord?relab(it.e,ord):it.e)}</p>`:'';
+  h+=step(3,tt('s3'),(pr.html||(kind==='trans'||kind==='logic'?`<p>${tt('noProof')}</p>`:''))+`<p class="tcor">${I.check.replace('<svg','<svg width="18" height="18"')}<span><b>${tt('right')}${ord?' '+L(A):''}:</b> ${escI(cor)}</span></p>`+ex);
+  const wrong=(ord||[0,1,2,3]).filter(k=>k!==A && it.c[k]!=null);
+  h+=step(4,tt('s4'),wrong.map(k=>{ const [key,o]=tTrap(kind,it.c[k],cor,pas,pr.sents); const [nm,why]=ttk('k',key);
+    return `<div class="twrong${k===sel?' mine':''}"><p class="tch">${ord?`<b>${L(k)}.</b> `:''}${escI(it.c[k])}${k===sel?` <span class="tyou">${tt('your')}</span>`:''}</p><p><span class="ttrap">${esc(nm)}</span> ${esc(tFill(why,o))}</p></div>`; }).join(''));
+  h+=step(5,tt('s5'),`<p class="trule">${ttk('r',kind)}</p>`);
+  return h; }
+const TAI={};
+function tutorAIText(t){ let h='', ul=false;
+  esc(t).replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>').replace(/^#{1,4}\s*/gm,'').split('\n').forEach(x=>{ const li=/^\s*(?:[-•*]|\d+[.)])\s+/.test(x);
+    if(li){ if(!ul){ h+='<ul>'; ul=true; } h+=`<li>${x.replace(/^\s*(?:[-•*]|\d+[.)])\s+/,'')}</li>`; }
+    else { if(ul){ h+='</ul>'; ul=false; } if(x.trim()) h+=`<p>${x}</p>`; } });
+  return h+(ul?'</ul>':''); }
+const canTutor=it=>!!it && (it.t==='tap' || (!it.t||it.t==='mean') && Array.isArray(it.c) && it.c.length>1);
+function openTutor(it, ord, sel){
+  const cfg=window.QADAM_CONFIG||{}; const aiOn=!!(cfg.tutorUrl && window.QADAM_ID_TOKEN && it.t!=='tap');
+  const draw=again=>{ const html=`<div class="tutor">${tutorHTML(it,ord,sel)}${aiOn?`<div class="tai" id="tAI"><button class="btn ghost" id="tAIb">${tt('ai')}</button></div>`:''}</div><button class="btn" data-close>${tt('close')}</button>`;
+    const sh=again&&modal.querySelector('.sheet'); if(sh) sh.innerHTML=html; else openModal(html);
+    modal.querySelectorAll('[data-tl]').forEach(b=>b.onclick=()=>{ TLANG=b.dataset.tl; try{ localStorage.setItem('qadam-tutor-lang',TLANG); }catch(e){} draw(true); });
+    const ab=document.getElementById('tAIb'); if(ab) ab.onclick=()=>askAI();
+    const key=(it.id||it.qid||'')+'|'+TLANG; if(aiOn && TAI[key]) showAI(TAI[key]); };
+  const box=()=>document.getElementById('tAI');
+  const showAI=html=>{ const b=box(); if(b) b.innerHTML=`<p class="lbl">${tt('ai')}</p><div class="taitxt">${html}</div><p class="muted" style="font-size:13px">${tt('aiNote')}</p>`; };
+  const askAI=async()=>{ const b=box(); if(!b) return; const lang=TLANG, key=(it.id||it.qid||'')+'|'+lang; b.innerHTML=`<p class="muted">${tt('aiWait')}</p>`;
+    const sh=ord||[0,1,2,3];
+    const body={id:String(it.id||it.qid||''), lang, unit:(UNIT[it.unit]||{}).title||'', domain:(SECTIONS[(UNIT[it.unit]||{}).sec]||{}).name||'', kind:tKind(it),
+      passage:tPlain(it.p).slice(0,6000), question:tPlain(it.q).slice(0,1000), choices:sh.map(k=>tPlain(it.c[k]).slice(0,600)),
+      correct:sh.indexOf(it.a||0), chosen:sel!=null&&sel>-1?sh.indexOf(sel):-1, explanation:tPlain(it.fixed&&ord?relab(it.e,ord):it.e).slice(0,2000)};
+    try{ const tok=await window.QADAM_ID_TOKEN(); const r=await fetch(cfg.tutorUrl,{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+tok},body:JSON.stringify(body)});
+      const j=await r.json().catch(()=>({}));
+      if(r.status===429){ if(box()) box().innerHTML=`<p class="muted">${tt('aiLimit')}</p>`; return; }
+      if(!r.ok||!j.text) throw new Error(j.error||r.status);
+      TAI[key]=tutorAIText(j.text); if(TLANG===lang) showAI(TAI[key]);
+    }catch(e){ if(box()) box().innerHTML=`<p class="muted">${tt('aiErr')}</p><button class="btn ghost" id="tAIb">${tt('ai')}</button>`; const ab=document.getElementById('tAIb'); if(ab) ab.onclick=()=>askAI(); } };
+  draw(); }
 function quitAsk(){ openModal(`<h2>Leave this ${SES.mode==='lesson'?'lesson':'round'}?</h2><p class="muted">Your progress in this ${SES.mode==='lesson'?'lesson':'round'} will be lost. Energy you used stays used.</p><div class="row"><button class="btn ghost" id="mQuit">Quit</button><button class="btn" data-close>Keep going</button></div>`); document.getElementById('mQuit').onclick=()=>{ closeModal(); logEvent({k:SES.mode,l:SES.lesson?SES.lesson.unit.title+' · L'+(SES.lesson.li+1):'Practice',xp:0,acc:null,quit:true}); save(); closeSession(); }; }
 function outOfEnergy(){
   logEvent({k:'lesson',l:SES.lesson.unit.title+' · L'+(SES.lesson.li+1),xp:0,acc:accPct(SES.firstTry,SES.tries),quit:true}); save();
@@ -5838,11 +6034,12 @@ function mockReport(rec, extra){ const e=rec.entry, all=mockRows(rec); LS.hidden
    <div class="card"><p class="lbl">Review every question</p><div class="mkrev">${all.map((x,i)=>{ const u=UNIT[x.u]||UNIT[x.it.unit]; const L=k=>'ABCD'[x.ord.indexOf(k)];
       return `<details><summary><span class="${x.ok?'ok':'no'}">${x.ok?I.check:I.x}</span><span>M${x.mod} · Q${x.mod===1?i+1:i+1-(rec.m1?rec.m1.ids.length:0)} · ${esc(u?u.title:'')}</span>${x.it.d?`<span class="dbadge d${x.it.d}">${DNAME[x.it.d]}</span>`:''}</summary>
        ${x.it.p?`<div class="passage">${x.it.p.startsWith('<')?fmt(x.it.p):'<p>'+fmt(x.it.p)+'</p>'}</div>`:''}<div class="qtext">${x.it.q}</div>
-       <p class="ans">${x.a==null?'You did not answer.':`Your answer: ${L(x.a)}. ${escI(x.it.c[x.a])}`}</p>${x.ok?'':`<p class="ans" style="color:var(--good)">Correct answer: ${L(x.it.a||0)}. ${escI(x.it.c[x.it.a||0])}</p>`}${x.it.e?`<p class="muted">${esc(relab(x.it.e,x.ord))}</p>`:''}</details>`; }).join('')}</div></div>
+       <p class="ans">${x.a==null?'You did not answer.':`Your answer: ${L(x.a)}. ${escI(x.it.c[x.a])}`}</p>${x.ok?'':`<p class="ans" style="color:var(--good)">Correct answer: ${L(x.it.a||0)}. ${escI(x.it.c[x.it.a||0])}</p>`}${x.it.e?`<p class="muted">${esc(relab(x.it.e,x.ord))}</p>`:''}${canTutor(x.it)?`<button class="btn ghost tbtn" data-tut="${i}">${tt('btn')}</button>`:''}</details>`; }).join('')}</div></div>
    ${extra&&extra.bumped?`<p style="color:var(--saffron);font-weight:800;text-align:center;margin:0">${S.streak}-day streak!</p>`:''}
   </div></div><div class="ft"><div class="in"><button class="btn" id="mrC">Done</button></div></div>`;
   LS.querySelector('.bd').scrollTop=0;
   document.getElementById('mrX').onclick=closeSession; document.getElementById('mrC').onclick=closeSession;
+  LS.querySelectorAll('[data-tut]').forEach(b=>b.onclick=()=>{ const x=all[+b.dataset.tut]; openTutor(x.it, x.ord, x.a); });
 }
 function mockHist(h){ return `<div class="mkhist">${h.slice(0,6).map(x=>`<span><b>${x.score}</b><small>${x.no?'#'+x.no+' · ':''}${new Date(x.ts).toLocaleDateString(undefined,{month:'short',day:'numeric'})}${x.mods<2?' · M1 only':''}</small></span>`).join('')}</div>`; }
 function mockLockTxt(lk){ return `Mock test ${lk.n} opens when every unit reaches <strong>Level ${lk.n} · ${LVN[lk.n]}</strong>. You have ${lk.at} of ${UNITS.length} there. Next up: <strong>${esc(lk.low.title)}</strong>${unitDone(lk.low)?'':' (finish its lessons first)'}.`; }
@@ -6176,6 +6373,6 @@ connect();
 try{ if(window.top===window && location.protocol==='https:' && !/claude\.ai|claudeusercontent/.test(location.host)){ const l=document.createElement('link'); l.rel='manifest'; l.href='manifest.webmanifest'; document.head.appendChild(l); if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(()=>{}); } }catch(e){}
 };
 </script>
-<script src="boot.js?v=333a0da5"></script>
+<script src="boot.js?v=0f9e7c6c"></script>
 </body>
 </html>

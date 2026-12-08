@@ -111,6 +111,7 @@
     const provs = (u.providerData || []).map(p => p && p.providerId);
     window.QADAM_APP_PW = provs.includes('google.com') && !provs.includes('password') && u.email ? (pw => u.linkWithCredential(firebase.auth.EmailAuthProvider.credential(u.email, pw))
       .then(() => { window.QADAM_APP_PW = null; }, e => { if (e && e.code === 'auth/requires-recent-login') throw new Error('For safety, sign out, sign in with Google again, then set the password.'); throw new Error(ERR[e && e.code] || (e && e.message) || 'Could not set the password.'); })) : null;
+    window.QADAM_ID_TOKEN = () => auth.currentUser ? auth.currentUser.getIdToken() : Promise.reject(new Error('signed out'));
     window.QADAM_SIGNOUT = () => auth.signOut().then(() => location.reload());
     // The teacher is whoever the database rules let read the whole class list; no email is stored in the site.
     // Refresh the sign-in token first so a just-verified email counts.
