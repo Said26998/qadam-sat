@@ -8,5 +8,8 @@ window.QADAM_CONFIG = {
     storageBucket: "qadam-sat.firebasestorage.app",
     messagingSenderId: "861385066494",
     appId: "1:861385066494:web:cf0b0f9c6a91fbc481e2af"
-  }
+  },
+  // Optional AI tutor. Leave empty to use only the free built-in tutor.
+  // After deploying worker/ (see worker/README.md), paste its URL here, e.g. "https://qadam-tutor.<you>.workers.dev"
+  tutorUrl: ""
 };
