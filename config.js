@@ -11,5 +11,5 @@ window.QADAM_CONFIG = {
   },
   // Optional AI tutor. Leave empty to use only the free built-in tutor.
   // After deploying worker/ (see worker/README.md), paste its URL here, e.g. "https://qadam-tutor.<you>.workers.dev"
-  tutorUrl: ""
+  tutorUrl: "https://qadam-tutor.qadam-sat.workers.dev"
 };

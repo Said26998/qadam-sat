@@ -21,4 +21,4 @@ MODEL = "@cf/google/gemma-4-26b-a4b-it"
 # Create it with: npx wrangler kv namespace create TUTOR_KV   then paste the id below.
 [[kv_namespaces]]
 binding = "TUTOR_KV"
-id = "PASTE_KV_ID_HERE"
+id = "54ba7033d1f8432bbeff9ffa5b53bd96"
