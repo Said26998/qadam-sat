@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to use the AI tutor · Qadam</title>
+<meta name="description" content="How to use the AI tutor in Qadam SAT">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<script>try{var qt=localStorage.getItem('qadam-theme');if(qt==='light'||qt==='dark')document.documentElement.setAttribute('data-theme',qt);}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap">
+<style>
+/* VOICE: friendly classroom how-to, short and calm, for teenagers on phones.
+   IDEA: the real Qadam app screen, playing itself like a screen recording.
+   PICTURE: a phone running the flow with a finger tapping each button.
+   COLOUR and TYPE: the app's own Rishtan cobalt, turquoise and saffron on porcelain; Figtree.
+   LAYOUT: title + language switch, phone beside a numbered step rail, then the written guide. */
+:root{color-scheme:light dark;
+ --bg:light-dark(#F2F4FA,#0D1128);--surface:light-dark(#fff,#161C3A);--sunk:light-dark(#E7EBF5,#1E2549);--ink:light-dark(#141B46,#E9EDFB);--muted:light-dark(#59618A,#9AA3C9);--line:light-dark(#D7DDEE,#2B3360);
+ --cobalt:light-dark(#1F45C8,#5C80FF);--cobalt-d:light-dark(#14309A,#3557D8);--turq:light-dark(#0E9C97,#2CC3BD);--saffron:#E89A12;
+ --good:light-dark(#17905A,#3CCB84);--good-bg:light-dark(#DDF5E8,#123A2A);--bad:light-dark(#C93A33,#FF7468);--bad-bg:light-dark(#FBE3E1,#45191A);--on:#fff}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1080px;margin:0 auto}
+.hero{background:var(--cobalt);color:#fff;padding-bottom:clamp(24px,3vw,36px)}
+.hero .wrap{display:flex;flex-wrap:wrap;align-items:flex-end;gap:16px 24px;justify-content:space-between}
+h1{font-size:clamp(32px,5vw,48px);line-height:1.05;margin:0;font-weight:800;text-wrap:balance;letter-spacing:-.01em}
+.back{display:inline-flex;align-items:center;min-height:44px;color:#fff;font-weight:800;text-decoration:none;margin-bottom:8px}.back:focus-visible{outline:3px solid var(--saffron);outline-offset:2px}
+.hero p{margin:8px 0 0;font-size:17px;opacity:.9;max-width:52ch}
+.langs{display:flex;gap:6px;background:rgba(255,255,255,.14);padding:4px;border-radius:99px}
+.langs button{border:0;background:none;color:#fff;font-weight:800;padding:10px 16px;border-radius:99px;cursor:pointer;min-height:44px}
+.langs button.on{background:#fff;color:#1F45C8}
+.langs button:focus-visible,.ctl button:focus-visible,.rail li:focus-visible,.copy:focus-visible{outline:3px solid var(--saffron);outline-offset:2px}
+.stage{display:grid;grid-template-columns:340px minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+@media(max-width:760px){.stage{grid-template-columns:minmax(0,1fr)}.phone{margin:0 auto}}
+/* phone */
+.phone{width:320px;height:640px;border-radius:44px;background:#0b0f24;padding:12px;box-shadow:0 30px 60px -20px rgba(20,27,70,.45),inset 0 0 0 2px #2a3160;position:relative}
+.scr{position:relative;width:100%;height:100%;border-radius:34px;overflow:hidden;background:#F2F4FA;color:#141B46;font-size:13px;line-height:1.4}
+.notch{position:absolute;top:6px;left:50%;width:90px;height:22px;margin-left:-45px;background:#0b0f24;border-radius:14px;z-index:9}
+.top{display:flex;align-items:center;gap:8px;padding:36px 14px 10px;border-bottom:2px solid #D7DDEE}
+.top b{color:#1F45C8;font-weight:800;font-size:16px;display:flex;align-items:center;gap:4px}
+.pbar{flex:1;height:10px;border-radius:9px;background:#E7EBF5;overflow:hidden}.pbar i{display:block;height:100%;width:40%;background:#17905A;border-radius:9px}
+.qb{padding:12px 14px}
+.psg{background:#fff;border:2px solid #D7DDEE;border-radius:12px;padding:10px;font-family:Georgia,serif;font-size:13px}
+.qq{font-weight:700;margin:10px 0 8px}
+.ch{display:flex;gap:8px;align-items:center;border:2px solid #D7DDEE;border-bottom-width:4px;background:#fff;border-radius:12px;padding:7px 10px;margin-bottom:6px;font-weight:600;transition:border-color .2s,background .2s}
+.ch i{font-style:normal;display:grid;place-items:center;width:22px;height:22px;border-radius:7px;border:2px solid #D7DDEE;font-size:11px;font-weight:800;color:#59618A}
+.ch.sel{border-color:#1F45C8;background:#E8EDFF}.ch.sel i{border-color:#1F45C8;color:#1F45C8}
+.ch.bad{border-color:#C93A33;background:#FBE3E1}.ch.bad i{border-color:#C93A33;color:#C93A33}
+.ft{position:absolute;left:0;right:0;bottom:0;padding:12px 14px 22px;background:#F2F4FA;border-top:2px solid #D7DDEE;transition:background .25s}
+.pbtn{display:block;width:100%;border:0;border-radius:14px;padding:11px;font-weight:800;font-size:14px;text-align:center;color:#fff;background:#1F45C8;box-shadow:0 4px 0 #14309A;margin-top:8px}
+.pbtn.ghost{background:#fff;color:#1F45C8;border:2px solid #D7DDEE;box-shadow:0 3px 0 #D7DDEE}
+.pbtn.red{background:#C93A33;box-shadow:0 4px 0 #962a24}
+.ft.no{background:#FBE3E1;border-color:#f3c3bf}.fbx{display:none}.ft.no .fbx{display:block}
+.fbx h4{margin:0;color:#C93A33;font-size:17px;font-weight:800}.fbx p{margin:4px 0 0;font-size:12.5px}
+.ft .chk{display:block}.ft.no .chk{display:none}.ft .after{display:none}.ft.no .after{display:block}
+.dim{position:absolute;inset:0;background:rgba(13,17,40,.45);opacity:0;pointer-events:none;transition:opacity .3s;z-index:4}
+.sheet{position:absolute;left:0;right:0;bottom:0;height:86%;background:#fff;border-radius:22px 22px 0 0;transform:translateY(102%);transition:transform .45s cubic-bezier(.2,.8,.2,1);z-index:5;display:flex;flex-direction:column}
+.scr.open .dim{opacity:1}.scr.open .sheet{transform:none}
+.sin{flex:1;overflow:auto;padding:16px 14px 8px;scrollbar-width:none}.sin::-webkit-scrollbar{display:none}
+.sheet h3{margin:0 0 8px;font-size:18px;font-weight:800}
+.tl{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:6px}.tl span{border:2px solid #D7DDEE;border-radius:99px;padding:2px 8px;font-size:11px;font-weight:800}.tl span.on{border-color:#1F45C8;color:#1F45C8}
+.st{border-top:1px solid #D7DDEE;padding:8px 0;display:flex;flex-direction:column;gap:4px}
+.st .l{display:flex;gap:6px;align-items:center;font-weight:800;font-size:12px;color:#59618A}
+.st .l b{display:grid;place-items:center;width:18px;height:18px;border-radius:50%;background:#1F45C8;color:#fff;font-size:10px}
+.tq{background:#E7EBF5;border-left:4px solid #1F45C8;padding:5px 8px;border-radius:6px;font-family:Georgia,serif;font-size:12px}
+.tq mark{background:#f6dfb4;color:inherit;border-radius:3px;padding:0 2px}
+.ok{color:#17905A;font-weight:700}
+.wr{border:2px solid #C93A33;border-radius:10px;padding:6px 8px;font-size:12px}.wr b{display:flex;justify-content:space-between}.wr b small{color:#C93A33;font-weight:800}
+.ai{border-top:1px solid #D7DDEE;padding:10px 0 4px}
+.ai .lb{font-weight:800;font-size:12px;color:#59618A;margin:0 0 4px}
+.ai .tx{font-size:12.5px;background:#E6F6F5;border-radius:10px;padding:8px 10px;border-left:4px solid #0E9C97}
+.ai .note{font-size:11px;color:#59618A;margin:6px 0 0}
+.dots{display:inline-flex;gap:4px;margin-left:6px}.dots i{width:6px;height:6px;border-radius:50%;background:#0E9C97;animation:bl 1s infinite}.dots i:nth-child(2){animation-delay:.2s}.dots i:nth-child(3){animation-delay:.4s}
+@keyframes bl{0%,100%{opacity:.25}50%{opacity:1}}
+.sft{padding:8px 14px 20px;border-top:1px solid #D7DDEE}
+.finger{position:absolute;left:160px;top:700px;width:34px;height:34px;border-radius:50%;background:rgba(232,154,18,.35);border:3px solid #E89A12;z-index:8;transform:translate(-50%,-50%);transition:left .7s cubic-bezier(.3,.7,.3,1),top .7s cubic-bezier(.3,.7,.3,1),transform .15s;pointer-events:none}
+.finger.tap{transform:translate(-50%,-50%) scale(.75)}
+.pulse{box-shadow:0 0 0 4px rgba(232,154,18,.55)!important}
+/* rail */
+.rail{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.rail li{display:grid;grid-template-columns:36px minmax(0,1fr);gap:12px;padding:12px 14px;border-radius:16px;cursor:pointer;border:2px solid transparent;transition:background .25s,border-color .25s}
+.rail li .n{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--sunk);font-weight:800;color:var(--muted)}
+.rail li h3{margin:5px 0 0;font-size:18px;line-height:1.25;font-weight:800}
+.rail li p{margin:4px 0 0;color:var(--muted);display:none}
+.rail li.on{background:var(--surface);border-color:var(--cobalt)}.rail li.on .n{background:var(--cobalt);color:#fff}.rail li.on p{display:block}
+.rail li.done .n{background:var(--good-bg);color:var(--good)}
+.ctl{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.ctl button{min-height:44px;padding:0 18px;border-radius:14px;border:2px solid var(--line);background:var(--surface);font-weight:800;cursor:pointer}
+.ctl button.main{background:var(--cobalt);border-color:var(--cobalt);color:#fff}
+/* written guide */
+.guide{background:var(--surface);border-top:2px solid var(--line)}
+.guide .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+@media(max-width:760px){.guide .wrap{grid-template-columns:minmax(0,1fr)}}
+h2{font-size:24px;margin:0 0 12px;font-weight:800;line-height:1.2}
+.guide ol{margin:0;padding-left:22px}.guide ol li{margin-bottom:8px;max-width:60ch}
+.facts{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.facts li{display:grid;grid-template-columns:84px minmax(0,1fr);gap:12px;align-items:baseline}
+.facts b{font-size:28px;font-weight:800;color:var(--turq);font-variant-numeric:tabular-nums;white-space:nowrap}
+.facts li.t b{font-size:16px;color:var(--muted)}
+.copy{margin-top:18px;min-height:44px;padding:0 18px;border-radius:14px;border:0;background:var(--turq);color:#fff;font-weight:800;cursor:pointer}
+.small{font-size:13px;color:var(--muted);margin-top:10px}
+@media(prefers-reduced-motion:reduce){.finger,.sheet,.dim,.ch,.ft{transition:none}.dots i{animation:none;opacity:.7}}
+</style>
+</head>
+<body>
+<header class="band hero">
+ <div class="wrap">
+  <div><a class="back" id="back" href="./">‹ Qadam</a><h1 id="h1">How to use the AI tutor</h1><p id="sub"></p></div>
+  <div class="langs" role="group" aria-label="Language">
+   <button data-l="en">English</button><button data-l="ru">Русский</button><button data-l="uz">O‘zbekcha</button>
+  </div>
+ </div>
+</header>
+
+<section class="band">
+ <div class="wrap stage">
+  <div class="phone" aria-hidden="true">
+   <div class="scr" id="scr">
+    <div class="notch"></div>
+    <div class="top"><b>✦ Qadam</b><div class="pbar"><i></i></div></div>
+    <div class="qb">
+     <div class="psg">Samarkand’s paper mills were famous across the medieval Islamic world. ______, paper made in the city was prized by scholars in Baghdad and Damascus.</div>
+     <div class="qq">Which choice completes the text with the most logical transition?</div>
+     <div class="ch" id="cA"><i>A</i>However,</div>
+     <div class="ch" id="cB"><i>B</i>Indeed,</div>
+     <div class="ch" id="cC"><i>C</i>Instead,</div>
+     <div class="ch" id="cD"><i>D</i>Nevertheless,</div>
+    </div>
+    <div class="ft" id="ft">
+     <div class="fbx"><h4>Not quite</h4><p>The second sentence supports the first, so the transition must add support, not contrast.</p></div>
+     <div class="pbtn chk" id="bCheck">Check</div>
+     <div class="after"><div class="pbtn ghost" id="bExp"></div><div class="pbtn red">Continue</div></div>
+    </div>
+    <div class="dim"></div>
+    <div class="sheet"><div class="sin" id="sin"></div><div class="sft"><div class="pbtn" id="bGot"></div></div></div>
+    <div class="finger" id="fg"></div>
+   </div>
+  </div>
+  <div>
+   <ol class="rail" id="rail"></ol>
+   <div class="ctl"><button class="main" id="bPlay"></button><button id="bPrev"></button><button id="bNext"></button></div>
+  </div>
+ </div>
+</section>
+
+<section class="band guide">
+ <div class="wrap">
+  <div><h2 id="gh"></h2><ol id="gl"></ol><button class="copy" id="bCopy"></button><p class="small" id="cst" role="status"></p></div>
+  <div><h2 id="kh"></h2><ul class="facts" id="kl"></ul></div>
+ </div>
+</section>
+
+<script>
+{
+const TX={
+en:{h1:'How to use the AI tutor',sub:'Watch it once, then try it on your next wrong answer in Qadam.',back:'Back to Qadam',play:'Play',pause:'Pause',prev:'Back',next:'Next',gh:'Steps',kh:'Good to know',copy:'Copy text for the class chat',copied:'Copied. Paste it in the chat.',cfail:'Copy did not work here. Select the text and copy it.',
+ steps:[['Answer a question','Do a lesson, practice round or mock review as usual, and check your answer.'],
+ ['Tap “Explain step by step”','The button appears under the result, whether you were right or wrong.'],
+ ['Choose your language','The free tutor explains the question in 5 steps. Switch between English, Русский and O‘zbekcha at the top.'],
+ ['Tap “Ask the AI tutor”','Scroll to the bottom of the tutor. The button is there only when you are signed in.'],
+ ['Wait a few seconds','The AI tutor reads the passage, your answer and the correct answer.'],
+ ['Read the fuller explanation','It explains your mistake in your language. AI can make mistakes, so check it against the text.'],
+ ['Tap “Got it” and keep going','Save your AI explanations for questions you still don’t understand after the 5 steps.']],
+ facts:[['10','AI explanations per student each day. They come back the next day.'],['~300','AI explanations a day for the whole class, so use yours when you really need one.'],['0','used when the same explanation was already made for a classmate: it appears right away.'],['Sign in','Only signed-in students see the AI button. It is not on “tap the error” questions, and speed rounds have no tutor.'],['Error?','If it says the AI tutor is not available, try again later. The 5-step tutor always works.']]},
+ru:{h1:'Как пользоваться ИИ-репетитором',sub:'Посмотрите один раз, а потом попробуйте на следующей ошибке в Qadam.',back:'Назад в Qadam',play:'Смотреть',pause:'Пауза',prev:'Назад',next:'Дальше',gh:'Шаги',kh:'Полезно знать',copy:'Скопировать текст для чата',copied:'Скопировано. Вставьте в чат.',cfail:'Копирование здесь не работает. Выделите текст и скопируйте.',
+ steps:[['Ответьте на вопрос','Проходите урок, тренировку или разбор пробного теста как обычно и проверьте ответ.'],
+ ['Нажмите «Объяснить по шагам»','(Explain step by step) Кнопка появляется под результатом, даже если ответ верный.'],
+ ['Выберите язык','Бесплатный репетитор объясняет вопрос в 5 шагов. Вверху можно выбрать English, Русский или O‘zbekcha.'],
+ ['Нажмите «Спросить ИИ-репетитора»','(Ask the AI tutor) Прокрутите объяснение вниз. Кнопка есть, только если вы вошли в аккаунт.'],
+ ['Подождите несколько секунд','ИИ-репетитор читает текст, ваш ответ и правильный ответ.'],
+ ['Прочитайте подробное объяснение','Он объясняет вашу ошибку на вашем языке. ИИ может ошибаться, поэтому сверяйте ответ с текстом.'],
+ ['Нажмите «Понятно» и продолжайте','Берегите объяснения ИИ для вопросов, которые непонятны даже после 5 шагов.']],
+ facts:[['10','объяснений ИИ в день на одного ученика. На следующий день они обновляются.'],['~300','объяснений ИИ в день на весь класс, поэтому тратьте свои, когда они правда нужны.'],['0','тратится, если такое же объяснение уже получил одноклассник: оно появится сразу.'],['Вход','Кнопку ИИ видят только ученики, вошедшие в аккаунт. Её нет в вопросах «найди ошибку» (tap the error), а в скоростных раундах репетитора нет.'],['Ошибка?','Если написано, что ИИ-репетитор недоступен, попробуйте позже. Репетитор из 5 шагов работает всегда.']]},
+uz:{h1:'AI ustozdan qanday foydalaniladi',sub:'Bir marta ko‘ring, keyin Qadam’dagi navbatdagi xatoingizda sinab ko‘ring.',back:'Qadam’ga qaytish',play:'Ko‘rish',pause:'To‘xtatish',prev:'Orqaga',next:'Keyingi',gh:'Qadamlar',kh:'Bilib qo‘ying',copy:'Matnni guruh chatiga nusxalash',copied:'Nusxalandi. Chatga joylang.',cfail:'Bu yerda nusxalab bo‘lmadi. Matnni belgilab, nusxalang.',
+ steps:[['Savolga javob bering','Dars, mashq yoki sinov testi tahlilini odatdagidek bajaring va javobingizni tekshiring.'],
+ ['«Bosqichma-bosqich tushuntirish»ni bosing','(Explain step by step) Tugma natija ostida chiqadi, javobingiz to‘g‘ri bo‘lsa ham.'],
+ ['Tilni tanlang','Bepul ustoz savolni 5 bosqichda tushuntiradi. Yuqorida English, Русский yoki O‘zbekcha tilini tanlang.'],
+ ['«AI ustozdan so‘rash»ni bosing','(Ask the AI tutor) Izohni pastgacha suring. Tugma faqat akkauntga kirgan bo‘lsangiz ko‘rinadi.'],
+ ['Bir necha soniya kuting','AI ustoz matnni, sizning javobingizni va to‘g‘ri javobni o‘qiydi.'],
+ ['Batafsil izohni o‘qing','U xatoingizni o‘z tilingizda tushuntiradi. AI xato qilishi mumkin, shuning uchun javobni matn bilan tekshiring.'],
+ ['«Tushundim»ni bosing va davom eting','AI izohlarni 5 bosqichdan keyin ham tushunmagan savollaringiz uchun saqlang.']],
+ facts:[['10','ta AI izoh har bir o‘quvchiga kuniga. Ertasi kuni yana beriladi.'],['~300','ta AI izoh kuniga butun sinf uchun, shuning uchun o‘zingiznikini rostdan kerak bo‘lganda ishlating.'],['0','sarflanadi, agar xuddi shu izoh sinfdoshingiz uchun allaqachon tayyorlangan bo‘lsa: u darhol chiqadi.'],['Kirish','AI tugmasini faqat akkauntga kirgan o‘quvchilar ko‘radi. U «tap the error» (xatoni toping) savollarida yo‘q, tezlik raundlarida esa ustoz yo‘q.'],['Xato?','Agar AI ustoz ishlamayapti desa, keyinroq urinib ko‘ring. 5 bosqichli ustoz doim ishlaydi.']]}};
+/* Tutor sheet strings, copied from the app (TT in app.html) where they exist */
+const TS={
+en:{title:'Tutor',lang:'Language',s1:'Question type',s2:'What it really asks',s3:'Proof in the text',s4:'Why the other choices are wrong',s5:'Rule to remember',right:'Correct answer',your:'Your choice',btn:'Explain step by step',ai:'Ask the AI tutor',wait:'The AI tutor is thinking…',note:'AI answers can contain mistakes. Check them against the text.',close:'Got it',
+ ask:'Pick the linking word that shows how the two ideas connect.',wrong:'It shows a contrast, but the second sentence agrees with the first.',rule:'Decide how the two sentences connect (contrast, cause, addition, example, time) before you read the choices.',
+ aitx:'You chose “However,” which signals a contrast. But the second sentence does not disagree with the first: it proves the paper was famous, since scholars in faraway cities prized it. “Indeed” adds stronger support to the point just made, so it fits. Tip: before you read the choices, say in your own words how the two sentences connect.'},
+ru:{title:'Репетитор',lang:'Язык',s1:'Тип вопроса',s2:'Что на самом деле спрашивают',s3:'Доказательство в тексте',s4:'Почему другие варианты неверны',s5:'Правило, которое стоит запомнить',right:'Правильный ответ',your:'Ваш ответ',btn:'Объяснить по шагам',ai:'Спросить ИИ-репетитора',wait:'ИИ-репетитор думает…',note:'ИИ может ошибаться. Сверяйте ответ с текстом.',close:'Понятно',
+ ask:'Выберите связующее слово, которое показывает связь двух мыслей.',wrong:'Показывает контраст, но второе предложение согласуется с первым.',rule:'Сначала решите, как связаны два предложения (контраст, причина, дополнение, пример, время), потом читайте варианты.',
+ aitx:'Вы выбрали «However», а это слово показывает противопоставление. Но второе предложение не спорит с первым: оно доказывает, что бумага была знаменитой, ведь её ценили учёные в далёких городах. «Indeed» усиливает только что сказанную мысль, поэтому подходит. Совет: прежде чем читать варианты, скажите своими словами, как связаны два предложения.'},
+uz:{title:'Ustoz',lang:'Til',s1:'Savol turi',s2:'Savol aslida nimani so‘raydi',s3:'Matndagi dalil',s4:'Boshqa javoblar nega noto‘g‘ri',s5:'Eslab qolish uchun qoida',right:'To‘g‘ri javob',your:'Sizning javobingiz',btn:'Bosqichma-bosqich tushuntirish',ai:'AI ustozdan so‘rash',wait:'AI ustoz o‘ylayapti…',note:'AI xato qilishi mumkin. Javobni matn bilan tekshiring.',close:'Tushundim',
+ ask:'Ikki fikr qanday bog‘langanini ko‘rsatadigan bog‘lovchini tanlang.',wrong:'U qarama-qarshilikni bildiradi, lekin ikkinchi gap birinchisini tasdiqlaydi.',rule:'Variantlarni o‘qishdan oldin ikki gap qanday bog‘langanini aniqlang (qarama-qarshilik, sabab, qo‘shimcha, misol, vaqt).',
+ aitx:'Siz «However»ni tanladingiz, bu so‘z qarama-qarshilikni bildiradi. Lekin ikkinchi gap birinchisiga qarshi chiqmaydi: u qog‘oz mashhur bo‘lganini isbotlaydi, chunki uzoq shaharlardagi olimlar uni qadrlagan. «Indeed» hozirgina aytilgan fikrni kuchaytiradi, shuning uchun u mos keladi. Maslahat: variantlarni o‘qishdan oldin ikki gap qanday bog‘langanini o‘z so‘zlaringiz bilan ayting.'}};
+
+const $=id=>document.getElementById(id), scr=$('scr'), fg=$('fg'), sin=$('sin');
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let L='en'; try{ const v=localStorage.getItem('qadam-guide-lang')||localStorage.getItem('qadam-tutor-lang'); if(TX[v]) L=v; }catch(e){}
+const H=location.hash.slice(1); if(TX[H]) L=H;
+let cur=0, playing=!RM, run=0;
+const S={sheetL:'en',ai:'btn'};
+
+function sheet(){ const t=TS[S.sheetL];
+ const ai=S.ai==='btn'?`<div class="pbtn ghost" id="bAI">${t.ai}</div>`:S.ai==='wait'?`<p class="lb">${t.wait}<span class="dots"><i></i><i></i><i></i></span></p>`:`<p class="lb">${t.ai}</p><div class="tx">${t.aitx}</div><p class="note">${t.note}</p>`;
+ sin.innerHTML=`<h3>${t.title}</h3><div class="tl">${[['en','English'],['ru','Русский'],['uz','O‘zbekcha']].map(([k,n])=>`<span id="tl-${k}" class="${k===S.sheetL?'on':''}">${n}</span>`).join('')}</div>
+ <div class="st"><div class="l"><b>1</b>${t.s1}</div>Transitions</div>
+ <div class="st"><div class="l"><b>2</b>${t.s2}</div>${t.ask}</div>
+ <div class="st"><div class="l"><b>3</b>${t.s3}</div><div class="tq">…paper mills were <mark>famous</mark>… paper made in the city was <mark>prized</mark> by scholars…</div><div class="ok">${t.right}: Indeed,</div></div>
+ <div class="st"><div class="l"><b>4</b>${t.s4}</div><div class="wr"><b>However, <small>${t.your}</small></b>${t.wrong}</div></div>
+ <div class="st"><div class="l"><b>5</b>${t.s5}</div><b>${t.rule}</b></div>
+ <div class="ai" id="aiBox">${ai}</div>`;
+ $('bGot').textContent=t.close; $('bExp').textContent=t.btn; }
+
+/* state at the start of each scene */
+function setState(i){
+ S.sheetL=i>=3?L:'en'; S.ai=i>=5?'text':i>=4?'wait':'btn';
+ $('cA').className='ch'+(i>=1?' bad':'');
+ $('ft').className='ft'+(i>=1?' no':'');
+ scr.classList.toggle('open',i>=2&&i<7);
+ sheet(); sin.scrollTop=i>=3?sin.scrollHeight:0;
+ if(i<1){ fg.style.left='160px'; fg.style.top='700px'; } }
+
+const sleep=ms=>new Promise(r=>setTimeout(r,RM?Math.min(ms,200):ms));
+async function tap(el,tok){ if(!el||tok!==run) return; const a=scr.getBoundingClientRect(), b=el.getBoundingClientRect();
+ fg.style.left=(b.left-a.left+b.width*.62)+'px'; fg.style.top=(b.top-a.top+b.height/2)+'px'; await sleep(800); if(tok!==run) return;
+ fg.classList.add('tap'); el.classList.add('pulse'); await sleep(260); fg.classList.remove('tap'); el.classList.remove('pulse'); }
+
+const SC=[
+ async t=>{ await sleep(900); await tap($('cA'),t); if(t!==run) return; $('cA').classList.add('sel'); await sleep(500); await tap($('bCheck'),t); if(t!==run) return; $('cA').className='ch bad'; $('ft').className='ft no'; await sleep(1500); },
+ async t=>{ await sleep(900); await tap($('bExp'),t); if(t!==run) return; scr.classList.add('open'); await sleep(1600); },
+ async t=>{ await sleep(1000); await tap($('tl-'+L),t); if(t!==run) return; S.sheetL=L; sheet(); await sleep(2600); },
+ async t=>{ await sleep(400); sin.scrollTo({top:sin.scrollHeight,behavior:RM?'auto':'smooth'}); await sleep(1300); await tap($('bAI'),t); if(t!==run) return; S.ai='wait'; sheet(); sin.scrollTop=sin.scrollHeight; await sleep(800); },
+ async t=>{ await sleep(2800); if(t!==run) return; S.ai='text'; sheet(); sin.scrollTop=sin.scrollHeight; await sleep(300); },
+ async t=>{ await sleep(5200); },
+ async t=>{ await sleep(800); await tap($('bGot'),t); if(t!==run) return; scr.classList.remove('open'); await sleep(2400); }
+];
+
+async function go(i,auto){ cur=(i+SC.length)%SC.length; const tok=++run; setState(cur); paintRail();
+ if(!auto&&!playing) return;
+ await SC[cur](tok); if(tok!==run||!playing) return;
+ go(cur+1,true); }
+
+function paintRail(){ const x=TX[L];
+ $('rail').innerHTML=x.steps.map(([h,p],i)=>`<li tabindex="0" data-i="${i}" class="${i===cur?'on':i<cur?'done':''}"><span class="n">${i<cur?'✓':i+1}</span><div><h3>${h}</h3><p>${p}</p></div></li>`).join('');
+ $('bPlay').textContent=playing?x.pause:x.play; }
+
+function paint(){ const x=TX[L]; document.documentElement.lang=L;
+ $('h1').textContent=x.h1; $('back').textContent='‹ '+x.back; document.title=x.h1+' · Qadam'; $('sub').textContent=x.sub; $('bPrev').textContent='‹ '+x.prev; $('bNext').textContent=x.next+' ›';
+ $('gh').textContent=x.gh; $('kh').textContent=x.kh; $('bCopy').textContent=x.copy; $('cst').textContent='';
+ $('gl').innerHTML=x.steps.map(([h,p])=>`<li><b>${h}.</b> ${p}</li>`).join('');
+ $('kl').innerHTML=x.facts.map(([n,p])=>`<li class="${/\d/.test(n)?'':'t'}"><b>${n}</b><span>${p}</span></li>`).join('');
+ document.querySelectorAll('.langs button').forEach(b=>{ b.classList.toggle('on',b.dataset.l===L); b.setAttribute('aria-pressed',b.dataset.l===L); });
+ paintRail(); }
+
+document.querySelectorAll('.langs button').forEach(b=>b.onclick=()=>{ L=b.dataset.l; try{ localStorage.setItem('qadam-guide-lang',L); }catch(e){} paint(); go(cur); });
+$('rail').onclick=e=>{ const li=e.target.closest('li'); if(li) go(+li.dataset.i); };
+$('rail').onkeydown=e=>{ const li=e.target.closest('li'); if(li&&(e.key==='Enter'||e.key===' ')){ e.preventDefault(); go(+li.dataset.i); } };
+$('bPlay').onclick=()=>{ playing=!playing; paintRail(); if(playing) go(cur===SC.length-1?0:cur); else run++; };
+$('bPrev').onclick=()=>{ playing=false; go(cur-1); };
+$('bNext').onclick=()=>{ playing=false; go(cur+1); };
+$('bCopy').onclick=async()=>{ const x=TX[L]; const txt=`${x.h1}\n\n`+x.steps.map(([h,p],i)=>`${i+1}. ${h}. ${p}`).join('\n')+`\n\n${x.kh}:\n`+x.facts.map(([n,p])=>`• ${n} ${p}`).join('\n');
+ try{ await navigator.clipboard.writeText(txt); $('cst').textContent=x.copied; }catch(e){ $('cst').textContent=x.cfail; } };
+paint(); go(0);
+}
+</script>
+</body>
+</html>
