@@ -6091,5 +6091,215 @@ const ARTICLES = [
  'Her [outsized] paintings were [imposing], filling whole walls. Some critics called the younger sister\'s small works [inferior].',
  'Over time, though, the younger sister\'s fame would [exceed] expectations. Her quiet pictures [eclipsed] her sister\'s in popularity.',
  'Rivals tried to [discredit] her, but the museum chose to [designate] her the artist of the year.'
+]},
+{ set:70, title:'The Odd Little Window', topic:'Architecture', paras:[
+ 'In an old house in Bukhara, builders found a tiny [aperture] in a wall, no wider than a coin. At first it seemed a mere [oddity].',
+ 'An architect without formal [certification] in history guessed it was a vent for cooling. Its placement, she argued, was no [coincidence]: it faced the evening wind.',
+ 'Her [lighthearted] theory became serious when tests showed the hole cooled the room faster than modern fans, which helped the old design [outstrip] its replacements.',
+ 'The owners had planned to seal it after a small [incident] with a bird, but the finding gave the window a [reprieve]. To them, a hot summer is now [palatable]; without the vent it would be [unpalatable].'
+]},
+{ set:71, title:'The Critic Who Changed His Mind', topic:'Arts', paras:[
+ 'When a young painter showed her first work, a famous critic chose to [denigrate] it in print. Over the next year, he would [lambaste] each of her shows.',
+ 'Other reviewers [applauded|applauded] her bold colors and [commended|commended] her patience. Some even [blamed|blamed] the critic for scaring buyers away.',
+ 'Years later, the critic visited her studio. He admitted that her methods were [irreproachable] and that he had judged too fast. He went on to [praise] her latest series.',
+ 'Her later success seemed to [vindicate] her choices. In an interview, she said she never followed the [prescribed|prescribed] rules of style, and she refused to [denounce] the critic, saying his doubts had pushed her to work harder.'
+]},
+{ set:72, title:'Judging a New Medicine', topic:'Science', paras:[
+ 'Scientists must [appraise] any new drug before doctors can use it. Its [efficacy] is measured by comparing patients who took it with those who did not.',
+ 'One researcher uses a [counterfactual] question: what would have happened to these patients without the drug? This keeps her team from claiming too much.',
+ 'Some reporters [decried|decried] an early study because the company that paid for it also wrote its report. The question of [culpability] for that mistake was never settled.',
+ 'Today the team is more [adroit] at testing, and doctors use [discretion] when they prescribe. The researchers [celebrate] good results, but they avoid [congratulating|congratulating] themselves too soon; they say the [sincerity] of science lies in reporting failures, too.'
+]},
+{ set:73, title:'The New Neighbor', topic:'Fiction', paras:[
+ 'After the family\'s [relocation] to the city, Aziz felt [gauche] at his new school. He did not know the local jokes, and a few classmates liked to [mock] his accent.',
+ 'One boy was especially [haughty]. When Aziz answered a question, the boy made a [sarcastic] comment about village schools.',
+ 'But the teacher treated every student the same, [irrespective of] background. She refused to [dignify] the remark with a reply and simply asked Aziz to continue.',
+ 'By spring, Aziz had won a regional science prize, and the school decided to [honor] him at an assembly. The award [bestowed on] him was small, but he felt [respectable] for the first time in his new home.'
+]},
+{ set:74, title:'Two Hands, One Brain', topic:'Psychology', paras:[
+ 'Few people are truly [ambidextrous]. Most of us favor one hand, and it is [evident] even in babies only a few months old.',
+ 'Some writers [exaggerate] the [consequences] of handedness, claiming that left-handers think in a totally different way. Such claims are [unwarranted].',
+ 'Researchers have [heretofore] studied mostly right-handed adults, so their results may not be [applicable to] everyone. New studies [accumulate] data from thousands of children.',
+ 'The [breadth of] this research is surprising. It even explains a [colloquialism]: when we say someone has "two left feet," we hint that the left side is clumsy, an idea science does not support.'
+]},
+{ set:75, title:'What Gets Students to Read', topic:'Education', paras:[
+ 'Teachers have long tried to [persuade] students to read more. Rewards such as stickers are common [inducements to] reading, but do they work?',
+ 'A study in Tashkent found that prizes could [sway] students for a few weeks, but children who read only for prizes soon lost their [motivation].',
+ 'The most [motivated] readers had a [supportive] adult at home who talked with them about books. Researchers said this was [imperative for] lasting habits.',
+ 'Schools should not [disregard] this result. Books that [appeal to] a child\'s interests are [critical], the authors argue, because no prize can replace a story a child truly wants to finish.'
+]},
+{ set:76, title:'Could Mars Be Home?', topic:'Science', paras:[
+ 'Whether people could ever live on Mars is [debatable]. The planet is [immense] and cold, and its thin air is not [habitable] for humans.',
+ 'Each new rover photo can [elicit] excitement, but a [hallmark] of good science is caution. Some plans to build cities there are simply [impractical].',
+ 'Engineers say the next few decades are [opportune for] small test bases, not full towns. The [reception of] these ideas has been mixed.',
+ 'Some critics accuse space agencies of a [perfunctory] look at the costs. Others ask governments to [intercede] and fund research that helps people on Earth first.'
+]},
+{ set:77, title:'The Empire and the Mountain Villages', topic:'History', paras:[
+ 'In the 1800s, a powerful empire [subjugated|subjugated] many valleys of Central Asia. Its governors tried to [regulate] trade and [command] local leaders.',
+ 'Yet the mountain villages remained [recalcitrant]. Their elders refused to let outsiders [supplant] their own councils.',
+ 'Historians once saw the empire as [controlling] every detail, but new records tell a different story. The high [turnover] of officials, who rarely stayed more than two years, weakened its rule.',
+ 'These records, now seen as [authoritative], show that local customs [underpinned|underpinned] village life. In the end, tradition helped the villagers [prevail over] distant rulers.'
+]},
+{ set:78, title:'The City That Changed Its Rules', topic:'Civics', paras:[
+ 'In 2019, a [municipal] council passed a law to [replace] old parking rules. The new law would [supersede] all earlier ones.',
+ 'But one part applied [retroactively], fining drivers for parking that had been legal. Residents [invoked|invoked] the city charter to fight back.',
+ 'A judge called it [overreach by] the council. She was [instructing|instructing] the city to return the fines, and the council [obediently] agreed.',
+ 'The council [overcame|overcame] the setback by drafting a fairer plan. Today, new parking lots [occupy] old empty spaces, and drivers rarely complain.'
+]},
+{ set:79, title:'The Bridge That Bent', topic:'Engineering', paras:[
+ 'A bridge must handle two forces: [tension], which pulls, and the [compressed|compressed] weight that pushes down. Engineers [buttress] bridges with steel to manage both.',
+ 'In 1940, a bridge in the United States swayed in the wind until it fell. Its builders had [deferred to] a designer who wanted a slim, elegant look.',
+ 'Afterward, engineers were [compelled by] the disaster to change their rules. Governments [authorized|authorized] new tests and began to [enforce] strict standards.',
+ 'Modern bridges look [subdued] compared with that daring design, but they are [unyielding] in storms. Today, no builder could [extort] an exception from the rules by promising lower costs.'
+]},
+{ set:80, title:'The River That Moved a Town', topic:'Geography', paras:[
+ 'When the river [jumped|jumped] its banks in spring, water levels rose fast, [hitting|hitting] record highs. Thousands of families were [displaced|displaced].',
+ 'Officials [conceded|conceded] that the old walls were too weak. Moving the town to higher ground was no longer [optional]; the government felt [obliged] to act.',
+ 'Some residents grew [aggressive] at meetings, asking for [justifications] for the plan. Others asked the government to [sanction] a wall instead.',
+ 'Engineers finally chose a mix: planting trees along the banks to [attenuate] future floods while building new homes uphill.'
+]},
+{ set:81, title:'The Painters Who Broke the Rules', topic:'Arts', paras:[
+ 'In the 1860s, French art schools [promulgated|promulgated] strict rules. [Orthodox|orthodox] painters chose historical scenes; using bright, rough brushstrokes was not [customary].',
+ 'A group of [bohemian] young artists, living cheaply in Paris, took a [heterodox] approach. They painted ordinary life outdoors.',
+ 'Critics called their work [pretentious] and even suggested that their shows were somehow [illicit]. The artists questioned the [legitimacy] of the official judges.',
+ 'Their [iconoclastic] style later became famous as Impressionism. Many of the judges who rejected them are now [forgotten].'
+]},
+{ set:82, title:'Cleaning Up a Report', topic:'Writing', paras:[
+ 'A student\'s first draft had many [irrelevant] facts. Her teacher asked her to [identify] the ones that did not support her main point.',
+ 'At first, she [reluctantly] [acquiesced|acquiesced]; she liked every fact she had found. But she agreed to [omit] three paragraphs and [remove] a long list.',
+ 'She also learned to [amass in] one place the details that were truly [applicable], instead of spreading them out.',
+ 'When the final version was [approved|approved], it was half as long and much clearer. She no longer tried to [evade] hard questions by adding more facts.'
+]},
+{ set:83, title:'When Experts Disagree', topic:'Science', paras:[
+ 'Scientists often face [dissonance] between old ideas and new data. Some become [dogmatic] and refuse to change their views.',
+ 'In one debate about dinosaurs, a researcher kept [interrupting|interrupting] colleagues who said birds came from dinosaurs. He worried this idea was being [conflated with] guesswork.',
+ 'The [aggregation] of hundreds of fossils changed the debate. Feathered dinosaurs left [minimal] room for doubt.',
+ 'The researcher did not [recant] at once, but his criticism showed an [abatement] over time. His later papers were more [refined]. Change in science is slow, but it rarely comes from [indolence]; it comes from evidence.'
+]},
+{ set:84, title:'The Carpet Master', topic:'Culture', paras:[
+ 'In a small workshop in Samarkand, a master weaver is known for his [craftsmanship]. Visitors stop to [behold] carpets that [captivate] them with colors.',
+ 'He works with [circumspection], checking each knot. "One knot that is not [correct] can ruin a pattern," he says.',
+ 'He once had to [terminate] a large order when a buyer asked him to use cheap dyes. He refused, saying [expediency] should never replace quality.',
+ 'When he finishes a carpet, he [ceremoniously] cuts the last thread. A visiting writer [summarized|summarized] his rule in one line: [concentrate] on one carpet at a time.'
+]},
+{ set:85, title:'The Robot in the Classroom', topic:'Technology', paras:[
+ 'One school began [installing|installing] small robots to help teach math. Teachers worried that the robots would [distract] students.',
+ 'Instead, a [considerable] number of students became more focused. Even the shyest learners, who usually worked in a [solitary] way, asked the robot questions.',
+ 'Some parents thought the improvement was [coincidental]. But tests showed that students did [acquire] skills faster, and classes became more [well-behaved].',
+ 'The robots are [capable] of explaining a problem ten times without losing patience. One student made a [facetious] comment that the robot was more [considerate] than his older brother.'
+]},
+{ set:86, title:'The Keeper of Old Recipes', topic:'Culture', paras:[
+ 'In a village near Fergana, one grandmother is a [steward] of the region\'s old recipes. Many of them have been [superseded|superseded] by quick modern meals.',
+ 'To some, her dishes look [ordinary], even [banal]. But each recipe holds [idiosyncratic] details, like adding dried apricots to soup.',
+ 'Young chefs now treat her food as a [novelty]. Some have [reconstituted|reconstituted] her dishes in city restaurants with a modern twist.',
+ 'She welcomes [innovation], saying cooking must stay [dynamic]. Every morning she will [unbolt] her kitchen door for any student who wants to learn.'
+]},
+{ set:87, title:'The Tiny Error', topic:'Science', paras:[
+ 'In 1999, a space probe was lost near Mars. The cause was an error that seemed [infinitesimal]: one team used inches while another used centimeters.',
+ 'Small mistakes at an [intermediate] stage kept [compounding|compounding], and the probe flew too close to the planet. Engineers did not [discover] the problem in time.',
+ 'The loss [necessitated|necessitated] new rules [concerning] units. NASA had [promised|promised] better checks, and it made them [deliberate] and repeated.',
+ 'The story teaches that [decisiveness] is good but care is better. A small error can [overtake] even the best plan.'
+]},
+{ set:88, title:'The Changing Sea', topic:'Environment', paras:[
+ 'The Black Sea has [transformed|transformed] over the last century. Its fish populations [vary] greatly from year to year, and scientists study this [variability].',
+ 'The water is [volatile]: storms bring sudden change. Rivers that feed the sea have been [altered|altered] by dams and [modified|modified] by farms.',
+ 'In a speech, one scientist [alluded|alluded] to an old belief that the sea was [immutable]. That belief, she said, was wrong.',
+ 'Her team is [retrieving|retrieving] old records to compare past and present. When the sea [switches] from one state to another, they want to be ready.'
+]},
+{ set:89, title:'Why We Resist Change', topic:'Psychology', paras:[
+ 'People often stick with habits even when better [alternatives to] them exist. Psychologists call this [inertia].',
+ 'A [stubborn] habit can feel [unvarying], but habits are more [variable] than we think. Small changes can break them.',
+ 'Companies are [capitalizing|capitalizing] on this. Some apps [monetize] new habits by selling reminders. Their ads use [sanitized|sanitized] stories that hide failure.',
+ 'Still, people who have [embraced|embraced] small changes often describe the results as deeply [affecting|affecting]. Change, it seems, begins with one small step.'
+]},
+{ set:90, title:'The Growing Desert', topic:'Environment', paras:[
+ 'Deserts [expand] slowly, as wind moves sand grain by grain. Like a coral reef, a dune can [accrete] over centuries.',
+ 'Heat waves [amplify] the problem, and overgrazing can [augment] the damage. Scientists say the [ongoing] spread is a [genuine] threat.',
+ 'Yet some villages [possess] tools to fight back. Planting rows of saxaul trees can [shape] the movement of sand.',
+ 'Projects that plant trees in the former Aral Sea bed are [eliciting|eliciting] global interest. They need [renewing|renewing] funds each year to survive.'
+]},
+{ set:91, title:'The River That Feeds a Valley', topic:'Geography', paras:[
+ 'Each spring, mountain snow melts and the river grows. The water [nourishes|nourish] fields, and farmers [gain] their best harvests in wet years.',
+ 'In summer, the river begins to [ebb]. Its strength is [derived from] glaciers that have shrunk in recent decades.',
+ 'Engineers have [enlarged|enlarged] old canals and added [enhancements] like gates that save water. But some fear the canals [detract] from the river\'s natural flow.',
+ 'Climate change has [influenced|influenced] the glaciers more than expected. Scientists expressed [astonishment] at how quickly ice can [collapse].'
+]},
+{ set:92, title:'Restoring an Old Theater', topic:'Architecture', paras:[
+ 'When the city decided to [restore] its old theater, engineers made a [cursory] check and found cracked walls. A [discerning] architect looked more closely.',
+ 'She noticed that the most [salient] problem was water in the roof. To [repair] it, workers removed hundreds of tiles.',
+ 'The goal was to [renovate] the hall without losing its history and to [rehabilitate] the stage for modern shows.',
+ 'The public was [apprised of] each step. The project proved [beneficial], showing a [universal] truth: old buildings can serve new generations.'
+]},
+{ set:93, title:'The Library in the Cloud', topic:'Technology', paras:[
+ 'Libraries [preserve] knowledge, but digital files face a strange danger: they can become [outdated] faster than paper.',
+ 'Many [outmoded] formats are now [defunct]; no modern computer can open them. Experts in [forensic] computing work to rescue such files.',
+ 'A national [repository] stores copies of important documents. Its rules on [confidentiality] protect private records.',
+ 'Its staff [circled|circled] a list of the most [relevant] works to copy first. They try never to [abridge] a text; every word may matter to someone in the future.'
+]},
+{ set:94, title:'The Factory That Ignored Warnings', topic:'Economics', paras:[
+ 'For years, a factory\'s managers made [proclamations of] success. Profits were [plentiful], and the plant ran [unfailingly].',
+ 'But the success was [illusory]. Machines were [inefficient], and workers who warned of problems met [rejection].',
+ 'This [complacency] led to a sudden breakdown. The managers [grudgingly] admitted they had acted [self-servingly], protecting their bonuses.',
+ 'The company tried to [compensate for] the damage by investing in new machines, but it lost many customers.'
+]},
+{ set:95, title:'The Shrinking Lake', topic:'Environment', paras:[
+ 'The Aral Sea, once [situated] between two deserts, was one of the largest lakes in the world. Its [dwindling] waters show what happens when we [waste] a resource.',
+ 'In the twentieth century, planners chose to [squander] river water on huge cotton fields. Fishing towns were [decimated|decimate] as the shore moved away.',
+ '[Harming|harming] the lake also hurt people\'s health. Later, governments [abolished|abolished] some of the worst water plans.',
+ 'An [emissary for] the region has asked for aid. The northern part has been [preserved|preserved] by a dam, and scientists hope to [salvage] more.'
+]},
+{ set:96, title:'The Child Who Would Not Be Quiet', topic:'Fiction', paras:[
+ 'Five-year-old Malika talked [constantly]. She [argues with] her brother, [reacts to] every noise, and sings [continuously] at dinner.',
+ 'Her mother found her [headstrong] but loved her [expansive] imagination. Malika could tell [extemporaneous] stories for an hour.',
+ 'Her teacher, though, found the chatter [obtrusive] in class. When she asked Malika to be quiet, Malika was [inconsolable] for an hour.',
+ 'Malika watched [fearfully] as her teacher walked over. But the teacher simply smiled and gave her a role in the class play. Malika has not stopped practicing since.'
+]},
+{ set:97, title:'A Garden in the Desert', topic:'Environment', paras:[
+ 'After rare rains, parts of the Kyzylkum desert become a [quintessential] example of nature\'s energy. A [profusion] of flowers covers the sand.',
+ 'The flowers seem to come from nothing, but [copious] seeds wait in the soil. In dry years, the land looks [static], its colors [indistinct].',
+ 'Visitors sometimes treat the blooms with [nonchalance], picking them or driving over them. Rules against this have been [ineffectual].',
+ 'Some locals find tourists [meddlesome]. But scientists say the real danger is soil [deficient] in water, and they warn against the [shallowness] of thinking any desert is empty.'
+]},
+{ set:98, title:'A Model Scientist', topic:'History', paras:[
+ 'The astronomer Ulugh Beg is often called an [exemplar] of medieval science. His observatory came to [epitomize] careful measurement.',
+ 'Yet his court was full of rivals who [distrusted|distrusted] him. Some spoke [impolitely] of his work and called his long hours [gratuitous].',
+ 'There was no [dearth] of talent in Samarkand. Its [fecundity] in science was [emblematic of] the city\'s golden age.',
+ 'His work was not [desultory]; it followed a plan. Some later copies were made [clumsily], but his star tables still guided scholars for centuries.'
+]},
+{ set:99, title:'The Forest Web', topic:'Biology', paras:[
+ 'Trees in a forest are more [interdependent] than they look. Many are [dependent on] fungi that link their roots underground.',
+ 'Scientists [cited|cited] studies showing a [reciprocal] trade: trees give sugar, and fungi provide water and minerals. Young trees are especially [dependent].',
+ 'Some biologists once viewed trees as [individualistic] competitors. That idea has been [decoupled from] new evidence.',
+ 'The network looks [amorphous], but its effects are clear. Experts warn that [apathy toward] forest soil can harm growth [contingent to] these links.'
+]},
+{ set:100, title:'Can You Trust an Online Review?', topic:'Technology', paras:[
+ 'Online reviews [display] stars and comments, but are they [reliable]? Some studies find that a large share of reviews involve [deception].',
+ 'Some shoppers have become [cynical], believing that all reviews are fake. But truly fake reviews are [rarely] the majority.',
+ 'The [scope] of the problem depends on the site. Sites [populated|populated] by verified buyers tend to be more honest.',
+ 'Trust is [predicated on] real [interaction]. Shoppers can [attain] better results by reading the longest reviews, not just counting stars.'
+]},
+{ set:101, title:'The Indecisive King', topic:'Fiction', paras:[
+ 'King Aram was known for his [indecision]. He would [revert] to old choices whenever a new idea frightened him.',
+ 'His advisers spoke with [terseness], while his poets praised the [multifariousness] of his kingdom. Each [protested|protested] that the other was wrong.',
+ 'The king treated his son [indulgently], giving him [immoderate] gifts. The son had no [intention for] ruling well.',
+ 'Finally, a farmer told the king to show [consideration] for his people and [compensate] those hurt by bad harvests. For once, the king acted quickly.'
+]},
+{ set:102, title:'Enough Is Enough', topic:'Philosophy', paras:[
+ 'Many philosophers have warned against [excessive] wealth. They praised [modesty] and [unpretentious] living.',
+ 'The Greek thinker Epicurus said that simple food can [satiate] hunger as well as a feast. Wise people, he taught, [eschew] luxury and [abstain] from what they do not need.',
+ 'He also warned against deciding [hastily]. Daily [reflection], he believed, leads to calm.',
+ 'Some critics [object] that such advice is easy for those who already have enough. A small house may seem [excessive for] a single person, yet too little for a family.'
+]},
+{ set:103, title:'The Lost Crown', topic:'History', paras:[
+ 'When the old king died, his sons [debated|debated] the [succession] for months. Each [advocated for] his own claim.',
+ 'Their father\'s promises were [acknowledged in] his will, but the will also gave a date for their [expiration]. Power [oscillated|oscillated] between rivals.',
+ 'Eventually the fighting [abated|abated], and the youngest son took the throne. His rule was [subverted by] a powerful general.',
+ 'Late in life, he wrote that he did [regret] the war. Historians rarely [mention] him today.'
+]},
+{ set:104, title:'The Cartoonist and the Climate', topic:'Arts', paras:[
+ 'A cartoonist in Tashkent drew a [caricature] of a smoking factory with huge cheeks. The drawing went viral; its image [persists] in people\'s minds.',
+ 'She hopes art can help [retrieve] public interest in [sustainable] living. Many people, she says, [scarcely] think about where their energy comes from.',
+ 'Her work is [persistent]: one cartoon a week, for five years. She calls the environment [delicate] and warns about the [attrition] of green spaces.',
+ 'Science and art, she believes, are [complementary]; together they teach [adaptability] for a changing world.'
 ]}
 ];
