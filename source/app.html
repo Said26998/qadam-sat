@@ -1083,9 +1083,9 @@ function openTutor(it, ord, sel){
     try{ const tok=await window.QADAM_ID_TOKEN(); const r=await fetch(cfg.tutorUrl,{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+tok},body:JSON.stringify(body)});
       const j=await r.json().catch(()=>({}));
       if(r.status===429){ if(box()) box().innerHTML=`<p class="muted">${tt('aiLimit')}</p>`; return; }
-      if(!r.ok||!j.text) throw new Error(j.error||r.status);
+      if(!r.ok||!j.text) throw new Error((j.error||'HTTP '+r.status)+(j.detail?': '+j.detail:''));
       TAI[key]=tutorAIText(j.text); if(TLANG===lang) showAI(TAI[key]);
-    }catch(e){ if(box()) box().innerHTML=`<p class="muted">${tt('aiErr')}</p><button class="btn ghost" id="tAIb">${tt('ai')}</button>`; const ab=document.getElementById('tAIb'); if(ab) ab.onclick=()=>askAI(); } };
+    }catch(e){ if(box()) box().innerHTML=`<p class="muted">${tt('aiErr')}</p><p class="muted" style="font-size:12px;word-break:break-word">(${esc(String(e&&e.message||e).slice(0,240))})</p><button class="btn ghost" id="tAIb">${tt('ai')}</button>`; const ab=document.getElementById('tAIb'); if(ab) ab.onclick=()=>askAI(); } };
   draw(); }
 function quitAsk(){ openModal(`<h2>Leave this ${SES.mode==='lesson'?'lesson':'round'}?</h2><p class="muted">Your progress in this ${SES.mode==='lesson'?'lesson':'round'} will be lost. Energy you used stays used.</p><div class="row"><button class="btn ghost" id="mQuit">Quit</button><button class="btn" data-close>Keep going</button></div>`); document.getElementById('mQuit').onclick=()=>{ closeModal(); logEvent({k:SES.mode,l:SES.lesson?SES.lesson.unit.title+' · L'+(SES.lesson.li+1):'Practice',xp:0,acc:null,quit:true}); save(); closeSession(); }; }
 function outOfEnergy(){

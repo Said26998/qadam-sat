@@ -65,13 +65,21 @@ function buildPrompt(q) {
 }
 
 // Free: Cloudflare Workers AI. Over the daily free allowance the call fails, and the app says to try later.
+// If the chosen model fails (renamed, busy, or rejects a setting), the next one is tried.
+const FREE_BACKUPS = ['@cf/meta/llama-3.3-70b-instruct-fp8-fast', '@cf/mistralai/mistral-small-3.1-24b-instruct'];
 async function askWorkersAI(env, model, q) {
-  const r = await env.AI.run(model, {
-    messages: [{ role: 'system', content: SYSTEM }, { role: 'user', content: buildPrompt(q) }],
-    max_completion_tokens: 900,
-  });
-  const t = typeof r === 'string' ? r : r && (r.response ?? (r.choices && r.choices[0] && r.choices[0].message && r.choices[0].message.content));
-  return String(t || '').replace(/<think>[\s\S]*?<\/think>/g, '').trim();
+  const messages = [{ role: 'system', content: SYSTEM }, { role: 'user', content: buildPrompt(q) }];
+  let last;
+  for (const m of [model, ...FREE_BACKUPS.filter(x => x !== model)]) {
+    try {
+      const r = await env.AI.run(m, { messages, max_tokens: 900 });
+      const t = typeof r === 'string' ? r : r && (r.response ?? (r.choices && r.choices[0] && r.choices[0].message && r.choices[0].message.content));
+      const text = String(t || '').replace(/<think>[\s\S]*?<\/think>/g, '').trim();
+      if (text) return text;
+      last = new Error(m + ': empty answer');
+    } catch (e) { console.log('workers ai error', m, e && e.message); last = new Error(m + ': ' + (e && e.message)); }
+  }
+  throw last;
 }
 
 // Paid: Claude.
@@ -94,12 +102,14 @@ export default {
     const allowed = String(env.ALLOWED_ORIGINS || '').split(',').map(s => s.trim()).filter(Boolean);
     const cors = allowed.includes(origin) ? { 'Access-Control-Allow-Origin': origin, 'Vary': 'Origin' } : {};
     if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: { ...cors, 'Access-Control-Allow-Methods': 'POST', 'Access-Control-Allow-Headers': 'Content-Type, Authorization', 'Access-Control-Max-Age': '86400' } });
+    // Health check: open the worker URL in a browser to see whether it is set up.
+    if (request.method === 'GET') { const model = env.MODEL || '@cf/google/gemma-4-26b-a4b-it'; return json({ ok: true, model, ai: !!env.AI, kv: !!env.TUTOR_KV, claudeKey: !!env.ANTHROPIC_API_KEY, origins: env.ALLOWED_ORIGINS || '' }, 200, cors); }
     if (request.method !== 'POST') return json({ error: 'POST only' }, 405, cors);
     if (!cors['Access-Control-Allow-Origin']) return json({ error: 'origin not allowed' }, 403, cors);
 
     let uid;
     try { uid = await verifyFirebaseToken((request.headers.get('Authorization') || '').replace(/^Bearer\s+/i, ''), env.FIREBASE_PROJECT_ID); }
-    catch (e) { return json({ error: 'sign in again' }, 401, cors); }
+    catch (e) { return json({ error: 'sign in again', detail: String(e && e.message || '') }, 401, cors); }
 
     let b;
     try { b = await request.json(); } catch (e) { return json({ error: 'bad json' }, 400, cors); }
@@ -134,7 +144,7 @@ export default {
     catch (e) {
       console.log('model error', model, e && (e.status || ''), e && e.message);
       if (env.TUTOR_KV) { const used = parseInt(await env.TUTOR_KV.get(rlKey) || '1', 10); await env.TUTOR_KV.put(rlKey, String(Math.max(0, used - 1)), { expirationTtl: 172800 }); }
-      return json({ error: 'tutor unavailable' }, 502, cors);
+      return json({ error: 'tutor unavailable', detail: String(e && e.message || '').slice(0, 200) }, 502, cors);
     }
     if (!text) return json({ error: 'empty answer' }, 502, cors);
     if (env.TUTOR_KV) await env.TUTOR_KV.put(cacheKey, text, { expirationTtl: 60 * 60 * 24 * 90 });
