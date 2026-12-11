@@ -5666,3 +5666,82 @@ fss: [
 ],
 };
 UNITS.forEach(u=>{ u.extra=(EXTRA[u.id]||[]).map(it=>Object.assign({d:3}, it)); });
+
+/* ---------- Read in context: one original short article per word set ----------
+   set: VSETS index (0-based). Words are marked [form|headword], or [headword] when the form is the headword itself.
+   Each article gets five auto-built "meaning in context" questions from its marked words. */
+const ARTICLES = [
+{ set:0, title:'The Night Market Survey', topic:'Social science', paras:[
+ 'When a team of students in Tashkent set out to study their neighborhood night market, they began [ambivalent] about the project. The market was loud and crowded, and nobody was sure it would yield useful data.',
+ 'Their teacher insisted that they be [meticulous]: every stall was counted, every price recorded twice. That care paid off. A rumor that the market [undermined|undermine] nearby shops fell apart when receipts from those shops [corroborated|corroborate] the students\' own counts. Shop sales actually rose on market nights.',
+ 'The students also suggested [pragmatic] fixes to [mitigate] the noise, such as moving the music stage away from homes. Plastic bags, they noted, were [ubiquitous]; reusable ones were rare.',
+ 'Their final report was [candid] about its limits. The link between the market and higher sales was still [tenuous], they wrote, and the city should [scrutinize] a full year of data before deciding anything.'
+]},
+{ set:1, title:'A New Way to Count Birds', topic:'Science', paras:[
+ 'For decades, bird counts depended on [conventional] methods: volunteers with notebooks, walking set routes at dawn. A young ecologist proposed a [novel] alternative, small microphones that record songs all night.',
+ 'Many experts doubted that a computer could [discern] one species from another in a noisy recording. To [substantiate] her claim, she ran both methods side by side for a year. The results were [plausible] and closely matched.',
+ 'Critics argued that the choice of recording sites was [arbitrary], and she [conceded|concede] that the microphones had been placed where power was easy to reach.',
+ 'Some birds remain [elusive] to both methods, because they rarely sing. Rain also [exacerbated|exacerbate] errors in the recordings. Still, the low cost has not [deterred|deter] other researchers, who are now copying her design.'
+]},
+{ set:2, title:'The Accidental Map', topic:'History', paras:[
+ 'In 1902, a surveyor drawing a map of a mountain valley made an [inadvertent] change: he labeled a small stream with the name of the village beside it. The error seemed [innocuous], and its effect on the map was [negligible].',
+ 'Yet the name stuck. Later travelers, reading his [lucid] notes, used the new name, and the old one became [obsolete]. A [prolific] writer of travel guides repeated it in eleven books.',
+ 'Historians are [skeptical] of how often such accidents happen, but they agree that names on early maps were often [provisional], waiting to be confirmed.',
+ 'Today the village has [reconciled|reconcile] the two names by using both on its road signs. Local pride in the stream has proved [resilient], surviving floods, wars and a century of careless spelling.'
+]},
+{ set:3, title:'The Bridge Builders Club', topic:'Engineering', paras:[
+ 'At first, visits to the engineering club were [sporadic]: a few students came when they had free time. Their first designs were [tentative], paper bridges that sagged under a single book.',
+ 'Then a teacher who [advocated|advocate] hands-on learning entered the club in a national contest. The students began to [emulate] real engineers, testing triangles and arches. Their [compelling] final bridge held 40 kilograms, an [unprecedented] result for a school team.',
+ 'Judges, who are usually [wary] of designs that look too simple, [contended|contend] that it was the most efficient bridge they had seen.',
+ 'The win did not [diminish] the club\'s humility. Members still [venerate] the older engineers whose drawings first inspired them, and their photos hang above the workbench.'
+]},
+{ set:4, title:'Should Homework Be Shorter?', topic:'Debate', paras:[
+ 'A student council recently [asserted|assert] that homework should take less than an hour a night. Their [premise] was simple: tired students learn less.',
+ 'Several teachers tried to [refute] the claim, calling its evidence [dubious]. One survey, they noted, asked only twenty students. Others found the council\'s case [cogent] and [concurred|concur] with its main point.',
+ 'The principal declined to [speculate] about a decision. Instead, she asked a teacher to [validate] the idea with a two-month trial in three classes.',
+ 'From the trial, readers can [infer] that the answer is not simple. Grades held steady, but the council had to [qualify] its claim: shorter homework helped younger students more than older ones.'
+]},
+{ set:5, title:'Letters from the Old House', topic:'Memoir', paras:[
+ 'When my grandmother sold the house in Kokand, she grew [nostalgic], reading old letters aloud at the kitchen table. Some were warm and [earnest]; others, from her brother, were [sardonic], full of jokes about the leaking roof.',
+ 'One letter was [indignant]: a neighbor had complained about her chickens. She laughed at it now, though her tone turned [wistful] when she reached her father\'s last note, which she read in a [reverent] whisper.',
+ 'My cousin, trying to seem [detached], called the letters "just paper." Grandmother was not [dismissive] of him, only quiet.',
+ 'Before the movers came, I felt [apprehensive] that the letters would be lost. Instead, she gave them to me, along with a [laudatory] note about my patience.'
+]},
+{ set:6, title:'The Cold Island Paradox', topic:'Science', paras:[
+ 'Geographers call it a [paradox]: a small island in a warm sea where snow falls every winter. At first, scientists treated the snow as an [anomaly], a strange event unlikely to repeat.',
+ 'But the records were not [inconsistent]. Year after year, the island\'s weather would [deviate] from the region\'s. At first there were two [divergent] theories, one blaming winds and one blaming ocean currents, but they later [converged|converge] on a single answer: both matter.',
+ 'A recent study [juxtaposed|juxtapose] satellite images of the island with images of its neighbors. The [counterintuitive] finding was that cold currents rise to the surface only near the island\'s steep cliffs.',
+ 'This [unforeseen] link shows the [nuance] of climate. Small details of the sea floor can shape the weather above it.'
+]},
+{ set:7, title:'The Bus That Changed a Town', topic:'Social science', paras:[
+ 'In 2019, a small town outside Samarkand got its first evening bus line. Few people expected much from six buses and one route, but the line became a [catalyst] for change.',
+ 'Before the buses, dark and poorly lit roads had [impeded|impede] travel after sunset, and the local college had [curtailed|curtail] its night classes because students could not get home safely.',
+ 'Within a year, night enrollment had doubled. Teachers [attribute] the growth to the bus, and the fees paid by new students [bolstered|bolster] the college\'s thin budget.',
+ 'The route also [fostered|foster] a lively café scene near the last stop, and the late crowds [engendered|engender] a feeling of safety on streets that had once been empty by eight o\'clock.',
+ 'Not every effect was welcome. Rising rents near the stop [induced|induce] some older shops to move, and a sudden fare increase nearly [precipitated|precipitate] a protest. Planners now say that with any new line, some tension is [inevitable].'
+]},
+{ set:8, title:'Do Plants Prefer Music?', topic:'Science', paras:[
+ 'Many gardeners believe plants grow faster with music, but few claims have [empirical] support. A school biology class decided to test the idea with a careful [methodology].',
+ 'They grew sixty bean plants, half in a quiet room and half beside a speaker. Their [preliminary] results seemed exciting: the "music" beans were taller after one week. To [quantify] growth, students measured each stem every day.',
+ 'A [rigorous] test, however, must be repeated. When another class tried to [replicate] the experiment, the difference disappeared. Height did not [correlate] with music at all.',
+ 'The teacher helped the students [synthesize] both sets of data. Their conclusion was honest: the evidence is [inconclusive], and only a larger, more [robust] study could settle the question.'
+]},
+{ set:9, title:'Water in the Valley', topic:'Geography', paras:[
+ 'In spring, the valley\'s rivers are [abundant], swollen with melted snow. By August, water becomes [scarce], and farmers must share a [meager] supply.',
+ 'A [comprehensive] survey of the valley\'s canals found that leaks cost a [substantial] share of the water before it reached any field. Fixing them would give farmers an [ample] supply even in dry months.',
+ 'Some officials argued that the losses were [marginal], but the survey\'s [exhaustive] measurements, taken at more than two hundred points, proved otherwise.',
+ 'The canals face [myriad] small problems, from cracked walls to blocked gates. Repairs are now under way, though money remains [sparse] in the poorest villages.'
+]},
+{ set:10, title:'Two Brothers, One Shop', topic:'Fiction', paras:[
+ 'Rustam was [diligent] and [frugal]: he opened the bakery at five every morning and saved every spare coin. His brother Sherzod was [gregarious], chatting with every customer, but [aloof] when it came to the accounts.',
+ 'When a new supermarket opened nearby, Sherzod made an [impetuous] decision to cut prices in half. Rustam, more [tenacious], argued for patience and better bread.',
+ 'Losing money for a month cured Sherzod of feeling [complacent]. He became almost [zealous] about quality, testing new recipes every night.',
+ 'In the end, the brothers\' shop survived. Rustam was [magnanimous] about his brother\'s mistake, and customers stayed [steadfast], returning every morning for the warm, round bread.'
+]},
+{ set:11, title:'Reading a Painted Story', topic:'Arts', paras:[
+ 'A famous miniature painting from Herat seems at first to [depict] a simple garden party. Look closer, and the painter begins to [allude] to a darker story about a king who ignored his advisors.',
+ 'Bright colors [evoke] a sense of joy, but small details [underscore] the danger: a broken cup, a guard asleep at the gate. The painter does not [embellish] the scene with gold, as others did; the plainness itself [conveys|convey] a warning.',
+ 'Some historians [digress] into long arguments about who the king might be. Others [articulate] a simpler view: the painting is meant to [satirize] any ruler who prefers praise to advice.',
+ 'Because the message is [ambiguous], visitors have argued about it for five hundred years.'
+]}
+];

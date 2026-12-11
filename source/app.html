@@ -412,7 +412,7 @@ textarea.field{resize:vertical;min-height:70px}
 .tai{display:flex;flex-direction:column;gap:6px;border-top:1px solid var(--line);padding-top:10px}
 .taitxt{font-size:15px;display:flex;flex-direction:column;gap:6px}.taitxt p,.taitxt ul{margin:0}.taitxt ul{padding-left:20px}
 /* ---------- Winter season look ----------
-   Turned on by class "winter" on <html> (Dec-Feb by default; My stats > Settings > Winter look; localStorage qadam-season = on/off).
+   Turned on by class "winter" on <html> (Dec-Feb by default; Me > Settings > Winter look; localStorage qadam-season = on/off).
    To retire it: delete this block, the qadam-season line in the early <script>, and the #wnt switch. Only palette + two cheap pseudo-elements; snow drifts via transform only and stops for reduced motion. */
 :root.winter{
   --bg:#EDF4FB; --surface:#FFFFFF; --sunk:#E0EBF6; --ink:#10223F; --muted:#55698A; --line:#CCDCEC;
@@ -445,6 +445,51 @@ textarea.field{resize:vertical;min-height:70px}
 /* snow cap on the bottom tab bar */
 .winter .nav{border-top-color:var(--ice);box-shadow:inset 0 3px 0 -1px var(--ice)}
 .winter .brand svg{filter:drop-shadow(0 0 4px var(--frost))}
+
+/* ---------- Organized layout (Home, Learn sections, Practice, Compete, plan, search, articles) ---------- */
+.top .srch svg{width:22px;height:22px}
+.top .chip[hidden]{display:none}
+.lseg{display:flex;gap:4px;padding:4px;border-radius:14px;background:var(--sunk)}
+.lseg button{flex:1;min-height:40px;border:0;border-radius:10px;background:none;font:inherit;font-size:14px;font-weight:800;color:var(--muted);cursor:pointer}
+.lseg button[aria-selected="true"]{background:var(--surface);color:var(--cobalt);box-shadow:0 1px 3px rgba(20,27,70,.15)}
+.secbtn{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;padding:0 4px;background:none;border:0;font:inherit;color:var(--ink);text-align:left;cursor:pointer}
+.secbtn .dot{width:10px;height:10px;border-radius:50%;background:var(--tone);flex:none}
+.secbtn b{flex:1;font-size:15px;text-transform:uppercase;letter-spacing:.05em}.secbtn span{font-size:13px;color:var(--muted)}
+.secbtn .chev{font-weight:800;font-size:18px;color:var(--muted);width:18px;text-align:center}
+.urow{position:relative;display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--surface);border:2px solid var(--line);border-radius:14px;padding:10px 12px;font:inherit;color:inherit;cursor:pointer;box-shadow:0 3px 0 var(--line)}
+.urow.next{border-color:var(--tone)}.urow.locked{opacity:.72}
+.urow .uic{width:44px;flex:none}.urow .uic .chsvg{width:44px;height:auto}
+.urow .ut{flex:1;display:flex;flex-direction:column;gap:4px;min-width:0}.urow .ut small{color:var(--muted);font-size:13px;display:flex;gap:4px;align-items:center}.urow .ut small svg{width:14px;height:14px}
+.urow .cbar{height:6px}.urow .cnext{position:static;align-self:flex-start}
+.tlist{display:flex;flex-direction:column;gap:8px}
+.trow2{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;text-align:left;background:var(--surface);border:2px solid var(--line);border-radius:14px;padding:8px 12px;font:inherit;color:inherit;cursor:pointer}
+.trow2 .tn{flex:none;min-width:36px;height:36px;padding:0 6px;border-radius:10px;display:grid;place-items:center;color:#fff;font-weight:800;font-size:14px;background:var(--tone)}
+.trow2 .tt{flex:1;min-width:0}.trow2 .tt b{display:block;font-size:15px}.trow2 .tt small{color:var(--muted);font-size:13px}
+.trow2 .tg{font-weight:800;font-size:14px;color:var(--tone)}.trow2.done .tn{background:var(--good)}.trow2.done .tg{color:var(--good)}
+.qgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.qtile{display:flex;flex-direction:column;gap:4px;text-align:left;background:var(--surface);border:2px solid var(--line);border-radius:16px;padding:14px;font:inherit;color:inherit;cursor:pointer;min-height:112px;box-shadow:0 3px 0 var(--line)}
+.qtile .n{font-family:var(--f-disp);font-weight:800;font-size:28px;line-height:1;color:var(--tone)}.qtile b{font-size:15px}.qtile small{color:var(--muted);font-size:13px}
+.qtile:disabled{opacity:.6;cursor:default}
+.hstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.hstat{background:var(--surface);border:2px solid var(--line);border-radius:14px;padding:10px;text-align:left;font:inherit;color:inherit;cursor:pointer}
+.hstat b{display:block;font-family:var(--f-disp);font-size:22px;color:var(--tone)}.hstat span{font-size:12px;color:var(--muted)}
+.chiprow{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}.chiprow::-webkit-scrollbar{display:none}
+.pchip{flex:none;min-height:36px;padding:0 14px;border-radius:999px;border:2px solid var(--line);background:var(--surface);font:inherit;font-weight:700;font-size:14px;color:var(--ink);cursor:pointer}
+.pchip[aria-pressed="true"]{background:var(--cobalt);border-color:var(--cobalt);color:#fff}
+.pbars{display:flex;align-items:flex-end;gap:5px;height:110px}
+.pbars div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;height:100%}
+.pbars i{display:block;width:100%;border-radius:5px 5px 2px 2px;background:var(--sunk)}.pbars i.now{background:var(--cobalt)}.pbars i.mk{background:var(--saffron)}
+.pbars span{font-size:11px;color:var(--muted)}.pbars em{font-style:normal;font-size:11px;font-weight:800;color:var(--muted)}
+.popt{display:flex;flex-direction:column;gap:4px;text-align:left;background:var(--surface);border:2px solid var(--line);border-radius:14px;padding:12px;font:inherit;color:inherit;cursor:pointer}
+.popt[aria-pressed="true"]{border-color:var(--good);box-shadow:0 0 0 1px var(--good)}
+.popt small{color:var(--muted);font-size:13px}
+.prange{font-family:var(--f-disp);font-weight:800;font-size:30px;color:var(--good);line-height:1.1}
+.srin{width:100%;min-height:48px;border:2px solid var(--line);border-radius:12px;padding:0 14px;font:inherit;background:var(--bg);color:var(--ink)}
+.srk{flex:none;min-width:58px;height:30px;padding:0 6px;border-radius:8px;display:grid;place-items:center;color:#fff;font-size:11px;font-weight:800;background:var(--tone)}
+.atext p{font-size:18px;line-height:1.7;margin:0 0 14px}
+.aw{display:inline;padding:0 1px;margin:0;border:0;border-radius:5px;background:none;font:inherit;font-weight:800;color:var(--ink);cursor:pointer;text-decoration:underline;text-decoration-color:var(--plum);text-decoration-thickness:2px;text-underline-offset:3px}
+.aw[aria-expanded="true"]{background:var(--sunk)}
+.adef{position:sticky;bottom:0;background:var(--surface);border:2px solid var(--plum);border-radius:14px;padding:12px 14px;margin-top:4px}
 </style>
 <script>try{var qt=localStorage.getItem('qadam-theme');if(qt==='light'||qt==='dark')document.documentElement.setAttribute('data-theme',qt);}catch(e){}
 try{var qs=localStorage.getItem('qadam-season'),qm=new Date().getMonth();if(qs==='on'||(qs!=='off'&&(qm===11||qm<2)))document.documentElement.classList.add('winter');}catch(e){}</script>
@@ -452,11 +497,12 @@ try{var qs=localStorage.getItem('qadam-season'),qm=new Date().getMonth();if(qs==
 <div class="app" id="app">
   <header class="top">
     <div class="brand"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 1.5l2.6 4.2 4.8-1.1-1.1 4.8 4.2 2.6-4.2 2.6 1.1 4.8-4.8-1.1L12 22.5l-2.6-4.2-4.8 1.1 1.1-4.8L1.5 12l4.2-2.6-1.1-4.8 4.8 1.1z"/><circle cx="12" cy="12" r="3.6" fill="var(--bg)"/></svg>Qadam</div>
-    <button class="chip theme" id="cTheme" aria-label="Switch theme"></button>
+    <button class="chip theme" id="cTheme" aria-label="Switch theme" hidden></button>
     <button class="chip streak" id="cStreak" aria-label="Streak"></button>
-    <button class="chip xp" id="cXp" aria-label="Total XP"></button>
-    <button class="chip score" id="cScore" aria-label="Estimated SAT score"></button>
+    <button class="chip xp" id="cXp" aria-label="Total XP" hidden></button>
+    <button class="chip score" id="cScore" aria-label="Estimated SAT score" hidden></button>
     <button class="chip energy" id="cEnergy" aria-label="Energy"></button>
+    <button class="chip srch" id="cSearch" aria-label="Search the app" title="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M20 20l-4.6-4.6"/></g></svg></button>
   </header>
   <main id="view"></main>
 </div>
@@ -472,6 +518,8 @@ try{var qs=localStorage.getItem('qadam-season'),qm=new Date().getMonth();if(qs==
 'use strict';
 /* ---------- icons ---------- */
 const I = {
+  trophy:'<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" d="M7 4h10v5a5 5 0 0 1-10 0zM7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3M12 14v4M8 21h8M9 18h6"/></svg>',
+  plan:'<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>',
   flame:'<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.6 1.8c.6 3.6 4.9 5.8 4.9 11.1a5.5 5.5 0 0 1-11 0c0-2.4 1.2-4.1 2.5-5.3.1 2 1 3.2 2.2 3.5-.8-3.3.3-6.6 1.4-9.3z"/></svg>',
   bolt:'<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.5 1.5 4 13.6h6.6L9.4 22.5 19.5 10h-6.7z"/></svg>',
   heart:'<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 21.2s-7.6-4.6-9.7-9.3C.9 8.7 3.1 4.9 6.7 4.9c2.1 0 3.7 1.1 5.3 3.1 1.6-2 3.2-3.1 5.3-3.1 3.6 0 5.8 3.8 4.4 7-2.1 4.7-9.7 9.3-9.7 9.3z"/></svg>',
@@ -602,8 +650,8 @@ function boardName(){ const n=String(S.nick||((window.QADAM_PROFILE||{}).name)||
 function boardDays(){ const o={}; for(let i=0;i<7;i++){ const d=new Date(); d.setDate(d.getDate()-i); const k=dkey(d); if(S.hist[k]) o[k]=S.hist[k]; } return o; }
 async function pushBoard(){ if(!DB||!UID||OWNER) return; const ref=DB.doc('board/'+UID);
   try{ if(S.board===false){ if(BOARD_LAST!=='off' && ref.delete){ await ref.delete(); BOARD_LAST='off'; } return; }
-    const d={name:boardName(), days:boardDays(), score:scoreShown(), streak:streakNow(), lastDay:S.lastDay, xp:S.xp, dc:S.dc||null, ga:gBoardData()}; const j=JSON.stringify(d); if(j===BOARD_LAST) return; d.at=Date.now(); await ref.set(d); BOARD_LAST=j; }catch(e){} }
-function watchBoard(){ try{ DB.collection('board').onSnapshot(s=>{ BOARD=s.docs.map(d=>Object.assign({id:d.id},d.data())); if(LS.hidden && TAB==='learn') vLearn(); else if(LS.hidden && modal.hidden && TAB==='play') vPlay(); renderNav(); }, ()=>{ BOARD=null; }); }catch(e){} }
+    const d={name:boardName(), days:boardDays(), score:scoreShown(), streak:streakNow(), lastDay:S.lastDay, xp:S.xp, dc:S.dc||null, ga:gBoardData(), lb:lbData()}; const j=JSON.stringify(d); if(j===BOARD_LAST) return; d.at=Date.now(); await ref.set(d); BOARD_LAST=j; }catch(e){} }
+function watchBoard(){ try{ DB.collection('board').onSnapshot(s=>{ BOARD=s.docs.map(d=>Object.assign({id:d.id},d.data())); if(LS.hidden && TAB==='home') vHome(); else if(LS.hidden && modal.hidden && TAB==='compete') vPlay(); renderNav(); }, ()=>{ BOARD=null; }); }catch(e){} }
 function boardRows(kind){ const t=today(), y=yday(); const wk=weekKeys();
   return (BOARD||[]).map(b=>({id:b.id, name:b.name||'Student', week:Object.entries(b.days||{}).reduce((a,[k,v])=>a+(wk.has(k)?v:0),0), score:b.score, streak:(b.lastDay===t||b.lastDay===y)?(b.streak||0):0}))
     .filter(r=>kind==='score'?r.score!=null:kind==='streak'?r.streak>0:r.week>0)
@@ -617,7 +665,7 @@ function boardCard(){ if(!BOARD) return ''; const rows=boardRows('week'); const 
    ${rows.length?boardList(rows,'week',5)+(me>=5?`<p style="margin:6px 0 0;font-weight:700">You are #${me+1} of ${rows.length}. ${rows[me-1]?`Earn ${rows[me-1].week-rows[me].week+1} XP to pass ${esc(rows[me-1].name)}.`:''}</p>`:me===-1&&!OWNER&&S.board!==false?'<p class="muted" style="margin:6px 0 0;font-size:14px">Earn XP this week to join the board.</p>':''):'<p class="muted" style="margin:6px 0 0">No one has earned XP this week yet. Be the first!</p>'}${goalHtml}</div>`; }
 function boardSheet(kind='week'){ const rows=boardRows(kind);
   openModal(`<h2>Class leaderboard</h2><div class="seg" id="lbSeg">${[['week','This week'],['score','SAT score'],['streak','Streak']].map(([k,l])=>`<button data-lb="${k}" aria-pressed="${kind===k}">${l}</button>`).join('')}</div>
-   ${rows.length?boardList(rows,kind,50):'<p class="muted">Nobody here yet.</p>'}<p class="muted" style="font-size:13px">${kind==='week'?'XP earned since Monday. The league starts over every Monday.':kind==='score'?'Estimated SAT Reading and Writing score (after 10 answers).':'Days in a row with practice.'} You can hide yourself in My stats › Settings.</p><button class="btn ghost" data-close>Close</button>`);
+   ${rows.length?boardList(rows,kind,50):'<p class="muted">Nobody here yet.</p>'}<p class="muted" style="font-size:13px">${kind==='week'?'XP earned since Monday. The league starts over every Monday.':kind==='score'?'Estimated SAT Reading and Writing score (after 10 answers).':'Days in a row with practice.'} You can hide yourself in Me › Settings.</p><button class="btn ghost" data-close>Close</button>`);
   document.getElementById('lbSeg').onclick=e=>{ const b=e.target.closest('[data-lb]'); if(b) boardSheet(b.dataset.lb); }; }
 function paintSync(){ document.querySelectorAll('[data-sync]').forEach(el=>{ el.className='sync '+(SYNC==='ok'?'ok':SYNC==='err'?'err':''); el.lastElementChild.textContent = SYNC==='ok'?'Progress saved to your teacher\'s class':SYNC==='err'?'Could not save to the class. Progress is kept on this device.':'Progress is kept on this device only'; }); }
 async function connect(){
@@ -699,7 +747,8 @@ function watchClass(){
 }
 
 /* ---------- shell ---------- */
-let TAB='learn';
+let TAB='home', LSEG='skills', OPENSEC=null, LBP='week', LBC='xp', LBALL=false;
+function goTab(t, seg){ TAB=t; if(seg) LSEG=seg; if(CHEST||WCHEST){ CHEST=WCHEST=null; if(CH_PUSHED){ CH_PUSHED=false; try{ history.replaceState(null,''); }catch(e){} } } if(!modal.hidden) closeModal(); render(); window.scrollTo(0,0); }
 const view=document.getElementById('view');
 function themeNow(){ const t=document.documentElement.getAttribute('data-theme'); if(t) return t; try{ return matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'; }catch(e){ return 'light'; } }
 function setTheme(t){ if(t==='auto'){ document.documentElement.removeAttribute('data-theme'); } else document.documentElement.setAttribute('data-theme',t); try{ t==='auto'?localStorage.removeItem('qadam-theme'):localStorage.setItem('qadam-theme',t); }catch(e){} renderTop(); }
@@ -713,18 +762,20 @@ function renderTop(){
   const cE=document.getElementById('cEnergy'); cE.className='chip energy'+(S.energy<5?' low':''); cE.innerHTML=I.battery+S.energy; cE.setAttribute('aria-label',S.energy+' of '+MAXE+' energy');
 }
 function renderNav(){
-  const tabs=[['learn','Learn',I.learn],['words','Words',I.cards],['train','Train',I.train],['play','Play',I.swords],['review','Review',I.redo],['me','My stats',I.me]];
+  const tabs=[['home','Home',I.learn],['learn','Learn',I.book],['practice','Practice',I.target],['compete','Compete',I.trophy],['me','Me',I.me]];
+  const cur=TAB==='plan'?'home':TAB;
   const gb=BOARD&&!OWNER?gBadge():0;
   if(OWNER) tabs.push(['class','Class',I.cls]);
-  document.getElementById('nav').innerHTML = tabs.map(([k,l,ic])=>`<button data-tab="${k}" ${TAB===k?'aria-current="page"':''}><span class="ic">${ic}${k==='play'&&gb?`<em class="ndot" aria-label="${gb} new">${gb}</em>`:''}</span>${l}</button>`).join('');
+  document.getElementById('nav').innerHTML = tabs.map(([k,l,ic])=>`<button data-tab="${k}" ${cur===k?'aria-current="page"':''}><span class="ic">${ic}${k==='compete'&&gb?`<em class="ndot" aria-label="${gb} new">${gb}</em>`:''}</span>${l}</button>`).join('');
 }
 document.getElementById('nav').addEventListener('click',e=>{ const b=e.target.closest('[data-tab]'); if(!b)return; TAB=b.dataset.tab; if(CHEST||WCHEST){ CHEST=WCHEST=null; if(CH_PUSHED){ CH_PUSHED=false; try{ history.replaceState(null,''); }catch(e){} } } render(); window.scrollTo(0,0); });
 document.getElementById('cEnergy').onclick=()=>energySheet();
 document.getElementById('cTheme').onclick=()=>{ setTheme(themeNow()==='dark'?'light':'dark'); if(TAB==='me') vMe(); };
 document.getElementById('cScore').onclick=()=>scoreSheet();
 document.getElementById('cStreak').onclick=()=>{ const st=streakNow(); openModal(`<h2>${st} day streak</h2><p class="muted">${todayXp()>0?'You have practiced today. Come back tomorrow to keep it going.':'Earn XP today to extend your streak.'} Longest streak: ${S.best} days.</p><button class="btn" data-close>Got it</button>`); };
-document.getElementById('cXp').onclick=()=>{ TAB='me'; render(); };
-function render(){ renderTop(); renderNav(); ({learn:vLearn,words:vWords,train:vTrain,review:vReview,play:vPlay,me:vMe,class:vClass}[TAB]||vLearn)(); paintSync(); }
+document.getElementById('cXp').onclick=()=>goTab('me');
+function render(){ renderTop(); renderNav(); ({home:vHome,plan:vPlan,learn:vLearn,practice:vReview,compete:vPlay,me:vMe,class:vClass}[TAB]||vHome)(); paintSync(); }
+document.getElementById('cSearch').onclick=()=>openSearch();
 
 /* ---------- modal ---------- */
 const modal=document.getElementById('modal');
@@ -732,7 +783,7 @@ function openModal(html){ modal.hidden=false; modal.innerHTML=`<div class="scrim
 function closeModal(){ modal.hidden=true; modal.innerHTML=''; }
 modal.addEventListener('click',e=>{ if(e.target.hasAttribute('data-close-scrim')||e.target.closest('[data-close]')) closeModal(); });
 document.addEventListener('keydown',e=>{ if(e.key==='Escape' && !modal.hidden) closeModal(); });
-function energySheet(){ regen(); openModal(`<h2 style="color:var(--turq)">${S.energy} of ${MAXE} energy</h2><p>Each lesson question costs 1 energy. Answer it <b>correctly and within the time</b> and you get it back. Get 5 right in a row for a bonus of +2.</p><p class="muted">${S.energy<MAXE?`Energy refills by 1 every 6 minutes. Next one in about ${nextEnergyMin()} min.`:'Your energy is full.'} A practice round in Review costs nothing and refills 5.</p><div class="row"><button class="btn ghost" data-close>Close</button>${S.energy<MAXE?'<button class="btn" id="mPractice">Practice</button>':''}</div>`);
+function energySheet(){ regen(); openModal(`<h2 style="color:var(--turq)">${S.energy} of ${MAXE} energy</h2><p>Each lesson question costs 1 energy. Answer it <b>correctly and within the time</b> and you get it back. Get 5 right in a row for a bonus of +2.</p><p class="muted">${S.energy<MAXE?`Energy refills by 1 every 6 minutes. Next one in about ${nextEnergyMin()} min.`:'Your energy is full.'} A practice round in Practice costs nothing and refills 5.</p><div class="row"><button class="btn ghost" data-close>Close</button>${S.energy<MAXE?'<button class="btn" id="mPractice">Practice</button>':''}</div>`);
   const p=document.getElementById('mPractice'); if(p) p.onclick=()=>{closeModal(); startPractice();}; }
 function scoreSheet(){ const s=scoreShown(); const ns=nextStep(); const tr=trend();
   openModal(`<h2 style="color:var(--plum)">${s==null?'Finding your level':'Estimated score: '+s}</h2><p>This is an estimate of your <b>SAT Reading and Writing</b> score, on the real 200 to 800 scale, based on every first-try answer you give.</p>
@@ -754,7 +805,7 @@ function chestSvg(st){
 // one chest tile; o = {id, attr, tone, st:'locked'|'closed'|'open', k, title, done, total, meta, next}
 function chestTile(o){ const pct=o.total?Math.round(o.done/o.total*100):0;
   return `<button class="chest ${o.st}${o.next?' next':''}" ${o.attr}="${o.id}" style="--tone:var(--${o.tone});--toned:var(--${o.tone}d)" aria-label="${esc(o.title)}, ${o.st==='locked'?'locked':o.done+' of '+o.total+' done'}">${o.next?'<span class="cnext">Next</span>':''}${chestSvg(o.st)}<span class="ck">${o.k}</span><b>${o.title}</b><span class="cbar"><i style="width:${pct}%"></i></span><span class="cmeta">${o.meta}</span></button>`; }
-function chestOpen(kind, id){ if(kind==='w') WCHEST=id; else CHEST=id; try{ history.pushState({qadamChest:1},''); CH_PUSHED=true; }catch(e){ CH_PUSHED=false; } render(); window.scrollTo(0,0); }
+function chestOpen(kind, id){ TAB='learn'; if(kind==='w'){ WCHEST=id; LSEG='words'; } else { CHEST=id; LSEG='skills'; } try{ history.pushState({qadamChest:1},''); CH_PUSHED=true; }catch(e){ CH_PUSHED=false; } render(); window.scrollTo(0,0); }
 function chestClose(){ if(CH_PUSHED){ CH_PUSHED=false; try{ history.back(); return; }catch(e){} } CHEST=WCHEST=null; render(); window.scrollTo(0,0); }
 window.addEventListener('popstate',()=>{ CH_PUSHED=false; if(CHEST||WCHEST){ CHEST=WCHEST=null; if(!modal.hidden) closeModal(); if(LS.hidden) render(); } });
 function unitInfo(u){ const ls=LESSONS.filter(l=>l.unit===u); const done=ls.filter(l=>S.lessons[l.id]).length; const open=ls.some(l=>S.lessons[l.id])||unlocked(ls[0]);
@@ -763,27 +814,25 @@ function unitInfo(u){ const ls=LESSONS.filter(l=>l.unit===u); const done=ls.filt
 function continueCard(){ const l=currentLesson(); if(!l) return '';
   const t=toneOf(l.unit); const first=l.n===0;
   return `<button class="cont" id="contGo" style="--tone:var(--${t});--toned:var(--${t}d)"><span class="ci">${chestSvg('closed')}</span><span class="ct"><small>${first?'Start here':'Continue'}</small><b>${l.unit.title}</b><span>Lesson ${l.li+1} of ${l.unit.lessons.length} · ${l.items.length} questions</span></span><span class="cgo">${I.star}</span></button>`; }
+function learnHead(){ return `<div><h1 style="font-size:28px">Learn</h1></div><div class="lseg" role="tablist" aria-label="What to learn">${[['skills','Skills'],['words','Words'],['grammar','Grammar'],['reading','Reading']].map(([k,l])=>`<button role="tab" data-lseg="${k}" aria-selected="${LSEG===k}">${l}</button>`).join('')}</div>`; }
+function wireLseg(){ view.querySelectorAll('[data-lseg]').forEach(b=>b.onclick=()=>{ LSEG=b.dataset.lseg; vLearn(); window.scrollTo(0,0); }); }
 function vLearn(){
+  if(WCHEST && UNIT[WCHEST]) return vWChest(UNIT[WCHEST]);
   if(CHEST && UNIT[CHEST]) return vChest(UNIT[CHEST]);
-  const cur=currentLesson(); let html=`<div class="wrap stack">${annCard()}${BOARD&&!OWNER?gLearnCard():''}${hwCard()}${goalCard()}${continueCard()}${dailyCard()}`; let lastSec=-1;
-  UNITS.forEach(u=>{
-    if(u.sec!==lastSec){ if(lastSec>=0) html+='</div>'; lastSec=u.sec; const s=SECTIONS[u.sec]; const us=UNITS.filter(x=>x.sec===u.sec); const dn=us.filter(x=>unitDone(x)).length;
-      html+=`<div class="sechead"><h3>${s.name}</h3><span>${dn} of ${us.length} chests opened</span></div><div class="chests">`; }
-    const f=unitInfo(u);
-    html+=chestTile({id:u.id, attr:'data-chest', tone:toneOf(u), st:f.st, k:'Unit '+(u.n+1), title:u.title, done:f.done, total:f.ls.length, next:cur&&cur.unit===u,
-      meta:f.st==='locked'?`${I.lock}Locked`:f.lv?`${I.crown}Level ${f.lv}${f.fresh?` · ${f.fresh} new`:''}`:`${f.done}/${f.ls.length} lessons`});
-  });
-  html+=`</div>${climbCard()}${boardCard()}${wotdCard(true)}<p class="muted" style="text-align:center;font-size:14px">${UNITS.length} topic chests · ${LESSONS.length} lessons · ${NQ} original SAT-style questions · ${NW.toLocaleString('en-US')} words</p></div>`;
-  view.innerHTML=html;
+  if(LSEG==='words') return vWords();
+  if(LSEG==='grammar') return vGrammar();
+  if(LSEG==='reading') return vReading();
+  const cur=currentLesson();
+  if(!OPENSEC){ OPENSEC=new Set([cur?cur.unit.sec:0]); }
+  const done=LESSONS.filter(l=>S.lessons[l.id]).length;
+  let html=`<div class="wrap stack">${learnHead()}<div class="card" style="display:flex;align-items:center;gap:12px"><div style="flex:1"><b>${done} of ${LESSONS.length} lessons</b><div class="cbar" style="margin-top:8px;height:8px"><i style="width:${Math.round(done/LESSONS.length*100)}%"></i></div></div><span class="muted" style="font-size:13px">${UNITS.length} units · ${totalLv()} of ${MAXLV} levels</span></div>`;
+  SECTIONS.forEach((sec,si)=>{ const us=UNITS.filter(u=>u.sec===si); if(!us.length) return; const dn=us.filter(x=>unitDone(x)).length; const open=OPENSEC.has(si); const tone=toneOf(us[0]);
+    html+=`<section class="stack" style="gap:8px;--tone:var(--${tone})"><button class="secbtn" data-sec="${si}" aria-expanded="${open}"><span class="dot"></span><b>${sec.name}</b><span>${dn} of ${us.length} done</span><span class="chev" aria-hidden="true">${open?'–':'+'}</span></button>${open?`<div class="stack" style="gap:8px">${us.map(u=>{ const f=unitInfo(u); const pct=f.ls.length?Math.round(f.done/f.ls.length*100):0; const nx=cur&&cur.unit===u;
+      return `<button class="urow ${f.st==='locked'?'locked':''} ${nx?'next':''}" data-chest="${u.id}" style="--tone:var(--${toneOf(u)});--toned:var(--${toneOf(u)}d)" aria-label="${esc(u.title)}, ${f.st==='locked'?'locked':f.done+' of '+f.ls.length+' lessons done'}"><span class="uic">${chestSvg(f.st)}</span><span class="ut"><b>Unit ${u.n+1} · ${u.title}</b><span class="cbar"><i style="width:${pct}%"></i></span><small>${f.st==='locked'?`${I.lock}Locked`:f.lv?`${I.crown}Level ${f.lv} · ${f.done}/${f.ls.length} lessons${f.fresh?` · ${f.fresh} new`:''}`:`${f.done}/${f.ls.length} lessons`}</small></span>${nx?'<span class="cnext">Next</span>':''}</button>`; }).join('')}</div>`:''}</section>`; });
+  html+=`<p class="muted" style="text-align:center;font-size:14px">${LESSONS.length} lessons · ${NQ.toLocaleString('en-US')} original SAT-style questions · ${NW.toLocaleString('en-US')} words</p></div>`;
+  view.innerHTML=html; wireLseg();
   view.querySelectorAll('[data-chest]').forEach(b=>b.onclick=()=>chestOpen('u', b.dataset.chest));
-  const lb=document.getElementById('lbAll'); if(lb) lb.onclick=()=>boardSheet('week');
-  const gp=document.getElementById('gGoPlay'); if(gp) gp.onclick=()=>{ TAB='play'; render(); window.scrollTo(0,0); };
-  const on=(id,f)=>{ const e=document.getElementById(id); if(e) e.onclick=f; };
-  on('contGo',()=>{ const l=currentLesson(); if(l) lessonSheet(l); });
-  on('frz',freezeSheet); on('dcGo',startDaily); on('dcRes',dailySheet); on('hwGo',startHw); on('annOk',()=>{ S.annSeen=CLS.ann.at; save(); vLearn(); });
-  const cn=document.getElementById('clNext'); if(cn) cn.onclick=()=>{ const u=nextClimb().u; if(u) masterySheet(u); };
-  const cm=document.getElementById('clMock'); if(cm) cm.onclick=()=>{ TAB='train'; render(); window.scrollTo(0,0); };
-  const wg=document.getElementById('wotdGo'); if(wg) wg.onclick=()=>{ TAB='words'; render(); window.scrollTo(0,0); };
+  view.querySelectorAll('[data-sec]').forEach(b=>b.onclick=()=>{ const i=+b.dataset.sec; OPENSEC.has(i)?OPENSEC.delete(i):OPENSEC.add(i); vLearn(); });
 }
 function actRow(o){ return `<button class="act ${o.st||''}" ${o.attr||''}><span class="ai">${o.icon}</span><span class="at"><b>${o.title}</b><small>${o.sub}</small></span>${o.pill?`<span class="pill ${o.good?'good':''}">${o.pill}</span>`:''}</button>`; }
 function chestHero(o){ return `<button class="backb" id="chBack">${I.back}<span>${o.back}</span></button>
@@ -900,7 +949,7 @@ function bindMatch(it){
     if(SES.mL===SES.mR){ [L,R].forEach(x=>{x.classList.add('ok');x.disabled=true;x.setAttribute('aria-pressed','false');}); SES.matched.add(SES.mL); sfx.tap(); }
     else { SES.mMiss++; [L,R].forEach(x=>{x.classList.add('no');x.setAttribute('aria-pressed','false');setTimeout(()=>x.classList.remove('no'),350);}); sfx.bad(); }
     SES.mL=SES.mR=null;
-    if(SES.matched.size===it.pairs.length) setTimeout(()=>feedback(true, SES.mMiss?`Matched with ${SES.mMiss} miss${SES.mMiss>1?'es':''}. Review these words in the Words tab.`:'All four matched on the first try.'), 250);
+    if(SES.matched.size===it.pairs.length) setTimeout(()=>feedback(true, SES.mMiss?`Matched with ${SES.mMiss} miss${SES.mMiss>1?'es':''}. Review these words in Learn › Words.`:'All four matched on the first try.'), 250);
   };
   LS.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{ LS.querySelectorAll('[data-l]').forEach(x=>x.setAttribute('aria-pressed','false')); b.setAttribute('aria-pressed','true'); SES.mL=+b.dataset.l; pick(); });
   LS.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{ LS.querySelectorAll('[data-r]').forEach(x=>x.setAttribute('aria-pressed','false')); b.setAttribute('aria-pressed','true'); SES.mR=+b.dataset.r; pick(); });
@@ -924,7 +973,7 @@ function feedback(ok, expl, ansText){
     else { SES.run=0; meta.push('−1 energy'); } }
   if(!S.relaxed||SES.forceT) meta.push((onTime?'':'Over time · ')+Math.floor(secs/60)+':'+pad(secs%60));
   // stats: only first attempts count toward accuracy
-  if(first && it.t!=='m'){ S.ans++; const sk=it.stat||it.unit; const us=S.unit[sk]||(S.unit[sk]={r:0,n:0}); us.n++; if(ok){S.right++;us.r++;} }
+  if(first && it.t!=='m'){ S.ans++; const sk=it.stat||it.unit; const us=S.unit[sk]||(S.unit[sk]={r:0,n:0}); us.n++; if(ok){S.right++;us.r++; if(!it.word&&sk!=='voc') dsAdd('q');} }
   if(it.fixed && first){ S.bank=S.bank||{}; S.bank[it.id]=ok?1:0; }
   if(first) qsMark(it, ok);
   if(it.word && !ok){ S.cards[it.word]=Object.assign({seen:0}, S.cards[it.word], {box:0, due:today()}); }
@@ -1144,12 +1193,13 @@ function finish(){
     S.reads[r.id]={wpm:w, acc, best:Math.max(prev?prev.best:0,w), n:(prev?prev.n:0)+1, at:Date.now()}; (S.wpmLog=S.wpmLog||[]).unshift({ts:Date.now(),wpm:w,acc,id:r.id}); S.wpmLog=S.wpmLog.slice(0,30);
     note=`${w} words per minute · ${acc}% comprehension · effective speed ${Math.round(w*acc/100)}`; }
   else if(SES.mode==='speed'){ xp=5+Math.floor(SES.firstTry/2); const best=S.speedBest||0; S.speedBest=Math.max(best,SES.firstTry); note=`${SES.firstTry} right in 60 seconds${SES.firstTry>best&&best?' · new personal best!':` · best ${S.speedBest}`}`; }
+  else if(SES.mode==='article'){ const a=SES.art; const prev=(S.arts=S.arts||{})[a.key]; xp=prev?5:10; S.arts[a.key]={best:Math.max(prev?prev.best:0,acc), n:(prev?prev.n:0)+1, at:Date.now()}; note=`${a.title} · ${acc}% of the words understood in context`; }
   else if(SES.mode==='hw'){ xp=15; (S.hwDone=S.hwDone||{})[SES.hw.id]={r:SES.firstTry, n:SES.total, at:Date.now()}; note='Homework done. Your teacher can see your result.'; }
   else if(SES.mode!=='official'){ if(S.energy<MAXE){ addEnergy(5); note='+5 energy refilled'; } }
   if(SES.eBonus) note=(note?note+' · ':'')+'+'+SES.eBonus+' bonus energy';
   const sNow=scoreShown(); const sD=(SES.score0!=null&&sNow!=null)?sNow-SES.score0:null;
   const before=todayXp(); const bumped=addXp(xp); const hitGoal=before<S.goal && todayXp()>=S.goal;
-  logEvent({k:SES.mode, l:SES.mode==='reading'?'Reading: '+SES.lesson.read.title+' ('+SES.lesson.wpm+' wpm)':SES.mode==='lesson'?(SES.lesson.grammar?'Grammar: '+SES.lesson.unit.title:(SES.lesson.vocab?'Words: ':'')+SES.lesson.unit.title+' · Part '+(SES.lesson.li+1)):SES.mode==='mistakes'?'Fixed mistakes':SES.mode==='quiz'?'Vocabulary quiz':SES.mode==='official'?'Official SAT practice':SES.mode==='speed'?'Word speed round':SES.mode==='spaced'?'Spaced review':SES.mode==='weak'?(SES.topic?'Practice: ':'Weak spot: ')+SES.weakU.title:SES.mode==='hw'?'Homework':'Mixed practice', xp, acc, dur:secs});
+  logEvent({k:SES.mode, l:SES.mode==='article'?'Article: '+SES.art.title:SES.mode==='reading'?'Reading: '+SES.lesson.read.title+' ('+SES.lesson.wpm+' wpm)':SES.mode==='lesson'?(SES.lesson.grammar?'Grammar: '+SES.lesson.unit.title:(SES.lesson.vocab?'Words: ':'')+SES.lesson.unit.title+' · Part '+(SES.lesson.li+1)):SES.mode==='mistakes'?'Fixed mistakes':SES.mode==='quiz'?'Vocabulary quiz':SES.mode==='official'?'Official SAT practice':SES.mode==='speed'?'Word speed round':SES.mode==='spaced'?'Spaced review':SES.mode==='weak'?(SES.topic?'Practice: ':'Weak spot: ')+SES.weakU.title:SES.mode==='hw'?'Homework':'Mixed practice', xp, acc, dur:secs});
   save(); sfx.done();
   const mm=Math.floor(secs/60)+':'+pad(secs%60);
   LS.innerHTML=`<div class="bd"><div class="in"><div class="done-hero"><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path fill="var(--saffron)" d="M12 1.5l2.6 4.2 4.8-1.1-1.1 4.8 4.2 2.6-4.2 2.6 1.1 4.8-4.8-1.1L12 22.5l-2.6-4.2-4.8 1.1 1.1-4.8L1.5 12l4.2-2.6-1.1-4.8 4.8 1.1z"/><circle cx="12" cy="12" r="4" fill="var(--bg)"/></svg>
@@ -1165,21 +1215,23 @@ function finish(){
 /* ---------- Train: Reading Gym + Grammar Guide ---------- */
 function avgWpm(st=S){ const l=(st.wpmLog||[]).slice(0,5); return l.length?Math.round(l.reduce((a,x)=>a+x.wpm,0)/l.length):null; }
 function avgAcc(st=S){ const l=(st.wpmLog||[]).slice(0,5); return l.length?Math.round(l.reduce((a,x)=>a+x.acc,0)/l.length):null; }
-function vTrain(){
-  const aw=avgWpm(), aa=avgAcc(); const rd=S.reads||{}; const gd=GRAMMAR.filter(g=>S.lessons['gr-'+g.id]).length;
-  view.innerHTML=`<div class="wrap stack"><div><h1 style="font-size:28px">Train</h1><p class="muted" style="margin:4px 0 0">Build the skills under every SAT question: reading speed and understanding, and the grammar rules the test checks.</p></div>
-   ${(window.QADAM_CONFIG||{}).tutorUrl?`<div class="card" style="border-color:var(--cobalt)"><p class="lbl" style="color:var(--cobalt)">${tt('ai')}</p><p style="margin:0 0 8px">After you answer any question, tap <b>${tt('btnAI')}</b>, then <b>${tt('ai')}</b> at the top of the tutor.</p><a class="btn ghost" style="text-align:center;text-decoration:none" href="ai-tutor.html#${TLANG}">${tt('how')}</a></div>`:''}
-   ${mockCard()}
-   <h2 style="font-size:20px;margin:6px 0 0">Reading Gym</h2>
+function vReading(){
+  const aw=avgWpm(), aa=avgAcc(); const rd=S.reads||{};
+  view.innerHTML=`<div class="wrap stack">${learnHead()}
    <div class="tiles"><div class="tile" style="color:var(--plum)">${I.clock}<div><b style="color:var(--ink)">${aw??'–'}</b><span>words per minute (last 5)</span></div></div><div class="tile" style="color:var(--good)">${I.target}<div><b style="color:var(--ink)">${aa==null?'–':aa+'%'}</b><span>comprehension</span></div></div></div>
    <p class="muted" style="margin:0;font-size:14px">Read the passage at your normal pace, then answer five questions. The goal is to get faster <b>without</b> losing understanding. Most SAT passages need about 200 to 250 words per minute with good comprehension.</p>
    <div class="stack" style="gap:8px">${READS.map(r=>{ const x=rd[r.id]; return `<button class="trow" data-rd="${r.id}" style="--tone:var(--plum)"><span><b>${r.title}</b><small>${r.genre} · ${r.words} words · ${DNAME[r.d]}</small></span><span class="pill ${x?'good':''}">${x?`${x.wpm} wpm · ${x.acc}%`:'New'}</span></button>`; }).join('')}</div>
-   <h2 style="font-size:20px;margin:10px 0 0">Grammar Guide</h2>
-   <p class="muted" style="margin:0;font-size:14px">${gd} of ${GRAMMAR.length} topics practiced. Each topic explains the rule, shows examples, then gives you six practice questions.</p>
-   ${GRP.map((gn,gi)=>`<p class="lbl" style="margin:6px 0 0">${gn}</p><div class="chests">${GRAMMAR.filter(g=>g.grp===gi).map(g=>{ const x=S.lessons['gr-'+g.id]; return chestTile({id:g.id, attr:'data-gr', tone:'s4', st:x?'open':'closed', k:g.rules.length+' rules', title:g.title, done:x?1:0, total:1, meta:x?'Best '+x.best+'%':g.items.length+' questions'}); }).join('')}</div>`).join('')}
   </div>`;
-  wireMock();
+  wireLseg();
   view.querySelectorAll('[data-rd]').forEach(b=>b.onclick=()=>startReading(READS.find(r=>r.id===b.dataset.rd)));
+}
+function vGrammar(){
+  const gd=GRAMMAR.filter(g=>S.lessons['gr-'+g.id]).length;
+  view.innerHTML=`<div class="wrap stack">${learnHead()}
+   <p class="muted" style="margin:0;font-size:14px">${gd} of ${GRAMMAR.length} topics practiced. Each topic explains the rule, shows examples, then gives you six practice questions.</p>
+   ${GRP.map((gn,gi)=>`<p class="lbl" style="margin:6px 0 0">${gn}</p><div class="tlist">${GRAMMAR.filter(g=>g.grp===gi).map(g=>{ const x=S.lessons['gr-'+g.id]; return `<button class="trow2 ${x?'done':''}" data-gr="${g.id}" style="--tone:var(--coral)"><span class="tn">${x?I.check.replace('<svg','<svg width="18" height="18"'):GRAMMAR.indexOf(g)+1}</span><span class="tt"><b>${g.title}</b><small>${g.rules.length} rules · ${g.items.length} questions</small></span><span class="tg">${x?'Best '+x.best+'%':'New'}</span></button>`; }).join('')}</div>`).join('')}
+  </div>`;
+  wireLseg();
   view.querySelectorAll('[data-gr]').forEach(b=>b.onclick=()=>grammarSheet(UNIT[b.dataset.gr]));
 }
 function grammarSheet(g){
@@ -1227,13 +1279,13 @@ function vWords(){
   const own=VUNITS.filter(u=>!VSETS[u.n].book), book=VUNITS.filter(u=>VSETS[u.n].book);
   const bookDone=book.reduce((t,u)=>t+VSETS[u.n].words.filter(w=>(S.cards[w[0]]||{}).box>=4).length,0);
   const sets=`<div class="chests">${own.map(setTile).join('')}</div>`+(book.length?`<h2 style="font-size:20px;margin-top:6px">SATashkent Vocabook</h2><p class="muted" style="margin:0;font-size:14px">${book.length*10} more words from the Vocabook word list (College Panda 400 and real exam words), with short definitions and examples. ${bookDone} mastered.</p>`+Array.from({length:Math.ceil(book.length/10)},(_,g)=>{ const part=book.slice(g*10,g*10+10); const m=part.reduce((t,u)=>t+VSETS[u.n].words.filter(w=>(S.cards[w[0]]||{}).box>=4).length,0); return `<details class="card deck vbg"><summary>Sets ${g*10+1}–${g*10+part.length} · ${m}/${part.length*10} mastered</summary><div class="chests" style="margin-top:10px">${part.map(setTile).join('')}</div></details>`; }).join(''):'');
-  view.innerHTML=`<div class="wrap stack"><div><h1 style="font-size:28px">Words</h1><p class="muted" style="margin:4px 0 0">${WORDS.length} high-value SAT words in ${VSETS.length} themed sets. Learn a set with its two lessons, then keep it fresh with flashcards and the daily quiz.</p></div>
-  ${wotdCard(false)}
+  view.innerHTML=`<div class="wrap stack">${learnHead()}<p class="muted" style="margin:0">${WORDS.length.toLocaleString('en-US')} high-value SAT words in ${VSETS.length} sets. Learn a set with its two lessons, read it in context, then keep it fresh with flashcards.</p>
   <div class="tiles"><div class="tile" style="color:var(--jade)">${I.cards}<div><b style="color:var(--ink)">${m} / ${WORDS.length}</b><span>words mastered</span></div></div><div class="tile" style="color:var(--saffron)">${I.clock}<div><b style="color:var(--ink)">${Math.min(10,due.length)}</b><span>cards ready</span></div></div></div>
   <div class="row"><button class="btn" id="wGo" ${due.length?'':'disabled'}>${due.length?'Flashcards':'Cards done'}</button><button class="btn saff" id="wQ">Word quiz</button></div>
   <div class="row"><button class="btn ghost" id="wBl" ${WORDS.some(isLearning)?'':'disabled'}>Learning · ${WORDS.filter(isLearning).length}</button><button class="btn ghost" id="wBk" ${m?'':'disabled'}>Learned · ${m}</button></div>
   <button class="btn" id="wS" style="background:var(--plum);box-shadow:0 4px 0 var(--plum-d)">Speed round · 60 seconds${S.speedBest?` · best ${S.speedBest}`:''}</button>
   <p class="muted" style="margin:0;font-size:14px">The speed round shows a word in a sentence: pick its meaning as fast as you can. The quiz picks the words you find hardest. On a flashcard, tap Learned and the word comes back only every few weeks. Tap Still learning and it comes back today and first in line.</p>
+  ${artCard()}
   <h2 style="font-size:20px;margin-top:6px">Word sets</h2>${sets}
   <details class="card deck"><summary>Your whole deck · ${learning} learning</summary><div class="wl">${WORDS.map(w=>{const c=cardState(w[0]);return `<div><b>${w[0]}</b><span class="lv" aria-label="level ${c.box} of 5">${[1,2,3,4,5].map(i=>`<i class="${c.box>=i?'on':''}"></i>`).join('')}</span></div>`}).join('')}</div></details></div>`;
   const b=document.getElementById('wGo'); if(b) b.onclick=()=>cardSession(due.slice(0,10));
@@ -1242,6 +1294,9 @@ function vWords(){
   document.getElementById('wQ').onclick=startQuiz;
   document.getElementById('wS').onclick=startSpeed;
   view.querySelectorAll('[data-wchest]').forEach(x=>x.onclick=()=>chestOpen('w', x.dataset.wchest));
+  view.querySelectorAll('[data-art]').forEach(x=>x.onclick=()=>openArticle(ARTICLES[+x.dataset.art]));
+  const aa=document.getElementById('artAll'); if(aa) aa.onclick=()=>{ ART_ALL=true; vWords(); };
+  wireLseg();
 }
 function cardSession(list){
   let q=list.slice(), n=0, total=list.length, reviewed=0; const start=Date.now(); const again=new Set();
@@ -1258,7 +1313,7 @@ function cardSession(list){
     fc.onclick=flip; fc.onkeydown=e=>{ if(e.key===' '||e.key==='Enter'){e.preventDefault();flip();} }; document.getElementById('fF').onclick=flip;
     document.getElementById('lsX').onclick=()=>{ save(); LS.hidden=true; LS.innerHTML=''; document.body.style.overflow=''; render(); };
     const grade=(knew)=>{ const c=Object.assign({box:0,due:'',seen:0}, S.cards[w[0]]); c.seen++; n++;
-      if(knew && !again.has(w[0])){ c.box=Math.min(5,Math.max(4,c.box+1)); sfx.good(); } else if(!knew){ c.box=0; again.add(w[0]); q.push(w); sfx.bad(); } else { sfx.good(); }
+      if(knew && !again.has(w[0])){ if(c.box<4) dsAdd('w'); c.box=Math.min(5,Math.max(4,c.box+1)); sfx.good(); } else if(!knew){ c.box=0; again.add(w[0]); q.push(w); sfx.bad(); } else { sfx.good(); }
       const d=new Date(); d.setDate(d.getDate()+INTV[c.box]); c.due=dkey(d); S.cards[w[0]]=c; q.shift(); reviewed++; save(false); draw(); };
     document.getElementById('fA').onclick=()=>grade(false); document.getElementById('fK').onclick=()=>grade(true);
   };
@@ -1280,14 +1335,21 @@ function startOfficial(u){ const done=S.bank||{}; const pool=BANK.filter(x=>x.un
 
 /* ---------- Review ---------- */
 function vReview(){
-  const m=S.mistakes.filter(id=>ITEM[id]); const byUnit={}; m.forEach(id=>{const u=ITEM[id].unit; byUnit[u]=(byUnit[u]||0)+1;});
-  view.innerHTML=`<div class="wrap stack"><div><h1 style="font-size:28px">Review</h1><p class="muted" style="margin:4px 0 0">Practice rounds cost no energy. Each round you finish refills 5 energy and earns 5 XP.</p></div>
-   <div class="card stack" style="gap:10px"><p class="lbl" style="margin:0">Your mistakes</p>${m.length?`<p style="margin:0"><b style="font-family:var(--f-disp);font-size:26px">${m.length}</b> question${m.length>1?'s':''} to fix</p><div class="seg">${Object.entries(byUnit).map(([u,c])=>`<span class="pill">${UNIT[u].title} · ${c}</span>`).join('')}</div><button class="btn bad" id="rM">Fix my mistakes</button>`:`<div class="empty">${I.check}<p>No mistakes waiting. Questions you miss will collect here.</p></div>`}</div>
-   <div class="card stack" style="gap:10px"><p class="lbl" style="margin:0">Spaced review</p>${dueQs().length?`<p style="margin:0"><b style="font-family:var(--f-disp);font-size:26px">${dueQs().length}</b> question${dueQs().length>1?'s':''} due today</p><p class="muted" style="margin:0;font-size:14px">Questions you got right come back after 1, 3, 7, 14 and 30 days, so you keep them for test day.</p><button class="btn" id="rS">Review ${Math.min(10,dueQs().length)} questions</button>`:`<p class="muted" style="margin:0">Nothing due today.${nextDueIn()?` Next review in ${nextDueIn()} day${nextDueIn()>1?'s':''}.`:' Questions you answer in lessons will come back here later.'}</p>`}</div>
-   ${(()=>{ const w=weakUnit(); return `<div class="card stack" style="gap:10px"><p class="lbl" style="margin:0">Fix my weak spot</p><p style="margin:0">${w?`Your weakest skill is <b>${w.u.title}</b> at ${w.p}% accuracy. Practice 8 questions on it.`:'Answer a few more questions and we will find your weakest skill.'}</p>${w?`<button class="btn bad" id="rW">Practice ${w.u.title}</button>`:''}</div>`; })()}
+  const m=S.mistakes.filter(id=>ITEM[id]); const w0=weakUnit(), dq=dueQs().length;
+  view.innerHTML=`<div class="wrap stack"><div><h1 style="font-size:28px">Practice</h1><p class="muted" style="margin:4px 0 0">No energy needed. Each round you finish refills 5 energy and earns 5 XP.</p></div>
+   <div class="qgrid">
+    <button class="qtile" id="qM" style="--tone:var(--coral)" ${m.length?'':'disabled'}><span class="n">${m.length}</span><b>Fix mistakes</b><small>${m.length?'Questions you missed':'None waiting'}</small></button>
+    <button class="qtile" id="qS" style="--tone:var(--turq)" ${dq?'':'disabled'}><span class="n">${dq}</span><b>Spaced review</b><small>${dq?'Due today':nextDueIn()?'Next in '+nextDueIn()+' day'+(nextDueIn()>1?'s':''):'Nothing due yet'}</small></button>
+    <button class="qtile" id="qW" style="--tone:var(--saffron)" ${w0?'':'disabled'}><span class="n">${w0?w0.p+'%':'–'}</span><b>Weak spot</b><small>${w0?esc(w0.u.title):'Answer more to find it'}</small></button>
+    <button class="qtile" id="qP" style="--tone:var(--cobalt)"><span class="n">6</span><b>Mixed practice</b><small>From finished lessons</small></button>
+   </div>
+   ${mockCard()}
+   ${dailyCard()}
    ${officialCard()}
-   <div class="card stack" style="gap:10px"><p class="lbl" style="margin:0">Mixed practice</p><p style="margin:0" class="muted">Six questions drawn from lessons you have finished.</p><button class="btn" id="rP">Start practice</button></div></div>`;
-  const a=document.getElementById('rM'); if(a) a.onclick=startMistakes; const rs=document.getElementById('rS'); if(rs) rs.onclick=startSpaced; const rw=document.getElementById('rW'); if(rw) rw.onclick=startWeak; document.getElementById('rP').onclick=startPractice;
+   ${(window.QADAM_CONFIG||{}).tutorUrl?`<div class="card" style="border-color:var(--cobalt)"><p class="lbl" style="color:var(--cobalt)">${tt('ai')}</p><p style="margin:0 0 8px">After you answer any question, tap <b>${tt('btnAI')}</b>, then <b>${tt('ai')}</b> at the top of the tutor.</p><a class="btn ghost" style="text-align:center;text-decoration:none" href="ai-tutor.html#${TLANG}">${tt('how')}</a></div>`:''}
+  </div>`;
+  const on=(id,f)=>{ const e=document.getElementById(id); if(e) e.onclick=f; };
+  on('qM',startMistakes); on('qS',startSpaced); on('qW',startWeak); on('qP',startPractice); on('dcGo',startDaily); on('dcRes',dailySheet); wireMock();
   view.querySelectorAll('[data-ob]').forEach(b=>b.onclick=()=>startOfficial(b.dataset.ob));
   const od=document.getElementById('obD'); if(od) od.onclick=e=>{ const b=e.target.closest('[data-od]'); if(!b) return; OBD=+b.dataset.od; vReview(); };
 }
@@ -1314,8 +1376,9 @@ function scoreCard(st, mine=true){ const s=scoreShown(st); const ns=nextStep(st)
    ${mine?`<p class="muted" style="font-size:13px;margin:8px 0 0">A practice estimate from your first-try answers, not an official score. <button class="linkbtn" id="scWhy" style="background:none;border:0;padding:0;color:var(--cobalt);font-weight:700;text-decoration:underline">How it works</button></p>`:''}</div>`; }
 function vMe(){
   const sm=summary(); const acc=accPct(S.right,S.ans);
-  view.innerHTML=`<div class="wrap stack"><div><h1 style="font-size:28px">My stats</h1><div class="sync" data-sync><i></i><span></span></div></div>
+  view.innerHTML=`<div class="wrap stack"><div><h1 style="font-size:28px">Me</h1><div class="sync" data-sync><i></i><span></span></div></div>
    ${scoreCard(S)}
+   <button class="trow2" id="mePlan" style="--tone:var(--good)"><span class="tn">${I.plan.replace('<svg','<svg width="20" height="20"')}</span><span class="tt"><b>Study plan</b><small>${S.plan?planSummary():'Pick a path and daily time, see when you will finish'}</small></span><span class="tg">›</span></button>
    <div class="tiles">
     <div class="tile" style="color:var(--saffron)">${I.flame}<div><b style="color:var(--ink)">${streakNow()}</b><span>day streak · best ${S.best}</span></div></div>
     <div class="tile" style="color:var(--cobalt)">${I.bolt}<div><b style="color:var(--ink)">${S.xp}</b><span>total XP · ${sm.weekXp} this week</span></div></div>
@@ -1349,6 +1412,7 @@ function vMe(){
   document.getElementById('snd').onchange=e=>{ S.sound=e.target.checked; save(); };
   document.getElementById('opn').onchange=e=>{ S.openAll=e.target.checked; save(); };
   document.getElementById('wlc').onclick=welcome;
+  document.getElementById('mePlan').onclick=()=>goTab('plan');
   document.getElementById('scWhy').onclick=scoreSheet;
   document.getElementById('rlx').onchange=e=>{ S.relaxed=e.target.checked; save(); };
   const vf=document.getElementById('vfy'); if(vf) vf.onclick=()=>{ window.QADAM_VERIFY().then(()=>{vf.textContent='Sent. Open the link in your inbox, then sign in again.';vf.disabled=true;},()=>{vf.textContent='Could not send. Try again in a few minutes.';}); };
@@ -1356,17 +1420,232 @@ function vMe(){
   document.getElementById('rst').onclick=()=>{ openModal(`<h2>Reset all progress?</h2><p class="muted">This clears your XP, streak, lessons, words and stats, here and in your teacher's class view. It cannot be undone.</p><div class="row"><button class="btn ghost" data-close>Cancel</button><button class="btn bad" id="mR">Reset</button></div>`); document.getElementById('mR').onclick=()=>{ const keep={sound:S.sound, welcomed:true}; S=Object.assign(fresh(),keep); save(); closeModal(); TAB='learn'; render(); }; };
 }
 
+/* ---------- Home: today at a glance ---------- */
+let TODAY_ACT=[];
+function todayCard(){ TODAY_ACT=[]; const rows=[];
+  const add=(n,title,sub,go,done,tone,cta)=>{ TODAY_ACT.push(go); rows.push(`<button class="trow2 ${done?'done':''}" data-td="${TODAY_ACT.length-1}" style="--tone:var(--${tone})"><span class="tn">${done?I.check.replace('<svg','<svg width="18" height="18"'):n}</span><span class="tt"><b>${title}</b><small>${sub}</small></span><span class="tg">${done?'Done':cta}</span></button>`); };
+  const dc=S.dc&&S.dc.day===today(); add('5','Daily challenge',dc?`${S.dc.r} of ${S.dc.n} right today`:'5 tough questions, same for your class',dc?dailySheet:startDaily,dc,'plum','Start');
+  const due=dueCards(); add(Math.min(10,due.length),'Flashcards',due.length?'About 3 minutes':'All cards done for today',()=>{ if(due.length) cardSession(due.slice(0,10)); },!due.length,'turq','Start');
+  const m=S.mistakes.filter(id=>ITEM[id]).length; add(m,'Fix your mistakes',m?'Free practice, +5 energy':'No mistakes waiting',()=>{ if(m) startMistakes(); },!m,'coral','Fix');
+  const dq=dueQs().length; if(dq) add(dq,'Spaced review','Questions coming back today',startSpaced,false,'cobalt','Review');
+  const art=ARTICLES.find(a=>!(S.arts||{})[a.key]); if(art) add('Aa','Read in context',esc(art.title),()=>openArticle(art),false,'plum','Read');
+  const dn=rows.filter(r=>r.includes('trow2 done')).length;
+  return `<div style="display:flex;justify-content:space-between;align-items:baseline;margin-top:4px"><p class="lbl" style="margin:0">Today</p><span class="muted" style="font-size:13px">${dn} of ${rows.length} done</span></div><div class="tlist">${rows.join('')}</div>`; }
+function vHome(){
+  const nm=String(S.nick||((window.QADAM_PROFILE||{}).name)||'').trim().split(/\s+/)[0];
+  const h=new Date().getHours(); const hi=h<5?'Good night':h<12?'Good morning':h<18?'Good afternoon':'Good evening';
+  const sc=scoreShown(), st=streakNow();
+  view.innerHTML=`<div class="wrap stack">${annCard()}${BOARD&&!OWNER?gLearnCard():''}${hwCard()}
+   <div><p class="muted" style="margin:0;font-size:14px">${new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'})}</p><h1 style="font-size:28px">${hi}${nm?', '+esc(nm):''}</h1></div>
+   <div class="hstats">
+    <button class="hstat" id="hsScore" style="--tone:var(--plum)"><b>${sc==null?S.sN+'/'+CAL:sc}</b><span>${sc==null?'score calibrating':'est. SAT score'}</span></button>
+    <button class="hstat" id="hsStreak" style="--tone:var(--saffron)"><b>${st}</b><span>day streak</span></button>
+    <button class="hstat" id="hsXp" style="--tone:var(--cobalt)"><b>${S.xp.toLocaleString('en-US')}</b><span>total XP</span></button>
+   </div>
+   ${goalCard()}${continueCard()}${planHomeCard()}${todayCard()}${climbCard()}${wotdCard(true)}</div>`;
+  const on=(id,f)=>{ const e=document.getElementById(id); if(e) e.onclick=f; };
+  on('contGo',()=>{ const l=currentLesson(); if(l) lessonSheet(l); });
+  on('frz',freezeSheet); on('dcGo',startDaily); on('dcRes',dailySheet); on('hwGo',startHw); on('annOk',()=>{ S.annSeen=CLS.ann.at; save(); vHome(); });
+  on('clNext',()=>{ const u=nextClimb().u; if(u) masterySheet(u); }); on('clMock',()=>goTab('practice')); on('wotdGo',()=>goTab('learn','words')); on('gGoPlay',()=>goTab('compete'));
+  on('hsScore',scoreSheet); on('hsStreak',()=>document.getElementById('cStreak').click()); on('hsXp',()=>goTab('me')); on('plGo',()=>goTab('plan'));
+  view.querySelectorAll('[data-td]').forEach(b=>b.onclick=()=>TODAY_ACT[+b.dataset.td]());
+}
+
+/* ---------- Study plan ----------
+   Two paths x daily time. Minutes come from the app's own content, counted on the fly, so the plan grows with the question bank:
+   about 75 s per question with its explanation, 6 min per word lesson (12 per set), 32 s of flashcard review per word,
+   5 min per article, 4 min per Reading Gym passage, 94 min per mock test with review, plus 30% for mistakes and spaced review.
+   6 study days a week. The forecast is an estimate: finishing the path is worth about PGAIN points, less near the top of the scale. */
+const PNAME={core:'Core', full:'Complete'}, PACES=[20,40,60,90], PGAIN={core:[60,100], full:[90,140]};
+let PDRAFT={path:'core', mins:40};
+const qMin=n=>n*1.25;
+function planCalc(path){ const full=path==='full';
+  const nSets=full?VUNITS.length:Math.min(50,VUNITS.length); const arts=ARTICLES.filter(a=>full||a.set<nSets); const lv=full?4:2;
+  const qTot=LESSONS.reduce((t,l)=>t+l.items.length,0)+GRAMMAR.reduce((t,g)=>t+g.items.length,0)+READS.reduce((t,r)=>t+r.qs.length,0)+(full?UNITS.reduce((t,u)=>t+(u.extra||[]).length,0):0);
+  const qDone=LESSONS.filter(l=>S.lessons[l.id]).reduce((t,l)=>t+l.items.length,0)+GRAMMAR.filter(g=>S.lessons['gr-'+g.id]).reduce((t,g)=>t+g.items.length,0)+READS.filter(r=>(S.reads||{})[r.id]).reduce((t,r)=>t+r.qs.length,0);
+  const lvTot=UNITS.length*lv*8, lvDone=UNITS.reduce((t,u)=>t+Math.min(lv,Math.max(0,mLevel(u)-1)),0)*8;
+  const mk=(S.mocks||[]).filter(x=>x.mods===2).length;
+  const setsDone=VUNITS.slice(0,nSets).filter(u=>VLESSONS.filter(l=>l.unit===u).every(l=>S.lessons[l.id])).length;
+  const wordsDone=Math.min(nSets*10, mastered()); const artsDone=arts.filter(a=>(S.arts||{})[a.key]).length; const rdDone=READS.filter(r=>(S.reads||{})[r.id]).length;
+  const parts=[
+   [`${qTot.toLocaleString('en-US')} lesson, grammar and reading questions${full?', Hard ones too':''}`, qMin(qTot), qMin(Math.min(qDone,qTot))],
+   [`Skill challenges up to Level ${full?5:3}`, qMin(lvTot), qMin(lvDone)],
+   ['Fixing mistakes and spaced review', .3*qMin(qTot+lvTot), .3*qMin(Math.min(qDone,qTot)+lvDone)],
+   ['3 full mock tests with review', 3*94, Math.min(3,mk)*94],
+   [`${nSets} word sets (${(nSets*10).toLocaleString('en-US')} words) and flashcards`, nSets*12+nSets*10*32/60, setsDone*12+wordsDone*32/60],
+   [`${arts.length} vocabulary article${arts.length===1?'':'s'}`, arts.length*5, artsDone*5],
+   [`${READS.length} Reading Gym passages`, READS.length*4, rdDone*4]];
+  const tot=parts.reduce((t,x)=>t+x[1],0), done=parts.reduce((t,x)=>t+Math.min(x[1],x[2]),0);
+  return {full, parts, tot, done, left:Math.max(0,tot-done)}; }
+function planForecast(path,c){ const cur=scoreShown(); if(cur==null) return null; const g=PGAIN[path], room=Math.max(0,Math.min(1,(800-cur)/240)), r=c.tot?c.left/c.tot:0;
+  const r10=x=>Math.min(800,Math.round(x/10)*10); return {cur, lo:r10(cur+g[0]*r*room), hi:r10(cur+g[1]*r*room)}; }
+function planFinish(c,mins){ const wks=c.left/(mins*6); const d=new Date(); d.setDate(d.getDate()+Math.round(wks*7)); return {wks, d}; }
+const fmtD=d=>d.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:d.getFullYear()!==new Date().getFullYear()?'numeric':undefined});
+function fmtLen(w){ if(w<1) return 'under a week'; const mo=w/4.35; return mo<2?Math.round(w)+' week'+(Math.round(w)===1?'':'s'):'about '+String(Math.round(mo*2)/2).replace('.5','½')+' months'; }
+function weekMins(){ const wk=wkKey(); if(!S.wkS||S.wkS.wk!==wk){ S.wkS={wk, s0:S.secs}; save(false); } return Math.max(0,Math.round((S.secs-S.wkS.s0)/60)); }
+function planStatus(c){ const P=S.plan; const days=(Date.now()-P.start)/864e5; if(days<3) return {ok:true, t:'Just started'};
+  const exp=days*P.mins*6/7, got=c.done-(P.done0||0); return got>=.8*exp?{ok:true, t:'On track'}:{ok:false, t:`Behind by about ${Math.max(1,Math.round((exp-got)/60))} h`}; }
+function planSummary(){ const P=S.plan; const c=planCalc(P.path), f=planFinish(c,P.mins); return `${PNAME[P.path]} path, ${P.mins} min a day · done by ${fmtD(f.d)}`; }
+function planHomeCard(){
+  if(!S.plan) return `<button class="trow2" id="plGo" style="--tone:var(--good);border-color:var(--good)"><span class="tn">${I.plan.replace('<svg','<svg width="20" height="20"')}</span><span class="tt"><b>Make your study plan</b><small>Pick a path and a daily time. See when you will finish and the score you are heading for.</small></span><span class="tg">›</span></button>`;
+  const P=S.plan, c=planCalc(P.path), fc=planForecast(P.path,c), f=planFinish(c,P.mins), st=planStatus(c), wm=weekMins(), tgt=P.mins*6;
+  return `<button class="act" id="plGo" style="border-color:var(--good);flex-direction:column;align-items:stretch;gap:6px"><span class="lbl" style="margin:0;color:var(--good)">Your study plan · ${PNAME[P.path]}, ${P.mins} min a day</span>
+   <b style="font-size:17px">${fc?`Heading for ${fc.lo}–${fc.hi}`:'Forecast unlocks after '+CAL+' answers'} · done by ${fmtD(f.d)}</b>
+   <span class="cbar" style="height:8px"><i style="width:${Math.min(100,Math.round(wm/tgt*100))}%;background:var(--good)"></i></span>
+   <small class="muted" style="font-size:13px">This week: ${wm} of ${tgt} min · <b style="color:${st.ok?'var(--good)':'var(--bad)'}">${st.t}</b></small></button>`; }
+let PLAN_NEXT=[];
+function planNext(){ PLAN_NEXT=[]; const out=[]; const add=(t,s,go,tone)=>{ PLAN_NEXT.push(go); out.push(`<button class="trow2" data-pn="${PLAN_NEXT.length-1}" style="--tone:var(--${tone})"><span class="tn">${PLAN_NEXT.length}</span><span class="tt"><b>${t}</b><small>${s}</small></span><span class="tg">›</span></button>`); };
+  const l=currentLesson(); if(l) add(l.unit.title,`Lesson ${l.li+1} of ${l.unit.lessons.length} · ${l.items.length} questions`,()=>lessonSheet(l),toneOf(l.unit));
+  const nc=nextClimb().u; if(nc) add(`${nc.title}: Level ${mLevel(nc)+1}`,'8-question skill challenge',()=>masterySheet(nc),'saffron');
+  const due=dueCards(); if(due.length) add('Flashcards',`${Math.min(10,due.length)} cards ready`,()=>cardSession(due.slice(0,10)),'turq');
+  const art=ARTICLES.find(a=>!(S.arts||{})[a.key]); if(art) add('Read in context: '+art.title,'Set '+(art.set+1)+' words in an article',()=>openArticle(art),'plum');
+  const g=GRAMMAR.find(x=>!S.lessons['gr-'+x.id]); if(g) add('Grammar: '+g.title,g.items.length+' practice questions',()=>grammarSheet(UNIT[g.id]),'coral');
+  const r=READS.find(x=>!(S.reads||{})[x.id]); if(r) add('Reading Gym: '+r.title,r.words+' words, then 5 questions',()=>startReading(r),'plum');
+  return out.slice(0,5).join(''); }
+function vPlan(){
+  const P=S.plan||PDRAFT, c=planCalc(P.path), fc=planForecast(P.path,c), f=planFinish(c,P.mins), pct=c.tot?Math.round(c.done/c.tot*100):0, mid=fc?(fc.lo+fc.hi)/2:null;
+  const nM=Math.max(2,Math.min(12,Math.ceil(f.wks/4.35)+1)); const mks=new Set([Math.round(nM/3),Math.round(2*nM/3),nM-1]);
+  const bars=Array.from({length:nM},(_,i)=>{ const d=new Date(); d.setDate(1); d.setMonth(d.getMonth()+i); const v=fc?fc.cur+(mid-fc.cur)*i/(nM-1):0; const h=fc?Math.max(8,Math.round((v-400)/400*80)):10+i*5;
+    return `<div><em>${i===nM-1&&fc?Math.round(mid/10)*10:''}</em><i class="${i===0?'now':mks.has(i)&&i>0?'mk':''}" style="height:${h}px"></i><span>${d.toLocaleDateString('en-GB',{month:'short'})}</span></div>`; }).join('');
+  const opt=(k)=>{ const ck=planCalc(k), fk=planForecast(k,ck); return `<button class="popt" data-pp="${k}" aria-pressed="${P.path===k}"><b>${PNAME[k]} · ${Math.round(ck.tot/60)} h</b><small>${k==='core'?'Every lesson, Level 3, 3 mocks, 500 key words':'Everything: Hard questions, Level 5, all '+WORDS.length.toLocaleString('en-US')+' words'}</small><b style="color:var(--good)">${fk?fk.lo+'–'+fk.hi:'+'+PGAIN[k][0]+' to +'+PGAIN[k][1]}</b></button>`; };
+  const st=S.plan?planStatus(c):null, wm=S.plan?weekMins():0;
+  view.innerHTML=`<div class="wrap stack"><button class="backb" id="plBack">${I.back}<span>Home</span></button><h1 style="font-size:28px">Your study plan</h1>
+   <div class="card stack" style="gap:12px"><div style="display:flex;align-items:flex-end;gap:10px"><div><span class="muted" style="font-size:13px">Now</span><div class="prange" style="color:var(--muted)">${fc?fc.cur:'–'}</div></div><div style="flex:1"></div><div style="text-align:right"><span class="muted" style="font-size:13px">${S.plan?'Done by':'Would finish'} ${fmtD(f.d)}</span><div class="prange">${fc?fc.lo+'–'+fc.hi:'?'}</div></div></div>
+    <div class="pbars" aria-hidden="true">${bars}</div>
+    ${fc?'':`<p class="muted" style="margin:0">Answer ${CAL-S.sN} more question${CAL-S.sN===1?'':'s'} to unlock your score forecast.</p>`}
+    <p class="muted" style="margin:0;font-size:13px">Orange months have a mock test. After each mock the forecast is redrawn from your real result.</p>
+    <div class="cbar" style="height:8px"><i style="width:${pct}%;background:var(--good)"></i></div><span class="muted" style="font-size:13px">${pct}% of the ${PNAME[P.path]} path done · about ${Math.round(c.left/60)} hours left</span></div>
+   ${S.plan?`<div class="card"><p class="lbl">This week</p><div class="cbar" style="height:8px"><i style="width:${Math.min(100,Math.round(wm/(P.mins*6)*100))}%;background:var(--good)"></i></div><p style="margin:6px 0 0">${wm} of ${P.mins*6} minutes · <b style="color:${st.ok?'var(--good)':'var(--bad)'}">${st.t}</b></p></div>`:''}
+   <div class="card"><p class="lbl">How we forecast</p><p style="margin:0 0 6px;font-size:15px">We start from your estimated score, built from ${S.sN||0} first-try answers${(S.mocks||[]).length?` and ${(S.mocks||[]).length} mock test${(S.mocks||[]).length>1?'s':''}`:''}.</p><p style="margin:0 0 6px;font-size:15px">Our estimate is that finishing the ${PNAME[P.path]} path is worth about +${PGAIN[P.path][0]} to +${PGAIN[P.path][1]} points, less if you are already near the top. Studying faster changes when you finish, not where you end up.</p><p class="muted" style="margin:0;font-size:13px">It is a practice estimate, not a promise or an official score. Skip weeks and the finish date moves later.</p></div>
+   <p class="lbl" style="margin:4px 0 0">1. Choose your path</p><div class="qgrid">${opt('core')}${opt('full')}</div>
+   <p class="lbl" style="margin:4px 0 0">2. Choose your daily time</p><div class="tlist">${PACES.map(m=>{ const fm=planFinish(c,m); return `<button class="popt" data-pm="${m}" aria-pressed="${P.mins===m}" style="flex-direction:row;align-items:center"><span style="flex:1"><b>${m} min a day</b><br><small>Done by ${fmtD(fm.d)}</small></span><b style="color:${P.mins===m?'var(--good)':'var(--ink)'}">${fmtLen(fm.wks)}</b></button>`; }).join('')}</div>
+   ${S.plan?'':`<button class="btn" id="plStart" style="background:var(--good);box-shadow:0 4px 0 var(--jade-d)">Start this plan</button>`}
+   <div class="card"><p class="lbl">What the ${PNAME[P.path]} path holds · about ${Math.round(c.tot/60)} hours</p>${c.parts.map(x=>`<div style="display:flex;gap:10px;font-size:14px;padding:3px 0"><span style="flex:1">${x[0]}</span><b>${Math.round(Math.min(x[1],x[2])/6)/10} / ${Math.round(x[1]/6)/10} h</b></div>`).join('')}<p class="muted" style="margin:6px 0 0;font-size:13px">About 75 seconds per question with its explanation, 6 minutes per word lesson, 5 per article, 6 study days a week. The total grows as new questions are added.</p></div>
+   <p class="lbl" style="margin:4px 0 0">Next steps</p><div class="tlist">${planNext()}</div>
+   ${S.plan?'<button class="btn ghost" id="plStop">Stop this plan</button>':''}</div>`;
+  const on=(id,fn)=>{ const e=document.getElementById(id); if(e) e.onclick=fn; };
+  on('plBack',()=>goTab('home'));
+  on('plStart',()=>{ S.plan={path:PDRAFT.path, mins:PDRAFT.mins, start:Date.now(), done0:planCalc(PDRAFT.path).done}; save(); weekMins(); vPlan(); });
+  on('plStop',()=>{ PDRAFT={path:S.plan.path, mins:S.plan.mins}; delete S.plan; save(); vPlan(); });
+  view.querySelectorAll('[data-pp]').forEach(b=>b.onclick=()=>{ const k=b.dataset.pp; if(S.plan){ S.plan.path=k; S.plan.done0=Math.min(S.plan.done0||0, planCalc(k).done); save(); } else PDRAFT.path=k; vPlan(); });
+  view.querySelectorAll('[data-pm]').forEach(b=>b.onclick=()=>{ const m=+b.dataset.pm; if(S.plan){ S.plan.mins=m; save(); } else PDRAFT.mins=m; vPlan(); });
+  view.querySelectorAll('[data-pn]').forEach(b=>b.onclick=()=>PLAN_NEXT[+b.dataset.pn]());
+}
+
+/* ---------- Read in context: articles for word sets ---------- */
+let ART_ALL=false;
+ARTICLES.forEach((a,i)=>{ a.key='a'+(a.set+1); a.i=i; });
+const ART_RE=/\[([^\]|]+)(?:\|([^\]]+))?\]/g;
+function artWords(a){ const out=[]; a.paras.forEach(p=>p.replace(ART_RE,(m,f,h)=>{ out.push({form:f, head:h||f}); return m; })); return out; }
+function artSentence(a,f){ const mk='['+f.form+(f.form!==f.head?'|'+f.head:'')+']';
+  for(const p of a.paras){ if(!p.includes(mk)) continue; const plain=p.replace(ART_RE,'$1'); const ss=plain.split(/(?<=[.!?])\s+/); return ss.find(x=>x.includes(f.form))||plain; } return ''; }
+function articleItems(a){ const ws=VSETS[a.set].words, found=artWords(a), used=new Set(), out=[];
+  for(const i of [1,3,5,7,9,0,2,4,6,8]){ const f=found[i%found.length]; if(!f||used.has(f.head)) continue; const w=ws.find(x=>x[0]===f.head); if(!w) continue; used.add(f.head);
+    const others=vDistract(w, a.set, a.set*7+i*3); const id='art-'+(a.set+1)+'-'+w[0]; const sent=esc(artSentence(a,f)).replace(f.form,'<b>'+f.form+'</b>');
+    const it={id, t:'mean', d:2, word:w[0], unit:VUNITS[a.set].id, stat:'voc', p:`<p class="vword"><b>${f.form}</b> <span>${w[1]}</span></p><p>“${sent}”</p>`, q:'As it is used in the article, what does the word most nearly mean?',
+      c:[w[2], ...others.map(o=>o[2])], e:`In “${a.title},” “${f.form}” means ${w[2]}.`+others.map(o=>` ${o[2].charAt(0).toUpperCase()+o[2].slice(1)} would be “${o[0]}”.`).join('')};
+    ITEM[id]=it; out.push(it); if(out.length===5) break; }
+  return out; }
+function artCard(){ if(!ARTICLES.length) return ''; const A=S.arts||{}; const done=ARTICLES.filter(a=>A[a.key]).length;
+  const list=(ART_ALL?ARTICLES:ARTICLES.filter(a=>!A[a.key]).concat(ARTICLES.filter(a=>A[a.key])).slice(0,3));
+  return `<div class="card stack" style="gap:8px;border-color:var(--plum)"><div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px"><p class="lbl" style="margin:0;color:var(--plum)">Read in context</p><span class="muted" style="font-size:13px">${done} of ${ARTICLES.length} read</span></div>
+   <p class="muted" style="margin:0;font-size:14px">Short articles that use one word set in real sentences. Tap a word to see its meaning, then answer five questions.</p>
+   <div class="tlist">${list.map(a=>{ const x=A[a.key]; return `<button class="trow2 ${x?'done':''}" data-art="${a.i}" style="--tone:var(--plum)"><span class="tn">${a.set+1}</span><span class="tt"><b>${esc(a.title)}</b><small>Set ${a.set+1} · ${esc(VSETS[a.set].title)} · ${a.topic}</small></span><span class="tg">${x?x.best+'%':'New'}</span></button>`; }).join('')}</div>
+   ${!ART_ALL&&ARTICLES.length>3?`<button class="btn ghost" id="artAll">Show all ${ARTICLES.length} articles</button>`:''}</div>`; }
+function openArticle(a){ if(!a) return; if(!modal.hidden) closeModal();
+  const ws=VSETS[a.set].words; let open='';
+  LS.hidden=false; document.body.style.overflow='hidden';
+  const draw=()=>{ const bd=LS.querySelector('.bd'); const top=bd?bd.scrollTop:0; const w=open&&ws.find(x=>x[0]===open);
+    LS.innerHTML=`<div class="hd"><button class="x" id="lsX" aria-label="Close">${I.x}</button><div style="flex:1;font-weight:800">Read in context</div></div>
+     <div class="bd"><div class="in"><div class="qtype" style="--tone:var(--plum)">Set ${a.set+1} · ${esc(VSETS[a.set].title)} · ${a.topic}</div><h1 style="font-size:26px;margin:6px 0 4px">${esc(a.title)}</h1><p class="muted" style="margin:0 0 14px;font-size:14px">Tap a highlighted word to see what it means.</p>
+     <div class="atext">${a.paras.map(p=>'<p>'+esc(p).replace(ART_RE,(m,f,h)=>`<button class="aw" data-aw="${h||f}" aria-expanded="${open===(h||f)}">${f}</button>`)+'</p>').join('')}</div>
+     ${w?`<div class="adef" role="status"><b style="font-family:var(--f-disp);font-size:20px;color:var(--plum)">${w[0]}</b> <i class="muted">${w[1]}</i><p style="margin:4px 0 0">${esc(w[2])}</p></div>`:''}
+     </div></div><div class="ft"><div class="in"><button class="btn" id="arQ" style="background:var(--plum);box-shadow:0 4px 0 var(--plum-d)">Check yourself · 5 questions</button></div></div>`;
+    LS.querySelector('.bd').scrollTop=top;
+    document.getElementById('lsX').onclick=()=>{ LS.hidden=true; LS.innerHTML=''; document.body.style.overflow=''; render(); };
+    LS.querySelectorAll('[data-aw]').forEach(b=>b.onclick=()=>{ open=open===b.dataset.aw?'':b.dataset.aw; draw(); });
+    document.getElementById('arQ').onclick=()=>{ const items=articleItems(a); if(items.length) startSession('article', items, null, {art:a}); }; };
+  draw(); }
+
+/* ---------- Leaderboards: category x week / month / all time ----------
+   Each student's own board/{uid} doc carries lb (built by lbData), so no Firestore rule change is needed.
+   S.ds[day] = {q: first-try correct SAT-style answers, w: words newly marked Learned}; kept 75 days. */
+const mKey=(d=new Date())=>d.getFullYear()+'-'+pad(d.getMonth()+1);
+function pmKey(){ const d=new Date(); d.setDate(1); d.setMonth(d.getMonth()-1); return mKey(d); }
+function dsAdd(k,n=1){ const t=today(); S.ds=S.ds||{}; const o=S.ds[t]||(S.ds[t]={}); o[k]=(o[k]||0)+n; }
+function monthLeft(){ const d=new Date(); const e=new Date(d.getFullYear(),d.getMonth()+1,0).getDate()-d.getDate(); return e===0?'Ends tonight':'Ends in '+e+' day'+(e>1?'s':''); }
+function lbData(){ const ds=S.ds||(S.ds={}); const cut=dkey(new Date(Date.now()-75*864e5)); Object.keys(ds).forEach(k=>{ if(k<cut) delete ds[k]; });
+  const wk=weekKeys(), mk=mKey(), pk=pmKey();
+  const sum=(f,k)=>Object.entries(ds).filter(([d])=>f(d)).reduce((t,[,o])=>t+(o[k]||0),0);
+  const xpS=f=>Object.entries(S.hist||{}).filter(([d])=>f(d)).reduce((t,[,v])=>t+v,0);
+  const rdB=f=>Math.max(0,...(S.wpmLog||[]).filter(x=>x.acc>=80&&f(dkey(new Date(x.ts)))).map(x=>x.wpm));
+  const inW=d=>wk.has(d), inM=d=>d.startsWith(mk), inP=d=>d.startsWith(pk), any=()=>true;
+  S.bestSc=Math.max(S.bestSc||0, scoreShown()||0);
+  const qAll=SKILLS.filter(u=>u.id!=='voc').reduce((t,u)=>t+(((S.unit||{})[u.id]||{}).r||0),0);
+  return {wkk:wkKey(), mk, pk, wk:{w:sum(inW,'w'), q:sum(inW,'q'), rd:rdB(inW)}, mo:{xp:xpS(inM), w:sum(inM,'w'), q:sum(inM,'q'), rd:rdB(inM)},
+    pm:{xp:xpS(inP), w:sum(inP,'w'), q:sum(inP,'q'), rd:rdB(inP)}, all:{w:mastered(), q:qAll, rd:rdB(any), best:S.bestSc}}; }
+const LBCAT={xp:['Overall','XP','XP from every activity.'], score:['Est. score','','Estimated SAT Reading and Writing score. All time shows each student\'s best.'], vocab:['Vocabulary','words','Words marked Learned in flashcards.'], topics:['Topic questions','right','Correct first-try answers on SAT-style questions.'], reading:['Reading','wpm','Best Reading Gym speed with at least 80% comprehension.']};
+function lbVal(b,c,p){ const L=b.lb||{}, wkOk=L.wkk===wkKey(), moOk=L.mk===mKey();
+  if(c==='xp') return p==='week'?Object.entries(b.days||{}).reduce((a,[k,v])=>a+(weekKeys().has(k)?v:0),0):p==='month'?(moOk?(L.mo||{}).xp||0:0):(b.xp||0);
+  if(c==='score') return p==='all'?Math.max((L.all||{}).best||0,b.score||0):(b.score||0);
+  const k={vocab:'w',topics:'q',reading:'rd'}[c];
+  return p==='week'?(wkOk?(L.wk||{})[k]||0:0):p==='month'?(moOk?(L.mo||{})[k]||0:0):((L.all||{})[k]||0); }
+function lbCard(){ if(!BOARD) return '';
+  const rows=BOARD.map(b=>({id:b.id, name:b.name||'Student', v:lbVal(b,LBC,LBP)})).filter(r=>r.v>0).sort((a,b)=>b.v-a.v);
+  const me=rows.findIndex(r=>r.id===UID), u=LBCAT[LBC][1]; const fmt=r=>r.v.toLocaleString('en-US')+(u?' '+u:'');
+  const show=LBALL?rows:rows.slice(0,5); const li=(r,i)=>`<li class="${r.id===UID?'me':''}"><span class="rk" style="${i<3?`background:${MEDAL[i]};color:#fff`:''}">${i+1}</span><span class="nm">${esc(r.name)}${r.id===UID?' (you)':''}</span><b>${fmt(r)}</b></li>`;
+  let goal=''; if(LBP==='week'&&LBC==='xp'){ const tot=rows.reduce((a,r)=>a+r.v,0), g=classGoal(), gp=Math.min(100,Math.round(tot/g*100)); goal=`<div><div style="display:flex;justify-content:space-between;gap:8px;font-size:14px"><b>Class goal this week</b><span>${tot.toLocaleString()} / ${g.toLocaleString()} XP</span></div><div class="lvbar" style="margin-top:6px"><i style="width:${gp}%;background:${gp>=100?'var(--good)':'var(--cobalt)'}"></i></div></div>`; }
+  const pk=pmKey(), champs=[['xp','Overall XP','XP'],['w','Vocabulary','words'],['q','Topic questions','right'],['rd','Reading','wpm']].map(([k,t,un])=>{ const best=BOARD.filter(b=>b.lb&&b.lb.pk===pk||b.lb&&b.lb.mk===pk).map(b=>({b, v:b.lb.pk===pk?(b.lb.pm||{})[k]||0:(b.lb.mo||{})[k]||0})).filter(x=>x.v>0).sort((a,b)=>b.v-a.v)[0]; return best?`<div style="display:flex;align-items:center;gap:8px;font-size:14px"><span style="width:18px;color:var(--saffron)">${I.crown}</span><span style="flex:1">${t}</span><b>${esc(best.b.id===UID?'You':best.b.name||'Student')} · ${best.v.toLocaleString('en-US')} ${un}</b></div>`:''; }).join('');
+  const pmName=new Date(pk+'-15').toLocaleDateString('en-GB',{month:'long'});
+  return `<div class="card stack" style="gap:10px"><div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px"><p class="lbl" style="margin:0">Leaderboard</p><span class="muted" style="font-size:13px">${LBP==='week'?leagueLeft():LBP==='month'?monthLeft():'Since the start'}</span></div>
+   <div class="lseg" role="tablist" aria-label="Time range">${[['week','This week'],['month','This month'],['all','All time']].map(([k,l])=>`<button role="tab" data-lbp="${k}" aria-selected="${LBP===k}">${l}</button>`).join('')}</div>
+   <div class="chiprow" role="group" aria-label="Category">${Object.keys(LBCAT).map(k=>`<button class="pchip" data-lbc="${k}" aria-pressed="${LBC===k}">${LBCAT[k][0]}</button>`).join('')}</div>
+   ${rows.length?`<ol class="lb" style="margin:0">${show.map(li).join('')}</ol>${!LBALL&&me>=5?`<ol class="lb" start="${me+1}" style="margin:0">${li(rows[me],me)}</ol>`:''}${rows.length>5?`<button class="glink2" id="lbMore">${LBALL?'Show top 5':'Show all '+rows.length}</button>`:''}`:'<p class="muted" style="margin:0">Nobody on this board yet. Be the first!</p>'}
+   <p class="muted" style="margin:0;font-size:13px">${LBCAT[LBC][2]}${S.board===false?' You are hidden from the boards (Me › Settings).':''}</p>${goal}</div>
+   ${champs?`<div class="card stack" style="gap:8px"><p class="lbl" style="margin:0">${pmName} champions</p>${champs}</div>`:''}`; }
+function wireLb(){ view.querySelectorAll('[data-lbp]').forEach(b=>b.onclick=()=>{ LBP=b.dataset.lbp; vPlay(); });
+  view.querySelectorAll('[data-lbc]').forEach(b=>b.onclick=()=>{ LBC=b.dataset.lbc; vPlay(); });
+  const m=document.getElementById('lbMore'); if(m) m.onclick=()=>{ LBALL=!LBALL; vPlay(); }; }
+
+/* ---------- Search the app ---------- */
+function srIndex(){ const r=[]; const f=(k,t,s,tone,go,kw)=>r.push({k,t,s,tone,go,kw:(kw||'').toLowerCase()});
+  f('Plan','Study plan','Home · path, daily time, forecast','good',()=>goTab('plan'),'goal schedule timeline');
+  f('Mock','Mock test','Practice · 2 timed modules','cobalt',()=>goTab('practice'),'test exam full');
+  f('Fix','Fix my mistakes','Practice','coral',()=>goTab('practice'),'review wrong errors');
+  f('Review','Spaced review','Practice','turq',()=>goTab('practice'));
+  f('Daily','Daily challenge','Practice · same for the class','plum',()=>goTab('practice'));
+  f('Cards','Flashcards and word quiz','Learn · Words','turq',()=>goTab('learn','words'),'vocabulary speed round');
+  f('Board','Leaderboard','Compete · week, month, all time','saffron',()=>goTab('compete'),'league ranking champions');
+  f('Duel','Duels and category arena','Compete','coral',()=>goTab('compete'),'game play classmate');
+  f('Me','Settings','Me · theme, winter look, sound, timer','cobalt',()=>goTab('me'),'dark mode light nickname relaxed');
+  f('Me','Badges and stats','Me','saffron',()=>goTab('me'),'score accuracy streak');
+  UNITS.forEach(u=>f('Unit',u.title,'Learn · Skills · '+SECTIONS[u.sec].name,toneOf(u),()=>chestOpen('u',u.id)));
+  GRAMMAR.forEach(g=>f('Grammar',g.title,'Learn · Grammar · '+GRP[g.grp],'coral',()=>{ goTab('learn','grammar'); grammarSheet(UNIT[g.id]); }));
+  READS.forEach(x=>f('Read',x.title,'Learn · Reading · '+x.genre,'plum',()=>{ goTab('learn','reading'); startReading(x); }));
+  ARTICLES.forEach(a=>f('Article',a.title,'Read in context · Set '+(a.set+1),'plum',()=>openArticle(a)));
+  VUNITS.forEach(u=>f('Words',u.title,'Learn · Words · Set '+(u.n+1),'jade',()=>chestOpen('w',u.id),VSETS[u.n].words.map(w=>w[0]).join(' ')));
+  return r; }
+let SR=[];
+function openSearch(){
+  openModal(`<h2 style="margin-bottom:10px">Search</h2><input class="srin" id="srQ" type="search" placeholder="Units, words, grammar, passages" autocomplete="off" aria-label="Search the app"><div class="tlist" id="srR" style="margin-top:12px"></div><button class="btn ghost" data-close style="margin-top:12px">Close</button>`);
+  const all=srIndex(), q=document.getElementById('srQ'), out=document.getElementById('srR');
+  const paint=()=>{ const t=q.value.trim().toLowerCase(); let hits;
+    if(!t) hits=all.slice(0,6); else { hits=all.filter(x=>(x.t+' '+x.s+' '+x.k).toLowerCase().includes(t)||x.kw.includes(t)).slice(0,25); }
+    SR=hits; out.innerHTML=hits.length?(!t?'<p class="lbl" style="margin:0">Popular</p>':'')+hits.map((x,i)=>{ const wm=t&&x.k==='Words'&&!x.t.toLowerCase().includes(t)?x.kw.split(' ').find(w=>w.includes(t)):''; return `<button class="trow2" data-si="${i}" style="--tone:var(--${x.tone})"><span class="srk">${x.k}</span><span class="tt"><b>${esc(x.t)}</b><small>${esc(x.s)}${wm?` · has “${esc(wm)}”`:''}</small></span></button>`; }).join(''):'<p class="muted" style="margin:0">Nothing found. Try another word.</p>';
+    out.querySelectorAll('[data-si]').forEach(b=>b.onclick=()=>{ const go=SR[+b.dataset.si].go; closeModal(); go(); }); };
+  q.oninput=paint; paint(); setTimeout(()=>q.focus(),30); }
+
 /* ---------- Class (teacher) ---------- */
 let CSORT='active';
 function bankCard(rows){ const n=rows.filter(r=>ACCESS&&ACCESS.has(r.id)).length;
   return `<div class="card stack" style="gap:10px;border-color:var(--plum)"><p class="lbl" style="margin:0;color:var(--plum)">Official SAT questions (private)</p>
    <p style="margin:0">${BANK&&BANK.length?`<b>${BANK.length}</b> questions loaded.`:'No questions loaded yet.'} ${ACCESS?`<b>${n}</b> of ${rows.length} students have access.`:''}</p>
-   <p class="muted" style="margin:0;font-size:14px">These stay in your Firebase database, not on the public website. Only students you allow can open them, in Review. Allow or remove one student from their row.</p>
+   <p class="muted" style="margin:0;font-size:14px">These stay in your Firebase database, not on the public website. Only students you allow can open them, in Practice. Allow or remove one student from their row.</p>
    <label class="btn ghost" style="text-align:center;cursor:pointer">${BANK&&BANK.length?'Import again (replaces matching questions)':'Import question file (.json)'}<input type="file" id="bFile" accept=".json,application/json" hidden></label>
    ${rows.length?'<button class="btn" id="bAll">Allow all current students</button>':''}
    ${BANK_MSG?`<p style="margin:0;font-weight:700">${esc(BANK_MSG)}</p>`:''}</div>`; }
 function vClass(){
-  if(!OWNER){ TAB='learn'; return vLearn(); }
+  if(!OWNER){ TAB='home'; return vHome(); }
   if(!CLASS){ view.innerHTML=`<div class="wrap stack"><h1 style="font-size:28px">Class</h1><div class="card"><p class="muted" style="margin:0">${CLASS_ERR||'Loading your students…'}</p></div></div>`; return; }
   const t=today(), y=yday(); const rows=CLASS.filter(c=>c.id!==UID).map(c=>{ const s=c.summary||{}; return {id:c.id, name:CLASS_NAMES[c.id]||s.nick||'Student', s, st:c.state||{}, upd:c.updatedAt||0, acc:accPct(s.right||0,s.ans||0), sc:(s.score??scoreShown(c.state||{})), live:(s.lastDay===t||s.lastDay===y)?s.streak:0}; });
   const sorters={active:(a,b)=>b.upd-a.upd, xp:(a,b)=>(b.s.weekXp||0)-(a.s.weekXp||0), acc:(a,b)=>(a.acc??101)-(b.acc??101), score:(a,b)=>(b.sc??0)-(a.sc??0), name:(a,b)=>a.name.localeCompare(b.name)};
@@ -1469,7 +1748,7 @@ function masteryDone(){ const u=SES.lesson.unit, L=SES.lesson.mlv; const secs=Ma
   const acc=Math.round(SES.firstTry/Math.max(1,SES.total)*100);
   logEvent({k:'mastery', l:`${u.title} · Level ${L} challenge${pass?' passed':''}`, xp, acc, dur:secs});
   save(); sfx.done(); const tone=`--tone:var(--${toneOf(u)})`;
-  LS.innerHTML=`<div class="bd"><div class="in"><div class="done-hero" style="${tone}">${pass?`<div class="crown">${I.crown}</div><h1 style="color:var(--tone)">${up?'Level '+L+' reached!':'Challenge passed!'}</h1><p style="margin:0;font-weight:800">${u.title} · ${LVN[L]}</p>`:`<div class="crown off">${I.crown}</div><h1 style="color:var(--ink)">Not this time</h1><p class="muted" style="margin:0">You need ${SES.need} of ${SES.total}. The questions you missed are waiting in Review.</p>`}
+  LS.innerHTML=`<div class="bd"><div class="in"><div class="done-hero" style="${tone}">${pass?`<div class="crown">${I.crown}</div><h1 style="color:var(--tone)">${up?'Level '+L+' reached!':'Challenge passed!'}</h1><p style="margin:0;font-weight:800">${u.title} · ${LVN[L]}</p>`:`<div class="crown off">${I.crown}</div><h1 style="color:var(--ink)">Not this time</h1><p class="muted" style="margin:0">You need ${SES.need} of ${SES.total}. The questions you missed are waiting in Practice.</p>`}
     <div class="pips" style="${tone};width:100%">${pipsHtml(mLevel(u),true)}</div>
     <div class="res"><div style="--c:var(--saffron)"><span>Total XP</span><b>+${xp}</b></div><div style="--c:var(--good)"><span>On time</span><b>${SES.pass}/${SES.total}</b></div><div style="--c:var(--plum)"><span>SAT score</span><b>${scoreShown()??S.sN+'/'+CAL}</b></div></div>
     ${bumped?`<p style="color:var(--saffron);font-weight:800;display:flex;gap:6px;align-items:center;margin:8px 0 0"><span style="width:24px;display:inline-block">${I.flame}</span>${S.streak}-day streak!</p>`:''}
@@ -1511,7 +1790,7 @@ function mockTick(){ const M=S.mockLive; if(!M||LS.hidden||M.stage==='break'){ c
   if(s<=0){ clearInterval(MOCKT); mockSubmit(true); } }
 function mockHead(){ const M=S.mockLive; return `<div class="hd"><button class="x" id="mkX" aria-label="Pause and leave">${I.x}</button><div style="flex:1;min-width:0;line-height:1.2"><b>Module ${M.mod} of 2</b><small class="muted" style="display:block;font-size:12px">Reading and Writing</small></div><button class="mkclk" id="mkClk" aria-label="Time left. Tap to hide or show.">${MKHIDE?'Show time':mmss(mockLeft())}</button></div>`; }
 function mockWireHead(){ document.getElementById('mkX').onclick=mockPause; document.getElementById('mkClk').onclick=()=>{ MKHIDE=!MKHIDE; mockTick(); }; }
-function mockPause(){ openModal(`<h2>Leave the test?</h2><p class="muted">Your answers are saved and you can come back from the Train tab. The clock keeps running while you are away, just like the real test.</p>
+function mockPause(){ openModal(`<h2>Leave the test?</h2><p class="muted">Your answers are saved and you can come back from the Practice tab. The clock keeps running while you are away, just like the real test.</p>
   <div class="stack" style="gap:10px"><button class="btn" data-close>Keep going</button><button class="btn ghost" id="mkL">Leave for now</button><button class="btn ghost" id="mkD" style="color:var(--bad)">Discard this test</button></div>`);
   document.getElementById('mkL').onclick=()=>{ closeModal(); clearInterval(MOCKT); save(); closeSession(); };
   document.getElementById('mkD').onclick=()=>{ closeModal(); clearInterval(MOCKT); delete S.mockLive; save(); closeSession(); }; }
@@ -1561,7 +1840,7 @@ function mockScale(right, n, route){ const x=Math.max(0,Math.min(54,right*54/Mat
 function mockRows(rec){ const all=[]; [rec.m1,rec.m2].forEach((m,mi)=>{ if(!m) return; m.ids.forEach(id=>{ const it=ITEM[id]; if(it) all.push({it, id, a:m.ans[id], ok:m.ans[id]===(it.a||0), mod:mi+1, ord:m.ord[id]||[0,1,2,3], u:(rec.uof||{})[id]||it.unit}); }); }); return all; }
 function mockFinish(){ const M=S.mockLive; if(!M) return; clearInterval(MOCKT); const all=mockRows(M); const mods=M.m2?2:1;
   const nr=all.filter(x=>x.ok).length; const score=mockScale(M.m2?nr:nr*2, M.m2?all.length:all.length*2, M.route);
-  all.forEach(x=>{ rate(x.it,x.ok); S.ans++; const sk=x.it.stat||x.it.unit; const us=S.unit[sk]||(S.unit[sk]={r:0,n:0}); us.n++; if(x.ok){S.right++;us.r++;}
+  all.forEach(x=>{ rate(x.it,x.ok); S.ans++; const sk=x.it.stat||x.it.unit; const us=S.unit[sk]||(S.unit[sk]={r:0,n:0}); us.n++; if(x.ok){S.right++;us.r++; dsAdd('q');}
     if(x.it.fixed){ S.bank=S.bank||{}; S.bank[x.id]=x.ok?1:0; } qsMark(x.it, x.ok);
     const mi=S.mistakes.indexOf(x.id); if(x.ok){ if(mi>-1) S.mistakes.splice(mi,1); } else if(mi<0) S.mistakes.unshift(x.id); });
   S.mistakes=S.mistakes.slice(0,60);
@@ -1676,12 +1955,12 @@ function gDuelRow(d){ const w=d.st==='done'?gWin(d.me,d.them):null;
 function vPlay(){
   const g=G(); const duels=gMyDuels(); const rec=duels.filter(d=>d.st==='done').reduce((a,d)=>{ const w=gWin(d.me,d.them); w>0?a.w++:w<0?a.l++:a.d++; return a; },{w:0,l:0,d:0});
   const can=!!BOARD && !OWNER && S.board!==false; const mates=(BOARD||[]).filter(b=>b.id!==UID).length; const dr=gDuelRows();
-  view.innerHTML=`<div class="wrap stack"><div><h1 style="font-size:28px">Play</h1><p class="muted" style="margin:4px 0 0">Challenge a classmate to a duel, or top this week's board in your favourite question type.</p></div>
-   ${gInviteCards()}${gResultCards()}
+  view.innerHTML=`<div class="wrap stack"><div><h1 style="font-size:28px">Compete</h1><p class="muted" style="margin:4px 0 0">Climb the class leaderboards, duel a classmate, or top this week's arena.</p></div>
+   ${gInviteCards()}${gResultCards()}${lbCard()}
    <div class="card stack" style="gap:10px;--tone:var(--coral)"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><p class="lbl" style="margin:0;color:var(--coral)">Duels</p>${rec.w+rec.l+rec.d?`<span class="pill">${rec.w} won · ${rec.l} lost${rec.d?` · ${rec.d} drawn`:''}</span>`:''}</div>
     <p style="margin:0">Pick a classmate and a question type. You both answer the same ${GN.duel} questions against the clock. Right answers score 100 points, plus up to 50 for speed and a bonus for answers in a row.</p>
     ${can?`<button class="btn" id="gNew" style="background:var(--coral);box-shadow:0 4px 0 var(--coral-d)" ${mates?'':'disabled'}>${mates?'Challenge a classmate':'No classmates on the board yet'}</button>`
-      :`<p class="muted" style="margin:0;font-size:14px">${OWNER?'Teachers are not on the class board, so you can watch the games here but not duel.':S.board===false?'Duels use the class leaderboard. Turn on "Show me on the class leaderboard" in My stats › Settings to duel.':'Duels need a connection to your class.'}</p>`}
+      :`<p class="muted" style="margin:0;font-size:14px">${OWNER?'Teachers are not on the class board, so you can watch the games here but not duel.':S.board===false?'Duels use the class leaderboard. Turn on "Show me on the class leaderboard" in Me › Settings to duel.':'Duels need a connection to your class.'}</p>`}
     ${duels.length?`<div class="stack" style="gap:6px">${duels.slice(0,8).map(gDuelRow).join('')}</div>`:''}</div>
    <div><h2 style="font-size:20px;margin:6px 0 0">Category arena</h2><p class="muted" style="margin:4px 0 0;font-size:14px">Play ${GN.arena} quick questions in one category. Your best score this week goes on that category's board, and the leader wears the crown. ${leagueLeft()}.${!OWNER&&BOARD?` You hold <b>${gCrowns()}</b> crown${gCrowns()===1?'':'s'}.`:''}</p></div>
    <div class="gcats">${GCATS.map(c=>{ const rows=gArenaRows(c.id), mb=gMyBest(c.id), top=rows[0];
@@ -1695,6 +1974,7 @@ function vPlay(){
   view.querySelectorAll('[data-gno]').forEach(b=>b.onclick=()=>{ G().res[b.dataset.gno]={x:1, at:Date.now()}; save(); vPlay(); renderNav(); });
   view.querySelectorAll('[data-grm]').forEach(b=>b.onclick=()=>{ const [o,c]=b.dataset.grm.split('|'); gNewSheet(o,c); });
   view.querySelectorAll('[data-gar]').forEach(b=>b.onclick=()=>gArenaSheet(b.dataset.gar));
+  wireLb();
 }
 function gNewSheet(opp, cat){ const mates=(BOARD||[]).filter(b=>b.id!==UID).sort((a,b)=>(a.name||'').localeCompare(b.name||''));
   let pick={opp:opp&&mates.some(m=>m.id===opp)?opp:null, cat:cat||null};
@@ -1724,7 +2004,7 @@ function gDone(){ const secs=Math.round((Date.now()-SES.start)/1000); S.secs+=se
     title=win>0?'You win!':win<0?`${esc(o.fn)} wins`:'A draw!'; sub=`${gCatT(o.cat)} duel`;
     extra=`<div class="gscore"><div class="${win>=0?'w':''}"><span>You</span><b>${p}</b><small>${r}/${n} · ${mmss(secs)}</small></div><i>vs</i><div class="${win<=0?'w':''}"><span>${esc(o.fn)}</span><b>${o.p}</b><small>${o.r}/${o.n} · ${mmss(o.secs||0)}</small></div></div>`; }
   else if(SES.mode==='duel'){ const d=SES.duel; g.out.unshift({id:d.id, to:d.to, tn:d.tn, cat:SES.cat, q:SES.ids, p, r, n, secs, at:now});
-    title='Challenge sent!'; sub=`${esc(d.tn)} has ${DUEL_DAYS} days to beat your score. You will see the result on the Play tab.`;
+    title='Challenge sent!'; sub=`${esc(d.tn)} has ${DUEL_DAYS} days to beat your score. You will see the result on the Compete tab.`;
     extra=`<div class="gscore"><div class="w"><span>Your score</span><b>${p}</b><small>${r}/${n} · ${mmss(secs)}</small></div></div>`; }
   else { const wk=wkKey(); if(g.ar.wk!==wk) g.ar={wk, b:{}}; const prev=g.ar.b[SES.cat]; const best=prev==null||p>prev; if(best) g.ar.b[SES.cat]=p;
     const others=gArenaRows(SES.cat).filter(x=>x.id!==UID); const rank=others.filter(x=>x.p>(best?p:prev)).length+1;
@@ -1744,7 +2024,7 @@ function gClassCard(){ if(!BOARD) return ''; const wk=dnum(wkKey()); const duels
   return `<div class="card stack" style="gap:8px"><p class="lbl" style="margin:0">Games · this week</p>
    <p style="margin:0">${week.length} duel${week.length===1?'':'s'} played this week. ${champs.reduce((a,x)=>a+x.r.length,0)} arena score${champs.length===1?'':'s'} posted.</p>
    ${dr.length?`<p style="margin:0;font-size:14px"><b>Top duelists (2 weeks):</b> ${dr.slice(0,3).map(r=>`${esc(r.name)} ${r.w}–${r.l}`).join(' · ')}</p>`:''}
-   ${champs.length?`<div class="stack" style="gap:4px">${champs.map(x=>`<div class="grow" style="${gTone(x.c.id)}"><span><b>${esc(x.c.title)}</b><small>${x.r.length} player${x.r.length===1?'':'s'}</small></span><span class="pill">${I.crown.replace('<svg','<svg width="14" height="14" style="vertical-align:-2px"')} ${esc(x.r[0].name)} · ${x.r[0].p}</span></div>`).join('')}</div>`:'<p class="muted" style="margin:0;font-size:14px">No arena games yet this week. Students find them in the Play tab.</p>'}</div>`; }
+   ${champs.length?`<div class="stack" style="gap:4px">${champs.map(x=>`<div class="grow" style="${gTone(x.c.id)}"><span><b>${esc(x.c.title)}</b><small>${x.r.length} player${x.r.length===1?'':'s'}</small></span><span class="pill">${I.crown.replace('<svg','<svg width="14" height="14" style="vertical-align:-2px"')} ${esc(x.r[0].name)} · ${x.r[0].p}</span></div>`).join('')}</div>`:'<p class="muted" style="margin:0;font-size:14px">No arena games yet this week. Students find them in the Compete tab.</p>'}</div>`; }
 
 /* ---------- Streak freezes ---------- */
 const dnum=k=>Math.round(Date.parse(k+'T00:00:00Z')/864e5);
@@ -1909,10 +2189,10 @@ function welcome(){
   openModal(`<div style="text-align:center;display:flex;flex-direction:column;gap:6px;align-items:center"><svg viewBox="0 0 24 24" width="64" height="64" aria-hidden="true" style="color:var(--cobalt)"><path fill="currentColor" d="M12 1.5l2.6 4.2 4.8-1.1-1.1 4.8 4.2 2.6-4.2 2.6 1.1 4.8-4.8-1.1L12 22.5l-2.6-4.2-4.8 1.1 1.1-4.8L1.5 12l4.2-2.6-1.1-4.8 4.8 1.1z"/><circle cx="12" cy="12" r="3.6" fill="var(--surface)"/></svg><h2>Welcome to Qadam</h2><p class="muted"><i>Qadam</i> means “step” in Uzbek.</p></div>
   <p>Nobody climbs a mountain in one jump. You climb it one step at a time, and the SAT works the same way. A few focused minutes today and a few more tomorrow add up to a score you will be proud of.</p>
   <div class="stack" style="gap:8px">
-   <div class="tipbox" style="--tone:var(--cobalt)"><b>Learn</b>Every Reading and Writing skill is a chest. Open one to find its lessons, level-up challenges and practice.</div>
-   <div class="tipbox" style="--tone:var(--jade)"><b>Words</b>Build your SAT vocabulary with word sets, flashcards, and a daily quiz.</div>
-   <div class="tipbox" style="--tone:var(--plum)"><b>Train</b>Time your reading in the Reading Gym and master every SAT grammar rule in the Grammar Guide.</div>
-   <div class="tipbox" style="--tone:var(--coral)"><b>Review</b>Every mistake is a lesson. Fix yours here and refill your energy.</div>
+   <div class="tipbox" style="--tone:var(--good)"><b>Home</b>Your plan for today: what to continue, what is due, and your study plan.</div>
+   <div class="tipbox" style="--tone:var(--cobalt)"><b>Learn</b>Skills, Words, Grammar and Reading, each a tap away at the top.</div>
+   <div class="tipbox" style="--tone:var(--coral)"><b>Practice</b>Fix mistakes, review, take mock tests. No energy needed.</div>
+   <div class="tipbox" style="--tone:var(--saffron)"><b>Compete</b>Leaderboards, duels with classmates and the weekly arena.</div>
    <div class="tipbox" style="--tone:var(--plum)"><b>Your SAT score</b>Every answer updates your estimated SAT Reading and Writing score, out of 800. Beat the timer to keep your energy.</div>
   </div>
   <p>Set a daily goal and keep your streak alive. You do not have to be perfect. You just have to keep stepping forward.</p>
