@@ -5881,5 +5881,215 @@ const ARTICLES = [
  'Their [aesthetic] is [eclectic], mixing Persian borders with Turkic colors. Some weavers [improvise], changing a pattern halfway through, while others follow old drawings line by line.',
  'A [patron] from Tashkent pays for their wool and dyes. In return, the workshop has created a [rendition] of a famous carpet that was lost in a fire a century ago.',
  'The oldest weaver is something of a [virtuoso]: she can finish a small carpet in a single week. She hopes the carpets will one day [adorn] the walls of the city museum.'
+]},
+{ set:35, title:'The Hidden Valley School', topic:'Social science', paras:[
+ 'High in the mountains lies a [secluded] valley where, for years, the only school had an [erratic] schedule; teachers came and went with the weather.',
+ 'Families were [mired] in a hard choice: send children away or let them go without lessons. Sending them away often [alienated|alienate] them from home.',
+ 'In 2018, a retired engineer built a small solar-powered classroom. It was not [sophisticated], but it was [adequate], and the children were [content] with it.',
+ 'Visitors now [exalt] the project as a model. Its biggest success, the engineer says, is that students can [distinguish] between memorizing and understanding. One former student now works to [enfranchise] mountain villages by helping families register to vote.'
+]},
+{ set:36, title:'The Quiet Inventor', topic:'History', paras:[
+ 'Old letters [attest] that the [unassuming] watchmaker of Kokand built one of the region\'s first sewing machines. He disliked praise and let a cousin act as his [proxy] at fairs.',
+ 'His idea was [radical] for its time, and it [spawned|spawn] dozens of small workshops. But a [vexing] problem remained: the needle often broke.',
+ 'Rich buyers tried to [coerce] him into selling his designs. Living in [dread] of losing his work, he [renounced|renounce] any claim to profit and published the plans for free.',
+ 'In his notes, he [stressed|stress] one rule above all: a machine should serve the person, not the other way around.'
+]},
+{ set:37, title:'The Old Bazaar Clock', topic:'Fiction', paras:[
+ 'In the center of the [bazaar] stood a clock that ran five minutes slow. Its [apparent] error was [irksome] to traders, who argued about it daily.',
+ 'A young, [idealistic] student offered to fix it for free. The clock-keeper liked to [boast] of his own skill, yet he admitted a [paucity] of spare parts.',
+ 'The repair [prompted|prompt] a debate. Some said the clock had a kind of [omnipotence] over the market, setting the rhythm of every sale. Others said it was simply a [secular] machine, nothing more.',
+ 'In the end, the student fixed it, and the traders decided to [indulge] themselves with a celebration of tea and bread.'
+]},
+{ set:38, title:'The Rumor About the Well', topic:'Fiction', paras:[
+ 'A [petty] [quarrel] over a fence began the trouble. One neighbor started to [malign] the other, claiming he had poisoned the village well.',
+ 'The rumor quickly became [entrenched]. The village elder, an [avid] reader of history, warned against turning a small dispute into an [inquisition].',
+ 'He [invoked|invoke] an old custom: before blaming anyone, test the water. The test [yielded|yield] a clear answer; the water was clean.',
+ 'The facts helped [temper] the anger, and the elder [compelled|compel] both neighbors to rebuild the fence together.'
+]},
+{ set:39, title:'The Coach Who Listened', topic:'Sports', paras:[
+ 'The wrestling hall in Namangan was a [stronghold] of tradition, and its new coach had a calm [temperament]. At first, his team was [sluggish] and treated training with [indifference].',
+ 'Instead of shouting, he used [tact]. He listened to every [objection] and [embraced|embrace] good ideas from his athletes.',
+ 'He warned that [superficial] strength would not win titles. Anyone who [transgressed|transgress] the team\'s rules sat out one match, no matter how talented.',
+ 'A local newspaper\'s [depiction] of him as "the quiet coach" became popular after the team won the regional cup.'
+]},
+{ set:40, title:'Grandmother\'s Suitcase', topic:'Memoir', paras:[
+ 'My grandmother kept a [decrepit] suitcase under her bed. Inside were letters from the years of her family\'s [emigration] to the city.',
+ 'Her [recollection] of that time was clear. The move was a heavy [burden]; they owned [merely] two blankets and a kettle.',
+ 'She described months of [confinement] in a crowded room and a landlord who tried to [deceive] them about the rent.',
+ 'Her [demeanor] stayed calm as she told it. Her father\'s [obstinacy], she said, saved them: he refused to accept a [trifling] wage and found better work.'
+]},
+{ set:41, title:'The Forgotten Composer', topic:'Arts', paras:[
+ 'In the 1930s, a [prominent] composer from Tashkent was [relegated|relegate] to obscurity when a new committee [unilaterally] banned his music.',
+ 'His works were [abstract], full of strange harmonies, and officials said they would [degrade] public taste. Friends who [demurred|demur] were ignored.',
+ 'Yet he stayed [optimistic]. [Preoccupied with|preoccupied with] new melodies, he kept writing in secret.',
+ 'Today, a yearly concert held in [remembrance] of him helps [stimulate] interest in his work among young musicians.'
+]},
+{ set:42, title:'The Merchant\'s Daughter', topic:'Fiction', paras:[
+ 'The merchant\'s daughter was not [naive]. While her brother was [scatterbrained], she [retained|retain] every price in her head.',
+ 'When her father fell into [abject] debt, rivals expected her to be [subservient] and sell the shop cheaply.',
+ 'Instead, she [consolidated|consolidate] two small stalls into one, and her first [acquisition] was a cart for deliveries.',
+ 'Her [pious] grandmother called it a miracle. The townspeople, who had once laughed, now watched her work with [enchantment]. She was firm with buyers, never [yielding] on fair prices.'
+]},
+{ set:43, title:'The House with the Blue Veranda', topic:'Fiction', paras:[
+ 'The old house had an [extensive] garden and a blue [veranda] where my uncle liked to sit. He was known for [melodramatic] speeches about the past.',
+ 'He [aspired|aspire] to become a writer, but his first story was called [inflammatory] because it criticized the mayor.',
+ 'His [sentiment] was simple: people had become [materialistic], buying things they did not need. That summer there was a [glut] of cheap goods in the market.',
+ 'Some readers held a [prejudice] against him, but his voice was [distinct], and his later books sold well.'
+]},
+{ set:44, title:'The Night Crossing', topic:'History', paras:[
+ 'In 1919, a caravan made a [perilous] crossing of a frozen river. Its leader had [convoked|convoke] the merchants the night before to explain his plan.',
+ 'His [conception] was bold: [deploy] the heaviest carts first to test the ice. Some merchants called the idea a [contradiction] of common sense.',
+ 'One [mocking] trader said the plan was "a wish, not a strategy." The leader was not [judgmental]; he simply asked for trust.',
+ 'The weather was [dismal], and one [wayward] camel nearly fell. But by dawn, all forty carts were across, and the travelers finally found [repose].'
+]},
+{ set:45, title:'The Garden Behind the Walls', topic:'History', paras:[
+ 'In the 1700s, a governor ordered that the city\'s rebels be [immured|immure] behind thick walls. Their plight became a story told for generations.',
+ 'His [predecessor] had ruled more gently. The new governor\'s rules were [rigid], designed to [fetter] the city\'s trade and freedom.',
+ 'Fear was [pervasive], and news of the arrests [perturbed|perturb] even his own officers.',
+ 'Yet the prisoners\' families, showing great [solicitude], passed seeds over the wall. The prisoners [cultivated|cultivate] a small garden. Years later, after a political [convulsion] ended his rule, even [juvenile] visitors came to see where it had grown.'
+]},
+{ set:46, title:'The Court Doctor', topic:'History', paras:[
+ 'Under the old khan\'s [tyranny], the court doctor faced a hard job. The ruler\'s favorite [doctrine] held that illness came only from bad luck.',
+ 'The doctor was [competent], but his medicines were often [inefficacious] against fever. Patients found the khan\'s rules [incomprehensible].',
+ 'He made a [provision] in his will to [endow] a small hospital. Its first rule was an [apt] one: treat every patient equally.',
+ 'The [severity] of his times did not [confound] him. He believed that careful notes, not luck, would heal people.'
+]},
+{ set:47, title:'The Bridge Contract', topic:'Fiction', paras:[
+ 'The builder was known for [bluster], always ready to [tout] his own skill. When the city asked to [amend] his bridge design, he refused.',
+ 'He treated his engineers as [subordinate] helpers, and he expected everyone to [conform] to his ideas.',
+ 'An old worker, half joking, muttered an [incantation] over the cement. The builder seemed [impervious] to criticism.',
+ 'Then a young engineer showed the [versatility] of a new design. A simple test [actuated|actuate] a crack in the builder\'s model. Even he offered a small bow, a rare [obeisance], before accepting her plan.'
+]},
+{ set:48, title:'The Lighthouse Keeper\'s Daughter', topic:'Fiction', paras:[
+ 'Malika grew up in [solitude] on a lake island, where her father kept the lighthouse. Their life was [modest] but happy.',
+ 'She had a [keen] eye for storms. One night, waves seemed ready to [engulf] a fishing boat, and the matter was [pressing].',
+ 'The boat\'s path began to [diverge] from the safe channel, and Malika signaled with the lamp until it turned.',
+ 'Later, a [proponent] of new lighthouses visited with a [solicitation] for funds. In a [solemn] speech, he told her story. Malika asked only that people not [meddle] with the old lamp.'
+]},
+{ set:49, title:'The Rug Merchant\'s Influence', topic:'Social science', paras:[
+ 'In the old trading towns, rug merchants held great [clout]. A single family could rule a whole [swath] of the market, like a small [dominion].',
+ 'Their rugs were [coarse] by modern standards, yet buyers loved their [vitality] of color. Young apprentices would [mimic] their masters\' knots.',
+ 'Some sons would merely [dabble] in the trade. Others would [immerse] themselves completely, learning every dye.',
+ 'When cheap machine-made rugs arrived, they [agitated|agitate] the old families. The [practical] ones adapted, selling both kinds.'
+]},
+{ set:50, title:'The Echo in the Canyon', topic:'Fiction', paras:[
+ 'Bobur was [egocentric], always talking about himself. On a school trip, he shouted his name into a canyon, and it [reverberated|reverberate] for seconds.',
+ 'He was [oblivious] to the fact that the group had moved on. Alone, he began to [lament] his choices.',
+ 'The trail [comprised|comprise] three paths, and he had no idea which to take. His [plight] was real, though his [pretense] of calm hid it.',
+ 'A ranger with a kind, [paternal] manner found him. "Staying with the group is [imperative]," he said. Years later, Bobur would [reminisce] about that day with a smile.'
+]},
+{ set:51, title:'The Founder of the Library', topic:'History', paras:[
+ 'Our town library has a [notorious] past: it was once a prison. Its [progenitor], a teacher named Aziz, wanted to [cleave] the building\'s history in two.',
+ 'He [entreated|entreat] the council for funds and [exerted|exert] all his influence. His [vigorous] campaign [spurred|spur] donations.',
+ 'After the war, the building stood in [desolation]. Aziz filled it with books, many from [ancestral] family collections.',
+ 'Today, the library offers [supplemental] classes for students preparing for exams.'
+]},
+{ set:52, title:'The River\'s Long Path', topic:'Geography', paras:[
+ 'Rivers in the plains [meander], curving slowly across the land. A [sheer] cliff upstream marks where the mountains end.',
+ 'An old stone tower stands like a [sentinel] above the bend. Floods [render] the lowland useless for weeks at a time.',
+ 'Scientists now [assess] how the river\'s [subtle] changes in course affect farms. Their records will [sustain] research for [posterity].',
+ 'The data [manifest] a clear trend. Local leaders who once [repudiated|repudiate] climate warnings now plan for longer droughts.'
+]},
+{ set:53, title:'The Village Preacher\'s Speech', topic:'Fiction', paras:[
+ 'From his [pulpit], the old man spoke in a [reserved] voice. His sermons were [effectual]; people listened and changed.',
+ 'This time he spoke against [bias] toward rich families. He described a [medley] of villagers, from farmers to teachers.',
+ 'He warned against anyone trying to [aggrandize] himself at others\' cost. The wheat fields outside seemed to [undulate] in the wind as he spoke.',
+ 'Floods had [displaced|displace] many families, and storms had [pummeled|pummel] the roofs. He asked the village to [refine] its plans and rebuild together.'
+]},
+{ set:54, title:'The Test of a Claim', topic:'Science', paras:[
+ 'A company claimed that its drink improved memory. Scientists wanted evidence that was [verifiable], not just an advertisement.',
+ 'Its sales seemed [insatiable], but the claim was [unsupported by] any study. Researchers set out to [reform] how such products are tested.',
+ 'Volunteers took part by their own [volition]. Results [confirmed] what many suspected: the drink did nothing special.',
+ 'Only claims that are [substantiated] should be printed, the team argued. Their data [attest to] the need for honest labels, and the report [evinced|evince] the company\'s false promises. Some critics [sneered|sneer] at the company afterward.'
+]},
+{ set:55, title:'The Museum Manuscript', topic:'History', paras:[
+ 'In 2015, a manuscript was [authenticated by] experts as an early copy of a famous poem. Their excitement seemed [warranted].',
+ 'It was a [veritable] treasure. A bank agreed to [sponsor] its restoration, hoping to [improve on] earlier efforts that had failed.',
+ 'Some critics tried to [impugn] the experts, claiming the ink was modern. New tests did [nullify] that claim.',
+ 'The museum can now [justify] its purchase. It plans to [exhibit] the manuscript next year, and conditions in its storage room will [improve].'
+]},
+{ set:56, title:'The Miracle Diet', topic:'Science', paras:[
+ 'A popular website claimed a "miracle diet" had [enhanced] the health of thousands. Its evidence was [anecdotal], based on happy stories.',
+ 'Doctors found the claims [spurious]. Some testimonials were even [fraudulent], written by people paid by the company.',
+ 'A careful study soon [debunked] the diet. Its results were [irrefutable]: the diet had no special effect.',
+ 'The company\'s cheerful ads [belie] its dishonest methods, and the government moved to [annul] its license. A [credible] source, doctors say, never spreads such a [falsehood].'
+]},
+{ set:57, title:'The Card Trick', topic:'Fiction', paras:[
+ 'Rustam\'s accusation was [unfounded]: he claimed his friend\'s card trick was [trickery] meant to cheat. In fact, it was just practice.',
+ 'His friend was not [pretending] to have magic powers. Rustam had simply [misjudged|misjudge] him, and was [contradicted] by the others.',
+ 'The teacher said that good magic tricks [entail] hours of practice. Their rules seemed [nebulous] to Rustam at first.',
+ 'Rustam was not [punished], but he apologized. The trick [accentuated|accentuate] something [ineluctable]: friendship needs trust.'
+]},
+{ set:58, title:'The Plan to Clean the River', topic:'Environment', paras:[
+ 'A city report offered a [synopsis] of a plan to [ameliorate] river pollution. Critics said its goal was [unattainable].',
+ 'Its numbers were [estimated], and some called its forecasts [speculative]. Scientists [hypothesized] that cleaner water would bring back fish within ten years.',
+ 'The plan seemed to [presuppose] that factories would follow every rule. Some called its cost [notional], existing only on paper.',
+ 'One engineer said extra pipes were [superfluous]. Others replied that a [theoretical] plan must become a practical one.'
+]},
+{ set:59, title:'The Mountain Hike', topic:'Fiction', paras:[
+ 'Our guide liked to [estimate] each climb in hours. The path was [arduous], and many hikers began to [idealize] the comfort of home.',
+ 'We had to [reserve] our water for the final climb. My cousin, who has an [affinity for] mountains, never complained.',
+ 'Old [animosities] between two hikers faded as everyone helped each other.',
+ 'The guide made us [familiarize] ourselves with the map. Our hunger was [satiable]; a little bread was enough. At the top, he said we all [deserve] the view. Our [conjectures about] the weather turned out wrong; the sky was clear.'
+]},
+{ set:60, title:'The Final Exam Audit', topic:'Education', paras:[
+ 'After an [untoward] event, a leaked exam paper, the school faced [scrutiny]. Inspectors [examined] every document with [rigor].',
+ 'The [examination] process needed [exactitude]. A single [approximate] answer key could ruin results.',
+ 'The principal was [reluctant] to admit the problem, but the inspectors were [scrupulous] and fair.',
+ 'Meanwhile, rival schools were [gaining on] its national ranking, so the school quickly adopted new rules.'
+]},
+{ set:61, title:'The Water Meter Problem', topic:'Engineering', paras:[
+ 'Engineers had to [recalibrate] the city\'s water meters after [analyses] showed large errors. Their old methods were now [untenable].',
+ 'Meters [measure] flow, but leaks are hard to [locate]. Water pressure is often used as a [proxy for] leaks.',
+ 'The engineers praised the [vigilance] of residents who reported odd readings.',
+ 'New [safeguards] were added, and the results [reflected] better accuracy. An [undiscerning] reader of the report might miss its most important point: water is precious.'
+]},
+{ set:62, title:'The Teacher\'s Two Explanations', topic:'Education', paras:[
+ 'Our history teacher is [knowledgeable] but [succinct]. She can [simplify] an [elaborate] event in a few sentences.',
+ 'She warns us never to [oversimplify] history, though. Many textbooks give [embellished] stories that fill the gaps with legend.',
+ 'Some writers [obfuscate] facts to support a point. Others leave whole peoples in [obscurity], [obscuring] their role in events.',
+ 'The value of a good teacher, she likes to say, is [inestimable].'
+]},
+{ set:63, title:'The Strange Light', topic:'Science', paras:[
+ 'Villagers saw a light over the lake that seemed [inexplicable]. Some had [misinterpreted] it as a sign of trouble, and there was [confusion about] its source.',
+ 'A scientist came to [illuminate] the mystery. She asked people to [define] exactly what they saw and when.',
+ 'She would not [rationalize] the stories away. Instead, she listed their [manifestations]: glowing, flickering, moving.',
+ 'Her [interpretation] was clear: methane gas rising from mud. She would [expound] on the chemistry at a meeting, showing that the light was fully [explicable].'
+]},
+{ set:64, title:'The Contract Nobody Understood', topic:'Law', paras:[
+ 'The new phone contract was [confusing], even to lawyers. Customers began to [complain] that its rules were not [accessible].',
+ 'One clause had real [ambiguity]. It seemed to [imply] extra fees without stating them.',
+ 'Such [implicit] charges are unfair, a consumer group argued. Its demand was [unequivocal]: rewrite the contract.',
+ 'The company at first seemed [unsympathetic to] customers. But a survey [suggests] that most people found the contract [confusing to] them, and the firm agreed to change it.'
+]},
+{ set:65, title:'The Family Shop', topic:'Social science', paras:[
+ 'The family\'s finances were [precarious]. When the landlord asked them to [vacate] the shop, there was a long [dispute].',
+ 'Their [perception of] the problem differed. The father worried they would [overspend] on a new place.',
+ 'The landlord seemed to [misconstrue] their offer. Their [hesitancy] to sign was [misunderstood] as refusal.',
+ 'Over the years, their sales had [imperceptibly] grown. Together they found a way to [hew out] a new future in a smaller shop.'
+]},
+{ set:66, title:'The Secret Diary', topic:'Fiction', paras:[
+ 'Laylo\'s diary was [concealed from] her family in a book. She was [secretive] by nature and made [surreptitious] notes.',
+ 'Her brother\'s [conspicuous] interest made her nervous. When he found it, he was [bemused] by her code.',
+ 'He said nothing [vitriolic], though. He was not [biased] against her, just curious.',
+ 'The diary [revealed] a talent for poetry. A [corollary] of this was that she decided to [reveal] her poems at the school contest.'
+]},
+{ set:67, title:'The Spy\'s Notebook', topic:'History', paras:[
+ 'In 1942, a spy used a [cryptic] code to [disguise] his notes. His [clandestine] work was [arcane] even to experts.',
+ 'He was accused of trying to [collude with] the enemy. His trial [coincided with] the end of the war.',
+ 'After long [deliberation], the court ruled him innocent. Historians later watched the full story [unfold].',
+ 'He tried to [erase] his past, and time began to [efface] the memory of his name.'
+]},
+{ set:68, title:'The Last Game', topic:'Sports', paras:[
+ 'The team played a [decisive] match. Its coach had [fled] a war as a boy, and the game held [intrinsic] meaning for him.',
+ 'His advice was [invaluable]. He told players not to [discount] small mistakes, which could [magnify] in pressure.',
+ 'After a loss, he would [assuage] their sadness.',
+ 'Winning brought [prestige], but he said real sport [transcends] trophies. That season, the team [surpassed] every record.'
+]},
+{ set:69, title:'The Two Sisters\' Paintings', topic:'Arts', paras:[
+ 'The older sister\'s [reputation] seemed to [overshadow] her sister\'s talent. Critics said her work [overshadows] everything else.',
+ 'Her [outsized] paintings were [imposing], filling whole walls. Some critics called the younger sister\'s small works [inferior].',
+ 'Over time, though, the younger sister\'s fame would [exceed] expectations. Her quiet pictures [eclipsed] her sister\'s in popularity.',
+ 'Rivals tried to [discredit] her, but the museum chose to [designate] her the artist of the year.'
 ]}
 ];
