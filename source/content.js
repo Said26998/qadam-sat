@@ -5743,5 +5743,143 @@ const ARTICLES = [
  'Bright colors [evoke] a sense of joy, but small details [underscore] the danger: a broken cup, a guard asleep at the gate. The painter does not [embellish] the scene with gold, as others did; the plainness itself [conveys|convey] a warning.',
  'Some historians [digress] into long arguments about who the king might be. Others [articulate] a simpler view: the painting is meant to [satirize] any ruler who prefers praise to advice.',
  'Because the message is [ambiguous], visitors have argued about it for five hundred years.'
+]},
+{ set:12, title:'The Village Water Vote', topic:'Civics', paras:[
+ 'For years, the mountain village had little [autonomy]: officials in the city decided who got water and when. The [disparity] was plain to see. Farms near the road had plenty, while farms higher up went dry.',
+ 'In 2021, the region gave villages the right to run their own water councils. Leaders worked hard to [mobilize] farmers, and after long meetings they reached a [consensus] on an [equitable] schedule that gave each field the same hours.',
+ 'Not everyone was pleased. One [partisan] newspaper called the plan a [unilateral] grab of power, though every family had voted on it. The council answered that the village was not trying to be [sovereign]; it simply wanted a say.',
+ 'The region now [subsidizes|subsidize] new pipes, and a new rule [mandates|mandate] that every council publish its schedule each spring.'
+]},
+{ set:13, title:'Snow on the Desert', topic:'Science', paras:[
+ 'Snow in the Kyzylkum Desert is [ephemeral]; it can vanish within an hour of sunrise. Yet the desert itself is full of [perennial] plants that survive year after year.',
+ 'Many seeds lie [dormant] in the sand for months, waiting. After an [abrupt] rainstorm, a [nascent] carpet of green can appear almost overnight. The flowers are [transient], but the cycle seems [perpetual].',
+ 'Scientists once described these plants in [archaic] terms, calling them "sleepers." [Contemporary|contemporary] researchers use cameras and soil sensors instead.',
+ 'Their studies are [protracted]. One project has run for eleven years, because a single dry decade can hide what a wet one reveals.'
+]},
+{ set:14, title:'The Reviewer Who Changed Her Mind', topic:'Arts', paras:[
+ 'When the young director\'s first film appeared, one critic was quick to [disparage] it, calling the story "thin." Others went further and [censured|censure] the festival for choosing it.',
+ 'The director was [reticent] in interviews and refused to [rebuke] his critics. Instead he spoke with unusual [candor] about his mistakes.',
+ 'A year later, his second film won wide [acclaim]. The same critic now [extolled|extol] its quiet scenes and publicly [endorsed|endorse] it for a national prize. She also [admonished|admonish] readers who had skipped his first film to give it another try.',
+ 'The festival\'s board [commended|commend] her for admitting that her first review had been unfair.'
+]},
+{ set:15, title:'The Puzzle of the Lost Script', topic:'History', paras:[
+ 'For decades, an [esoteric] script found on old coins could be read by no one. Early guesses about its meaning were pure [conjecture].',
+ 'Then an [erudite] scholar noticed that the script repeated the same few signs near a king\'s portrait. Her [astute] observation led to a [profound] [insight]: the signs were names, not prayers.',
+ 'Some colleagues called her method [pedantic] because she counted every mark on more than nine hundred coins. But careful counting is what made her so [perceptive].',
+ 'Today, students can learn a [rudimentary] version of the script in a single week. Researchers are [cognizant] that much remains unknown, but the door is finally open.'
+]},
+{ set:16, title:'Is a City Like a Body?', topic:'Debate', paras:[
+ 'Planners often use an [analogy]: a city is like a body, with roads as arteries and parks as lungs. The comparison is useful, but critics warn that it can [conflate] two very different things.',
+ 'One writer [postulated|postulate] that traffic jams are a city\'s "heart disease." Readers [construed|construe] this to mean that cars should be banned, an [implication] he said he never intended.',
+ 'His answer was [equivocal], which hurt his [credibility]. To [ascertain] what residents actually wanted, the city ran a survey instead of arguing over metaphors.',
+ 'The [crux] of the debate, the survey showed, was not cars but time. In a [hypothetical] city with fast buses, most people said they would leave their cars at home.'
+]},
+{ set:17, title:'The Letter from the Exam Board', topic:'Fiction', paras:[
+ 'When the letter arrived, Kamola felt only [misgiving]. She had [yearned|yearn] for months to study medicine, and she opened the envelope with [reluctance].',
+ 'At first she was [incredulous]: she had passed with the highest score in her district. Her younger brother, [sullen] all week after losing a football match, suddenly began to shout with joy.',
+ 'Her aunt, a nurse, offered a more [dispassionate] view. "Good," she said. "Now the hard part starts." Kamola did not mind. She [relished|relish] the thought of hard work.',
+ 'Only one thing caused [dismay]. A neighbor said that girls should not become surgeons. Kamola felt a flash of [indignation], then answered him with the [disdain] such an old idea deserved.'
+]},
+{ set:18, title:'The Rise and Fall of a Lake', topic:'Geography', paras:[
+ 'The level of a mountain lake can [fluctuate] by several meters in a single year. In spring, water from melting snow seems to [permeate] every valley around it.',
+ 'By late summer the water begins to [dissipate], and farmers [deplete] what remains to water their fields. Scientists say the lake\'s shape is [mutable]; its shoreline has moved again and again over the centuries.',
+ 'In dry decades, the shrinking seems [inexorable]. But when the rains return, small fish [proliferate|proliferate] almost overnight.',
+ 'The greatest [upheaval] came in 1998, when a landslide blocked the outlet. The flooding [abated|abate] only after engineers cut a new channel. Since then, the water has [oscillated|oscillate] between two levels, rising every spring and falling every fall.'
+]},
+{ set:19, title:'The Tablet of the Two Kings', topic:'History', paras:[
+ 'A clay tablet found in 1961 tells of a general who tried to [usurp] the throne of a small kingdom. He built a strict [hierarchy] of officers and ruled in an [authoritarian] way.',
+ 'His first [decree] banned all public meetings. Farmers who refused to obey were [subjugated|subjugate] by soldiers. Within two years, an [insurrection] began in the hills.',
+ 'The rebels did not want to [subvert] the kingdom itself; they wanted it back. When they won, the old royal family [enacted|enact] new laws to protect the kingdom\'s [sovereignty] from future generals.',
+ 'One law even gave a kind of [suffrage] to village elders, who could vote on new taxes. Historians call it one of the earliest such rights in the region.'
+]},
+{ set:20, title:'The New Captain', topic:'Fiction', paras:[
+ 'When Dilshod was named captain of the chess team, many were surprised. He was [timid] in class and seemed almost [eccentric], always carrying a pocket chess set.',
+ 'Yet he was [adept] at reading people. When two players had an argument, he stayed [impartial] and helped them reach an [amicable] agreement.',
+ 'One older player was [insolent], laughing at Dilshod\'s ideas. Another was [pompous], talking about his rating at every meal. A third was simply [obstinate] and would never change his opening.',
+ 'Dilshod\'s [tenacity] won them over. He reminded them that it would be [imprudent] to fight among themselves before the final, and that tournament ended with the team\'s first gold medal.'
+]},
+{ set:21, title:'Why Some Classrooms Feel Calm', topic:'Social science', paras:[
+ 'A recent study asked what makes a classroom [conducive] to learning. Bright light and fresh air, it found, [facilitate|facilitate] focus, while constant noise is [detrimental].',
+ 'Harsh rules can [inhibit] students from asking questions. Classes that used [punitive] rules, such as losing points for every small mistake, scored lower on later tests.',
+ 'Kind routines, on the other hand, [reinforce|reinforce] good habits. Teachers who quickly [redress|redress] unfair moments, such as one student being left out, see fewer conflicts.',
+ 'The researchers also warned about [malicious] online messages, which can [enfeeble] a student\'s confidence. Some apps even [exploit] students\' fear of missing out to keep them scrolling late at night.'
+]},
+{ set:22, title:'Inside the Old Caravanserai', topic:'History', paras:[
+ 'The caravanserai outside the old city looks [austere] from the road: plain brick walls, no windows, a single gate. Inside, however, the ceilings are [ornate], covered with blue and gold tiles.',
+ 'Most rooms are still [intact], though a few are [squalid], filled with dust and broken furniture. The passages are [labyrinthine], and visitors often get lost.',
+ 'Near the stable, a [vestigial] stone trough remains from the days when camels drank there. Restorers found an [unwieldy] wooden door, so heavy that four people were needed to lift it.',
+ 'Its leather hinges, surprisingly, were still [supple]. For historians, the building is [tangible] evidence of trade along these roads, and the garden behind it is a [pristine] patch of green.'
+]},
+{ set:23, title:'Grandfather\'s Stories', topic:'Memoir', paras:[
+ 'My grandfather loved to [recount] the day he first saw a train. He spoke in the [vernacular] of his village, full of [colloquial] sayings that my teachers would never allow in an essay.',
+ 'Each [anecdote] began the same way: he would [proclaim], "Listen, this is true!" He was not [eloquent] in a formal sense, but every story was clear and moving.',
+ 'He also valued [brevity]. "A good story fits in one cup of tea," he said.',
+ 'When he wanted to [broach] a hard subject, such as the years of war, he lowered his voice. Now my cousins and I record his stories so we can [disseminate] them to the whole family. My uncle even wants to [promulgate] them in a small book.'
+]},
+{ set:24, title:'The Last Coppersmith', topic:'Social science', paras:[
+ 'In a narrow street in Bukhara works one of the city\'s last copper [artisans|artisan]. His work is [strenuous]: he hammers each tray by hand for days.',
+ 'Buying good copper is an [onerous] task. He must [procure] it from a single supplier and [expend] much of his income on it.',
+ '[Affluent|affluent] tourists sometimes order [lavish] pieces, and some call his prices too high. "I am not a [miser]," he laughs. "Good copper is simply expensive."',
+ 'He sees his craft as a lifelong [endeavor], not a [frivolous] hobby. His son, who studies engineering, has promised to learn the trade on weekends.'
+]},
+{ set:25, title:'The Market Quarrel', topic:'Fiction', paras:[
+ 'It began as a small [altercation] between two fruit sellers. Each saw the other as an [adversary], and their old [antipathy] grew louder by the minute.',
+ 'One [irate] seller knocked over a crate of apricots, which only [provoked|provoke] the other. Soon the [tumult] drew a crowd, and the [discord] spread to the neighboring stalls.',
+ 'The market elder stepped in to offer [mediation]. He was calm, never [hostile], and he asked each man to describe the problem without interrupting.',
+ 'It turned out that a broken water pipe had flooded both stalls. By evening, the two men were fixing it together, and the market was [tranquil] again.'
+]},
+{ set:26, title:'The Old Teacher\'s Visit', topic:'Memoir', paras:[
+ 'When our old math teacher visited the school, everyone stood up out of [deference]. She was eighty and widely held in [esteem]; to many families in the town she was a [venerable] figure.',
+ 'Students spoke of her with [reverence]. Yet she had no [vanity] at all and laughed when the principal tried to [flatter] her with a long speech.',
+ 'She told us about her own [ignominious] start as a teacher, when she forgot the entire lesson in front of an inspector. The memory still [mortified|mortify] her, she said.',
+ 'She never treated weak students with [scorn]. When she had to [reproach] someone, she did it quietly, after class.'
+]},
+{ set:27, title:'A Remarkable Ordinary Day', topic:'Essay', paras:[
+ 'Most days in a scientist\'s life are [mundane]. Hours of [tedious] measurements and the [monotony] of checking the same results can make the work feel [trivial].',
+ 'But [atypical] days do come. One researcher remembers a reading so [absurd] that she assumed the machine was broken. Instead, it marked a [momentous] discovery about how ice forms on clouds.',
+ 'Her finding had been [obscure] at first, published in a small journal that few people read. Years later, it is cited in every textbook.',
+ 'She still finds the memory [poignant], because her mentor died before he could see it. A dark sky outside the lab that night had seemed [ominous]; she now remembers it as the night everything changed.'
+]},
+{ set:28, title:'The Bridge That Was Not Built', topic:'Engineering', paras:[
+ 'When the town council began to [contemplate] a new bridge, it faced a [dilemma]: a bridge would bring trade, but it would cut through the old orchard.',
+ 'An engineer [devised|devise] three designs. The first was not [feasible], because the riverbank was too soft. The second was not financially [viable].',
+ 'Some council members trusted their [intuition] and wanted to start building right away; others called that [irrational]. Finally, a student [conceived|conceive] a new [notion]: a ferry run by solar power.',
+ 'The council asked her to [formulate] a full plan. The ferry opened last spring, and the orchard is still standing.'
+]},
+{ set:29, title:'Measuring a Storm', topic:'Science', paras:[
+ 'Before a storm season begins, scientists [calibrate] their weather balloons so that each one measures wind speed accurately. Small errors in one balloon can distort the [aggregate] of all their data.',
+ 'Storms exist on a [continuum], from light showers to violent cyclones. Each one is a [phenomenon] with its own [magnitude] and shape.',
+ 'Some regions are especially [susceptible] to flooding because of their [inherent] features, such as low land near a river. When rain passes a certain [threshold], rivers overflow.',
+ 'Last spring\'s storm [exemplified|exemplify] this problem. Rain that would [constitute] a normal month fell in a single day.'
+]},
+{ set:30, title:'Green Walls Against the Sand', topic:'Environment', paras:[
+ 'In the [arid] south, years of [drought] have left once [fertile] fields [barren]. Wind continues to [erode] the topsoil, and sand slowly [encroaches|encroach] on villages.',
+ 'The [scarcity] of water makes farming hard. Worse, some wells have been [contaminated|contaminate] by salt from old irrigation canals.',
+ 'A local project is trying to [conserve] what is left. Volunteers plant saxaul, a hardy desert shrub whose roots hold the soil in place.',
+ 'The shrubs [thrive] with almost no water. After five years, a band of green now protects three villages from the sand.'
+]},
+{ set:31, title:'The Old Remedy Under the Microscope', topic:'Science', paras:[
+ 'For centuries, healers in Central Asia used a mountain herb as a [remedy] for [chronic] coughs. Scientists wondered whether it truly helped or simply eased the [symptom] for a while.',
+ 'In tests, the herb proved surprisingly [potent]. It [alleviated|alleviate] coughing in most patients within a week, and its warm tea was [therapeutic] as well.',
+ 'But researchers warned that people should not [ingest] large amounts. Some patients in the study became [lethargic], sleeping much more than usual.',
+ 'The herb itself is [fragile]: once picked, its leaves quickly [deteriorate]. The team is now trying to grow it in greenhouses so that its quality stays the same.'
+]},
+{ set:32, title:'The Water Pump Contest', topic:'Technology', paras:[
+ 'Every year, a university challenges students to design an [ingenious] water pump for small farms. Last year\'s winner was a truly [innovative] [prototype] made from bicycle parts.',
+ 'Older pumps are [cumbersome], heavy and hard to repair. The new pump is light and [durable], and it is [compatible] with the pipes farmers already own.',
+ 'Its biggest [breakthrough] was a gear that [automates|automate] the work, so the pump runs on its own once the wind starts.',
+ 'The team has since [streamlined|streamline] the design for factories. Because it is so [versatile], farmers also use it to move grain and charge phones.'
+]},
+{ set:33, title:'The Case of the Copied Song', topic:'Law', paras:[
+ 'A young singer claimed that a famous band had [infringed|infringe] on her song by copying its melody. The band said its music was [legitimate] and original.',
+ 'The court heard [testimony] from music experts, who compared the two songs note by note. A [statute] passed in 2019 [prohibits|prohibit] copying any melody longer than eight notes without permission.',
+ 'The judge reminded both sides that the case was about law, not taste. To be [culpable], the band must have known about her song.',
+ 'In the end, the [verdict] favored the singer. The court did not [impose] a fine but asked the band to share credit. Many praised her [integrity], and the case started a wider discussion of what is [ethical] in music.'
+]},
+{ set:34, title:'The Carpet Weavers of Khiva', topic:'Arts', paras:[
+ 'In Khiva, a group of weavers is reviving an old carpet [genre]. Each carpet repeats a [motif] of pomegranates, a symbol of family and plenty in the region\'s [heritage].',
+ 'Their [aesthetic] is [eclectic], mixing Persian borders with Turkic colors. Some weavers [improvise], changing a pattern halfway through, while others follow old drawings line by line.',
+ 'A [patron] from Tashkent pays for their wool and dyes. In return, the workshop has created a [rendition] of a famous carpet that was lost in a fire a century ago.',
+ 'The oldest weaver is something of a [virtuoso]: she can finish a small carpet in a single week. She hopes the carpets will one day [adorn] the walls of the city museum.'
 ]}
 ];
