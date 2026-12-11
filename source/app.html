@@ -497,7 +497,7 @@ try{var qs=localStorage.getItem('qadam-season'),qm=new Date().getMonth();if(qs==
 <div class="app" id="app">
   <header class="top">
     <div class="brand"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 1.5l2.6 4.2 4.8-1.1-1.1 4.8 4.2 2.6-4.2 2.6 1.1 4.8-4.8-1.1L12 22.5l-2.6-4.2-4.8 1.1 1.1-4.8L1.5 12l4.2-2.6-1.1-4.8 4.8 1.1z"/><circle cx="12" cy="12" r="3.6" fill="var(--bg)"/></svg>Qadam</div>
-    <button class="chip theme" id="cTheme" aria-label="Switch theme" hidden></button>
+    <button class="chip theme" id="cTheme" aria-label="Switch theme"></button>
     <button class="chip streak" id="cStreak" aria-label="Streak"></button>
     <button class="chip xp" id="cXp" aria-label="Total XP" hidden></button>
     <button class="chip score" id="cScore" aria-label="Estimated SAT score" hidden></button>
@@ -1573,6 +1573,7 @@ function openArticle(a){ if(!a) return; if(!modal.hidden) closeModal();
 const mKey=(d=new Date())=>d.getFullYear()+'-'+pad(d.getMonth()+1);
 function pmKey(){ const d=new Date(); d.setDate(1); d.setMonth(d.getMonth()-1); return mKey(d); }
 function dsAdd(k,n=1){ const t=today(); S.ds=S.ds||{}; const o=S.ds[t]||(S.ds[t]={}); o[k]=(o[k]||0)+n; }
+function monthSoFar(){ const d=new Date(), m=d.toLocaleDateString('en-GB',{month:'short'}); return d.getDate()===1?m+' 1 so far':m+' 1–'+d.getDate()+' so far'; }
 function monthLeft(){ const d=new Date(); const e=new Date(d.getFullYear(),d.getMonth()+1,0).getDate()-d.getDate(); return e===0?'Ends tonight':'Ends in '+e+' day'+(e>1?'s':''); }
 function lbData(){ const ds=S.ds||(S.ds={}); const cut=dkey(new Date(Date.now()-75*864e5)); Object.keys(ds).forEach(k=>{ if(k<cut) delete ds[k]; });
   const wk=weekKeys(), mk=mKey(), pk=pmKey();
@@ -1586,7 +1587,7 @@ function lbData(){ const ds=S.ds||(S.ds={}); const cut=dkey(new Date(Date.now()-
     pm:{xp:xpS(inP), w:sum(inP,'w'), q:sum(inP,'q'), rd:rdB(inP)}, all:{w:mastered(), q:qAll, rd:rdB(any), best:S.bestSc}}; }
 const LBCAT={xp:['Overall','XP','XP from every activity.'], score:['Est. score','','Estimated SAT Reading and Writing score. All time shows each student\'s best.'], vocab:['Vocabulary','words','Words marked Learned in flashcards.'], topics:['Topic questions','right','Correct first-try answers on SAT-style questions.'], reading:['Reading','wpm','Best Reading Gym speed with at least 80% comprehension.']};
 function lbVal(b,c,p){ const L=b.lb||{}, wkOk=L.wkk===wkKey(), moOk=L.mk===mKey();
-  if(c==='xp') return p==='week'?Object.entries(b.days||{}).reduce((a,[k,v])=>a+(weekKeys().has(k)?v:0),0):p==='month'?(moOk?(L.mo||{}).xp||0:0):(b.xp||0);
+  if(c==='xp') return p==='week'?Object.entries(b.days||{}).reduce((a,[k,v])=>a+(weekKeys().has(k)?v:0),0):p==='month'?Math.max(moOk?(L.mo||{}).xp||0:0, Object.entries(b.days||{}).reduce((a,[k,v])=>a+(k.startsWith(mKey())?v:0),0)):(b.xp||0);
   if(c==='score') return p==='all'?Math.max((L.all||{}).best||0,b.score||0):(b.score||0);
   const k={vocab:'w',topics:'q',reading:'rd'}[c];
   return p==='week'?(wkOk?(L.wk||{})[k]||0:0):p==='month'?(moOk?(L.mo||{})[k]||0:0):((L.all||{})[k]||0); }
@@ -1597,11 +1598,11 @@ function lbCard(){ if(!BOARD) return '';
   let goal=''; if(LBP==='week'&&LBC==='xp'){ const tot=rows.reduce((a,r)=>a+r.v,0), g=classGoal(), gp=Math.min(100,Math.round(tot/g*100)); goal=`<div><div style="display:flex;justify-content:space-between;gap:8px;font-size:14px"><b>Class goal this week</b><span>${tot.toLocaleString()} / ${g.toLocaleString()} XP</span></div><div class="lvbar" style="margin-top:6px"><i style="width:${gp}%;background:${gp>=100?'var(--good)':'var(--cobalt)'}"></i></div></div>`; }
   const pk=pmKey(), champs=[['xp','Overall XP','XP'],['w','Vocabulary','words'],['q','Topic questions','right'],['rd','Reading','wpm']].map(([k,t,un])=>{ const best=BOARD.filter(b=>b.lb&&b.lb.pk===pk||b.lb&&b.lb.mk===pk).map(b=>({b, v:b.lb.pk===pk?(b.lb.pm||{})[k]||0:(b.lb.mo||{})[k]||0})).filter(x=>x.v>0).sort((a,b)=>b.v-a.v)[0]; return best?`<div style="display:flex;align-items:center;gap:8px;font-size:14px"><span style="width:18px;color:var(--saffron)">${I.crown}</span><span style="flex:1">${t}</span><b>${esc(best.b.id===UID?'You':best.b.name||'Student')} · ${best.v.toLocaleString('en-US')} ${un}</b></div>`:''; }).join('');
   const pmName=new Date(pk+'-15').toLocaleDateString('en-GB',{month:'long'});
-  return `<div class="card stack" style="gap:10px"><div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px"><p class="lbl" style="margin:0">Leaderboard</p><span class="muted" style="font-size:13px">${LBP==='week'?leagueLeft():LBP==='month'?monthLeft():'Since the start'}</span></div>
+  return `<div class="card stack" style="gap:10px"><div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px"><p class="lbl" style="margin:0">Leaderboard</p><span class="muted" style="font-size:13px">${LBP==='week'?leagueLeft():LBP==='month'?monthSoFar():'Since the start'}</span></div>
    <div class="lseg" role="tablist" aria-label="Time range">${[['week','This week'],['month','This month'],['all','All time']].map(([k,l])=>`<button role="tab" data-lbp="${k}" aria-selected="${LBP===k}">${l}</button>`).join('')}</div>
    <div class="chiprow" role="group" aria-label="Category">${Object.keys(LBCAT).map(k=>`<button class="pchip" data-lbc="${k}" aria-pressed="${LBC===k}">${LBCAT[k][0]}</button>`).join('')}</div>
    ${rows.length?`<ol class="lb" style="margin:0">${show.map(li).join('')}</ol>${!LBALL&&me>=5?`<ol class="lb" start="${me+1}" style="margin:0">${li(rows[me],me)}</ol>`:''}${rows.length>5?`<button class="glink2" id="lbMore">${LBALL?'Show top 5':'Show all '+rows.length}</button>`:''}`:'<p class="muted" style="margin:0">Nobody on this board yet. Be the first!</p>'}
-   <p class="muted" style="margin:0;font-size:13px">${LBCAT[LBC][2]}${S.board===false?' You are hidden from the boards (Me › Settings).':''}</p>${goal}</div>
+   <p class="muted" style="margin:0;font-size:13px">${LBCAT[LBC][2]}${LBP==='month'?' Counts everything from the 1st of the month up to today, and updates live.':''}${S.board===false?' You are hidden from the boards (Me › Settings).':''}</p>${goal}</div>
    ${champs?`<div class="card stack" style="gap:8px"><p class="lbl" style="margin:0">${pmName} champions</p>${champs}</div>`:''}`; }
 function wireLb(){ view.querySelectorAll('[data-lbp]').forEach(b=>b.onclick=()=>{ LBP=b.dataset.lbp; vPlay(); });
   view.querySelectorAll('[data-lbc]').forEach(b=>b.onclick=()=>{ LBC=b.dataset.lbc; vPlay(); });
