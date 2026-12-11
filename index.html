@@ -420,8 +420,43 @@ textarea.field{resize:vertical;min-height:70px}
 .trule{font-weight:700}
 .tai{display:flex;flex-direction:column;gap:6px;border-top:1px solid var(--line);padding-top:10px}
 .taitxt{font-size:15px;display:flex;flex-direction:column;gap:6px}.taitxt p,.taitxt ul{margin:0}.taitxt ul{padding-left:20px}
+/* ---------- Winter season look ----------
+   Turned on by class "winter" on <html> (Dec-Feb by default; My stats > Settings > Winter look; localStorage qadam-season = on/off).
+   To retire it: delete this block, the qadam-season line in the early <script>, and the #wnt switch. Only palette + two cheap pseudo-elements; snow drifts via transform only and stops for reduced motion. */
+:root.winter{
+  --bg:#EDF4FB; --surface:#FFFFFF; --sunk:#E0EBF6; --ink:#10223F; --muted:#55698A; --line:#CCDCEC;
+  --cobalt:#1D63CF; --cobalt-d:#134A9E; --turq:#118DB4; --turq-d:#0B6886; --plum:#6A55C9; --plum-d:#4F3E9C;
+  --ice:#BFDCF3; --flake:rgba(110,160,215,.6); --frost:rgba(140,190,235,.35);
+}
+@media (prefers-color-scheme: dark){:root.winter:not([data-theme="light"]){
+  --bg:#0A1426; --surface:#12213D; --sunk:#1A2D4E; --ink:#E7F0FB; --muted:#95AACA; --line:#253D63;
+  --cobalt:#4A86E8; --cobalt-d:#2F62B8; --turq:#5ACFEA; --turq-d:#2E97B3; --plum:#9479EC; --plum-d:#6C52C4;
+  --ice:#3B5F8E; --flake:rgba(225,238,255,.55); --frost:rgba(90,150,230,.16);
+}}
+:root.winter[data-theme="dark"]{
+  --bg:#0A1426; --surface:#12213D; --sunk:#1A2D4E; --ink:#E7F0FB; --muted:#95AACA; --line:#253D63;
+  --cobalt:#4A86E8; --cobalt-d:#2F62B8; --turq:#5ACFEA; --turq-d:#2E97B3; --plum:#9479EC; --plum-d:#6C52C4;
+  --ice:#3B5F8E; --flake:rgba(225,238,255,.55); --frost:rgba(90,150,230,.16);
+}
+/* frosty glow at the top of the page */
+.winter body{background:radial-gradient(120% 340px at 50% 0,var(--frost),transparent 70%) no-repeat,var(--bg)}
+/* falling snow: behind cards, above the page background, never catches taps */
+.winter body::after{content:"";position:fixed;left:0;right:0;top:-240px;height:calc(100% + 240px);z-index:-1;pointer-events:none;
+  background-image:radial-gradient(circle at 20px 30px,var(--flake) 2px,transparent 3px),radial-gradient(circle at 130px 90px,var(--flake) 2.8px,transparent 3.8px),radial-gradient(circle at 75px 170px,var(--flake) 1.6px,transparent 2.5px),radial-gradient(circle at 200px 205px,var(--flake) 2.3px,transparent 3.2px),radial-gradient(circle at 170px 25px,var(--flake) 1.5px,transparent 2.3px),radial-gradient(circle at 45px 115px,var(--flake) 2.5px,transparent 3.4px),radial-gradient(circle at 215px 130px,var(--flake) 1.4px,transparent 2.2px);
+  background-size:240px 240px;animation:qsnow 26s linear infinite;will-change:transform}
+@keyframes qsnow{from{transform:translateY(0)}to{transform:translateY(240px)}}
+@media (prefers-reduced-motion: reduce){.winter body::after{animation:none}}
+/* icicles under the top bar */
+.winter .top{border-bottom-color:var(--ice)}
+.winter .top::after{content:"";position:absolute;left:0;right:0;top:100%;height:9px;pointer-events:none;background:var(--ice);
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='9'%3E%3Cpath d='M0 0h60L57 4 54 0 50 8 46 0 41 3 37 0 33 6 29 0 24 2 20 0 16 9 12 0 8 3 4 0z'/%3E%3C/svg%3E") repeat-x 0 0/60px 9px;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='9'%3E%3Cpath d='M0 0h60L57 4 54 0 50 8 46 0 41 3 37 0 33 6 29 0 24 2 20 0 16 9 12 0 8 3 4 0z'/%3E%3C/svg%3E") repeat-x 0 0/60px 9px}
+/* snow cap on the bottom tab bar */
+.winter .nav{border-top-color:var(--ice);box-shadow:inset 0 3px 0 -1px var(--ice)}
+.winter .brand svg{filter:drop-shadow(0 0 4px var(--frost))}
 </style>
-<script>try{var qt=localStorage.getItem('qadam-theme');if(qt==='light'||qt==='dark')document.documentElement.setAttribute('data-theme',qt);}catch(e){}</script>
+<script>try{var qt=localStorage.getItem('qadam-theme');if(qt==='light'||qt==='dark')document.documentElement.setAttribute('data-theme',qt);}catch(e){}
+try{var qs=localStorage.getItem('qadam-season'),qm=new Date().getMonth();if(qs==='on'||(qs!=='off'&&(qm===11||qm<2)))document.documentElement.classList.add('winter');}catch(e){}</script>
 
 </head>
 <body>
@@ -5750,6 +5785,7 @@ function vMe(){
     <div><p style="margin:0 0 8px;font-weight:700">Daily goal</p><div class="seg" id="goalSeg">${[[10,'Casual'],[20,'Regular'],[30,'Serious'],[50,'Intense']].map(([g,l])=>`<button data-g="${g}" aria-pressed="${S.goal===g}">${l} · ${g} XP</button>`).join('')}</div></div>
     <div><p style="margin:0 0 8px;font-weight:700">Theme</p><div class="seg" id="thSeg">${[['auto','Match my phone'],['light','Light'],['dark','Dark']].map(([k,l])=>{ let cur='auto'; try{ cur=localStorage.getItem('qadam-theme')||'auto'; }catch(e){} return `<button data-th="${k}" aria-pressed="${cur===k}">${l}</button>`; }).join('')}</div></div>
     ${BOARD&&!OWNER?`<label class="switch" for="lbOn"><span>Show me on the class leaderboard</span><input type="checkbox" id="lbOn" ${S.board!==false?'checked':''}></label>`:''}
+    <label class="switch" for="wnt"><span>Winter look (icy colors and snow)</span><input type="checkbox" id="wnt" ${document.documentElement.classList.contains('winter')?'checked':''}></label>
     <label class="switch" for="snd"><span>Sound effects</span><input type="checkbox" id="snd" ${S.sound?'checked':''}></label>
     <label class="switch" for="rlx"><span>Relaxed mode (no question timer)</span><input type="checkbox" id="rlx" ${S.relaxed?'checked':''}></label>
     <label class="switch" for="opn"><span>Open all lessons (skip ahead)</span><input type="checkbox" id="opn" ${S.openAll?'checked':''}></label>
@@ -5759,6 +5795,7 @@ function vMe(){
    </div></div>`;
   let nt; document.getElementById('nick').oninput=e=>{ clearTimeout(nt); nt=setTimeout(()=>{ S.nick=e.target.value.trim(); save(); },700); };
   document.getElementById('goalSeg').onclick=e=>{ const b=e.target.closest('[data-g]'); if(!b)return; S.goal=+b.dataset.g; save(); vMe(); paintSync(); };
+  document.getElementById('wnt').onchange=e=>{ const on=e.target.checked; document.documentElement.classList.toggle('winter',on); try{ localStorage.setItem('qadam-season',on?'on':'off'); }catch(_){} };
   document.getElementById('thSeg').onclick=e=>{ const b=e.target.closest('[data-th]'); if(!b) return; setTheme(b.dataset.th); vMe(); paintSync(); };
   const lo=document.getElementById('lbOn'); if(lo) lo.onchange=e=>{ S.board=e.target.checked; save(); };
   document.getElementById('snd').onchange=e=>{ S.sound=e.target.checked; save(); };
