@@ -1,4 +1,4 @@
-# Qadam SAT AI tutor (optional)
+# Qadam AI tutor for SAT and IELTS (optional)
 
 The app already has a free **built-in tutor**: after any question, students tap **Explain step by step** and get the
 question type, what it asks, the proof in the passage, why each wrong choice is wrong (with its trap name), and a rule
@@ -6,6 +6,13 @@ to remember, in English, Russian, or Uzbek. It runs on the phone, with no server
 
 This folder adds an optional **Ask the AI tutor** button, which asks an AI model for a fuller explanation in the
 student's language. The button stays hidden until you finish the steps below.
+
+## IELTS
+
+The same worker serves both courses. The IELTS course sends `exam: 'ielts'`, and the worker then uses an IELTS tutor
+prompt (True / False / Not Given, headings, listening traps and so on). If you already deployed the worker before the
+IELTS course was added, redeploy it once from this folder with `npx wrangler deploy` so it picks up the IELTS prompt.
+Until then, IELTS questions still get an AI explanation, written as if for an SAT question.
 
 ## How it works
 
