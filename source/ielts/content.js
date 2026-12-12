@@ -54,6 +54,25 @@ const P_DAM = 'By the 1990s, the Aral Sea had split into a small northern part i
 const P_SAIGA = 'Saigas migrate long distances every year. In spring they move north to give birth on the open steppe, and in autumn they move south to escape deep snow. Females usually give birth to twins. The saiga\'s large, flexible nose helps it survive both seasons: in summer it filters out the dust raised by the herd, and in winter it warms the freezing air before it reaches the lungs.';
 const P_SLEEP = 'In a typical experiment on sleep and memory, participants learn a list of 40 words in the evening. Half of them then sleep for eight hours, while the other half stay awake for the same length of time. When both groups are tested, the people who slept usually recall around 20 per cent more words. Sleep, it seems, helps the brain turn new information into lasting memories.';
 
+
+const P_FEAT1 = paras([
+  'Dr Nodira Karimova studies adults who learn a new language. She argues that, at least at first, adults learn grammar faster than children, because they can compare new rules with the grammar of the language they already speak.',
+  'Professor Tom Hale believes that age matters less than motivation. In his studies, learners who needed the new language for their jobs made the quickest progress, whatever their age.',
+  'Dr Ama Osei followed a group of people who had moved to a new country. Those who made friends with local people improved their pronunciation far more than those who mixed mainly with people from their own country.',
+  'Dr Erik Lindqvist is more cautious. He points out that studies comparing children and adults often test different skills in different ways, so many of the conclusions drawn from them may not be reliable.']).replace(/<b>[ABCD]<\/b>&nbsp; /g,'');
+const NAMES1 = ['Dr Karimova','Professor Hale','Dr Osei','Dr Lindqvist'];
+const P_FEAT2 = '<p>Central Asia produced many of the great scholars of the medieval world. In the 9th century, <b>al-Khwarizmi</b> wrote a book on calculation that gave algebra its name, and the Latin form of his own name became the word "algorithm." His near-contemporary <b>al-Farghani</b> wrote a widely translated book on astronomy and also supervised the building of a Nilometer in Cairo.</p><p>In the early 11th century, <b>al-Biruni</b> calculated the size of the Earth from a mountain top, while <b>Ibn Sina</b> wrote the Canon of Medicine, which European universities used as a textbook for centuries. Four hundred years later, <b>Ulugh Beg</b>, who ruled Samarkand, built an observatory and directed the work on a catalogue of more than a thousand stars.</p>';
+const NAMES2 = ['al-Khwarizmi','al-Farghani','al-Biruni','Ibn Sina','Ulugh Beg'];
+const iFEAT = (p, names, st, who, e, d) => ({p, q:`Which person is this statement about?<br><b>${st}</b>`, c:names, a:names.indexOf(who), keep:1, e, d});
+const P_BEES = 'Honeybees can fly several kilometres from the hive and still find their way back. Their main guide is the sun: bees measure the angle between their flight path and the sun, and they adjust for the sun\'s movement across the sky during the day. When clouds hide the sun, they can still detect the pattern of polarised light in patches of blue sky. Close to the hive, bees rely more on landmarks such as trees and buildings. Returning bees also share what they have found. In the "waggle dance," first decoded by Karl von Frisch, who later shared a Nobel Prize for his work on animal behaviour, a bee\'s movements on the honeycomb show other bees both the direction of a food source and how far away it is.';
+const ENDS = ['measuring the angle between their route and the sun.','detecting patterns of light in the blue sky.','features such as trees and buildings.','both the direction and the distance of food.','explaining what the dance of the bees means.','flying in large groups.','the smell of flowers carried by the wind.'];
+const iEND = (stem, k, others, e, d) => ({p:P_BEES, q:`Choose the best ending for the sentence.<br><b>${stem} …</b>`, c:[ENDS[k], ...others.map(i=>ENDS[i])], e, d});
+const P_PLACEBO = 'In medical trials, some patients receive a placebo, a pill with no active ingredient. Surprisingly, many of them report that their symptoms improve. Researchers believe that expectation plays a key role: patients who believe a treatment will work may relax, sleep better and notice pain less. Placebos have the strongest effect on symptoms that patients report themselves, such as pain and tiredness, and little or no effect on conditions that doctors can measure objectively. Even the colour and price of a pill can make a difference: in one study, people given a placebo they were told was expensive reported more pain relief than people told it was cheap.';
+const BOX = '<i>Box: expectation · symptoms · measurements · cost · relaxation · colour · treatment · sleep</i>';
+const iBOX = (sum, c, e, d) => ({p:P_PLACEBO, q:`Complete the summary with a word from the box.<br>${BOX}<br><b>${sum}</b>`, c, e, d});
+const P_PAPER = 'In the village of Konigil, near Samarkand, a small workshop has revived the city\'s famous paper. The process begins in spring, when young mulberry branches are cut. Workers strip off the bark and boil it for several hours until it is soft. The soft bark is then beaten into pulp by a heavy wooden hammer driven by a water wheel on the nearby stream. The pulp is mixed with water in a large tank, and each sheet is lifted out on a fine mesh. After drying in the sun, the sheets are polished with a smooth stone, which gives the paper its slight shine. The finished paper is smooth and strong, and visitors can watch every stage.';
+const P_TREES = 'City trees do much more than make streets attractive. Their shade can lower the temperature of pavements by many degrees in summer, and their leaves trap some of the dust in the air. Trees also slow the flow of rainwater, which reduces the risk of floods after heavy storms. However, roots can crack pavements and pipes, and some species release pollen that causes allergies. Planting the right species in the right place is therefore important.';
+
 const IELTS_UNITS = [
 /* ================= Reading ================= */
 { id:'tfng', sec:0, kind:'tfng', title:'True / False / Not Given',
@@ -192,6 +211,45 @@ const IELTS_UNITS = [
   iPAR(P_HOUSE, 'Which paragraph mentions a financial benefit?', 'D',
     'Paragraph D says air conditioning is "expensive to run," so buildings that stay cool by design "can save money." Saving money is the financial benefit.', 2),
   ]]},
+{ id:'feat', sec:0, kind:'mcq', title:'Matching Features',
+  tip:'You match statements to people, places or dates named in the passage. First find and underline every name; they appear in the passage in the same order as the list. Then read what the passage says about each one. Some names may be used more than once, and some not at all.',
+  lessons:[[
+  iFEAT(P_FEAT1, NAMES1, 'Making friends with local people helps pronunciation.', 'Dr Osei',
+    'Dr Osei found that people who "made friends with local people improved their pronunciation far more." The statement paraphrases her finding.', 1),
+  iFEAT(P_FEAT1, NAMES1, 'The way research is carried out may lead to doubtful conclusions.', 'Dr Lindqvist',
+    'Dr Lindqvist says studies "often test different skills in different ways, so many of the conclusions... may not be reliable." "Doubtful" paraphrases "may not be reliable."', 2),
+  iFEAT(P_FEAT1, NAMES1, 'Knowing one language can make it easier to learn the grammar of another.', 'Dr Karimova',
+    'Dr Karimova says adults "can compare new rules with the grammar of the language they already speak."', 2),
+  iFEAT(P_FEAT1, NAMES1, 'People\'s reasons for learning affect how fast they improve.', 'Professor Hale',
+    'Professor Hale says "motivation" matters most: people who needed the language for their jobs progressed fastest. A need for work is a reason for learning.', 2),
+  iFEAT(P_FEAT1, NAMES1, 'Adults have an early advantage over children in one area of language.', 'Dr Karimova',
+    '"At least at first, adults learn grammar faster than children." A name can be the answer to more than one statement, as here.', 3),
+  ],[
+  iFEAT(P_FEAT2, NAMES2, 'He worked out how big the Earth is.', 'al-Biruni',
+    'Al-Biruni "calculated the size of the Earth from a mountain top." "How big" paraphrases "the size."', 1),
+  iFEAT(P_FEAT2, NAMES2, 'His book was studied in European universities for a long time.', 'Ibn Sina',
+    'Ibn Sina\'s Canon of Medicine was used by European universities "as a textbook for centuries." Al-Farghani\'s book was translated too, but the passage only mentions universities for Ibn Sina.', 2),
+  iFEAT(P_FEAT2, NAMES2, 'He was in charge of a construction project in Egypt.', 'al-Farghani',
+    'Al-Farghani "supervised the building of a Nilometer in Cairo." Cairo is in Egypt, and "was in charge of" paraphrases "supervised."', 2),
+  iFEAT(P_FEAT2, NAMES2, 'A word in modern English comes from his name.', 'al-Khwarizmi',
+    'The Latin form of al-Khwarizmi\'s name "became the word algorithm."', 1),
+  iFEAT(P_FEAT2, NAMES2, 'He was both a ruler and a leader of scientific work.', 'Ulugh Beg',
+    'Ulugh Beg "ruled Samarkand" and "directed the work on a catalogue" of stars.', 2),
+  ]]},
+{ id:'ends', sec:0, kind:'mcq', title:'Matching Sentence Endings',
+  tip:'Underline the key words in the sentence beginning and find that place in the passage; the questions follow the order of the passage. Several endings may be grammatical, but only one matches what the passage says. Read the whole sentence again to check.',
+  lessons:[[
+  iEND('Bees use the sun to find their way by', 0, [5,6,3],
+    'The passage says bees "measure the angle between their flight path and the sun." The other endings are either about other topics or not in the passage at all.', 1),
+  iEND('On cloudy days, bees can still navigate by', 1, [2,6,0],
+    '"When clouds hide the sun, they can still detect the pattern of polarised light in patches of blue sky."', 2),
+  iEND('Near the hive, bees depend mostly on', 2, [1,5,6],
+    '"Close to the hive, bees rely more on landmarks such as trees and buildings." "Depend on" paraphrases "rely on."', 1),
+  iEND('Through the waggle dance, a bee shows other bees', 3, [6,2,4],
+    'The dance shows "both the direction of a food source and how far away it is." Distance means "how far away."', 2),
+  iEND('Karl von Frisch became famous for', 4, [3,0,5],
+    'Von Frisch "first decoded" the dance and later shared a Nobel Prize. Decoding the dance means explaining what it means. The trap ending (direction and distance) describes the dance, not his achievement.', 3),
+  ]]},
 { id:'gapr', sec:0, kind:'gapr', title:'Sentence and Summary Completion',
   tip:'Read the word limit first: ONE WORD ONLY means one word, and a number counts as a word. Find the part of the passage that matches the sentence, copy the word exactly as it is spelt there, and check that the finished sentence is grammatical.',
   lessons:[[
@@ -220,6 +278,61 @@ const IELTS_UNITS = [
    e:'"The people who slept usually recall around 20 per cent more words." "Recall" means "remember."', d:2},
   {t:'gap', p:P_SLEEP, q:'Complete the summary with a word from the passage.', s:'Sleep appears to help new information become lasting ___.', lim:'ONE WORD ONLY', ans:['memories'],
    e:'"Sleep helps the brain turn new information into lasting memories." The gap needs a plural noun after "lasting."', d:2},
+  ]]},
+{ id:'sbox', sec:0, kind:'gapr', title:'Summary Completion with a Box',
+  tip:'Read the summary first and decide what kind of word each gap needs (a noun, a verb, an adjective). Find the matching part of the passage. The words in the box are usually NOT the same words as in the passage, so choose the word that means the same.',
+  lessons:[[
+  iBOX('Patients\' ___ that a treatment will help may explain the placebo effect.', ['expectation','treatment','cost','colour'],
+    '"Expectation plays a key role: patients who believe a treatment will work..." The gap needs a noun for what patients feel about the treatment.', 1),
+  iBOX('Placebos work best on ___ that patients describe themselves.', ['symptoms','measurements','treatment','relaxation'],
+    '"Placebos have the strongest effect on symptoms that patients report themselves." "Describe" paraphrases "report."', 2),
+  iBOX('They have little effect when doctors can take objective ___.', ['measurements','symptoms','expectation','sleep'],
+    '"Little or no effect on conditions that doctors can measure objectively." The box changes the verb "measure" into the noun "measurements."', 3),
+  iBOX('A pill\'s ___ can change how well it seems to work, and so can its colour.', ['cost','sleep','expectation','symptoms'],
+    'People told the placebo was "expensive" reported more relief than people told it was "cheap": that is its cost. Colour is already in the sentence.', 2),
+  iBOX('Believing in a treatment may lead to better ___ and less awareness of pain.', ['sleep','colour','measurements','cost'],
+    'Patients who believe a treatment will work "may relax, sleep better and notice pain less." Relaxation is in the box too, but "better relaxation" does not fit the grammar and meaning as well as "better sleep."', 3),
+  ]]},
+{ id:'flow', sec:0, kind:'gapr', title:'Table, Note and Flow-chart Completion',
+  tip:'Use the title of the table or flow chart to find the right part of the passage. The stages of a flow chart usually follow the order of the passage. Check the word limit and copy each word exactly as it is spelt.',
+  lessons:[[
+  {t:'gap', p:P_PAPER, q:'Complete the flow chart: <b>Making Samarkand paper</b>', s:'Stage 1: young ___ branches are cut in spring.', lim:'ONE WORD ONLY', ans:['mulberry'],
+   e:'"The process begins in spring, when young mulberry branches are cut."', d:1},
+  {t:'gap', p:P_PAPER, q:'Complete the flow chart: <b>Making Samarkand paper</b>', s:'Stage 2: the bark is removed and ___ until soft.', lim:'ONE WORD ONLY', ans:['boiled'],
+   e:'"Workers strip off the bark and boil it for several hours until it is soft." The flow chart needs the past participle: boiled.', d:2},
+  {t:'gap', p:P_PAPER, q:'Complete the flow chart: <b>Making Samarkand paper</b>', s:'Stage 3: a wooden ___ powered by water beats the bark into pulp.', lim:'ONE WORD ONLY', ans:['hammer'],
+   e:'"Beaten into pulp by a heavy wooden hammer driven by a water wheel."', d:1},
+  {t:'gap', p:P_PAPER, q:'Complete the flow chart: <b>Making Samarkand paper</b>', s:'Stage 4: each sheet is lifted from the tank on a fine ___.', lim:'ONE WORD ONLY', ans:['mesh'],
+   e:'"Each sheet is lifted out on a fine mesh."', d:2},
+  {t:'gap', p:P_PAPER, q:'Complete the flow chart: <b>Making Samarkand paper</b>', s:'Stage 5: dry sheets are polished with a smooth ___.', lim:'ONE WORD ONLY', ans:['stone'],
+   e:'"The sheets are polished with a smooth stone, which gives the paper its slight shine."', d:1},
+  {t:'gap', p:P_PAPER, q:'Complete the table: <b>Samarkand paper</b>', s:'Qualities of the finished paper: strong and ___', lim:'ONE WORD ONLY', ans:['smooth','shiny'],
+   e:'"The finished paper is smooth and strong." The passage also mentions its "slight shine," so "shiny" is accepted.', d:2},
+  ]]},
+{ id:'pick', sec:0, kind:'mcq', title:'Pick From a List (Choose TWO)',
+  tip:'Two answers are correct, and they can come in any order. Underline the key idea in the question, then check each option against the passage or recording. Options that are mentioned but changed, denied or only possible are the traps.',
+  lessons:[[
+  {t:'two', p:P_TREES, q:'Which TWO benefits of city trees does the writer mention?', c:['cooler pavements','less flooding','lower house prices','fewer allergies','quieter streets'], a:[0,1],
+   e:'Shade "can lower the temperature of pavements," and trees "reduce the risk of floods." Allergies are a problem, not a benefit, and house prices and noise are not mentioned.', d:1},
+  {t:'two', p:P_TREES, q:'Which TWO problems with city trees does the writer mention?', c:['damage to pavements and pipes','pollen that causes allergies','blocking sunlight from homes','attracting insects','the high cost of planting'], a:[0,1],
+   e:'"Roots can crack pavements and pipes, and some species release pollen that causes allergies." "However" introduces the problems.', d:2},
+  {t:'two', p:P_APPS, q:'Which TWO opinions about language apps does the writer give?', c:['They make daily practice easier.','They are a good choice for beginners.','They can make learners fluent on their own.','They are too expensive for most learners.','They will soon replace teachers.'], a:[0,1],
+   e:'Apps "have made daily practice easy" and the writer "would recommend them to any beginner." The writer says apps alone cannot make someone fluent.', d:2},
+  {t:'two', p:P_CARAVAN, q:'Which TWO facts about caravanserais does the passage give?', c:['They were usually about a day\'s journey apart.','Many were paid for by rulers.','Every one had two gates.','Merchants paid no tax there.','They were built only in cities.'], a:[0,1],
+   e:'They were built "about a day\'s journey apart" and "many were paid for by rulers." Most had a single gate, and rulers wanted tax income from trade.', d:2},
+  ],[
+  {t:'two', q:'Which TWO places will the group visit today?', c:['the Kalyan Minaret','the covered bazaars','the Ark fortress','the Lyab-i Hauz pool','the city museum'], a:[0,1],
+   au:[['N','On today\'s walk you\'ll see the Kalyan Minaret and the old covered bazaars. We won\'t be going into the Ark fortress today, because it\'s closed for repairs, and we\'re leaving the Lyab-i Hauz pool for tomorrow evening, when it\'s beautifully lit up.']],
+   e:'The minaret and the bazaars are today. The Ark is closed, and the pool is "for tomorrow evening." The museum is never mentioned.', d:1},
+  {t:'two', q:'Which TWO things will the students include in their presentation?', c:['a map','some photographs','a video','handouts','a quiz'], a:[0,1],
+   au:[['M','So, what should we include in the presentation? I think a map is essential.'],['W','Agreed. And some photographs. A video would be nice, but we don\'t have time to make one.'],['M','And handouts?'],['W','The tutor said they aren\'t necessary, so let\'s not bother.']],
+   e:'They agree on a map and photographs. The video is rejected for lack of time, and the tutor said handouts are not needed.', d:2},
+  {t:'two', q:'Which TWO causes of the shrinking of the Aral Sea does the lecturer give?', c:['taking river water for farming','high evaporation','a fall in rainfall','earthquakes in the region','pollution from factories'], a:[0,1],
+   au:[['N','The two main reasons why the Aral Sea shrank were the diversion of river water for irrigation and the very high rate of evaporation in the region\'s hot, dry climate. Rainfall in the area has always been low, but it did not fall further, so it cannot explain the loss.']],
+   e:'The lecturer names irrigation and evaporation. Rainfall is mentioned only to say it "cannot explain the loss."', d:3},
+  {t:'two', q:'Which TWO benefits do club members receive now?', c:['free entry to all talks','a discount in the café','free parking','a printed newsletter','priority seats at events'], a:[0,1],
+   au:[['W','Members get free entry to all our talks, and ten per cent off in the café. Parking used to be free for members, but I\'m afraid that\'s no longer the case. And the newsletter is now online only, for members and non-members alike.']],
+   e:'Free talks and the café discount are current benefits. Free parking "used to be" a benefit, and the newsletter is online for everyone.', d:2},
   ]]},
 { id:'mcq', sec:0, kind:'mcq', title:'Multiple Choice and Short Answer',
   tip:'Read the question first and underline its key words. Find the part of the passage that matches them, then read that part closely. The right choice usually says the same thing in different words; a choice that repeats the passage word for word is often a trap.',
@@ -396,6 +509,35 @@ const IELTS_UNITS = [
   {p:orig('The decline in fish stocks is as much a result of pollution as of overfishing.'), q:Q_PARA,
    c:['Pollution and overfishing are equally responsible for the fall in fish stocks.','Pollution is the main cause of the fall in fish stocks.','Overfishing has caused more damage than pollution.','The fall in fish stocks has led to more pollution.'],
    e:'"As much... as" shows equal importance, so both causes share the responsibility equally.', d:2},
+  ]]},
+{ id:'conf', sec:2, kind:'vocab', title:'Words IELTS Candidates Confuse',
+  tip:'Some pairs of words look or sound alike but are used differently, and examiners notice. Learn them in short phrases: "affect someone," "have an effect on," "the main reason why," "the leading cause of," "a percentage of," "20 per cent."',
+  lessons:[[
+  {p:'Rising sea levels will ___ millions of people who live on the coast.', q:'Which word correctly completes the sentence?', c:['affect','effect'],
+   e:'"Affect" is the verb: something affects someone. "Effect" is usually a noun: something has an effect on someone.', d:1},
+  {p:'The new law has had a positive ___ on air quality in the city.', q:'Which word correctly completes the sentence?', c:['effect','affect'],
+   e:'After "a positive" we need a noun, and the noun is "effect": to have an effect on something.', d:1},
+  {p:'The main ___ why she moved abroad was to study medicine.', q:'Which word correctly completes the sentence?', c:['reason','cause','factor'],
+   e:'We say "the reason why" or "the reason for." A cause produces a result (the cause of the fire), and a factor is one of several things that influence a result.', d:2},
+  {p:'Smoking is the leading ___ of lung disease.', q:'Which word correctly completes the sentence?', c:['cause','reason','factor'],
+   e:'"The leading cause of" is a fixed phrase: smoking produces the disease. We would say "a factor in" (not "of"), and a reason explains why someone does something.', d:2},
+  {p:'The ___ of students who passed the exam rose this year.', q:'Which word correctly completes the sentence?', c:['percentage','per cent'],
+   e:'Use "percentage" without a number before it (the percentage of students). Use "per cent" after a number (60 per cent).', d:2},
+  {p:'About 60 ___ of the students live with their parents.', q:'Which word correctly completes the sentence?', c:['per cent','percentage'],
+   e:'After a number, use "per cent" (or "percent" in American English): 60 per cent.', d:1},
+  ],[
+  {p:'Her grandmother ___ her how to bake bread.', q:'Which word correctly completes the sentence?', c:['taught','learned','studied'],
+   e:'A teacher teaches someone something; the learner learns it. "Learned her how to" is a common mistake.', d:1},
+  {p:'When did you ___ that the exam had been moved to Thursday?', q:'Which word correctly completes the sentence?', c:['find out','know','learn about'],
+   e:'"Find out" means to discover new information at a moment in time. "Know" describes a state, so we do not say "When did you know that..." for the moment of discovery.', d:2},
+  {p:'Thousands of ___ visit the Registan every summer.', q:'Which word correctly completes the sentence?', c:['tourists','tourism','tours'],
+   e:'"Tourists" are people; "tourism" is the industry or activity. People visit places, so we need "tourists."', d:1},
+  {p:'The market sells silk and cotton ___ by the metre.', q:'Which word correctly completes the sentence?', c:['cloth','clothes','dresses'],
+   e:'"Cloth" is uncountable material sold by length. "Clothes" are things you wear, and "dresses" are one kind of clothes.', d:2},
+  {p:'Students in the 16 to 18 ___ use the app most often.', q:'Which word correctly completes the sentence?', c:['age group','aged','age'],
+   e:'"The 16 to 18 age group" is a noun phrase. We can also say "students aged 16 to 18," but not "in the 16 to 18 aged."', d:3},
+  {p:'We had a lot of ___ finding the hotel in the dark.', q:'Which word correctly completes the sentence?', c:['trouble','problem'],
+   e:'"Trouble" is uncountable, so we say "a lot of trouble doing something." "Problem" is countable: "a problem" or "a lot of problems."', d:2},
   ]]},
 ];
 
