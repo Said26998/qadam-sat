@@ -1,33 +1,83 @@
-"""Build both versions of Qadam SAT from app.html + content.js.
-   ../index.html -> the website (Firebase sign-in, see ../SETUP.md)"""
-import os
+"""Build both courses from one app (source/app.html).
+   ../index.html       -> Qadam SAT   (content.js)
+   ../ielts/index.html -> Qadam IELTS (ielts/content.js, plus the shared vocabulary, grammar and Reading Gym from content.js)
+   Both pages share sign-in (boot.js, config.js). The first page has SAT / IELTS tabs. See ../SETUP.md."""
+import os, re, hashlib
 here = os.path.dirname(os.path.abspath(__file__))
+root = os.path.join(here, '..')
 rd = lambda p: open(os.path.join(here, p), encoding='utf-8').read()
-app, content = rd('app.html'), rd('content.js')
-full = app.replace('/*CONTENT*/', content)
 
-head, body = full.split('<div class="app" id="app">', 1)
-body = '<div class="app" id="app" hidden>' + body
-body = body.replace('<nav class="nav" aria-label="Main">', '<nav class="nav" aria-label="Main" hidden>')
-start = "(function(){\n'use strict';"
-assert body.count(start) == 1
-body = body.replace(start, "window.startQadam=function(){\n'use strict';")
-i = body.rfind('})();')
-body = body[:i] + '};' + body[i+5:]
-gate = rd('gate.html')
-fb = ''.join(f'<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-{m}-compat.js"></script>\n' for m in ('app', 'auth', 'firestore'))
-page = ('<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n'
-        '<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">\n'
-        '<meta name="description" content="Daily SAT Reading and Writing practice">\n'
-        '<link rel="icon" href="icon.svg" type="image/svg+xml">\n<link rel="apple-touch-icon" href="icon-192.png">\n'
-        '<meta name="apple-mobile-web-app-capable" content="yes">\n<meta name="mobile-web-app-capable" content="yes">\n'
-        + head.replace('<meta name="claude:viewport-fit-sides" content="cover">\n', '') +
-        '</head>\n<body>\n' + gate + body.replace('<script>\n', fb + '<script src="config.js"></script>\n<script>\n', 1)
-         )
-# boot.js must run after the app script defines startQadam
-import hashlib, os
-_bp = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'boot.js')
-_bv = hashlib.sha1(open(_bp, 'rb').read()).hexdigest()[:8] if os.path.exists(_bp) else '1'
-page = page.rstrip() + '\n<script src="boot.js?v=' + _bv + '"></script>\n</body>\n</html>\n'
-open(os.path.join(here, '..', 'index.html'), 'w', encoding='utf-8').write(page)
-print('built', len(full), len(page))
+
+def ielts_content(sat):
+    """SAT content.js minus the SAT-only parts, with the IELTS sections, units and word sets in their place.
+       Every cut is checked, so a change in content.js's layout stops the build instead of breaking the page."""
+    def sub(pat, rep, s, n=1):
+        out, k = re.subn(pat, rep, s, flags=re.S | re.M)
+        assert (k == n) if n else k > 0, ('IELTS build: pattern not found as expected', pat, k)
+        return out
+    s = sat
+    s = sub(r'^const SECTIONS = \[\n.*?^\];\n', 'const SECTIONS = IELTS_SECTIONS;\n', s)
+    s = sub(r'^const UNITS = \[\n.*?^\];\n', 'const UNITS = IELTS_UNITS;\n', s)
+    # SAT-only lesson batches (MORE, MORE2 ... and EXTRA) and the lines that attach them to units
+    s = sub(r'^const (?:MORE\d*|EXTRA) = \{\n.*?^\};\n', '', s, n=0)
+    s = sub(r'^UNITS\.forEach\((?:[^\n]*\}\);\n|.*?^\}\);\n)',
+            lambda m: '' if re.search(r'\b(?:MORE\d*|EXTRA)\b', m.group(0)) else m.group(0), s, n=0)
+    assert not re.search(r'\b(?:MORE\d*|EXTRA)\b\s*\[', s), 'IELTS build: a SAT lesson batch is still referenced'
+    # SATashkent Vocabook word sets: SAT word lists, left out of IELTS (their articles are dropped below)
+    s = sub(r'^/\* -+ SATashkent Vocabook.*?\n^VSETS\.push\(\n.*?^\);\n', 'const VOCABOOK_FROM = VSETS.length;\n', s)
+    # IELTS topic word sets go first
+    s = sub(r'^const WORDS = ', 'VSETS.unshift(...IELTS_VSETS);\nconst WORDS = ', s)
+    s = sub(r'^(const ARTICLES = \[\n.*?^\];\n)', r'\1IELTS_ARTICLES(ARTICLES);\n', s)
+    return rd('ielts/content.js') + '\n' + s + '\n' + rd('ielts/after.js')
+
+
+def page(exam, content, up):
+    """exam: 'sat' or 'ielts'. up: path from the page to the site root ('' or '../')."""
+    app = rd('app.html')
+    full = app.replace('/*CONTENT*/', content)
+    head, body = full.split('<div class="app" id="app">', 1)
+    body = '<div class="app" id="app" hidden>' + body
+    body = body.replace('<nav class="nav" aria-label="Main">', '<nav class="nav" aria-label="Main" hidden>')
+    start = "(function(){\n'use strict';"
+    assert body.count(start) == 1
+    body = body.replace(start, "window.startQadam=function(){\n'use strict';")
+    i = body.rfind('})();')
+    body = body[:i] + '};' + body[i+5:]
+    name = 'Qadam IELTS' if exam == 'ielts' else 'Qadam SAT'
+    sub = ('A few minutes of IELTS Reading, Listening and vocabulary every day.' if exam == 'ielts'
+           else 'A few minutes of SAT Reading &amp; Writing every day.')
+    gate = (rd('gate.html').replace('{{NAME}}', name).replace('{{SUB}}', sub)
+            .replace('{{SAT_HREF}}', up + '?sat' if up else './').replace('{{IELTS_HREF}}', 'ielts/' if not up else './')
+            .replace('{{SAT_CUR}}', ' aria-current="page"' if exam == 'sat' else '')
+            .replace('{{IELTS_CUR}}', ' aria-current="page"' if exam == 'ielts' else ''))
+    assert '{{' not in gate
+    head = head.replace('<title>Qadam SAT</title>', '<title>' + name + '</title>')
+    head = head.replace('<meta name="claude:viewport-fit-sides" content="cover">\n', '')
+    # Which course this page is, set before anything else runs. The SAT page sends a returning IELTS student straight to IELTS.
+    pre = "<script>window.QADAM_EXAM='" + exam + "';"
+    if exam == 'sat':
+        pre += "try{if(localStorage.getItem('qadam-exam')==='ielts'&&!/[?&]sat\\b/.test(location.search))location.replace('ielts/'+location.hash);else if(/[?&]sat\\b/.test(location.search))history.replaceState(null,'',location.pathname+location.hash);}catch(e){}"
+    pre += "try{localStorage.setItem('qadam-exam','" + exam + "');}catch(e){}</script>\n"
+    fb = ''.join(f'<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-{m}-compat.js"></script>\n' for m in ('app', 'auth', 'firestore'))
+    desc = 'Daily IELTS Reading, Listening and vocabulary practice' if exam == 'ielts' else 'Daily SAT Reading and Writing practice'
+    out = ('<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n'
+           '<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">\n'
+           + pre +
+           '<meta name="description" content="' + desc + '">\n'
+           f'<link rel="icon" href="{up}icon.svg" type="image/svg+xml">\n<link rel="apple-touch-icon" href="{up}icon-192.png">\n'
+           '<meta name="apple-mobile-web-app-capable" content="yes">\n<meta name="mobile-web-app-capable" content="yes">\n'
+           + head + '</head>\n<body>\n' + gate
+           + body.replace('<script>\n', fb + f'<script src="{up}config.js"></script>\n<script>\n', 1))
+    # boot.js must run after the app script defines startQadam
+    bp = os.path.join(root, 'boot.js')
+    bv = hashlib.sha1(open(bp, 'rb').read()).hexdigest()[:8] if os.path.exists(bp) else '1'
+    return out.rstrip() + f'\n<script src="{up}boot.js?v=' + bv + '"></script>\n</body>\n</html>\n'
+
+
+sat = rd('content.js')
+for exam, content, up, dest in (('sat', sat, '', 'index.html'), ('ielts', ielts_content(sat), '../', 'ielts/index.html')):
+    html = page(exam, content, up)
+    path = os.path.join(root, dest)
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    open(path, 'w', encoding='utf-8').write(html)
+    print('built', dest, len(html))

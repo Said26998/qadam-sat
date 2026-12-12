@@ -14,13 +14,19 @@
 .gmsg{margin:0;font-size:14px;min-height:1em}.gmsg.bad{color:var(--bad);font-weight:600}
 .gate .gg{display:flex;align-items:center;justify-content:center;gap:10px;text-transform:none;letter-spacing:0}
 .gate .gg svg{width:20px;height:20px}
+.gtabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:16px;background:var(--sunk);border:2px solid var(--line)}
+.gtabs a{display:flex;flex-direction:column;align-items:center;gap:1px;padding:10px 8px;border-radius:12px;text-decoration:none;color:var(--muted);font-weight:800;font-size:18px;line-height:1.15}
+.gtabs a small{font-weight:600;font-size:12px}
+.gtabs a[aria-current]{background:var(--surface);color:var(--cobalt);box-shadow:0 2px 0 var(--line)}
+.gtabs a:focus-visible{outline:3px solid var(--cobalt);outline-offset:2px}
 </style>
 <div class="gate" id="gate">
   <div class="gin">
+    <nav class="gtabs" aria-label="Choose your course"><a href="{{SAT_HREF}}"{{SAT_CUR}} data-exam="sat">SAT<small>Reading &amp; Writing</small></a><a href="{{IELTS_HREF}}"{{IELTS_CUR}} data-exam="ielts">IELTS<small>Reading &amp; Listening</small></a></nav>
     <div class="glogo">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 1.5l2.6 4.2 4.8-1.1-1.1 4.8 4.2 2.6-4.2 2.6 1.1 4.8-4.8-1.1L12 22.5l-2.6-4.2-4.8 1.1 1.1-4.8L1.5 12l4.2-2.6-1.1-4.8 4.8 1.1z"/><circle cx="12" cy="12" r="3.6" fill="var(--bg)"/></svg>
-      <h1>Qadam SAT</h1>
-      <p class="gsub">A few minutes of SAT Reading &amp; Writing every day.</p>
+      <h1>{{NAME}}</h1>
+      <p class="gsub">{{SUB}}</p>
     </div>
     <p class="muted" id="gLoading" style="text-align:center;margin:0">Loading…</p>
     <div id="gBox" class="stack" hidden>
@@ -35,5 +41,6 @@
       </form>
     </div>
     <p class="gmsg" id="gMsg" role="status"></p>
+    <p class="muted" style="text-align:center;margin:0;font-size:13px">One account works for both courses. Your SAT and IELTS progress are saved separately.</p>
   </div>
 </div>

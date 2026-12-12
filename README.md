@@ -1,10 +1,15 @@
-# Qadam SAT
+# Qadam: SAT and IELTS
 
-Daily, bite-sized practice for the digital SAT Reading & Writing section: a skill path through all four domains, streaks, XP, hearts, vocabulary flashcards, a mistakes review, personal stats, and a live class dashboard for the teacher.
+Daily, bite-sized practice in two courses. The first page has two tabs, **SAT** and **IELTS**; students sign in once and pick a course (the site remembers the last one, and Home and Me › Settings have a switch).
 
-- Live site: https://said26998.github.io/qadam-sat/
+- **Qadam SAT** (`./`): the digital SAT Reading & Writing section, scored 200–800.
+- **Qadam IELTS** (`ielts/`): IELTS Academic Reading, Listening, paraphrasing, grammar and vocabulary, with an estimated band from 3 to 9.
+
+Both courses share the app (streaks, XP, energy, flashcards, mistakes review, duels, leaderboard, teacher Class tab). Progress is separate: IELTS data is stored in Firestore collections that start with `ielts_` and under its own key on the device.
+
+- Live site: https://said26998.github.io/qadam-sat/ (IELTS: https://said26998.github.io/qadam-sat/ielts/)
 - Setup (Firebase + GitHub Pages): [SETUP.md](SETUP.md)
-- Edit questions in `source/content.js` or the app in `source/app.html`, then run `python3 source/build.py` to regenerate `index.html`.
+- The app is `source/app.html`. SAT questions are in `source/content.js`; IELTS units are in `source/ielts/content.js` (the IELTS course also reuses the academic word sets, Grammar Guide and Reading Gym from `source/content.js`). Run `python3 source/build.py` to regenerate `index.html` and `ielts/index.html`.
 
 ## Tutor
 
