@@ -634,7 +634,7 @@ function spellOk(typed, w){ const t=String(typed).toLowerCase().replace(/[^a-z]/
 function gapNorm(v){ return String(v||'').toLowerCase().replace(/[‘’]/g,"'").trim().replace(/^£\s*/,'').replace(/[.,;:!?]+$/,'').replace(/\s+/g,' ').trim(); }
 function gapOk(typed, ans){ const t=gapNorm(typed), tc=t.replace(/[\s,]/g,''); if(!t) return false; return [].concat(ans).some(a=>{ const n=gapNorm(a); return n===t || n.replace(/[\s,]/g,'')===tc; }); }
 const auWords=it=>(it.au||[]).reduce((n,l)=>n+String(l[1]).split(/\s+/).length,0);
-function limitOf(it){ if(it.au) return Math.round(40+.45*auWords(it)); return it.t==='type'?45 : it.t==='gap'?(it.p&&it.p.length>650?100:80) : it.t==='mean'?30 : it.t==='tap'?40 : it.t==='m'?45 : it.word?40 : (it.p&&it.p.length>650?95:75); }
+function limitOf(it){ if(it.au) return Math.round(40+.45*auWords(it)); return it.t==='two'?(it.p&&it.p.length>650?110:90) : it.t==='type'?45 : it.t==='gap'?(it.p&&it.p.length>650?100:80) : it.t==='mean'?30 : it.t==='tap'?40 : it.t==='m'?45 : it.word?40 : (it.p&&it.p.length>650?95:75); }
 
 /* ---------- listening: the device reads the recording aloud (British voice first, a different voice for each speaker) ---------- */
 const TTS=typeof window.speechSynthesis!=='undefined' && typeof window.SpeechSynthesisUtterance!=='undefined';
@@ -982,6 +982,9 @@ function showItem(){
   } else if(it.t==='tap'){
     SES.tokens=it.s.split(' '); SES.ans=SES.tokens.findIndex(w=>w.includes('*')); SES.tokens=SES.tokens.map(w=>w.replace(/\*/g,''));
     body=`<div class="qtype">${u.title}${dBadge(it)}</div><div class="qtext">${it.tq||Q_TAP}</div><div class="tokens">${SES.tokens.map((w,i)=>`<button class="tok" data-t="${i}" aria-pressed="false">${esc(w)}</button>`).join('')}</div>`;
+  } else if(it.t==='two'){
+    SES.order=shuffle(it.c.map((x,i)=>i)); SES.two=new Set();
+    body=`<div class="qtype">${u.title}${dBadge(it)}</div>${it.au?auBox(it):''}${it.p?`<div class="passage">${it.p.startsWith('<')?fmt(it.p):'<p>'+fmt(it.p)+'</p>'}</div>`:''}<div class="qtext">${it.q}</div><span class="lim">Choose TWO</span><div class="choices">${SES.order.map((ci,k)=>`<button class="choice" data-k="${k}" aria-pressed="false"><span class="letter">${'ABCDEFGH'[k]}</span><span>${escI(it.c[ci])}</span></button>`).join('')}</div>`;
   } else if(it.t==='gap'){
     body=`<div class="qtype">${u.title}${dBadge(it)}</div>${it.au?auBox(it):''}${it.p?`<div class="passage">${it.p.startsWith('<')?fmt(it.p):'<p>'+fmt(it.p)+'</p>'}</div>`:''}<div class="qtext">${it.q||'Complete the sentence.'}</div>${it.lim?`<span class="lim">${esc(it.lim)}</span>`:''}<p class="gapsent">${fmt(escI(it.s))}</p><input class="field gapin" id="tIn" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Your answer">`;
   } else {
@@ -1000,6 +1003,12 @@ function showItem(){
   else if(it.t==='type'||it.t==='gap'){ const ti=document.getElementById('tIn'), cb=document.getElementById('lsCheck');
     ti.oninput=()=>{ SES.sel=ti.value.trim()?0:null; cb.disabled=SES.sel==null; }; ti.onkeydown=e=>{ if(e.key==='Enter' && SES.sel!=null){ e.preventDefault(); check(); } };
     cb.onclick=check; setTimeout(()=>ti.focus({preventScroll:true}),50); }
+  else if(it.t==='two'){
+    LS.querySelectorAll('.choice').forEach(b=>b.onclick=()=>{ if(SES.checked) return; const k=+b.dataset.k;
+      if(SES.two.has(k)) SES.two.delete(k); else { if(SES.two.size>=2) return; SES.two.add(k); }
+      b.setAttribute('aria-pressed', String(SES.two.has(k))); SES.sel=SES.two.size===2?0:null; document.getElementById('lsCheck').disabled=SES.sel==null; sfx.tap(); });
+    document.getElementById('lsCheck').onclick=check;
+  }
   else {
     LS.querySelectorAll('.choice,.tok').forEach(b=>b.onclick=()=>{ if(SES.checked) return; LS.querySelectorAll('.choice,.tok').forEach(x=>x.setAttribute('aria-pressed','false')); b.setAttribute('aria-pressed','true'); SES.sel=+(b.dataset.k??b.dataset.t); document.getElementById('lsCheck').disabled=false; sfx.tap(); if(SES.mode==='speed') check(); });
     document.getElementById('lsCheck').onclick=check;
@@ -1017,7 +1026,10 @@ function bindMatch(it){
 }
 function check(){
   if(SES.sel==null||SES.checked) return; SES.checked=true; const it=SES.item; let ok, ansText='';
-  if(it.t==='gap'){ const ti=document.getElementById('tIn'); ti.disabled=true; ok=gapOk(ti.value, it.ans); ti.style.borderColor=ok?'var(--good)':'var(--bad)'; const A=[].concat(it.ans); ansText='Answer: '+A[0]+(A.length>1?' (also accepted: '+A.slice(1).join(', ')+')':'')+'.'; }
+  if(it.t==='two'){ const want=new Set(it.a), got=[...SES.two].map(k=>SES.order[k]); ok=got.length===2&&got.every(x=>want.has(x));
+    LS.querySelectorAll('.choice').forEach((b,k)=>{ b.disabled=true; if(want.has(SES.order[k]))b.classList.add('right'); else if(SES.two.has(k))b.classList.add('wrong'); });
+    ansText='Correct answers: '+it.a.map(i=>it.c[i]).join(' and ')+'.'; }
+  else if(it.t==='gap'){ const ti=document.getElementById('tIn'); ti.disabled=true; ok=gapOk(ti.value, it.ans); ti.style.borderColor=ok?'var(--good)':'var(--bad)'; const A=[].concat(it.ans); ansText='Answer: '+A[0]+(A.length>1?' (also accepted: '+A.slice(1).join(', ')+')':'')+'.'; }
   else if(it.t==='type'){ const ti=document.getElementById('tIn'); ti.disabled=true; ok=spellOk(ti.value, it.ans); ti.style.borderColor=ok?'var(--good)':'var(--bad)'; ansText=ok?'':'The word is "'+it.ans+'".'; }
   else if(it.t==='tap'){ ok=SES.sel===SES.ans; LS.querySelectorAll('.tok').forEach((b,i)=>{ b.disabled=true; if(i===SES.ans)b.classList.add('right'); else if(i===SES.sel)b.classList.add('wrong'); }); ansText='The error is "'+SES.tokens[SES.ans]+'".'; }
   else { const A=it.a||0; ok=SES.order[SES.sel]===A; LS.querySelectorAll('.choice').forEach((b,k)=>{ b.disabled=true; if(SES.order[k]===A)b.classList.add('right'); else if(k===SES.sel)b.classList.add('wrong'); }); ansText='Correct answer: '+(it.fixed?'ABCD'[SES.order.indexOf(A)]+'. ':'')+it.c[A]; }
@@ -1786,7 +1798,7 @@ function mocksDone(st=S){ return Math.max(st.mockDone||0,(st.mocks||[]).filter(x
 function mockNo(st=S){ return mocksDone(st)+1; }
 function mockLock(st=S){ const n=mockNo(st); if(OWNER||n<2||n>MOCK_SEQ) return null; const at=UNITS.filter(u=>mLevel(u,st)>=n).length;
   const low=UNITS.find(u=>mLevel(u,st)<n); return low?{n, at, low}:null; }
-function unitPool(u, mc, pub){ const ok=it=>it.d && (mc ? (!it.t && it.c && (IE?it.c.length>=3:it.c.length===4)) || (IE&&it.t==='gap') : (!it.t || it.t==='tap' || it.t==='gap'));
+function unitPool(u, mc, pub){ const ok=it=>it.d && (mc ? (!it.t && it.c && (IE?it.c.length>=3:it.c.length===4)) || (IE&&it.t==='gap') : (!it.t || it.t==='tap' || it.t==='gap' || it.t==='two'));
   let p=u.lessons.flat().concat(u.extra||[]).filter(ok);
   (GMAP[u.id]||[]).forEach(g=>GRAMMAR.filter(x=>x.grp===g).forEach(x=>{ p=p.concat(x.items.filter(ok)); }));
   if(BANK && !pub) p=p.concat(BANK.filter(x=>x.unit===u.id && ok(x)));
@@ -2134,7 +2146,7 @@ function dailyDone(){ const secs=Math.round((Date.now()-SES.start)/1000); S.secs
 
 /* ---------- Spaced review of questions ---------- */
 const QINT=[0,1,3,7,14,30];
-const qsOk=it=>it && it.id && (it.c||it.t==='tap'||it.t==='gap') && it.stat!=='voc' && !it.word && (!it.t || it.t==='tap' || it.t==='gap');
+const qsOk=it=>it && it.id && (it.c||it.t==='tap'||it.t==='gap') && it.stat!=='voc' && !it.word && (!it.t || it.t==='tap' || it.t==='gap' || it.t==='two');
 function qsMark(it, ok){ if(!qsOk(it)) return; S.qs=S.qs||{}; const c=S.qs[it.id]||{b:0}; const b=ok?Math.min(5,(c.b||0)+1):1; const d=new Date(); d.setDate(d.getDate()+QINT[b]); S.qs[it.id]={b, due:dkey(d)}; }
 function qsSeed(){ if(S.qsInit) return; S.qsInit=1; S.qs=S.qs||{}; let k=0;
   LESSONS.filter(l=>S.lessons[l.id]).forEach(l=>l.items.forEach(it=>{ if(qsOk(it) && !S.qs[it.id]){ const d=new Date(); d.setDate(d.getDate()+(k++%14)); S.qs[it.id]={b:1, due:dkey(d)}; } })); }
