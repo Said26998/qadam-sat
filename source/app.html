@@ -189,6 +189,9 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .seg{display:flex;gap:8px;flex-wrap:wrap}
 .seg button{border:2px solid var(--line);background:var(--surface);border-radius:12px;padding:8px 12px;font-weight:700}
 .seg button[aria-pressed="true"]{border-color:var(--cobalt);color:var(--cobalt);background:var(--sunk)}
+.course{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:14px;background:var(--sunk);border:2px solid var(--line)}
+.course a{text-align:center;padding:7px 8px;border-radius:10px;text-decoration:none;color:var(--muted);font-weight:800}
+.course a[aria-current]{background:var(--surface);color:var(--cobalt);box-shadow:0 2px 0 var(--line)}
 .field{width:100%;font:inherit;padding:12px;border-radius:12px;border:2px solid var(--line);background:var(--surface);color:var(--ink)}
 .switch{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:8px}
 .switch input{width:22px;height:22px;accent-color:var(--cobalt)}
@@ -500,7 +503,7 @@ try{var qs=localStorage.getItem('qadam-season'),qm=new Date().getMonth();if(qs==
     <button class="chip theme" id="cTheme" aria-label="Switch theme"></button>
     <button class="chip streak" id="cStreak" aria-label="Streak"></button>
     <button class="chip xp" id="cXp" aria-label="Total XP" hidden></button>
-    <button class="chip score" id="cScore" aria-label="Estimated SAT score" hidden></button>
+    <button class="chip score" id="cScore" aria-label="Estimated score" hidden></button>
     <button class="chip energy" id="cEnergy" aria-label="Energy"></button>
     <button class="chip srch" id="cSearch" aria-label="Search the app" title="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M20 20l-4.6-4.6"/></g></svg></button>
   </header>
@@ -547,6 +550,12 @@ const I = {
   clock:'<svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></g></svg>',
 };
 
+/* ---------- course: this page is Qadam SAT or Qadam IELTS (set by build.py), same app for both ---------- */
+const EXAM=window.QADAM_EXAM==='ielts'?'ielts':'sat', XN=EXAM==='ielts'?'IELTS':'SAT';
+const IE=EXAM==='ielts', MOCK_ON=!IE;
+const COURSE_URL={sat:EXAM==='ielts'?'../?sat':'./', ielts:EXAM==='ielts'?'./':'ielts/'};
+function courseSeg(){ return `<nav class="course" aria-label="Course">${[['sat','SAT'],['ielts','IELTS']].map(([k,l])=>`<a href="${COURSE_URL[k]}"${k===EXAM?' aria-current="page"':''}>${l}</a>`).join('')}</nav>`; }
+
 /* ---------- content index ---------- */
 const LESSONS = []; const ITEM = {};
 UNITS.forEach((u,ui)=>{ u.n = ui; u.lessons.forEach((items,li)=>{
@@ -565,12 +574,12 @@ const UNIT = Object.fromEntries(UNITS.concat(VUNITS).map(u=>[u.id,u]));
 const LESSON = Object.fromEntries(LESSONS.concat(VLESSONS).map(l=>[l.id,l]));
 const SKILLS = UNITS.concat([{id:'voc', title:'Vocabulary'}]);
 GRAMMAR.forEach(g=>{ UNIT[g.id]=g; g.items.forEach(it=>ITEM[it.id]=it); });
-UNIT.rd={id:'rd', sec:1, title:'Reading Gym', tip:''}; READS.forEach(r=>r.qs.forEach(q=>ITEM[q.id]=q));
+UNIT.rd={id:'rd', sec:IE?0:1, title:'Reading Gym', tip:''}; READS.forEach(r=>r.qs.forEach(q=>ITEM[q.id]=q));
 /* footer count: real SAT-style questions only (not vocab drill cards, not the private official bank) */
 const NQ = Object.values(ITEM).filter(it=>it.stat!=='voc').length; const NW = VSETS.reduce((n,s)=>n+s.words.length,0);
 
 /* ---------- state ---------- */
-const KEY='qadam-sat-v1'+(window.QADAM_UID?'-'+window.QADAM_UID:''), MAXE=25, EREGEN=6*60*1000, INTV=[0,1,3,7,14,30];
+const KEY='qadam-'+EXAM+'-v1'+(window.QADAM_UID?'-'+window.QADAM_UID:''), MAXE=25, EREGEN=6*60*1000, INTV=[0,1,3,7,14,30];
 const DR={1:450,2:580,3:700}, DNAME={1:'Easy',2:'Medium',3:'Hard'}, CAL=10;
 function fresh(){ return {v:1, nick:'', xp:0, hist:{}, streak:0, lastDay:'', best:0, energy:MAXE, energyTs:Date.now(), score:450, sN:0, sHist:{}, dstat:{}, relaxed:false, goal:20,
   lessons:{}, unit:{}, ans:0, right:0, secs:0, mistakes:[], cards:{}, log:[], sound:true, openAll:false, updatedAt:0}; }
@@ -587,24 +596,35 @@ function regen(){ if(S.energy>=MAXE){S.energyTs=Date.now();return;} const n=Math
 function nextEnergyMin(){ return Math.max(1,Math.ceil((EREGEN-(Date.now()-S.energyTs))/60000)); }
 function useEnergy(n){ if(S.energy>=MAXE) S.energyTs=Date.now(); S.energy=Math.max(0,S.energy-n); }
 function addEnergy(n){ S.energy=Math.min(MAXE,S.energy+n); if(S.energy>=MAXE) S.energyTs=Date.now(); }
-/* ---------- estimated SAT R&W score (200-800) ---------- */
+/* ---------- estimated score: SAT R&W 200-800, or IELTS band 3-8.5 ----------
+   One internal rating (S.score, 200-800) drives both. IELTS shows it as a band: (rating-200)/100+2.5, rounded to the half band. */
 const pRight=(th,R)=>.25+.75/(1+Math.pow(10,(R-th)/250));
 const kOf=n=>Math.max(10,40-.5*n);
-function scoreShown(st=S){ return (st.sN||0)>=CAL ? Math.round((st.score||450)/10)*10 : null; }
-function band(s){ return s==null?'Calibrating':s>=700?'Top tier':s>=600?'Strong':s>=500?'Solid':s>=400?'Building':'Getting started'; }
+const bandOf=r=>Math.max(3,Math.min(8.5,Math.round(((r-200)/100+2.5)*2)/2));
+const rOfBand=b=>(b-2.5)*100+200;
+function scoreShown(st=S){ if((st.sN||0)<CAL) return null; const r=st.score||450; return IE?bandOf(r):Math.round(r/10)*10; }
+const fmtSc=s=>s==null?'–':IE?Number(s).toFixed(1):String(s);
+const fmtGain=d=>IE?(Math.round(Math.abs(d)*2)/2).toFixed(1)+' band':Math.abs(d)+' points';
+const SC_MAX=IE?9:800, SC_NAME=IE?'IELTS band':'SAT score', SC_LONG=IE?'Estimated IELTS band (Reading and Listening)':'Estimated SAT Reading and Writing';
+function band(s){ if(s==null) return 'Calibrating'; if(IE) return s>=9?'Expert':s>=8?'Very good':s>=7?'Good':s>=6?'Competent':s>=5?'Modest':s>=4?'Limited':'Extremely limited';
+  return s>=700?'Top tier':s>=600?'Strong':s>=500?'Solid':s>=400?'Building':'Getting started'; }
 function rate(it, ok){ if(!it.d || it.t==='m' || it.t==='mean' || it.t==='type') return null; const before=scoreShown();
   S.score=Math.max(200,Math.min(800,S.score+kOf(S.sN)*((ok?1:0)-pRight(S.score,DR[it.d])))); S.sN++;
   const ds=S.dstat[it.d]||(S.dstat[it.d]={r:0,n:0}); ds.n++; if(ok) ds.r++;
   S.sHist[today()]=Math.round(S.score); const k=Object.keys(S.sHist).sort(); if(k.length>90) delete S.sHist[k[0]];
   const after=scoreShown(); return {before, after, d:before!=null&&after!=null?after-before:null}; }
-function nextStep(st=S){ const s=scoreShown(st); if(s==null||s>=800) return null; const target=Math.min(800,(Math.floor(st.score/50)+1)*50); let th=st.score, n=st.sN, c=0;
-  while(th<target-5 && c<80){ th+=kOf(n)*(1-pRight(th,DR[3])); n++; c++; } return c<80?{target,c}:null; }
+function nextStep(st=S){ const s=scoreShown(st); if(s==null||(IE?s>=8.5:s>=800)) return null;
+  // IELTS: the rating where the shown band rounds up by half a band
+  const tr=IE?rOfBand(s+.25):Math.min(800,(Math.floor(st.score/50)+1)*50), target=IE?s+.5:tr; let th=st.score, n=st.sN, c=0;
+  while(th<(IE?tr:tr-5) && c<80){ th+=kOf(n)*(1-pRight(th,DR[3])); n++; c++; } return c<80?{target,c}:null; }
 function trend(st=S){ const s=st.score; const ks=Object.keys(st.sHist||{}).sort(); const ago7=dkey(new Date(Date.now()-7*864e5)); const old=ks.filter(k=>k<=ago7).pop(); if(!old||scoreShown(st)==null) return null;
-  const g=s-st.sHist[old]; return {g:Math.round(g), proj:Math.min(800,Math.round((s+4*Math.max(0,g))/10)*10)}; }
+  const g=s-st.sHist[old]; if(IE){ const gb=Math.round(g/100*2)/2; return {g:gb, raw:g, proj:bandOf(Math.min(800,s+4*Math.max(0,g)))}; }
+  return {g:Math.round(g), raw:g, proj:Math.min(800,Math.round((s+4*Math.max(0,g))/10)*10)}; }
 function spellOk(typed, w){ const t=String(typed).toLowerCase().replace(/[^a-z]/g,''); const e=w.replace(/e$/,''), y=w.replace(/y$/,'i');
   return [w, w+'s', w+'es', w+'d', w+'ed', e+'ed', e+'ing', w+'ing', y+'es', y+'ed', w+'ly'].includes(t); }
 function limitOf(it){ return it.t==='type'?45 : it.t==='mean'?30 : it.t==='tap'?40 : it.t==='m'?45 : it.word?40 : (it.p&&it.p.length>650?95:75); }
-const dBadge=it=>it.d?`<span class="dbadge d${it.d}">${DNAME[it.d]} · ${DR[it.d]}</span>`:'';
+const dLevel=d=>IE?'band '+bandOf(DR[d]).toFixed(1):DR[d];
+const dBadge=it=>it.d?`<span class="dbadge d${it.d}">${DNAME[it.d]} · ${dLevel(it.d)}</span>`:'';
 function addXp(n){ const t=today(); let bumped=false; if(S.lastDay!==t){ const m=missedDays(S); if(S.lastDay && S.streak && m<=(S.freeze||0)){ if(m>0) S.freeze-=m; S.streak++; } else S.streak=1; S.lastDay=t; bumped=true; S.best=Math.max(S.best,S.streak); if(S.streak%7===0 && (S.freeze||0)<2) S.freeze=(S.freeze||0)+1; } S.xp+=n; S.hist[t]=(S.hist[t]||0)+n; return bumped; }
 function logEvent(e){ S.log.unshift(Object.assign({ts:Date.now()},e)); S.log=S.log.slice(0,60); }
 // Core lessons unlock one after another along the path. "More lessons" (deep) in a unit open once that unit's core lessons are done, then one after another.
@@ -657,15 +677,15 @@ function boardRows(kind){ const t=today(), y=yday(); const wk=weekKeys();
     .filter(r=>kind==='score'?r.score!=null:kind==='streak'?r.streak>0:r.week>0)
     .sort((a,b)=>kind==='score'?b.score-a.score:kind==='streak'?b.streak-a.streak:b.week-a.week); }
 const MEDAL=['#E8B400','#9AA3B5','#C27A3A'];
-function boardList(rows, kind, n){ const v=r=>kind==='score'?r.score:kind==='streak'?r.streak+' days':r.week+' XP';
+function boardList(rows, kind, n){ const v=r=>kind==='score'?fmtSc(r.score):kind==='streak'?r.streak+' days':r.week+' XP';
   return `<ol class="lb">${rows.slice(0,n).map((r,i)=>`<li class="${r.id===UID?'me':''}"><span class="rk" style="${i<3?`background:${MEDAL[i]};color:#fff`:''}">${i+1}</span><span class="nm">${esc(r.name)}${r.id===UID?' (you)':''}</span><b>${v(r)}</b></li>`).join('')}</ol>`; }
 function boardCard(){ if(!BOARD) return ''; const rows=boardRows('week'); const me=rows.findIndex(r=>r.id===UID); const tot=rows.reduce((a,r)=>a+r.week,0), goal=classGoal(), gp=Math.min(100,Math.round(tot/goal*100));
   const goalHtml=`<div style="margin-top:12px"><div style="display:flex;justify-content:space-between;gap:8px;font-size:14px"><b>Class goal this week</b><span>${tot.toLocaleString()} / ${goal.toLocaleString()} XP</span></div><div class="lvbar" style="margin-top:6px"><i style="width:${gp}%;background:${gp>=100?'var(--good)':'var(--cobalt)'}"></i></div>${gp>=100?'<p style="margin:6px 0 0;font-weight:800;color:var(--good)">Goal reached together!</p>':''}</div>`;
   return `<div class="card"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><p class="lbl" style="margin:0">Weekly league · ${leagueLeft()}</p><button class="glink2" id="lbAll">See all</button></div>
    ${rows.length?boardList(rows,'week',5)+(me>=5?`<p style="margin:6px 0 0;font-weight:700">You are #${me+1} of ${rows.length}. ${rows[me-1]?`Earn ${rows[me-1].week-rows[me].week+1} XP to pass ${esc(rows[me-1].name)}.`:''}</p>`:me===-1&&!OWNER&&S.board!==false?'<p class="muted" style="margin:6px 0 0;font-size:14px">Earn XP this week to join the board.</p>':''):'<p class="muted" style="margin:6px 0 0">No one has earned XP this week yet. Be the first!</p>'}${goalHtml}</div>`; }
 function boardSheet(kind='week'){ const rows=boardRows(kind);
-  openModal(`<h2>Class leaderboard</h2><div class="seg" id="lbSeg">${[['week','This week'],['score','SAT score'],['streak','Streak']].map(([k,l])=>`<button data-lb="${k}" aria-pressed="${kind===k}">${l}</button>`).join('')}</div>
-   ${rows.length?boardList(rows,kind,50):'<p class="muted">Nobody here yet.</p>'}<p class="muted" style="font-size:13px">${kind==='week'?'XP earned since Monday. The league starts over every Monday.':kind==='score'?'Estimated SAT Reading and Writing score (after 10 answers).':'Days in a row with practice.'} You can hide yourself in Me › Settings.</p><button class="btn ghost" data-close>Close</button>`);
+  openModal(`<h2>Class leaderboard</h2><div class="seg" id="lbSeg">${[['week','This week'],['score',SC_NAME],['streak','Streak']].map(([k,l])=>`<button data-lb="${k}" aria-pressed="${kind===k}">${l}</button>`).join('')}</div>
+   ${rows.length?boardList(rows,kind,50):'<p class="muted">Nobody here yet.</p>'}<p class="muted" style="font-size:13px">${kind==='week'?'XP earned since Monday. The league starts over every Monday.':kind==='score'?SC_LONG+' (after 10 answers).':'Days in a row with practice.'} You can hide yourself in Me › Settings.</p><button class="btn ghost" data-close>Close</button>`);
   document.getElementById('lbSeg').onclick=e=>{ const b=e.target.closest('[data-lb]'); if(b) boardSheet(b.dataset.lb); }; }
 function paintSync(){ document.querySelectorAll('[data-sync]').forEach(el=>{ el.className='sync '+(SYNC==='ok'?'ok':SYNC==='err'?'err':''); el.lastElementChild.textContent = SYNC==='ok'?'Progress saved to your teacher\'s class':SYNC==='err'?'Could not save to the class. Progress is kept on this device.':'Progress is kept on this device only'; }); }
 async function connect(){
@@ -758,7 +778,7 @@ function renderTop(){
   const st=streakNow();
   const cs=document.getElementById('cStreak'); cs.className='chip streak'+(todayXp()>0?'':' off'); cs.innerHTML=I.flame+st; cs.setAttribute('aria-label',st+' day streak');
   document.getElementById('cXp').innerHTML=I.bolt+S.xp;
-  const sc=scoreShown(); const cS=document.getElementById('cScore'); cS.innerHTML=I.gauge+(sc==null?S.sN+'/'+CAL:sc); cS.setAttribute('aria-label',sc==null?'Score calibrating, '+S.sN+' of '+CAL+' questions':'Estimated SAT Reading and Writing score '+sc);
+  const sc=scoreShown(); const cS=document.getElementById('cScore'); cS.innerHTML=I.gauge+(sc==null?S.sN+'/'+CAL:fmtSc(sc)); cS.setAttribute('aria-label',sc==null?'Score calibrating, '+S.sN+' of '+CAL+' questions':SC_LONG+' '+fmtSc(sc));
   const cE=document.getElementById('cEnergy'); cE.className='chip energy'+(S.energy<5?' low':''); cE.innerHTML=I.battery+S.energy; cE.setAttribute('aria-label',S.energy+' of '+MAXE+' energy');
 }
 function renderNav(){
@@ -786,10 +806,10 @@ document.addEventListener('keydown',e=>{ if(e.key==='Escape' && !modal.hidden) c
 function energySheet(){ regen(); openModal(`<h2 style="color:var(--turq)">${S.energy} of ${MAXE} energy</h2><p>Each lesson question costs 1 energy. Answer it <b>correctly and within the time</b> and you get it back. Get 5 right in a row for a bonus of +2.</p><p class="muted">${S.energy<MAXE?`Energy refills by 1 every 6 minutes. Next one in about ${nextEnergyMin()} min.`:'Your energy is full.'} A practice round in Practice costs nothing and refills 5.</p><div class="row"><button class="btn ghost" data-close>Close</button>${S.energy<MAXE?'<button class="btn" id="mPractice">Practice</button>':''}</div>`);
   const p=document.getElementById('mPractice'); if(p) p.onclick=()=>{closeModal(); startPractice();}; }
 function scoreSheet(){ const s=scoreShown(); const ns=nextStep(); const tr=trend();
-  openModal(`<h2 style="color:var(--plum)">${s==null?'Finding your level':'Estimated score: '+s}</h2><p>This is an estimate of your <b>SAT Reading and Writing</b> score, on the real 200 to 800 scale, based on every first-try answer you give.</p>
-  <div class="stack" style="gap:6px">${[1,2,3].map(d=>`<div class="tipbox" style="--tone:var(--${['','good','cobalt','plum'][d]})"><b>${DNAME[d]} questions</b>Match a score of about ${DR[d]}. ${d===3?'Getting these right moves your score up the most.':d===1?'Missing these costs the most.':'The core of the test.'}</div>`).join('')}</div>
-  ${s==null?`<p class="muted">Answer ${CAL-S.sN} more question${CAL-S.sN===1?'':'s'} to see your first estimate.</p>`:`${ns?`<p><b>Next goal:</b> about ${ns.c} more correct Hard answer${ns.c>1?'s':''} would take you to ${ns.target}.</p>`:''}${tr?`<p class="muted">${tr.g>0?`Up ${tr.g} points in the last week. If you keep this pace, you could reach about ${tr.proj} in four weeks.`:`Steady this week. Hard questions move your score the fastest.`}</p>`:''}`}
-  <p class="muted" style="font-size:13px">It is a practice estimate, not an official College Board score. Your real result also depends on timing, stamina and test day.</p><button class="btn" data-close>Got it</button>`); }
+  openModal(`<h2 style="color:var(--plum)">${s==null?'Finding your level':(IE?'Estimated band: ':'Estimated score: ')+fmtSc(s)}</h2><p>${IE?'This is an estimate of your <b>IELTS Reading and Listening</b> level as a band from 3 to 9, based on every first-try answer you give.':'This is an estimate of your <b>SAT Reading and Writing</b> score, on the real 200 to 800 scale, based on every first-try answer you give.'}</p>
+  <div class="stack" style="gap:6px">${[1,2,3].map(d=>`<div class="tipbox" style="--tone:var(--${['','good','cobalt','plum'][d]})"><b>${DNAME[d]} questions</b>Match ${IE?'about '+dLevel(d):'a score of about '+DR[d]}. ${d===3?'Getting these right moves your score up the most.':d===1?'Missing these costs the most.':'The core of the test.'}</div>`).join('')}</div>
+  ${s==null?`<p class="muted">Answer ${CAL-S.sN} more question${CAL-S.sN===1?'':'s'} to see your first estimate.</p>`:`${ns?`<p><b>Next goal:</b> about ${ns.c} more correct Hard answer${ns.c>1?'s':''} would take you to ${fmtSc(ns.target)}.</p>`:''}${tr?`<p class="muted">${tr.g>0?`Up ${fmtGain(tr.g)} in the last week. If you keep this pace, you could reach about ${fmtSc(tr.proj)} in four weeks.`:`Steady this week. Hard questions move your score the fastest.`}</p>`:''}`}
+  <p class="muted" style="font-size:13px">It is a practice estimate${IE?' for Reading and Listening, not an official IELTS score':', not an official College Board score'}. Your real result also depends on timing, stamina and test day.</p><button class="btn" data-close>Got it</button>`); }
 
 /* ---------- Learn ---------- */
 function goalCard(){ const x=todayXp(), g=S.goal, f=Math.min(1,x/g), C=2*Math.PI*24;
@@ -829,7 +849,7 @@ function vLearn(){
   SECTIONS.forEach((sec,si)=>{ const us=UNITS.filter(u=>u.sec===si); if(!us.length) return; const dn=us.filter(x=>unitDone(x)).length; const open=OPENSEC.has(si); const tone=toneOf(us[0]);
     html+=`<section class="stack" style="gap:8px;--tone:var(--${tone})"><button class="secbtn" data-sec="${si}" aria-expanded="${open}"><span class="dot"></span><b>${sec.name}</b><span>${dn} of ${us.length} done</span><span class="chev" aria-hidden="true">${open?'–':'+'}</span></button>${open?`<div class="stack" style="gap:8px">${us.map(u=>{ const f=unitInfo(u); const pct=f.ls.length?Math.round(f.done/f.ls.length*100):0; const nx=cur&&cur.unit===u;
       return `<button class="urow ${f.st==='locked'?'locked':''} ${nx?'next':''}" data-chest="${u.id}" style="--tone:var(--${toneOf(u)});--toned:var(--${toneOf(u)}d)" aria-label="${esc(u.title)}, ${f.st==='locked'?'locked':f.done+' of '+f.ls.length+' lessons done'}"><span class="uic">${chestSvg(f.st)}</span><span class="ut"><b>Unit ${u.n+1} · ${u.title}</b><span class="cbar"><i style="width:${pct}%"></i></span><small>${f.st==='locked'?`${I.lock}Locked`:f.lv?`${I.crown}Level ${f.lv} · ${f.done}/${f.ls.length} lessons${f.fresh?` · ${f.fresh} new`:''}`:`${f.done}/${f.ls.length} lessons`}</small></span>${nx?'<span class="cnext">Next</span>':''}</button>`; }).join('')}</div>`:''}</section>`; });
-  html+=`<p class="muted" style="text-align:center;font-size:14px">${LESSONS.length} lessons · ${NQ.toLocaleString('en-US')} original SAT-style questions · ${NW.toLocaleString('en-US')} words</p></div>`;
+  html+=`<p class="muted" style="text-align:center;font-size:14px">${LESSONS.length} lessons · ${NQ.toLocaleString('en-US')} original ${XN}-style questions · ${NW.toLocaleString('en-US')} words</p></div>`;
   view.innerHTML=html; wireLseg();
   view.querySelectorAll('[data-chest]').forEach(b=>b.onclick=()=>chestOpen('u', b.dataset.chest));
   view.querySelectorAll('[data-sec]').forEach(b=>b.onclick=()=>{ const i=+b.dataset.sec; OPENSEC.has(i)?OPENSEC.delete(i):OPENSEC.add(i); vLearn(); });
@@ -852,7 +872,7 @@ function vChest(u){
   h+=`</div><p class="lbl" style="margin:4px 0 0">Practice</p><div class="stack" style="gap:8px">`;
   h+=actRow({attr:'data-tp', st:f.done?'':'locked', icon:I.redo, title:'Topic practice', sub:f.done?'8 mixed questions on this skill · no energy · +5 energy':'Finish Lesson 1 to unlock practice'});
   if(mis.length) h+=actRow({attr:'data-tm', st:'bad', icon:I.target, title:'Fix my mistakes here', sub:`${mis.length} question${mis.length>1?'s':''} you missed in this topic`, pill:String(mis.length)});
-  if(ob.length){ const dn=ob.filter(x=>x.id in (S.bank||{})).length; h+=actRow({attr:'data-to', icon:I.flag, title:'Official SAT questions', sub:`Real College Board questions · 5 per round`, pill:`${dn}/${ob.length}`}); }
+  if(ob.length){ const dn=ob.filter(x=>x.id in (S.bank||{})).length; h+=actRow({attr:'data-to', icon:I.flag, title:'Official '+XN+' questions', sub:IE?'Shared by your teacher · 5 per round':`Real College Board questions · 5 per round`, pill:`${dn}/${ob.length}`}); }
   h+=`</div></div>`;
   view.innerHTML=h;
   document.getElementById('chBack').onclick=chestClose;
@@ -910,7 +930,7 @@ function stopTimer(){ if(SES&&SES.tmr){ clearInterval(SES.tmr); SES.tmr=null; } 
 function stopAll(){ stopTimer(); if(SES){ clearInterval(SES.speedT); clearTimeout(SES.adv); } }
 function closeSession(){ stopAll(); LS.hidden=true; LS.innerHTML=''; document.body.style.overflow=''; SES=null; render(); setTimeout(()=>{ if(LS.hidden && modal.hidden) checkBadges(false); },350); }
 function head(){ const pct=Math.round(SES.done/SES.total*100);
-  return `<div class="hd"><button class="x" id="lsX" aria-label="Quit">${I.x}</button><div class="prog" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100"><i style="width:${pct}%"></i></div>${SES.mode==='duel'||SES.mode==='arena'?gHead():SES.mode==='speed'?`<span class="pill" id="spd" style="font-size:15px">${Math.max(0,Math.ceil((SES.deadline-Date.now())/1000))}s · ${SES.firstTry} ✓</span>`:SES.mode==='mastery'?`<span class="pill" style="font-size:14px">Level ${SES.lesson.mlv} · ${SES.pass}/${SES.need} ✓</span>`:SES.mode==='lesson'?`<span class="chip energy${S.energy<5?' low':''}">${I.battery}${S.energy}</span>`:`<span class="pill">${SES.mode==='mistakes'?'Mistakes':SES.mode==='daily'?'Daily challenge':SES.mode==='spaced'?'Review':SES.mode==='weak'?(SES.topic?'Practice: ':'Weak spot: ')+SES.weakU.title:SES.mode==='hw'?'Homework':SES.mode==='quiz'?'Word quiz':SES.mode==='official'?'Official SAT':SES.mode==='reading'?'Reading':'Practice'}</span>`}</div>`; }
+  return `<div class="hd"><button class="x" id="lsX" aria-label="Quit">${I.x}</button><div class="prog" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100"><i style="width:${pct}%"></i></div>${SES.mode==='duel'||SES.mode==='arena'?gHead():SES.mode==='speed'?`<span class="pill" id="spd" style="font-size:15px">${Math.max(0,Math.ceil((SES.deadline-Date.now())/1000))}s · ${SES.firstTry} ✓</span>`:SES.mode==='mastery'?`<span class="pill" style="font-size:14px">Level ${SES.lesson.mlv} · ${SES.pass}/${SES.need} ✓</span>`:SES.mode==='lesson'?`<span class="chip energy${S.energy<5?' low':''}">${I.battery}${S.energy}</span>`:`<span class="pill">${SES.mode==='mistakes'?'Mistakes':SES.mode==='daily'?'Daily challenge':SES.mode==='spaced'?'Review':SES.mode==='weak'?(SES.topic?'Practice: ':'Weak spot: ')+SES.weakU.title:SES.mode==='hw'?'Homework':SES.mode==='quiz'?'Word quiz':SES.mode==='official'?'Official '+XN:SES.mode==='reading'?'Reading':'Practice'}</span>`}</div>`; }
 function showItem(){
   stopTimer(); const it=SES.queue[0]; SES.sel=null; SES.checked=false; SES.item=it; SES.qStart=Date.now(); SES.limit=Math.round(limitOf(it)*(SES.tf||1));
   const u=UNIT[it.unit]; const tone=toneOf(u);
@@ -1199,13 +1219,13 @@ function finish(){
   if(SES.eBonus) note=(note?note+' · ':'')+'+'+SES.eBonus+' bonus energy';
   const sNow=scoreShown(); const sD=(SES.score0!=null&&sNow!=null)?sNow-SES.score0:null;
   const before=todayXp(); const bumped=addXp(xp); const hitGoal=before<S.goal && todayXp()>=S.goal;
-  logEvent({k:SES.mode, l:SES.mode==='article'?'Article: '+SES.art.title:SES.mode==='reading'?'Reading: '+SES.lesson.read.title+' ('+SES.lesson.wpm+' wpm)':SES.mode==='lesson'?(SES.lesson.grammar?'Grammar: '+SES.lesson.unit.title:(SES.lesson.vocab?'Words: ':'')+SES.lesson.unit.title+' · Part '+(SES.lesson.li+1)):SES.mode==='mistakes'?'Fixed mistakes':SES.mode==='quiz'?'Vocabulary quiz':SES.mode==='official'?'Official SAT practice':SES.mode==='speed'?'Word speed round':SES.mode==='spaced'?'Spaced review':SES.mode==='weak'?(SES.topic?'Practice: ':'Weak spot: ')+SES.weakU.title:SES.mode==='hw'?'Homework':'Mixed practice', xp, acc, dur:secs});
+  logEvent({k:SES.mode, l:SES.mode==='article'?'Article: '+SES.art.title:SES.mode==='reading'?'Reading: '+SES.lesson.read.title+' ('+SES.lesson.wpm+' wpm)':SES.mode==='lesson'?(SES.lesson.grammar?'Grammar: '+SES.lesson.unit.title:(SES.lesson.vocab?'Words: ':'')+SES.lesson.unit.title+' · Part '+(SES.lesson.li+1)):SES.mode==='mistakes'?'Fixed mistakes':SES.mode==='quiz'?'Vocabulary quiz':SES.mode==='official'?'Official '+XN+' practice':SES.mode==='speed'?'Word speed round':SES.mode==='spaced'?'Spaced review':SES.mode==='weak'?(SES.topic?'Practice: ':'Weak spot: ')+SES.weakU.title:SES.mode==='hw'?'Homework':'Mixed practice', xp, acc, dur:secs});
   save(); sfx.done();
   const mm=Math.floor(secs/60)+':'+pad(secs%60);
   LS.innerHTML=`<div class="bd"><div class="in"><div class="done-hero"><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path fill="var(--saffron)" d="M12 1.5l2.6 4.2 4.8-1.1-1.1 4.8 4.2 2.6-4.2 2.6 1.1 4.8-4.8-1.1L12 22.5l-2.6-4.2-4.8 1.1 1.1-4.8L1.5 12l4.2-2.6-1.1-4.8 4.8 1.1z"/><circle cx="12" cy="12" r="4" fill="var(--bg)"/></svg>
     <h1>${SES.mode==='lesson'?'Lesson complete!':SES.mode==='speed'?'Time!':'Round complete!'}</h1>${note?`<p class="muted" style="margin:0">${note}</p>`:''}
-    <div class="res"><div style="--c:var(--saffron)"><span>Total XP</span><b>+${xp}</b></div><div style="--c:var(--good)"><span>Accuracy</span><b>${acc}%</b></div>${SES.mode==='reading'?`<div style="--c:var(--plum)"><span>Words/min</span><b>${SES.lesson.wpm}</b></div>`:`<div style="--c:var(--plum)"><span>SAT score</span><b>${sNow==null?S.sN+'/'+CAL:sNow}</b></div>`}</div>
-    <p class="muted" style="margin:6px 0 0">${sNow==null?`Answer ${CAL-S.sN} more to unlock your estimated SAT score.`:`Estimated R&amp;W score ${sNow} (${band(sNow)})${sD?`, ${sD>0?'up':'down'} ${Math.abs(sD)} this round`:''}.`} Time ${mm}.</p>
+    <div class="res"><div style="--c:var(--saffron)"><span>Total XP</span><b>+${xp}</b></div><div style="--c:var(--good)"><span>Accuracy</span><b>${acc}%</b></div>${SES.mode==='reading'?`<div style="--c:var(--plum)"><span>Words/min</span><b>${SES.lesson.wpm}</b></div>`:`<div style="--c:var(--plum)"><span>${SC_NAME}</span><b>${sNow==null?S.sN+'/'+CAL:fmtSc(sNow)}</b></div>`}</div>
+    <p class="muted" style="margin:6px 0 0">${sNow==null?`Answer ${CAL-S.sN} more to unlock your estimated ${SC_NAME}.`:`${IE?'Estimated band':'Estimated R&amp;W score'} ${fmtSc(sNow)} (${band(sNow)})${sD?`, ${sD>0?'up':'down'} ${IE?Math.abs(sD).toFixed(1):Math.abs(sD)} this round`:''}.`} Time ${mm}.</p>
     ${bumped?`<p style="color:var(--saffron);font-weight:800;display:flex;gap:6px;align-items:center;margin:8px 0 0"><span style="width:24px;display:inline-block">${I.flame}</span>${S.streak}-day streak!</p>`:''}
     ${hitGoal?`<p style="font-weight:800;color:var(--good);margin:0">Daily goal reached</p>`:''}
   </div></div></div><div class="ft"><div class="in"><button class="btn" id="fC">Continue</button></div></div>`;
@@ -1219,7 +1239,7 @@ function vReading(){
   const aw=avgWpm(), aa=avgAcc(); const rd=S.reads||{};
   view.innerHTML=`<div class="wrap stack">${learnHead()}
    <div class="tiles"><div class="tile" style="color:var(--plum)">${I.clock}<div><b style="color:var(--ink)">${aw??'–'}</b><span>words per minute (last 5)</span></div></div><div class="tile" style="color:var(--good)">${I.target}<div><b style="color:var(--ink)">${aa==null?'–':aa+'%'}</b><span>comprehension</span></div></div></div>
-   <p class="muted" style="margin:0;font-size:14px">Read the passage at your normal pace, then answer five questions. The goal is to get faster <b>without</b> losing understanding. Most SAT passages need about 200 to 250 words per minute with good comprehension.</p>
+   <p class="muted" style="margin:0;font-size:14px">Read the passage at your normal pace, then answer five questions. The goal is to get faster <b>without</b> losing understanding. ${IE?'IELTS Reading gives you 60 minutes for three long passages, so aim for about 200 to 250 words per minute with good comprehension.':'Most SAT passages need about 200 to 250 words per minute with good comprehension.'}</p>
    <div class="stack" style="gap:8px">${READS.map(r=>{ const x=rd[r.id]; return `<button class="trow" data-rd="${r.id}" style="--tone:var(--plum)"><span><b>${r.title}</b><small>${r.genre} · ${r.words} words · ${DNAME[r.d]}</small></span><span class="pill ${x?'good':''}">${x?`${x.wpm} wpm · ${x.acc}%`:'New'}</span></button>`; }).join('')}</div>
   </div>`;
   wireLseg();
@@ -1251,7 +1271,7 @@ function startReading(r){
   const clk=setInterval(()=>{ const s=Math.floor((Date.now()-t0)/1000); const el=document.getElementById('rClk'); if(el) el.textContent=Math.floor(s/60)+':'+pad(s%60); else clearInterval(clk); },500);
   document.getElementById('lsX').onclick=()=>{ clearInterval(clk); LS.hidden=true; LS.innerHTML=''; document.body.style.overflow=''; render(); };
   document.getElementById('rDone').onclick=()=>{ clearInterval(clk); const secs=Math.max(5,(Date.now()-t0)/1000); const wpm=Math.min(1500,Math.round(r.words/(secs/60))); S.secs+=Math.round(secs);
-    LS.innerHTML=`<div class="bd"><div class="in"><div class="done-hero"><div style="width:96px;color:var(--plum)">${I.clock}</div><h1 style="color:var(--plum)">${wpm} words per minute</h1><p class="muted">${Math.floor(secs/60)}:${pad(Math.round(secs)%60)} for ${r.words} words. ${wpm<150?'Take your time, and try to read a little faster next time.':wpm>400?'Very fast! Make sure you are not skimming: the questions will tell.':'A good pace for the SAT.'} Now answer five questions. You can look back at the passage if you need to.</p></div></div></div><div class="ft"><div class="in"><button class="btn" id="rQ">Start questions</button></div></div>`;
+    LS.innerHTML=`<div class="bd"><div class="in"><div class="done-hero"><div style="width:96px;color:var(--plum)">${I.clock}</div><h1 style="color:var(--plum)">${wpm} words per minute</h1><p class="muted">${Math.floor(secs/60)}:${pad(Math.round(secs)%60)} for ${r.words} words. ${wpm<150?'Take your time, and try to read a little faster next time.':wpm>400?'Very fast! Make sure you are not skimming: the questions will tell.':'A good pace for the '+XN+'.'} Now answer five questions. You can look back at the passage if you need to.</p></div></div></div><div class="ft"><div class="in"><button class="btn" id="rQ">Start questions</button></div></div>`;
     document.getElementById('rQ').onclick=()=>startSession('reading', r.qs, {id:'rd-'+r.id, read:r, wpm, unit:UNIT.rd, li:0}); };
 }
 
@@ -1279,7 +1299,7 @@ function vWords(){
   const own=VUNITS.filter(u=>!VSETS[u.n].book), book=VUNITS.filter(u=>VSETS[u.n].book);
   const bookDone=book.reduce((t,u)=>t+VSETS[u.n].words.filter(w=>(S.cards[w[0]]||{}).box>=4).length,0);
   const sets=`<div class="chests">${own.map(setTile).join('')}</div>`+(book.length?`<h2 style="font-size:20px;margin-top:6px">SATashkent Vocabook</h2><p class="muted" style="margin:0;font-size:14px">${book.length*10} more words from the Vocabook word list (College Panda 400 and real exam words), with short definitions and examples. ${bookDone} mastered.</p>`+Array.from({length:Math.ceil(book.length/10)},(_,g)=>{ const part=book.slice(g*10,g*10+10); const m=part.reduce((t,u)=>t+VSETS[u.n].words.filter(w=>(S.cards[w[0]]||{}).box>=4).length,0); return `<details class="card deck vbg"><summary>Sets ${g*10+1}–${g*10+part.length} · ${m}/${part.length*10} mastered</summary><div class="chests" style="margin-top:10px">${part.map(setTile).join('')}</div></details>`; }).join(''):'');
-  view.innerHTML=`<div class="wrap stack">${learnHead()}<p class="muted" style="margin:0">${WORDS.length.toLocaleString('en-US')} high-value SAT words in ${VSETS.length} sets. Learn a set with its two lessons, read it in context, then keep it fresh with flashcards.</p>
+  view.innerHTML=`<div class="wrap stack">${learnHead()}<p class="muted" style="margin:0">${WORDS.length.toLocaleString('en-US')} high-value ${IE?'academic':'SAT'} words in ${VSETS.length} sets. Learn a set with its two lessons, read it in context, then keep it fresh with flashcards.</p>
   <div class="tiles"><div class="tile" style="color:var(--jade)">${I.cards}<div><b style="color:var(--ink)">${m} / ${WORDS.length}</b><span>words mastered</span></div></div><div class="tile" style="color:var(--saffron)">${I.clock}<div><b style="color:var(--ink)">${Math.min(10,due.length)}</b><span>cards ready</span></div></div></div>
   <div class="row"><button class="btn" id="wGo" ${due.length?'':'disabled'}>${due.length?'Flashcards':'Cards done'}</button><button class="btn saff" id="wQ">Word quiz</button></div>
   <div class="row"><button class="btn ghost" id="wBl" ${WORDS.some(isLearning)?'':'disabled'}>Learning · ${WORDS.filter(isLearning).length}</button><button class="btn ghost" id="wBk" ${m?'':'disabled'}>Learned · ${m}</button></div>
@@ -1326,7 +1346,7 @@ function officialCard(){ if(!BANK||!BANK.length) return '';
   const done=S.bank||{}; const units=[...new Set(BANK.map(x=>x.unit))];
   const row=u=>{ const its=BANK.filter(x=>x.unit===u&&(!OBD||x.d===OBD)); if(!its.length) return ''; const n=its.filter(x=>x.id in done).length, r=its.filter(x=>done[x.id]===1).length;
     return `<button class="vbtn" data-ob="${u}" style="justify-content:space-between;width:100%"><span>${UNIT[u].title}</span><span class="pill ${n&&r/n>=.8?'good':''}">${n}/${its.length}${n?` · ${Math.round(r/n*100)}%`:''}</span></button>`; };
-  return `<div class="card stack" style="gap:10px;border-color:var(--plum)"><p class="lbl" style="margin:0;color:var(--plum)">Official SAT practice</p><p style="margin:0" class="muted">${BANK.length} real questions from the College Board question bank, shared by your teacher. Five per round, in test order, with the official explanations.</p>
+  return `<div class="card stack" style="gap:10px;border-color:var(--plum)"><p class="lbl" style="margin:0;color:var(--plum)">Official ${XN} practice</p><p style="margin:0" class="muted">${BANK.length} real questions from the College Board question bank, shared by your teacher. Five per round, in test order, with the official explanations.</p>
    <div class="seg" id="obD">${[[0,'All'],[1,'Easy'],[2,'Medium'],[3,'Hard']].map(([d,l])=>`<button data-od="${d}" aria-pressed="${OBD===d}">${l}</button>`).join('')}</div>
    <div class="stack" style="gap:8px">${units.map(row).join('')}</div></div>`; }
 function startOfficial(u){ const done=S.bank||{}; const pool=BANK.filter(x=>x.unit===u&&(!OBD||x.d===OBD));
@@ -1366,14 +1386,14 @@ function trainCard(st){ const l=st.wpmLog||[]; const g=GRAMMAR.filter(x=>(st.les
   return `<div class="card"><p class="lbl">Reading and grammar</p>${l.length?`<p style="margin:0 0 8px"><b>${avgWpm(st)}</b> words per minute and <b>${avgAcc(st)}%</b> comprehension over the last ${Math.min(5,l.length)} passages (best ${Math.max(...l.map(x=>x.wpm))} wpm).</p><div class="seg">${l.slice(0,8).reverse().map(x=>`<span class="pill ${x.acc>=80?'good':x.acc<60?'bad':''}">${x.wpm} · ${x.acc}%</span>`).join('')}</div>`:''}
    ${g.length?`<p style="margin:10px 0 0">Grammar topics practiced: <b>${g.length} of ${GRAMMAR.length}</b>.</p><div class="seg" style="margin-top:6px">${g.map(x=>`<span class="pill ${st.lessons['gr-'+x.id].best>=80?'good':''}">${x.title} · ${st.lessons['gr-'+x.id].best}%</span>`).join('')}</div>`:''}</div>`; }
 function diffRows(ds){ return [1,2,3].map(d=>{ const s=(ds||{})[d]; const p=s&&s.n?accPct(s.r,s.n):null; const col=p==null?'var(--line)':p>=80?'var(--good)':p>=60?'var(--saffron)':'var(--bad)';
-  return `<div class="skill"><span class="nm">${DNAME[d]} <span class="muted" style="font-weight:600">(${DR[d]}-level)</span></span><span class="tr"><i style="width:${p||0}%;background:${col}"></i></span><span class="pct">${p==null?'–':p+'%'}</span></div>`; }).join(''); }
-function scoreCard(st, mine=true){ const s=scoreShown(st); const ns=nextStep(st); const tr=trend(st); const pos=s==null?0:(s-200)/6;
-  return `<div class="card scard"><p class="lbl">Estimated SAT Reading and Writing</p><div class="big">${s==null?'–':s}<small>${s==null?`calibrating · ${st.sN||0}/${CAL} answers`:'/ 800 · '+band(s)}</small></div>
-   ${s!=null?`<div class="scale" aria-hidden="true"><b style="left:${pos}%"></b></div><div class="scale-l"><span>200</span><span>500</span><span>800</span></div>`:''}
-   ${mine&&s!=null&&(ns||tr)?`<div class="nextbox">${ns?`<b>If you keep going:</b> about ${ns.c} more correct Hard answer${ns.c>1?'s':''} would take you to <b>${ns.target}</b>.`:''}${tr?` ${tr.g>0?`You are up ${tr.g} points this week; at this pace, about <b>${tr.proj}</b> in four weeks.`:'Steady this week. Hard questions move your score the fastest.'}`:''}</div>`:''}
-   ${!mine&&tr?`<p class="muted" style="margin:8px 0 0;font-size:14px">${tr.g>=0?'+':''}${tr.g} points over the last week</p>`:''}
+  return `<div class="skill"><span class="nm">${DNAME[d]} <span class="muted" style="font-weight:600">(${dLevel(d)}${IE?'':'-level'})</span></span><span class="tr"><i style="width:${p||0}%;background:${col}"></i></span><span class="pct">${p==null?'–':p+'%'}</span></div>`; }).join(''); }
+function scoreCard(st, mine=true){ const s=scoreShown(st); const ns=nextStep(st); const tr=trend(st); const pos=s==null?0:IE?(s-3)/6*100:(s-200)/6;
+  return `<div class="card scard"><p class="lbl">${SC_LONG}</p><div class="big">${fmtSc(s)}<small>${s==null?`calibrating · ${st.sN||0}/${CAL} answers`:'/ '+SC_MAX+' · '+band(s)}</small></div>
+   ${s!=null?`<div class="scale" aria-hidden="true"><b style="left:${pos}%"></b></div><div class="scale-l">${IE?'<span>3</span><span>6</span><span>9</span>':'<span>200</span><span>500</span><span>800</span>'}</div>`:''}
+   ${mine&&s!=null&&(ns||tr)?`<div class="nextbox">${ns?`<b>If you keep going:</b> about ${ns.c} more correct Hard answer${ns.c>1?'s':''} would take you to <b>${fmtSc(ns.target)}</b>.`:''}${tr?` ${tr.g>0?`You are up ${fmtGain(tr.g)} this week; at this pace, about <b>${fmtSc(tr.proj)}</b> in four weeks.`:'Steady this week. Hard questions move your score the fastest.'}`:''}</div>`:''}
+   ${!mine&&tr?`<p class="muted" style="margin:8px 0 0;font-size:14px">${tr.g>=0?'+':'-'}${fmtGain(tr.g)} over the last week</p>`:''}
    <div style="margin-top:12px">${diffRows(st.dstat)}</div>
-   ${mine?`<p class="muted" style="font-size:13px;margin:8px 0 0">A practice estimate from your first-try answers, not an official score. <button class="linkbtn" id="scWhy" style="background:none;border:0;padding:0;color:var(--cobalt);font-weight:700;text-decoration:underline">How it works</button></p>`:''}</div>`; }
+   ${mine?`<p class="muted" style="font-size:13px;margin:8px 0 0">A practice estimate from your first-try answers${IE?' for Reading and Listening, not an official IELTS score':', not an official score'}. <button class="linkbtn" id="scWhy" style="background:none;border:0;padding:0;color:var(--cobalt);font-weight:700;text-decoration:underline">How it works</button></p>`:''}</div>`; }
 function vMe(){
   const sm=summary(); const acc=accPct(S.right,S.ans);
   view.innerHTML=`<div class="wrap stack"><div><h1 style="font-size:28px">Me</h1><div class="sync" data-sync><i></i><span></span></div></div>
@@ -1392,6 +1412,7 @@ function vMe(){
    <div class="card"><p class="lbl">Accuracy by skill</p>${skillRows(S.unit)}<p class="muted" style="font-size:13px;margin:8px 0 0">Green 80%+, amber 60–79%, red below 60%. First tries only.</p></div>
    <div class="card"><p class="lbl">Recent activity</p>${logRows(S.log)}</div>
    <div class="card stack" style="gap:12px"><p class="lbl" style="margin:0">Settings</p>
+    <div><p style="margin:0 0 8px;font-weight:700">Course</p>${courseSeg()}<p class="muted" style="margin:6px 0 0;font-size:13px">Same account for both. SAT and IELTS progress are kept separately.</p></div>
     <label for="nick" style="font-weight:700">Nickname shown to your teacher if your name is unavailable</label><input class="field" id="nick" maxlength="40" value="${esc(S.nick)}" placeholder="e.g. Aziza K.">
     <div><p style="margin:0 0 8px;font-weight:700">Daily goal</p><div class="seg" id="goalSeg">${[[10,'Casual'],[20,'Regular'],[30,'Serious'],[50,'Intense']].map(([g,l])=>`<button data-g="${g}" aria-pressed="${S.goal===g}">${l} · ${g} XP</button>`).join('')}</div></div>
     <div><p style="margin:0 0 8px;font-weight:700">Theme</p><div class="seg" id="thSeg">${[['auto','Match my phone'],['light','Light'],['dark','Dark']].map(([k,l])=>{ let cur='auto'; try{ cur=localStorage.getItem('qadam-theme')||'auto'; }catch(e){} return `<button data-th="${k}" aria-pressed="${cur===k}">${l}</button>`; }).join('')}</div></div>
@@ -1436,9 +1457,9 @@ function vHome(){
   const h=new Date().getHours(); const hi=h<5?'Good night':h<12?'Good morning':h<18?'Good afternoon':'Good evening';
   const sc=scoreShown(), st=streakNow();
   view.innerHTML=`<div class="wrap stack">${annCard()}${BOARD&&!OWNER?gLearnCard():''}${hwCard()}
-   <div><p class="muted" style="margin:0;font-size:14px">${new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'})}</p><h1 style="font-size:28px">${hi}${nm?', '+esc(nm):''}</h1></div>
+   ${courseSeg()}<div><p class="muted" style="margin:0;font-size:14px">${new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'})}</p><h1 style="font-size:28px">${hi}${nm?', '+esc(nm):''}</h1></div>
    <div class="hstats">
-    <button class="hstat" id="hsScore" style="--tone:var(--plum)"><b>${sc==null?S.sN+'/'+CAL:sc}</b><span>${sc==null?'score calibrating':'est. SAT score'}</span></button>
+    <button class="hstat" id="hsScore" style="--tone:var(--plum)"><b>${sc==null?S.sN+'/'+CAL:fmtSc(sc)}</b><span>${sc==null?'score calibrating':'est. '+SC_NAME}</span></button>
     <button class="hstat" id="hsStreak" style="--tone:var(--saffron)"><b>${st}</b><span>day streak</span></button>
     <button class="hstat" id="hsXp" style="--tone:var(--cobalt)"><b>${S.xp.toLocaleString('en-US')}</b><span>total XP</span></button>
    </div>
@@ -1456,7 +1477,7 @@ function vHome(){
    about 75 s per question with its explanation, 6 min per word lesson (12 per set), 32 s of flashcard review per word,
    5 min per article, 4 min per Reading Gym passage, 94 min per mock test with review, plus 30% for mistakes and spaced review.
    6 study days a week. The forecast is an estimate: finishing the path is worth about PGAIN points, less near the top of the scale. */
-const PNAME={core:'Core', full:'Complete'}, PACES=[20,40,60,90], PGAIN={core:[60,100], full:[90,140]};
+const PNAME={core:'Core', full:'Complete'}, PACES=[20,40,60,90], PGAIN=IE?{core:[.5,1], full:[1,1.5]}:{core:[60,100], full:[90,140]};
 let PDRAFT={path:'core', mins:40};
 const qMin=n=>n*1.25;
 function planCalc(path){ const full=path==='full';
@@ -1471,14 +1492,14 @@ function planCalc(path){ const full=path==='full';
    [`${qTot.toLocaleString('en-US')} lesson, grammar and reading questions${full?', Hard ones too':''}`, qMin(qTot), qMin(Math.min(qDone,qTot))],
    [`Skill challenges up to Level ${full?5:3}`, qMin(lvTot), qMin(lvDone)],
    ['Fixing mistakes and spaced review', .3*qMin(qTot+lvTot), .3*qMin(Math.min(qDone,qTot)+lvDone)],
-   ['3 full mock tests with review', 3*94, Math.min(3,mk)*94],
+   ...(MOCK_ON?[['3 full mock tests with review', 3*94, Math.min(3,mk)*94]]:[]),
    [`${nSets} word sets (${(nSets*10).toLocaleString('en-US')} words) and flashcards`, nSets*12+nSets*10*32/60, setsDone*12+wordsDone*32/60],
    [`${arts.length} vocabulary article${arts.length===1?'':'s'}`, arts.length*5, artsDone*5],
    [`${READS.length} Reading Gym passages`, READS.length*4, rdDone*4]];
   const tot=parts.reduce((t,x)=>t+x[1],0), done=parts.reduce((t,x)=>t+Math.min(x[1],x[2]),0);
   return {full, parts, tot, done, left:Math.max(0,tot-done)}; }
-function planForecast(path,c){ const cur=scoreShown(); if(cur==null) return null; const g=PGAIN[path], room=Math.max(0,Math.min(1,(800-cur)/240)), r=c.tot?c.left/c.tot:0;
-  const r10=x=>Math.min(800,Math.round(x/10)*10); return {cur, lo:r10(cur+g[0]*r*room), hi:r10(cur+g[1]*r*room)}; }
+function planForecast(path,c){ const cur=scoreShown(); if(cur==null) return null; const g=PGAIN[path], room=Math.max(0,Math.min(1,IE?(9-cur)/2.4:(800-cur)/240)), r=c.tot?c.left/c.tot:0;
+  const r10=x=>IE?Math.min(9,Math.round(x*2)/2):Math.min(800,Math.round(x/10)*10); return {cur, lo:r10(cur+g[0]*r*room), hi:r10(cur+g[1]*r*room)}; }
 function planFinish(c,mins){ const wks=c.left/(mins*6); const d=new Date(); d.setDate(d.getDate()+Math.round(wks*7)); return {wks, d}; }
 const fmtD=d=>d.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:d.getFullYear()!==new Date().getFullYear()?'numeric':undefined});
 function fmtLen(w){ if(w<1) return 'under a week'; const mo=w/4.35; return mo<2?Math.round(w)+' week'+(Math.round(w)===1?'':'s'):'about '+String(Math.round(mo*2)/2).replace('.5','½')+' months'; }
@@ -1505,12 +1526,12 @@ function planNext(){ PLAN_NEXT=[]; const out=[]; const add=(t,s,go,tone)=>{ PLAN
 function vPlan(){
   const P=S.plan||PDRAFT, c=planCalc(P.path), fc=planForecast(P.path,c), f=planFinish(c,P.mins), pct=c.tot?Math.round(c.done/c.tot*100):0, mid=fc?(fc.lo+fc.hi)/2:null;
   const nM=Math.max(2,Math.min(12,Math.ceil(f.wks/4.35)+1)); const mks=new Set([Math.round(nM/3),Math.round(2*nM/3),nM-1]);
-  const bars=Array.from({length:nM},(_,i)=>{ const d=new Date(); d.setDate(1); d.setMonth(d.getMonth()+i); const v=fc?fc.cur+(mid-fc.cur)*i/(nM-1):0; const h=fc?Math.max(8,Math.round((v-400)/400*80)):10+i*5;
-    return `<div><em>${i===nM-1&&fc?Math.round(mid/10)*10:''}</em><i class="${i===0?'now':mks.has(i)&&i>0?'mk':''}" style="height:${h}px"></i><span>${d.toLocaleDateString('en-GB',{month:'short'})}</span></div>`; }).join('');
-  const opt=(k)=>{ const ck=planCalc(k), fk=planForecast(k,ck); return `<button class="popt" data-pp="${k}" aria-pressed="${P.path===k}"><b>${PNAME[k]} · ${Math.round(ck.tot/60)} h</b><small>${k==='core'?'Every lesson, Level 3, 3 mocks, 500 key words':'Everything: Hard questions, Level 5, all '+WORDS.length.toLocaleString('en-US')+' words'}</small><b style="color:var(--good)">${fk?fk.lo+'–'+fk.hi:'+'+PGAIN[k][0]+' to +'+PGAIN[k][1]}</b></button>`; };
+  const bars=Array.from({length:nM},(_,i)=>{ const d=new Date(); d.setDate(1); d.setMonth(d.getMonth()+i); const v=fc?fc.cur+(mid-fc.cur)*i/(nM-1):0; const h=fc?Math.max(8,Math.round((IE?(v-4)/5:(v-400)/400)*80)):10+i*5;
+    return `<div><em>${i===nM-1&&fc?(IE?fmtSc(Math.round(mid*2)/2):Math.round(mid/10)*10):''}</em><i class="${i===0?'now':mks.has(i)&&i>0?'mk':''}" style="height:${h}px"></i><span>${d.toLocaleDateString('en-GB',{month:'short'})}</span></div>`; }).join('');
+  const opt=(k)=>{ const ck=planCalc(k), fk=planForecast(k,ck); return `<button class="popt" data-pp="${k}" aria-pressed="${P.path===k}"><b>${PNAME[k]} · ${Math.round(ck.tot/60)} h</b><small>${k==='core'?(MOCK_ON?'Every lesson, Level 3, 3 mocks, 500 key words':'Every lesson, Level 3, 500 key words'):'Everything: Hard questions, Level 5, all '+WORDS.length.toLocaleString('en-US')+' words'}</small><b style="color:var(--good)">${fk?fmtSc(fk.lo)+'–'+fmtSc(fk.hi):'+'+PGAIN[k][0]+' to +'+PGAIN[k][1]}</b></button>`; };
   const st=S.plan?planStatus(c):null, wm=S.plan?weekMins():0;
   view.innerHTML=`<div class="wrap stack"><button class="backb" id="plBack">${I.back}<span>Home</span></button><h1 style="font-size:28px">Your study plan</h1>
-   <div class="card stack" style="gap:12px"><div style="display:flex;align-items:flex-end;gap:10px"><div><span class="muted" style="font-size:13px">Now</span><div class="prange" style="color:var(--muted)">${fc?fc.cur:'–'}</div></div><div style="flex:1"></div><div style="text-align:right"><span class="muted" style="font-size:13px">${S.plan?'Done by':'Would finish'} ${fmtD(f.d)}</span><div class="prange">${fc?fc.lo+'–'+fc.hi:'?'}</div></div></div>
+   <div class="card stack" style="gap:12px"><div style="display:flex;align-items:flex-end;gap:10px"><div><span class="muted" style="font-size:13px">Now</span><div class="prange" style="color:var(--muted)">${fc?fmtSc(fc.cur):'–'}</div></div><div style="flex:1"></div><div style="text-align:right"><span class="muted" style="font-size:13px">${S.plan?'Done by':'Would finish'} ${fmtD(f.d)}</span><div class="prange">${fc?fmtSc(fc.lo)+'–'+fmtSc(fc.hi):'?'}</div></div></div>
     <div class="pbars" aria-hidden="true">${bars}</div>
     ${fc?'':`<p class="muted" style="margin:0">Answer ${CAL-S.sN} more question${CAL-S.sN===1?'':'s'} to unlock your score forecast.</p>`}
     <p class="muted" style="margin:0;font-size:13px">Orange months have a mock test. After each mock the forecast is redrawn from your real result.</p>
@@ -1585,7 +1606,7 @@ function lbData(){ const ds=S.ds||(S.ds={}); const cut=dkey(new Date(Date.now()-
   const qAll=SKILLS.filter(u=>u.id!=='voc').reduce((t,u)=>t+(((S.unit||{})[u.id]||{}).r||0),0);
   return {wkk:wkKey(), mk, pk, wk:{w:sum(inW,'w'), q:sum(inW,'q'), rd:rdB(inW)}, mo:{xp:xpS(inM), w:sum(inM,'w'), q:sum(inM,'q'), rd:rdB(inM)},
     pm:{xp:xpS(inP), w:sum(inP,'w'), q:sum(inP,'q'), rd:rdB(inP)}, all:{w:mastered(), q:qAll, rd:rdB(any), best:S.bestSc}}; }
-const LBCAT={xp:['Overall','XP','XP from every activity.'], score:['Est. score','','Estimated SAT Reading and Writing score. All time shows each student\'s best.'], vocab:['Vocabulary','words','Words marked Learned in flashcards.'], topics:['Topic questions','right','Correct first-try answers on SAT-style questions.'], reading:['Reading','wpm','Best Reading Gym speed with at least 80% comprehension.']};
+const LBCAT={xp:['Overall','XP','XP from every activity.'], score:[IE?'Est. band':'Est. score','',SC_LONG+'. All time shows each student\'s best.'], vocab:['Vocabulary','words','Words marked Learned in flashcards.'], topics:['Topic questions','right','Correct first-try answers on '+XN+'-style questions.'], reading:['Reading','wpm','Best Reading Gym speed with at least 80% comprehension.']};
 function lbVal(b,c,p){ const L=b.lb||{}, wkOk=L.wkk===wkKey(), moOk=L.mk===mKey();
   if(c==='xp') return p==='week'?Object.entries(b.days||{}).reduce((a,[k,v])=>a+(weekKeys().has(k)?v:0),0):p==='month'?Math.max(moOk?(L.mo||{}).xp||0:0, Object.entries(b.days||{}).reduce((a,[k,v])=>a+(k.startsWith(mKey())?v:0),0)):(b.xp||0);
   if(c==='score') return p==='all'?Math.max((L.all||{}).best||0,b.score||0):(b.score||0);
@@ -1593,7 +1614,7 @@ function lbVal(b,c,p){ const L=b.lb||{}, wkOk=L.wkk===wkKey(), moOk=L.mk===mKey(
   return p==='week'?(wkOk?(L.wk||{})[k]||0:0):p==='month'?(moOk?(L.mo||{})[k]||0:0):((L.all||{})[k]||0); }
 function lbCard(){ if(!BOARD) return '';
   const rows=BOARD.map(b=>({id:b.id, name:b.name||'Student', v:lbVal(b,LBC,LBP)})).filter(r=>r.v>0).sort((a,b)=>b.v-a.v);
-  const me=rows.findIndex(r=>r.id===UID), u=LBCAT[LBC][1]; const fmt=r=>r.v.toLocaleString('en-US')+(u?' '+u:'');
+  const me=rows.findIndex(r=>r.id===UID), u=LBCAT[LBC][1]; const fmt=r=>LBC==='score'?fmtSc(r.v):r.v.toLocaleString('en-US')+(u?' '+u:'');
   const show=LBALL?rows:rows.slice(0,5); const li=(r,i)=>`<li class="${r.id===UID?'me':''}"><span class="rk" style="${i<3?`background:${MEDAL[i]};color:#fff`:''}">${i+1}</span><span class="nm">${esc(r.name)}${r.id===UID?' (you)':''}</span><b>${fmt(r)}</b></li>`;
   let goal=''; if(LBP==='week'&&LBC==='xp'){ const tot=rows.reduce((a,r)=>a+r.v,0), g=classGoal(), gp=Math.min(100,Math.round(tot/g*100)); goal=`<div><div style="display:flex;justify-content:space-between;gap:8px;font-size:14px"><b>Class goal this week</b><span>${tot.toLocaleString()} / ${g.toLocaleString()} XP</span></div><div class="lvbar" style="margin-top:6px"><i style="width:${gp}%;background:${gp>=100?'var(--good)':'var(--cobalt)'}"></i></div></div>`; }
   const pk=pmKey(), champs=[['xp','Overall XP','XP'],['w','Vocabulary','words'],['q','Topic questions','right'],['rd','Reading','wpm']].map(([k,t,un])=>{ const best=BOARD.filter(b=>b.lb&&b.lb.pk===pk||b.lb&&b.lb.mk===pk).map(b=>({b, v:b.lb.pk===pk?(b.lb.pm||{})[k]||0:(b.lb.mo||{})[k]||0})).filter(x=>x.v>0).sort((a,b)=>b.v-a.v)[0]; return best?`<div style="display:flex;align-items:center;gap:8px;font-size:14px"><span style="width:18px;color:var(--saffron)">${I.crown}</span><span style="flex:1">${t}</span><b>${esc(best.b.id===UID?'You':best.b.name||'Student')} · ${best.v.toLocaleString('en-US')} ${un}</b></div>`:''; }).join('');
@@ -1611,7 +1632,7 @@ function wireLb(){ view.querySelectorAll('[data-lbp]').forEach(b=>b.onclick=()=>
 /* ---------- Search the app ---------- */
 function srIndex(){ const r=[]; const f=(k,t,s,tone,go,kw)=>r.push({k,t,s,tone,go,kw:(kw||'').toLowerCase()});
   f('Plan','Study plan','Home · path, daily time, forecast','good',()=>goTab('plan'),'goal schedule timeline');
-  f('Mock','Mock test','Practice · 2 timed modules','cobalt',()=>goTab('practice'),'test exam full');
+  if(MOCK_ON) f('Mock','Mock test','Practice · 2 timed modules','cobalt',()=>goTab('practice'),'test exam full');
   f('Fix','Fix my mistakes','Practice','coral',()=>goTab('practice'),'review wrong errors');
   f('Review','Spaced review','Practice','turq',()=>goTab('practice'));
   f('Daily','Daily challenge','Practice · same for the class','plum',()=>goTab('practice'));
@@ -1639,7 +1660,7 @@ function openSearch(){
 /* ---------- Class (teacher) ---------- */
 let CSORT='active';
 function bankCard(rows){ const n=rows.filter(r=>ACCESS&&ACCESS.has(r.id)).length;
-  return `<div class="card stack" style="gap:10px;border-color:var(--plum)"><p class="lbl" style="margin:0;color:var(--plum)">Official SAT questions (private)</p>
+  return `<div class="card stack" style="gap:10px;border-color:var(--plum)"><p class="lbl" style="margin:0;color:var(--plum)">Official ${XN} questions (private)</p>
    <p style="margin:0">${BANK&&BANK.length?`<b>${BANK.length}</b> questions loaded.`:'No questions loaded yet.'} ${ACCESS?`<b>${n}</b> of ${rows.length} students have access.`:''}</p>
    <p class="muted" style="margin:0;font-size:14px">These stay in your Firebase database, not on the public website. Only students you allow can open them, in Practice. Allow or remove one student from their row.</p>
    <label class="btn ghost" style="text-align:center;cursor:pointer">${BANK&&BANK.length?'Import again (replaces matching questions)':'Import question file (.json)'}<input type="file" id="bFile" accept=".json,application/json" hidden></label>
@@ -1651,7 +1672,7 @@ function vClass(){
   const t=today(), y=yday(); const rows=CLASS.filter(c=>c.id!==UID).map(c=>{ const s=c.summary||{}; return {id:c.id, name:CLASS_NAMES[c.id]||s.nick||'Student', s, st:c.state||{}, upd:c.updatedAt||0, acc:accPct(s.right||0,s.ans||0), sc:(s.score??scoreShown(c.state||{})), live:(s.lastDay===t||s.lastDay===y)?s.streak:0}; });
   const sorters={active:(a,b)=>b.upd-a.upd, xp:(a,b)=>(b.s.weekXp||0)-(a.s.weekXp||0), acc:(a,b)=>(a.acc??101)-(b.acc??101), score:(a,b)=>(b.sc??0)-(a.sc??0), name:(a,b)=>a.name.localeCompare(b.name)};
   rows.sort(sorters[CSORT]);
-  const activeToday=rows.filter(r=>r.s.lastDay===t).length; const scs=rows.map(r=>r.sc).filter(x=>x!=null); const avgSc=scs.length?Math.round(scs.reduce((a,b)=>a+b,0)/scs.length/10)*10:null;
+  const activeToday=rows.filter(r=>r.s.lastDay===t).length; const scs=rows.map(r=>r.sc).filter(x=>x!=null); const avgSc=scs.length?(IE?Math.round(scs.reduce((a,b)=>a+b,0)/scs.length*2)/2:Math.round(scs.reduce((a,b)=>a+b,0)/scs.length/10)*10):null;
   const tot=rows.reduce((a,r)=>{a.r+=r.s.right||0;a.n+=r.s.ans||0;a.l+=r.s.lessonsDone||0;a.w+=r.s.weekXp||0;return a;},{r:0,n:0,l:0,w:0});
   const classUnit={}; rows.forEach(r=>{ Object.entries(r.st.unit||{}).forEach(([u,v])=>{ const c=classUnit[u]||(classUnit[u]={r:0,n:0}); c.r+=v.r; c.n+=v.n; }); });
   const weakest=SKILLS.map(u=>({u, p:classUnit[u.id]&&classUnit[u.id].n>=5?accPct(classUnit[u.id].r,classUnit[u.id].n):null})).filter(x=>x.p!=null).sort((a,b)=>a.p-b.p)[0];
@@ -1661,14 +1682,14 @@ function vClass(){
     <div class="tile" style="color:var(--cobalt)">${I.cls}<div><b style="color:var(--ink)">${rows.length}</b><span>students</span></div></div>
     <div class="tile" style="color:var(--saffron)">${I.flame}<div><b style="color:var(--ink)">${activeToday}</b><span>practiced today</span></div></div>
     <div class="tile" style="color:var(--good)">${I.target}<div><b style="color:var(--ink)">${accPct(tot.r,tot.n)??'–'}${tot.n?'%':''}</b><span>class accuracy</span></div></div>
-    <div class="tile" style="color:var(--plum)">${I.gauge}<div><b style="color:var(--ink)">${avgSc??'–'}</b><span>average est. SAT R&amp;W</span></div></div>
+    <div class="tile" style="color:var(--plum)">${I.gauge}<div><b style="color:var(--ink)">${fmtSc(avgSc)}</b><span>${IE?'average est. IELTS band':'average est. SAT R&amp;W'}</span></div></div>
    </div>
    ${gClassCard()}
    ${attentionCard(rows)}
    ${teachCard(rows)}
    ${weakest?`<div class="card" style="border-color:var(--bad)"><p class="lbl" style="color:var(--bad)">Weakest skill right now</p><p style="margin:0"><b>${weakest.u.title}</b> at ${weakest.p}% class accuracy. A good candidate for your next lesson warm-up.</p></div>`:''}
    <div class="card"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px"><p class="lbl" style="margin:0">Students</p><div class="seg" id="cSort">${[['active','Recent'],['score','Score'],['xp','Week XP'],['acc','Lowest accuracy'],['name','Name']].map(([k,l])=>`<button data-s="${k}" aria-pressed="${CSORT===k}" style="padding:5px 9px;font-size:13px">${l}</button>`).join('')}</div></div>
-    ${rows.length?`<div class="tblscroll"><table class="roster"><thead><tr><th>Student</th><th>Est. score</th><th>Last active</th><th>Streak</th><th>Week XP</th><th>Lessons</th><th>Levels</th><th>Mock</th><th>Words</th><th>Accuracy</th></tr></thead><tbody>${rows.map((r,i)=>`<tr class="click" data-st="${esc(r.id)}" tabindex="0"><td><span class="who"><span class="av" style="background:${colors[i%colors.length]}">${esc((r.name[0]||'?').toUpperCase())}</span><span>${esc(r.name)}</span></span></td><td><b>${r.sc??'–'}</b></td><td>${ago(r.upd)}</td><td>${r.live}</td><td>${r.s.weekXp||0}</td><td>${r.s.lessonsDone||0}/${LESSONS.length}</td><td>${totalLv(r.st)}/${MAXLV}</td><td>${(r.st.mocks||[])[0]?`<b>${r.st.mocks[0].score}</b>`:'–'}</td><td>${r.s.words||0}</td><td>${r.acc==null?'–':`<span class="pill ${r.acc>=80?'good':r.acc<60?'bad':''}">${r.acc}%</span>`}</td></tr>`).join('')}</tbody></table></div>`:`<div class="empty"><p>No students yet. Share this app's link with your students. Each one appears here after their first lesson.</p></div>`}
+    ${rows.length?`<div class="tblscroll"><table class="roster"><thead><tr><th>Student</th><th>Est. score</th><th>Last active</th><th>Streak</th><th>Week XP</th><th>Lessons</th><th>Levels</th><th>Mock</th><th>Words</th><th>Accuracy</th></tr></thead><tbody>${rows.map((r,i)=>`<tr class="click" data-st="${esc(r.id)}" tabindex="0"><td><span class="who"><span class="av" style="background:${colors[i%colors.length]}">${esc((r.name[0]||'?').toUpperCase())}</span><span>${esc(r.name)}</span></span></td><td><b>${fmtSc(r.sc)}</b></td><td>${ago(r.upd)}</td><td>${r.live}</td><td>${r.s.weekXp||0}</td><td>${r.s.lessonsDone||0}/${LESSONS.length}</td><td>${totalLv(r.st)}/${MAXLV}</td><td>${(r.st.mocks||[])[0]?`<b>${r.st.mocks[0].score}</b>`:'–'}</td><td>${r.s.words||0}</td><td>${r.acc==null?'–':`<span class="pill ${r.acc>=80?'good':r.acc<60?'bad':''}">${r.acc}%</span>`}</td></tr>`).join('')}</tbody></table></div>`:`<div class="empty"><p>No students yet. Share this app's link with your students. Each one appears here after their first lesson.</p></div>`}
    </div>
    ${loginCard()}
    ${window.QADAM_SIGNOUT?bankCard(rows):''}
@@ -1751,7 +1772,7 @@ function masteryDone(){ const u=SES.lesson.unit, L=SES.lesson.mlv; const secs=Ma
   save(); sfx.done(); const tone=`--tone:var(--${toneOf(u)})`;
   LS.innerHTML=`<div class="bd"><div class="in"><div class="done-hero" style="${tone}">${pass?`<div class="crown">${I.crown}</div><h1 style="color:var(--tone)">${up?'Level '+L+' reached!':'Challenge passed!'}</h1><p style="margin:0;font-weight:800">${u.title} · ${LVN[L]}</p>`:`<div class="crown off">${I.crown}</div><h1 style="color:var(--ink)">Not this time</h1><p class="muted" style="margin:0">You need ${SES.need} of ${SES.total}. The questions you missed are waiting in Practice.</p>`}
     <div class="pips" style="${tone};width:100%">${pipsHtml(mLevel(u),true)}</div>
-    <div class="res"><div style="--c:var(--saffron)"><span>Total XP</span><b>+${xp}</b></div><div style="--c:var(--good)"><span>On time</span><b>${SES.pass}/${SES.total}</b></div><div style="--c:var(--plum)"><span>SAT score</span><b>${scoreShown()??S.sN+'/'+CAL}</b></div></div>
+    <div class="res"><div style="--c:var(--saffron)"><span>Total XP</span><b>+${xp}</b></div><div style="--c:var(--good)"><span>On time</span><b>${SES.pass}/${SES.total}</b></div><div style="--c:var(--plum)"><span>${SC_NAME}</span><b>${scoreShown()==null?S.sN+'/'+CAL:fmtSc(scoreShown())}</b></div></div>
     ${bumped?`<p style="color:var(--saffron);font-weight:800;display:flex;gap:6px;align-items:center;margin:8px 0 0"><span style="width:24px;display:inline-block">${I.flame}</span>${S.streak}-day streak!</p>`:''}
     ${hitGoal?`<p style="font-weight:800;color:var(--good);margin:0">Daily goal reached</p>`:''}
   </div></div></div><div class="ft"><div class="in">${pass&&L<5&&!lvLock(u,L+1)?`<button class="btn" id="mvNext">Try Level ${L+1}</button>`:pass&&L<5&&nextClimb().u?`<button class="btn" id="mvNx2">Next: ${esc(nextClimb().u.title)}, Level ${mLevel(nextClimb().u)+1}</button>`:!pass?`<button class="btn" id="mvNext">Try again</button>`:''}<button class="btn ${pass&&L>=5?'':'ghost'}" id="fC">Continue</button></div></div>`;
@@ -1763,10 +1784,10 @@ function climbCard(){ const done=UNITS.filter(u=>unitDone(u)); if(!done.length) 
   const nc=nextClimb(), next=nc.u, held=!next&&nc.top;
   return `<div class="card stack" style="gap:10px"><p class="lbl" style="margin:0;color:var(--saffron-d)">${all?'Path complete · keep climbing':'Level up your skills'}</p>
    <div class="lvbar" role="progressbar" aria-valuenow="${tl}" aria-valuemin="0" aria-valuemax="${MAXLV}"><i style="width:${tl/MAXLV*100}%"></i></div>
-   <p style="margin:0"><b>${tl} of ${MAXLV}</b> skill levels. ${next?`Next: <b>${next.title}</b>, Level ${mLevel(next)+1}.`:held?lvLock(nc.top,mLevel(nc.top)+1).why:'Every skill is at Master level. Amazing work!'}${all?' Take a timed mock test to see where you stand.':''}</p>
-   <div class="row">${next?`<button class="btn" id="clNext">Level up</button>`:''}<button class="btn ghost" id="clMock">Mock test</button></div></div>`; }
+   <p style="margin:0"><b>${tl} of ${MAXLV}</b> skill levels. ${next?`Next: <b>${next.title}</b>, Level ${mLevel(next)+1}.`:held?lvLock(nc.top,mLevel(nc.top)+1).why:'Every skill is at Master level. Amazing work!'}${all&&MOCK_ON?' Take a timed mock test to see where you stand.':''}</p>
+   <div class="row">${next?`<button class="btn" id="clNext">Level up</button>`:''}${MOCK_ON?`<button class="btn ghost" id="clMock">Mock test</button>`:''}</div></div>`; }
 
-/* ---------- Mock test (2 adaptive modules, like the digital SAT) ---------- */
+/* ---------- Mock test (2 adaptive modules, like the digital SAT). Off in IELTS until an IELTS mock exists. ---------- */
 const MOCK_BP=[['wic',4],['ts',2],['ct',2],['ci',2],['ev',2],['qe',1],['inf',2],['bd',4],['fss',3],['tr',3],['rs',2]];
 const MOCK_MIN=32, MOCK_W={m1:[.3,.4,.3], hard:[0,.4,.6], easy:[.45,.45,.1]};
 let MOCKT=null, MKHIDE=false;
@@ -1881,7 +1902,7 @@ function mockHist(h){ return `<div class="mkhist">${h.slice(0,6).map(x=>`<span><
 function mockLockTxt(lk){ return `Mock test ${lk.n} opens when every unit reaches <strong>Level ${lk.n} · ${LVN[lk.n]}</strong>. You have ${lk.at} of ${UNITS.length} there. Next up: <strong>${esc(lk.low.title)}</strong>${unitDone(lk.low)?'':' (finish its lessons first)'}.`; }
 function mockSteps(){ const d=mocksDone(); return `<div class="mksteps">${Array.from({length:MOCK_SEQ},(_,i)=>{ const n=i+1; const st=n<=d?'done':n===d+1?(mockLock()?'lock':'cur'):'lock';
     return `<span class="${st}">${st==='done'?I.check:st==='lock'?I.lock:''}<b>${n}</b><small>${n===1?'Start':'All Level '+n}</small></span>`; }).join('')}<span class="${d>=MOCK_SEQ?'cur':'lock'}"><b>${MOCK_SEQ+1}+</b><small>Free</small></span></div>`; }
-function mockCard(){ const M=S.mockLive, h=S.mocks||[]; const full=h.filter(x=>x.mods===2); const best=full.length?Math.max(...full.map(x=>x.score)):null; const lk=M?null:mockLock(), no=M&&M.no?M.no:mockNo();
+function mockCard(){ if(!MOCK_ON) return ''; const M=S.mockLive, h=S.mocks||[]; const full=h.filter(x=>x.mods===2); const best=full.length?Math.max(...full.map(x=>x.score)):null; const lk=M?null:mockLock(), no=M&&M.no?M.no:mockNo();
   return `<div class="card stack" style="gap:10px;border-color:var(--cobalt)"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h2 style="font-size:20px">Mock test ${no}</h2>${best!=null?`<span class="pill good">Best ${best}</span>`:''}</div>
    <p style="margin:0" class="muted">A timed test like the digital SAT: 2 modules of 27 questions, 32 minutes each. Module 2 gets harder if Module 1 goes well. Answers are shown at the end.</p>
    ${mockSteps()}
@@ -1898,7 +1919,7 @@ function growCard(st){ const h=st.mocks||[];
    Everything travels through each student's own board/{uid} doc (field ga), so no database rule change is needed.
    ga.out = duels I started (with the question ids and my points), ga.res = my answers to duels sent to me, ga.ar = my best arena points this week. */
 const GN={duel:6, arena:6, voc:10}, DUEL_DAYS=3, GKEEP=14;
-const GCATS=UNITS.map(u=>({id:u.id, title:u.title, tone:toneOf(u)})).concat([{id:'voc', title:'Vocabulary', tone:'jade'},{id:'mix', title:'Mixed SAT', tone:'saffron'}]);
+const GCATS=UNITS.map(u=>({id:u.id, title:u.title, tone:toneOf(u)})).concat([{id:'voc', title:'Vocabulary', tone:'jade'},{id:'mix', title:'Mixed '+XN, tone:'saffron'}]);
 const GCAT={}; GCATS.forEach(c=>GCAT[c.id]=c);
 const G=()=>{ const g=S.games||(S.games={}); g.out=g.out||[]; g.res=g.res||{}; g.ar=g.ar||{}; g.seen=g.seen||{}; return g; };
 const wkKey=()=>dkey(monday());
@@ -2079,7 +2100,7 @@ const BADGES=[
  ['first','First step','Finish your first lesson',s=>Object.keys(s.lessons||{}).length>0],
  ['st7','On fire','Reach a 7-day streak',s=>(s.best||0)>=7],
  ['dcp','Flawless','Get a perfect daily challenge',s=>(s.dcPerfect||0)>0],
- ['sc600','600 club','Reach an estimated score of 600',s=>(scoreShown(s)||0)>=600],
+ IE?['sc600','Band 6','Reach an estimated band of 6.0',s=>(scoreShown(s)||0)>=6]:['sc600','600 club','Reach an estimated score of 600',s=>(scoreShown(s)||0)>=600],
  ['w100','Word collector','Learn 100 words',s=>mastered(s)>=100],
  ['fix50','Comeback','Fix 50 mistakes',s=>(s.fixed||0)>=50],
  ['mock1','Test day','Finish a full mock test',s=>(s.mocks||[]).some(m=>m.mods===2)],
@@ -2091,12 +2112,12 @@ const BADGES=[
  ['read10','Bookworm','Finish 10 Reading Gym passages',s=>Object.keys(s.reads||{}).length>=10],
  ['xp1k','1,000 XP','Earn 1,000 XP',s=>(s.xp||0)>=1000],
  ['st30','Unstoppable','Reach a 30-day streak',s=>(s.best||0)>=30],
- ['sc700','700 club','Reach an estimated score of 700',s=>(scoreShown(s)||0)>=700],
+ IE?['sc700','Band 7','Reach an estimated band of 7.0',s=>(scoreShown(s)||0)>=7]:['sc700','700 club','Reach an estimated score of 700',s=>(scoreShown(s)||0)>=700],
  ['mock650','High flyer','Score 650 or more on a full mock test',s=>(s.mocks||[]).some(m=>m.mods===2&&m.score>=650)],
  ['lv3all','All-rounder','Reach Level 3 in every skill',s=>UNITS.every(u=>mLevel(u,s)>=3)],
  ['w500','Walking dictionary','Learn 500 words',s=>mastered(s)>=500],
  ['xp5k','5,000 XP','Earn 5,000 XP',s=>(s.xp||0)>=5000],
-];
+].filter(b=>MOCK_ON||!/^mock/.test(b[0]));
 const BTONE=['cobalt','turq','plum','coral','saffron','jade'];
 function badgeIcon(i, on){ return `<span class="bdg ${on?'on':''}" style="--tone:var(--${BTONE[i%BTONE.length]})">${I.medal}</span>`; }
 function checkBadges(silent){ S.badges=S.badges||{}; const nw=BADGES.filter(b=>!S.badges[b[0]] && b[3](S)); if(!nw.length) return; nw.forEach(b=>S.badges[b[0]]=Date.now()); save();
@@ -2142,7 +2163,7 @@ function attention(rows){ const now=Date.now(), hw=CLS&&CLS.hw; const out=[];
   rows.forEach(r=>{ const s=r.s, why=[]; const days=r.upd?Math.floor((now-r.upd)/864e5):99;
     if(days>=3) why.push(['away', days>=99?'Never practiced':`No practice for ${days} days`]);
     if((s.streak||0)>=3 && !r.live) why.push(['streak', `Lost a ${s.streak}-day streak`]);
-    const tr=trend(Object.assign({score:450,sN:0,sHist:{}},r.st)); if(tr&&tr.g<=-30) why.push(['drop', `Score down ${Math.abs(Math.round(tr.g))} this week`]);
+    const tr=trend(Object.assign({score:450,sN:0,sHist:{}},r.st)); if(tr&&tr.raw<=-30) why.push(['drop', `${IE?'Band':'Score'} down ${fmtGain(tr.g)} this week`]);
     if((s.ans||0)>=20 && r.acc!=null && r.acc<55) why.push(['acc', `Accuracy ${r.acc}%`]);
     if((s.mistakes||0)>=15) why.push(['mis', `${s.mistakes} unfixed mistakes`]);
     if(hw&&hw.id&&hw.due&&hw.due<today()&&!((r.st.hwDone||{})[hw.id])) why.push(['hw','Missed homework']);
@@ -2188,13 +2209,13 @@ function wireTeach(rows){ const g=id=>document.getElementById(id); if(!g('tAnnS'
 function welcome(){
   S.welcomed=true; save(false);
   openModal(`<div style="text-align:center;display:flex;flex-direction:column;gap:6px;align-items:center"><svg viewBox="0 0 24 24" width="64" height="64" aria-hidden="true" style="color:var(--cobalt)"><path fill="currentColor" d="M12 1.5l2.6 4.2 4.8-1.1-1.1 4.8 4.2 2.6-4.2 2.6 1.1 4.8-4.8-1.1L12 22.5l-2.6-4.2-4.8 1.1 1.1-4.8L1.5 12l4.2-2.6-1.1-4.8 4.8 1.1z"/><circle cx="12" cy="12" r="3.6" fill="var(--surface)"/></svg><h2>Welcome to Qadam</h2><p class="muted"><i>Qadam</i> means “step” in Uzbek.</p></div>
-  <p>Nobody climbs a mountain in one jump. You climb it one step at a time, and the SAT works the same way. A few focused minutes today and a few more tomorrow add up to a score you will be proud of.</p>
+  <p>Nobody climbs a mountain in one jump. You climb it one step at a time, and the ${XN} works the same way. A few focused minutes today and a few more tomorrow add up to a ${IE?'band':'score'} you will be proud of.</p>
   <div class="stack" style="gap:8px">
    <div class="tipbox" style="--tone:var(--good)"><b>Home</b>Your plan for today: what to continue, what is due, and your study plan.</div>
    <div class="tipbox" style="--tone:var(--cobalt)"><b>Learn</b>Skills, Words, Grammar and Reading, each a tap away at the top.</div>
-   <div class="tipbox" style="--tone:var(--coral)"><b>Practice</b>Fix mistakes, review, take mock tests. No energy needed.</div>
+   <div class="tipbox" style="--tone:var(--coral)"><b>Practice</b>Fix mistakes and review${MOCK_ON?', take mock tests':''}. No energy needed.</div>
    <div class="tipbox" style="--tone:var(--saffron)"><b>Compete</b>Leaderboards, duels with classmates and the weekly arena.</div>
-   <div class="tipbox" style="--tone:var(--plum)"><b>Your SAT score</b>Every answer updates your estimated SAT Reading and Writing score, out of 800. Beat the timer to keep your energy.</div>
+   <div class="tipbox" style="--tone:var(--plum)"><b>Your ${SC_NAME}</b>${IE?'Every answer updates your estimated IELTS band for Reading and Listening, from 3 to 9.':'Every answer updates your estimated SAT Reading and Writing score, out of 800.'} Beat the timer to keep your energy.</div>
   </div>
   <p>Set a daily goal and keep your streak alive. You do not have to be perfect. You just have to keep stepping forward.</p>
   <p style="text-align:center;font-weight:800;color:var(--cobalt)">Har kuni bir qadam. One step every day.</p>
@@ -2207,6 +2228,6 @@ render();
 if(!S.welcomed) welcome(); else recapCheck();
 setInterval(()=>{ if(LS.hidden) renderTop(); }, 60000);
 connect();
-try{ if(window.top===window && location.protocol==='https:' && !/claude\.ai|claudeusercontent/.test(location.host)){ const l=document.createElement('link'); l.rel='manifest'; l.href='manifest.webmanifest'; document.head.appendChild(l); if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(()=>{}); } }catch(e){}
+try{ if(window.top===window && location.protocol==='https:' && !/claude\.ai|claudeusercontent/.test(location.host)){ const l=document.createElement('link'); l.rel='manifest'; const up=IE?'../':''; l.href=up+'manifest.webmanifest'; document.head.appendChild(l); if('serviceWorker' in navigator) navigator.serviceWorker.register(up+'sw.js').catch(()=>{}); } }catch(e){}
 })();
 </script>

@@ -1,7 +1,7 @@
 {
-  "name": "Qadam SAT",
+  "name": "Qadam: SAT and IELTS",
   "short_name": "Qadam",
-  "description": "Daily SAT Reading & Writing practice",
+  "description": "Daily SAT and IELTS practice",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

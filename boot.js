@@ -1,8 +1,10 @@
-/* Qadam SAT: sign-in gate and Firebase connection. Runs before the app starts. */
+/* Qadam SAT and Qadam IELTS: sign-in gate and Firebase connection. Runs before the app starts.
+   Both courses share one sign-in. IELTS data lives in collections prefixed with ielts_, so it never touches SAT progress. */
 (function () {
   'use strict';
   const cfg = window.QADAM_CONFIG || {};
   const $ = id => document.getElementById(id);
+  const PFX = window.QADAM_EXAM === 'ielts' ? 'ielts_' : '';
   const msg = (t, bad) => { const m = $('gMsg'); m.textContent = t || ''; m.className = 'gmsg' + (bad ? ' bad' : ''); };
   const configured = cfg.firebase && cfg.firebase.apiKey && !/^PASTE/.test(cfg.firebase.apiKey);
   if (!configured || !window.firebase) {
@@ -103,16 +105,16 @@
     // The teacher is whoever the database rules let read the whole class list; no email is stored in the site.
     // Refresh the sign-in token first so a just-verified email counts.
     const teacherCheck = u.reload().catch(() => {}).then(() => u.getIdToken(true)).catch(() => {})
-      .then(() => fs.collection('students').limit(1).get({ source: 'server' })).then(() => { window.QADAM_TEACHER_ERR = ''; return true; }, e => { window.QADAM_TEACHER_ERR = (e && e.code) || 'unknown'; return false; });
+      .then(() => fs.collection(PFX + 'students').limit(1).get({ source: 'server' })).then(() => { window.QADAM_TEACHER_ERR = ''; return true; }, e => { window.QADAM_TEACHER_ERR = (e && e.code) || 'unknown'; return false; });
     const clean = o => JSON.parse(JSON.stringify(o));
     const userNs = { isOwner: () => teacherCheck, id: async () => u.uid, profiles: async () => ({}) };
     const dbNs = {
-      doc: p => ({
+      doc: p => (p = PFX + p, {
         get: async () => { const s = await fs.doc(p).get(); return { exists: s.exists, data: () => s.data() }; },
         set: d => fs.doc(p).set(clean(d)),
         delete: () => fs.doc(p).delete(),
       }),
-      collection: p => ({
+      collection: p => (p = PFX + p, {
         onSnapshot: (next, err) => fs.collection(p).onSnapshot(s => next({ docs: s.docs.map(d => ({ id: d.id, data: () => d.data() })) }), err),
         get: async () => { const s = await fs.collection(p).get({ source: 'server' }); return { docs: s.docs.map(d => ({ id: d.id, data: () => d.data() })) }; },
         setMany: async list => { for (let i = 0; i < list.length; i += 400) { const b = fs.batch(); list.slice(i, i + 400).forEach(([id, d]) => b.set(fs.collection(p).doc(id), clean(d))); await b.commit(); } },
