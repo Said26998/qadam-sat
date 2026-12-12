@@ -51,6 +51,8 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);display:flex;align-items:center;gap:8px;padding-block:10px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));border-bottom:2px solid var(--line)}
 .brand{font-family:var(--f-disp);font-weight:800;font-size:22px;color:var(--cobalt);margin-right:auto;display:flex;align-items:center;gap:6px}
 .brand svg{width:24px;height:24px}
+.brand .ver{font-family:var(--f-ui);font-size:11px;font-weight:700;color:var(--muted);align-self:flex-end;margin:0 0 3px 1px;letter-spacing:.02em;cursor:pointer;background:none;border:0;padding:0}
+.brand .ver:empty{display:none}
 .chip{display:flex;align-items:center;gap:4px;font-weight:800;font-variant-numeric:tabular-nums;background:none;border:0;padding:6px 6px;border-radius:10px}
 .chip svg{width:22px;height:22px}
 .chip.streak{color:var(--saffron)} .chip.streak.off{color:var(--muted)}
@@ -565,7 +567,7 @@ try{var qs=localStorage.getItem('qadam-season'),qm=new Date().getMonth();if(qs==
 </div>
 <div class="app" id="app" hidden>
   <header class="top">
-    <div class="brand"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 1.5l2.6 4.2 4.8-1.1-1.1 4.8 4.2 2.6-4.2 2.6 1.1 4.8-4.8-1.1L12 22.5l-2.6-4.2-4.8 1.1 1.1-4.8L1.5 12l4.2-2.6-1.1-4.8 4.8 1.1z"/><circle cx="12" cy="12" r="3.6" fill="var(--bg)"/></svg>Qadam</div>
+    <div class="brand"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 1.5l2.6 4.2 4.8-1.1-1.1 4.8 4.2 2.6-4.2 2.6 1.1 4.8-4.8-1.1L12 22.5l-2.6-4.2-4.8 1.1 1.1-4.8L1.5 12l4.2-2.6-1.1-4.8 4.8 1.1z"/><circle cx="12" cy="12" r="3.6" fill="var(--bg)"/></svg>Qadam<button class="ver" id="appVer" type="button" title="What's new"></button></div>
     <button class="chip theme" id="cTheme" aria-label="Switch theme"></button>
     <button class="chip streak" id="cStreak" aria-label="Streak"></button>
     <button class="chip xp" id="cXp" aria-label="Total XP" hidden></button>
@@ -3137,7 +3139,7 @@ const I = {
 const EXAM=window.QADAM_EXAM==='ielts'?'ielts':'sat', XN=EXAM==='ielts'?'IELTS':'SAT';
 const IE=EXAM==='ielts', MOCK_ON=!IE;
 /* App version and release notes: filled in by build.py from CHANGELOG.md (newest first: [version, date, [bullets]]). */
-const APP_VERSION="2.1.0", CHANGES=[["2.1.0", "2026-12-12", ["New: an IELTS course next to SAT. Pick SAT or IELTS on the first page, or switch any time in Me › Settings. Your progress in each course is kept separately.", "The app now has version numbers. You can see yours in Me › Settings, and this \"What's new\" note appears once after each update."]], ["2.0.0", "2026-12-11", ["A cleaner layout with 5 tabs: Home, Learn, Practice, Compete and Me.", "Search: find any lesson, word set, grammar topic or setting from the magnifier at the top.", "Study plans: choose the Core or Complete path and how many minutes a day, and see your finish date.", "Leaderboards by week, month and all time, in 5 categories.", "Read in context: a short article for every one of the 141 word sets, with questions on the words.", "396 new practice questions in 66 new lessons.", "Winter look: icy colors and gentle snow until the end of February. Turn it off in Me › Settings.", "The light/dark theme button is back at the top of the screen."]]];
+const APP_VERSION="2.1.1", CHANGES=[["2.1.0", "2026-12-12", ["New: an IELTS course next to SAT. Pick SAT or IELTS on the first page, or switch any time in Me › Settings. Your progress in each course is kept separately.", "The app now has version numbers. You can see yours in Me › Settings, and this \"What's new\" note appears once after each update."]], ["2.0.0", "2026-12-11", ["A cleaner layout with 5 tabs: Home, Learn, Practice, Compete and Me.", "Search: find any lesson, word set, grammar topic or setting from the magnifier at the top.", "Study plans: choose the Core or Complete path and how many minutes a day, and see your finish date.", "Leaderboards by week, month and all time, in 5 categories.", "Read in context: a short article for every one of the 141 word sets, with questions on the words.", "396 new practice questions in 66 new lessons.", "Winter look: icy colors and gentle snow until the end of February. Turn it off in Me › Settings.", "The light/dark theme button is back at the top of the screen."]]];
 const vShort=v=>String(v).replace(/\.0$/,'');
 const COURSE_URL={sat:EXAM==='ielts'?'../?sat':'./', ielts:EXAM==='ielts'?'./':'ielts/'};
 function courseSeg(){ return `<nav class="course" aria-label="Course">${[['sat','SAT'],['ielts','IELTS']].map(([k,l])=>`<a href="${COURSE_URL[k]}"${k===EXAM?' aria-current="page"':''}>${l}</a>`).join('')}</nav>`; }
@@ -4862,6 +4864,7 @@ function whatsNew(){
    <button class="btn" data-close>Got it</button>`);
 }
 /* Once per new version with student notes, for students who were already using the app. New students get the welcome instead. */
+{ const v=document.getElementById('appVer'); if(v && APP_VERSION!=='0'){ v.textContent='v'+vShort(APP_VERSION); v.setAttribute('aria-label',"What's new in version "+vShort(APP_VERSION)); v.onclick=whatsNew; } }
 function whatsNewCheck(){
   const seen=seenVersion(); if(seen===APP_VERSION || APP_VERSION==='0') return false;
   const fresh=CHANGES.find(c=>c[0]===APP_VERSION); if(!fresh||!fresh[2].length){ markVersionSeen(); return false; }

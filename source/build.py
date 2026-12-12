@@ -52,7 +52,7 @@ def page(exam, content, up):
     log = changelog()
     assert app.count("/*VERSION*/'0'") == 1 and app.count('/*CHANGES*/[]') == 1
     app = (app.replace("/*VERSION*/'0'", json.dumps(log[0][0]))
-              .replace('/*CHANGES*/[]', json.dumps([list(v) for v in log[:2]], ensure_ascii=False)))
+              .replace('/*CHANGES*/[]', json.dumps([list(v) for v in [v for v in log if v[2]][:2]], ensure_ascii=False)))
     full = app.replace('/*CONTENT*/', content)
     head, body = full.split('<div class="app" id="app">', 1)
     body = '<div class="app" id="app" hidden>' + body

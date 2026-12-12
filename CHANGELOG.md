@@ -6,7 +6,7 @@ Every update to the app gets a version number here. The newest version is at the
 
 1. Add a new `## X.Y.Z (YYYY-MM-DD)` section at the top with short, friendly bullets written for students.
 2. Run `python3 source/build.py`. The build reads this file: the top version becomes the app's version
-   (shown in Me › Settings), and the newest two versions go into the in-app "What's new" sheet.
+   (shown in Me › Settings), and the newest two versions with student notes go into the in-app "What's new" sheet.
    Students see "What's new" once, the first time they open the app after a new version.
 
 **Which number to bump**
@@ -19,6 +19,12 @@ Bullets under a `### Teacher` heading are for the teacher only: they stay in thi
 A version with no student bullets (for example a quiet fix) does not pop up "What's new".
 
 Versions before 2.1 were numbered afterwards from the project history.
+
+## 2.1.1 (2026-12-12)
+
+### Teacher
+
+- The version number now shows in small type next to "Qadam" at the top of the app; tapping it opens What's new.
 
 ## 2.1.0 (2026-12-12)
 
