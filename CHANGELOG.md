@@ -1,0 +1,93 @@
+# Qadam changelog
+
+Every update to the app gets a version number here. The newest version is at the top.
+
+**How to release an update**
+
+1. Add a new `## X.Y.Z (YYYY-MM-DD)` section at the top with short, friendly bullets written for students.
+2. Run `python3 source/build.py`. The build reads this file: the top version becomes the app's version
+   (shown in Me › Settings), and the newest two versions go into the in-app "What's new" sheet.
+   Students see "What's new" once, the first time they open the app after a new version.
+
+**Which number to bump**
+
+- **Major** (2.0 → 3.0): a big change in how the app looks or works.
+- **Minor** (2.1 → 2.2): a new feature or a large batch of new content.
+- **Patch** (2.1.0 → 2.1.1): fixes and small tweaks.
+
+Bullets under a `### Teacher` heading are for the teacher only: they stay in this file and are not shown to students.
+A version with no student bullets (for example a quiet fix) does not pop up "What's new".
+
+Versions before 2.1 were numbered afterwards from the project history.
+
+## 2.1.0 (2026-12-12)
+
+- New: an IELTS course next to SAT. Pick SAT or IELTS on the first page, or switch any time in Me › Settings. Your progress in each course is kept separately.
+- The app now has version numbers. You can see yours in Me › Settings, and this "What's new" note appears once after each update.
+
+## 2.0.0 (2026-12-11)
+
+- A cleaner layout with 5 tabs: Home, Learn, Practice, Compete and Me.
+- Search: find any lesson, word set, grammar topic or setting from the magnifier at the top.
+- Study plans: choose the Core or Complete path and how many minutes a day, and see your finish date.
+- Leaderboards by week, month and all time, in 5 categories.
+- Read in context: a short article for every one of the 141 word sets, with questions on the words.
+- 396 new practice questions in 66 new lessons.
+- Winter look: icy colors and gentle snow until the end of February. Turn it off in Me › Settings.
+- The light/dark theme button is back at the top of the screen.
+
+## 1.9.0 (2026-12-08)
+
+- Explain step by step: a tutor for every question that shows what is asked, where the proof is, and why each wrong answer is a trap. Works in English, Russian and Uzbek.
+- AI tutor for follow-up questions, with a how-to guide.
+
+## 1.8.0 (2026-12-05)
+
+- Play tab: 1-on-1 duels with classmates and a weekly category arena.
+
+## 1.7.0 (2026-11-30)
+
+- 504 new SAT-style questions in 84 new lessons.
+- Vocabulary quizzes use trickier wrong answers from the same word set.
+- Answer choices are shuffled on every question.
+
+## 1.6.0 (2026-11-27)
+
+- Learn is now a grid of topic chests.
+- 22 new lessons with 132 questions.
+- Level-up challenges and mock tests unlock in order.
+
+## 1.5.0 (2026-11-26)
+
+- Skill levels 1 to 5 for every unit, and a timed two-module mock test.
+- Daily challenge, spaced review, weak-spot drill, streak freezes, badges, weekly league, class goal and a weekly recap.
+- 99 new Hard questions.
+
+## 1.4.0 (2026-11-25)
+
+- The full SATashkent Vocabook list: 1,060 words in 106 sets.
+- Learned / Still learning baskets for flashcards.
+- New word sets, grammar topics and Reading Gym passages.
+
+## 1.3.0 (2026-11-21)
+
+- Class leaderboard.
+- Light/dark theme.
+- Sign up with a username if you have no email.
+
+### Teacher
+
+- Teacher can create and reset student username logins (2026-11-23).
+
+## 1.2.0 (2026-11-20)
+
+- Train tab: Reading Gym (timed passages with words per minute) and the Grammar Guide.
+- More word sets and activities: Meaning check, Spell it and Speed round.
+
+## 1.1.0 (2026-11-16)
+
+- Estimated SAT score, question timer and energy.
+
+## 1.0.0 (2026-11-14)
+
+- First release of Qadam SAT: lessons, vocabulary builder and word of the day.

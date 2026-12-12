@@ -553,6 +553,9 @@ const I = {
 /* ---------- course: this page is Qadam SAT or Qadam IELTS (set by build.py), same app for both ---------- */
 const EXAM=window.QADAM_EXAM==='ielts'?'ielts':'sat', XN=EXAM==='ielts'?'IELTS':'SAT';
 const IE=EXAM==='ielts', MOCK_ON=!IE;
+/* App version and release notes: filled in by build.py from CHANGELOG.md (newest first: [version, date, [bullets]]). */
+const APP_VERSION=/*VERSION*/'0', CHANGES=/*CHANGES*/[];
+const vShort=v=>String(v).replace(/\.0$/,'');
 const COURSE_URL={sat:EXAM==='ielts'?'../?sat':'./', ielts:EXAM==='ielts'?'./':'ielts/'};
 function courseSeg(){ return `<nav class="course" aria-label="Course">${[['sat','SAT'],['ielts','IELTS']].map(([k,l])=>`<a href="${COURSE_URL[k]}"${k===EXAM?' aria-current="page"':''}>${l}</a>`).join('')}</nav>`; }
 
@@ -1423,6 +1426,7 @@ function vMe(){
     <label class="switch" for="opn"><span>Open all lessons (skip ahead)</span><input type="checkbox" id="opn" ${S.openAll?'checked':''}></label>
     ${window.QADAM_SIGNOUT?`<p class="muted" style="margin:0;font-size:14px">Signed in as ${esc((window.QADAM_PROFILE||{}).email||('username '+((window.QADAM_PROFILE||{}).username||'')))}${window.QADAM_VERIFIED===false?' · email not verified yet':''}</p><p style="margin:0;font-size:14px;font-weight:700;color:${OWNER?'var(--good)':'var(--muted)'}">Teacher access: ${OWNER?'yes':'no'}${!OWNER&&window.QADAM_TEACHER_ERR?' ('+esc(window.QADAM_TEACHER_ERR)+')':''}</p>${window.QADAM_VERIFIED===false?'<button class="btn ghost" id="vfy">Send verification email</button>':''}<button class="btn ghost" id="sgo">Sign out</button>`:''}
     <button class="btn ghost" id="wlc">Why “Qadam”?</button>
+    <button class="btn ghost" id="wnw">What's new · version ${esc(vShort(APP_VERSION))}</button>
     <button class="btn ghost" id="rst" style="color:var(--bad)">Reset my progress</button>
    </div></div>`;
   let nt; document.getElementById('nick').oninput=e=>{ clearTimeout(nt); nt=setTimeout(()=>{ S.nick=e.target.value.trim(); save(); },700); };
@@ -1433,6 +1437,7 @@ function vMe(){
   document.getElementById('snd').onchange=e=>{ S.sound=e.target.checked; save(); };
   document.getElementById('opn').onchange=e=>{ S.openAll=e.target.checked; save(); };
   document.getElementById('wlc').onclick=welcome;
+  document.getElementById('wnw').onclick=whatsNew;
   document.getElementById('mePlan').onclick=()=>goTab('plan');
   document.getElementById('scWhy').onclick=scoreSheet;
   document.getElementById('rlx').onchange=e=>{ S.relaxed=e.target.checked; save(); };
@@ -1640,6 +1645,7 @@ function srIndex(){ const r=[]; const f=(k,t,s,tone,go,kw)=>r.push({k,t,s,tone,g
   f('Board','Leaderboard','Compete · week, month, all time','saffron',()=>goTab('compete'),'league ranking champions');
   f('Duel','Duels and category arena','Compete','coral',()=>goTab('compete'),'game play classmate');
   f('Me','Settings','Me · theme, winter look, sound, timer','cobalt',()=>goTab('me'),'dark mode light nickname relaxed');
+  f('New',"What's new",'Version '+vShort(APP_VERSION)+' · latest updates','plum',whatsNew,'update version changelog release notes');
   f('Me','Badges and stats','Me','saffron',()=>goTab('me'),'score accuracy streak');
   UNITS.forEach(u=>f('Unit',u.title,'Learn · Skills · '+SECTIONS[u.sec].name,toneOf(u),()=>chestOpen('u',u.id)));
   GRAMMAR.forEach(g=>f('Grammar',g.title,'Learn · Grammar · '+GRP[g.grp],'coral',()=>{ goTab('learn','grammar'); grammarSheet(UNIT[g.id]); }));
@@ -2206,8 +2212,24 @@ function wireTeach(rows){ const g=id=>document.getElementById(id); if(!g('tAnnS'
 }
 
 /* ---------- welcome ---------- */
+function seenVersion(){ try{ return localStorage.getItem('qadam-seen-version'); }catch(e){ return null; } }
+function markVersionSeen(){ try{ localStorage.setItem('qadam-seen-version',APP_VERSION); }catch(e){} }
+function whatsNew(){
+  markVersionSeen();
+  const fmt=d=>{ const t=new Date(d+'T12:00:00'); return isNaN(t)?d:t.toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'}); };
+  openModal(`<p class="lbl" style="margin:0">What's new</p><h2>Qadam ${esc(vShort(APP_VERSION))}</h2>
+   ${CHANGES.filter(c=>c[2].length).map((c,i)=>`<div class="stack" style="gap:6px"><p style="margin:0;font-weight:800${i?';color:var(--muted)':''}">Version ${esc(vShort(c[0]))} <span class="muted" style="font-weight:400;font-size:13px">· ${esc(fmt(c[1]))}</span></p>
+    <ul style="margin:0;padding-left:20px;display:flex;flex-direction:column;gap:4px${i?';color:var(--muted);font-size:14px':''}">${c[2].map(b=>`<li>${esc(b)}</li>`).join('')}</ul></div>`).join('')}
+   <button class="btn" data-close>Got it</button>`);
+}
+/* Once per new version with student notes, for students who were already using the app. New students get the welcome instead. */
+function whatsNewCheck(){
+  const seen=seenVersion(); if(seen===APP_VERSION || APP_VERSION==='0') return false;
+  const fresh=CHANGES.find(c=>c[0]===APP_VERSION); if(!fresh||!fresh[2].length){ markVersionSeen(); return false; }
+  whatsNew(); return true;
+}
 function welcome(){
-  S.welcomed=true; save(false);
+  S.welcomed=true; save(false); markVersionSeen();
   openModal(`<div style="text-align:center;display:flex;flex-direction:column;gap:6px;align-items:center"><svg viewBox="0 0 24 24" width="64" height="64" aria-hidden="true" style="color:var(--cobalt)"><path fill="currentColor" d="M12 1.5l2.6 4.2 4.8-1.1-1.1 4.8 4.2 2.6-4.2 2.6 1.1 4.8-4.8-1.1L12 22.5l-2.6-4.2-4.8 1.1 1.1-4.8L1.5 12l4.2-2.6-1.1-4.8 4.8 1.1z"/><circle cx="12" cy="12" r="3.6" fill="var(--surface)"/></svg><h2>Welcome to Qadam</h2><p class="muted"><i>Qadam</i> means “step” in Uzbek.</p></div>
   <p>Nobody climbs a mountain in one jump. You climb it one step at a time, and the ${XN} works the same way. A few focused minutes today and a few more tomorrow add up to a ${IE?'band':'score'} you will be proud of.</p>
   <div class="stack" style="gap:8px">
@@ -2225,7 +2247,7 @@ function welcome(){
 /* ---------- boot ---------- */
 qsSeed(); checkBadges(true);
 render();
-if(!S.welcomed) welcome(); else recapCheck();
+if(!S.welcomed) welcome(); else if(!whatsNewCheck()) recapCheck();
 setInterval(()=>{ if(LS.hidden) renderTop(); }, 60000);
 connect();
 try{ if(window.top===window && location.protocol==='https:' && !/claude\.ai|claudeusercontent/.test(location.host)){ const l=document.createElement('link'); l.rel='manifest'; const up=IE?'../':''; l.href=up+'manifest.webmanifest'; document.head.appendChild(l); if('serviceWorker' in navigator) navigator.serviceWorker.register(up+'sw.js').catch(()=>{}); } }catch(e){}

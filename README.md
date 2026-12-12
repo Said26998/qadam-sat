@@ -10,6 +10,7 @@ Both courses share the app (streaks, XP, energy, flashcards, mistakes review, du
 - Live site: https://said26998.github.io/qadam-sat/ (IELTS: https://said26998.github.io/qadam-sat/ielts/)
 - Setup (Firebase + GitHub Pages): [SETUP.md](SETUP.md)
 - The app is `source/app.html`. SAT questions are in `source/content.js`; IELTS units are in `source/ielts/content.js` (the IELTS course also reuses the academic word sets, Grammar Guide and Reading Gym from `source/content.js`). Run `python3 source/build.py` to regenerate `index.html` and `ielts/index.html`.
+- Versions: every update gets a number in [CHANGELOG.md](CHANGELOG.md). Add a section at the top before building; the app shows the version in Me › Settings and a one-time "What's new" sheet to students.
 
 ## Tutor
 
