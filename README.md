@@ -5,6 +5,8 @@ Daily, bite-sized practice in two courses. The first page has two tabs, **SAT** 
 - **Qadam SAT** (`./`): the digital SAT Reading & Writing section, scored 200–800.
 - **Qadam IELTS** (`ielts/`): IELTS Academic Reading, Listening, paraphrasing, grammar and vocabulary, with an estimated band from 3 to 9.
 
+IELTS has 10 units (110 original questions): True / False / Not Given, Yes / No / Not Given, Matching Headings, Matching Information, Sentence and Summary Completion, Multiple Choice, Form and Note Completion, Listening Multiple Choice, Numbers, Spelling and Dates, and Paraphrase Power. Listening recordings are read aloud by the phone's own English voices (no audio files), and the transcript appears after each answer. There is no IELTS mock test yet.
+
 Both courses share the app (streaks, XP, energy, flashcards, mistakes review, duels, leaderboard, teacher Class tab). Progress is separate: IELTS data is stored in Firestore collections that start with `ielts_` and under its own key on the device.
 
 - Live site: https://said26998.github.io/qadam-sat/ (IELTS: https://said26998.github.io/qadam-sat/ielts/)

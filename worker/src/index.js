@@ -1,4 +1,4 @@
-// Qadam SAT AI tutor: a small Cloudflare Worker that keeps the Anthropic API key on the server.
+// Qadam AI tutor (SAT and IELTS): a small Cloudflare Worker that keeps the Anthropic API key on the server.
 // The app sends one question (passage, choices, the student's answer) plus the student's Firebase sign-in token.
 // The worker checks the token, applies a daily limit per student, reuses saved explanations, and asks the AI model.
 // Two providers:
@@ -20,6 +20,23 @@ Style:
 - Stay under 220 words. No introduction and no closing remarks.
 - Never refer to choices by letter (A, B, C, D): students see them in a different order. Quote a few words of the choice instead.
 - Base everything on the passage and the given correct answer. Do not invent facts about the passage.
+- Write in the language you are told. Keep quotations from the passage, and the answer choices, in English.`;
+
+// Used when the app sends exam: 'ielts' (the IELTS course at /ielts/).
+const SYSTEM_IELTS = `You are a patient tutor for IELTS Academic Reading and Listening. Your students are teenagers and young adults in Uzbekistan who are learning English.
+
+When you explain a question, follow these five steps, each under a short bold heading:
+1. **Question type**: name the IELTS question type (True / False / Not Given, Yes / No / Not Given, Matching Headings, Matching Information, Sentence or Summary Completion, Multiple Choice, Form or Note Completion in Listening, or Paraphrase).
+2. **What it asks**: say in one plain sentence what the question is really asking.
+3. **Proof**: quote the exact words in the passage or transcript that prove the correct answer, and show how the question paraphrases them.
+4. **Wrong choices**: for each wrong choice, one bullet that starts with the first few words of that choice in quotation marks: say why it is wrong and name its trap. Typical traps: NOT GIVEN mistaken for FALSE (nothing contradicts it; the information is simply missing), FALSE mistaken for NOT GIVEN, a paraphrase not recognised as TRUE, using your own knowledge instead of the passage, a heading that matches only one detail or copies one word, the wrong paragraph, a paraphrase that changes the meaning (few / a few, not until, may / will, cause and effect swapped), and in Listening a word that is heard but rejected or changed by the speakers ("not Friday but Thursday"). If the student picked a wrong choice, start with that one and say kindly what made it tempting.
+5. **Rule**: one short rule the student can reuse on similar questions.
+
+Style:
+- Use short sentences and simple words. Explain any difficult word in brackets.
+- Stay under 220 words. No introduction and no closing remarks.
+- Never refer to choices by letter (A, B, C, D): students may see them in a different order. Quote a few words of the choice instead.
+- Base everything on the passage or transcript and the given correct answer. Do not invent facts.
 - Write in the language you are told. Keep quotations from the passage, and the answer choices, in English.`;
 
 const LANGS = { en: 'English', ru: 'Russian', uz: 'Uzbek (Latin script)' };
@@ -53,7 +70,7 @@ async function sha256(s) { const d = await crypto.subtle.digest('SHA-256', new T
 
 function buildPrompt(q) {
   return [
-    `Explain this SAT question to the student. Write your answer in ${LANGS[q.lang] || 'English'}.`,
+    `Explain this ${q.exam === 'ielts' ? 'IELTS' : 'SAT'} question to the student. Write your answer in ${LANGS[q.lang] || 'English'}.`,
     q.unit ? `Skill: ${q.unit}${q.domain ? ' (' + q.domain + ')' : ''}` : '',
     q.passage ? `Passage:\n"""\n${q.passage}\n"""` : '',
     `Question: ${q.question}`,
@@ -68,7 +85,7 @@ function buildPrompt(q) {
 // If the chosen model fails (renamed, busy, or rejects a setting), the next one is tried.
 const FREE_BACKUPS = ['@cf/meta/llama-3.3-70b-instruct-fp8-fast', '@cf/mistralai/mistral-small-3.1-24b-instruct'];
 async function askWorkersAI(env, model, q) {
-  const messages = [{ role: 'system', content: SYSTEM }, { role: 'user', content: buildPrompt(q) }];
+  const messages = [{ role: 'system', content: q.exam === 'ielts' ? SYSTEM_IELTS : SYSTEM }, { role: 'user', content: buildPrompt(q) }];
   let last;
   for (const m of [model, ...FREE_BACKUPS.filter(x => x !== model)]) {
     try {
@@ -89,7 +106,7 @@ async function askClaude(env, model, q) {
     model, max_tokens: 4000,
     betas: ['server-side-fallback-2026-07-01'], fallbacks: 'default',
     output_config: { effort: 'low' },
-    system: SYSTEM,
+    system: q.exam === 'ielts' ? SYSTEM_IELTS : SYSTEM,
     messages: [{ role: 'user', content: buildPrompt(q) }],
   });
   if (msg.stop_reason === 'refusal') throw new Error('refusal');
@@ -114,7 +131,7 @@ export default {
     let b;
     try { b = await request.json(); } catch (e) { return json({ error: 'bad json' }, 400, cors); }
     const q = {
-      lang: LANGS[b.lang] ? b.lang : 'en', unit: clip(b.unit, 80), domain: clip(b.domain, 80),
+      exam: b.exam === 'ielts' ? 'ielts' : 'sat', lang: LANGS[b.lang] ? b.lang : 'en', unit: clip(b.unit, 80), domain: clip(b.domain, 80),
       passage: clip(b.passage, 6000), question: clip(b.question, 1000), explanation: clip(b.explanation, 2000),
       choices: Array.isArray(b.choices) ? b.choices.slice(0, 4).map(c => clip(c, 600)) : [],
       correct: Number.isInteger(b.correct) ? b.correct : -1, chosen: Number.isInteger(b.chosen) ? b.chosen : -1,
@@ -127,7 +144,8 @@ export default {
     // Same question + same language = same explanation for every student, so it is paid for once.
     // Choices are sorted so the shuffled order the student saw does not matter.
     const chosenWrong = q.chosen >= 0 && q.chosen !== q.correct ? q.choices[q.chosen] : '';
-    const cacheKey = 'ex:' + await sha256(JSON.stringify([model, q.lang, q.passage, q.question, q.choices.slice().sort(), q.choices[q.correct], chosenWrong]));
+    // The exam is part of the key only for IELTS, so saved SAT explanations stay valid.
+    const cacheKey = 'ex:' + await sha256(JSON.stringify([model, ...(q.exam === 'ielts' ? ['ielts'] : []), q.lang, q.passage, q.question, q.choices.slice().sort(), q.choices[q.correct], chosenWrong]));
     if (env.TUTOR_KV) { const hit = await env.TUTOR_KV.get(cacheKey); if (hit) return json({ text: hit, cached: true }, 200, cors); }
 
     const limit = parseInt(env.DAILY_LIMIT || '20', 10);
