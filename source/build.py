@@ -2,7 +2,7 @@
    ../index.html       -> Qadam SAT   (content.js)
    ../ielts/index.html -> Qadam IELTS (ielts/content.js, plus the shared vocabulary, grammar and Reading Gym from content.js)
    Both pages share sign-in (boot.js, config.js). The first page has SAT / IELTS tabs. See ../SETUP.md."""
-import os, re, hashlib
+import os, re, json, hashlib
 here = os.path.dirname(os.path.abspath(__file__))
 root = os.path.join(here, '..')
 rd = lambda p: open(os.path.join(here, p), encoding='utf-8').read()
@@ -31,9 +31,28 @@ def ielts_content(sat):
     return rd('ielts/content.js') + '\n' + s + '\n' + rd('ielts/after.js')
 
 
+def changelog():
+    """Versions from ../CHANGELOG.md, newest first: [(version, date, [student bullets])]. Bullets under '### Teacher' are left out."""
+    out, cur, teacher = [], None, False
+    for line in open(os.path.join(root, 'CHANGELOG.md'), encoding='utf-8'):
+        m = re.match(r'^## (\d+\.\d+\.\d+) \((\d{4}-\d\d-\d\d)\)\s*$', line)
+        if m:
+            cur = (m.group(1), m.group(2), []); out.append(cur); teacher = False
+        elif line.startswith('### '):
+            teacher = line[4:].strip().lower() == 'teacher'
+        elif cur and not teacher and line.startswith('- '):
+            cur[2].append(line[2:].strip())
+    assert out, 'CHANGELOG.md: no "## X.Y.Z (YYYY-MM-DD)" sections found'
+    return out
+
+
 def page(exam, content, up):
     """exam: 'sat' or 'ielts'. up: path from the page to the site root ('' or '../')."""
     app = rd('app.html')
+    log = changelog()
+    assert app.count("/*VERSION*/'0'") == 1 and app.count('/*CHANGES*/[]') == 1
+    app = (app.replace("/*VERSION*/'0'", json.dumps(log[0][0]))
+              .replace('/*CHANGES*/[]', json.dumps([list(v) for v in log[:2]], ensure_ascii=False)))
     full = app.replace('/*CONTENT*/', content)
     head, body = full.split('<div class="app" id="app">', 1)
     body = '<div class="app" id="app" hidden>' + body
