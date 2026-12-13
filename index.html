@@ -7190,7 +7190,7 @@ const I = {
 const EXAM=window.QADAM_EXAM==='ielts'?'ielts':'sat', XN=EXAM==='ielts'?'IELTS':'SAT';
 const IE=EXAM==='ielts', MOCK_ON=!IE;
 /* App version and release notes: filled in by build.py from CHANGELOG.md (newest first: [version, date, [bullets]]). */
-const APP_VERSION="2.3.1", CHANGES=[["2.3.0", "2026-12-13", ["IELTS course: new **Write & Speak** practice in Learn. Write Task 1 and Task 2 answers, or speak Part 1, 2 and 3 answers, and the AI examiner gives you an estimated band for each IELTS criterion, fixes your biggest mistakes and shows a better version."]], ["2.2.0", "2026-12-13", ["New in IELTS: full mock tests. Practice › IELTS mock test gives you a timed Listening test (4 parts, each recording played once) and an Academic Reading test (3 passages in 60 minutes), with a band for each and an overall band. Two complete tests to start with.", "After a mock test you can review every answer, read the recording transcripts and look back at the passages."]]];
+const APP_VERSION="2.3.2", CHANGES=[["2.3.2", "2026-12-13", ["IELTS Speaking: what you say now always appears in your answer box, also on iPhone and iPad and when you tap Next while still speaking."]], ["2.3.0", "2026-12-13", ["IELTS course: new **Write & Speak** practice in Learn. Write Task 1 and Task 2 answers, or speak Part 1, 2 and 3 answers, and the AI examiner gives you an estimated band for each IELTS criterion, fixes your biggest mistakes and shows a better version."]]];
 const vShort=v=>String(v).replace(/\.0$/,'');
 const COURSE_URL={sat:EXAM==='ielts'?'../?sat':'./', ielts:EXAM==='ielts'?'./':'ielts/'};
 function courseSeg(){ return `<nav class="course" aria-label="Course">${[['sat','SAT'],['ielts','IELTS']].map(([k,l])=>`<a href="${COURSE_URL[k]}"${k===EXAM?' aria-current="page"':''}>${l}</a>`).join('')}</nav>`; }
@@ -8059,14 +8059,21 @@ const mmss2=s=>Math.floor(s/60)+':'+pad(Math.floor(s)%60);
 /* Speech to text. Recognition stops after a pause on most phones, so it restarts until the student taps Stop.
    Each finished phrase is added to the text box, which the student can also edit or type in. */
 function wsMic(box, live, onState){ if(!SRC) return null;
-  let r=null, on=false, t0=0; const m={secs:0, conf:[], used:false, on:()=>on};
-  const start1=()=>{ r=new SRC(); r.lang='en-GB'; r.continuous=false; r.interimResults=true; r.maxAlternatives=1;
-    r.onresult=e=>{ let tmp=''; for(let i=e.resultIndex;i<e.results.length;i++){ const x=e.results[i]; if(x.isFinal){ const w=x[0].transcript.trim(); if(w){ box.value=(box.value.trim()?box.value.trim()+' ':'')+w; m.used=true; box.dispatchEvent(new Event('input')); } if(x[0].confidence>0) m.conf.push(x[0].confidence); } else tmp+=x[0].transcript; } live.textContent=tmp; };
-    r.onerror=e=>{ if(e.error==='not-allowed'||e.error==='service-not-allowed'||e.error==='audio-capture'){ m.stop(); live.textContent=e.error==='audio-capture'?'No microphone found. Type your answer instead.':'Microphone permission is off. Allow it in your browser settings, or type your answer.'; } };
-    r.onend=()=>{ if(on){ try{ start1(); }catch(e){ m.stop(); } } };
-    r.start(); };
-  m.start=()=>{ if(on) return; on=true; t0=Date.now(); live.textContent=''; try{ start1(); }catch(e){ on=false; } onState(on); };
-  m.stop=()=>{ if(!on) return; on=false; m.secs+=Math.round((Date.now()-t0)/1000); try{ r&&r.stop(); }catch(e){} setTimeout(()=>{ live.textContent=''; },600); onState(false); };
+  // pend: words heard but not yet marked final. Some browsers (Safari on iPhone and iPad especially) never mark them final,
+  // so whatever is still pending when a listening round ends is added to the box too.
+  let r=null, on=false, t0=0, pend='', waits=[]; const m={secs:0, conf:[], used:false, on:()=>on};
+  const add=w=>{ w=String(w||'').trim(); if(!w) return; box.value=(box.value.trim()?box.value.trim()+' ':'')+w; m.used=true; box.dispatchEvent(new Event('input')); };
+  const commit=()=>{ add(pend); pend=''; live.textContent=''; };
+  const done=()=>{ commit(); const w=waits; waits=[]; w.forEach(f=>f()); };
+  const start1=()=>{ const me=new SRC(); r=me; me.lang='en-GB'; me.continuous=false; me.interimResults=true; me.maxAlternatives=1;
+    me.onresult=e=>{ let tmp=''; for(let i=e.resultIndex;i<e.results.length;i++){ const x=e.results[i]; if(x.isFinal){ add(x[0].transcript); if(x[0].confidence>0) m.conf.push(x[0].confidence); } else tmp+=x[0].transcript; } pend=tmp; live.textContent=tmp; };
+    me.onerror=e=>{ if(e.error==='not-allowed'||e.error==='service-not-allowed'||e.error==='audio-capture'){ on=false; onState(false); live.textContent=e.error==='audio-capture'?'No microphone found. Type your answer instead.':'Microphone permission is off. Allow it in your browser settings, or type your answer.'; } };
+    me.onend=()=>{ if(me!==r) return; commit(); if(on){ try{ start1(); return; }catch(e){ on=false; onState(false); } } r=null; done(); };
+    me.start(); };
+  m.start=()=>{ if(on) return; on=true; t0=Date.now(); pend=''; live.textContent=''; try{ start1(); }catch(e){ on=false; } onState(on); };
+  // Resolves once the last words are in the box (the browser sends them just after it stops listening).
+  m.stop=()=>new Promise(res=>{ if(!on && !r){ res(); return; } if(on){ on=false; m.secs+=Math.round((Date.now()-t0)/1000); onState(false); }
+    waits.push(res); try{ r&&r.stop(); }catch(e){} setTimeout(()=>{ if(waits.includes(res)){ r=null; done(); } },2500); });
   return m; }
 const micBtn=on=>`<span class="micdot${on?' on':''}"></span>${on?'Stop':'Speak'}`;
 
@@ -8092,7 +8099,7 @@ function wsWrite(x, saved){ const t=x.t, min=WSMIN[x.k], lim=WSTIME[x.k]*60; con
 /* Speaking. Part 1 and Part 3: one answer per question. Part 2: one minute to prepare with notes, then up to two minutes. */
 function wsSpeak(x, saved){ const t=x.t, qs=x.k==='s1'?t.qs:x.k==='s3'?t.p3:[t.card]; const ans=(saved.ans||[]).slice(0,qs.length); let i=0, mic=null, secs=0, conf=[], spoken=false;
   const p2=x.k==='s2';
-  const take=()=>{ if(mic){ mic.stop(); secs+=mic.secs; conf.push(...mic.conf); spoken=spoken||mic.used; mic=null; } };
+  const take=async()=>{ if(mic){ const m=mic; mic=null; await m.stop(); secs+=m.secs; conf.push(...m.conf); spoken=spoken||m.used; } };
   const draw=()=>{ take();
     const q=qs[i], last=i===qs.length-1;
     const card=p2?`<div class="wscard"><b>${esc(t.card)}</b><p class="muted" style="margin:6px 0 4px">You should say:</p><ul>${t.bullets.map(b=>`<li>${esc(b)}</li>`).join('')}</ul></div>`
@@ -8114,9 +8121,11 @@ function wsSpeak(x, saved){ const t=x.t, qs=x.k==='s1'?t.qs:x.k==='s3'?t.p3:[t.c
         else { const sp=st?(Date.now()-st)/1000:s; el.textContent=mmss2(sp)+' / 2:00'; if(sp>=120&&mic&&mic.on()) mic.stop(); } }
       else el.textContent=mmss2(s); },500)};
     const notes=document.getElementById('wsNotes'); if(notes) notes.oninput=()=>wsPut(x.key,{notes:notes.value});
-    document.getElementById('wsNext').onclick=()=>{ ans[i]=ta.value;
+    document.getElementById('wsNext').onclick=async()=>{ const nb=document.getElementById('wsNext'); nb.disabled=true;
+      await take(); ans[i]=ta.value; wsPut(x.key,{ans, ts:Date.now()});
+      if(!LS.contains(nb)) return;
       if(!last){ i++; draw(); return; }
-      take();
+      nb.disabled=false;
       const text=p2?(ans[0]||'').trim():qs.map((q,k)=>`${k+1}. ${(ans[k]||'').trim()||'(no answer)'}`).join('\n');
       if(wsWords(ans.join(' '))<20) return openModal(`<p>${wl('short')}</p><button class="btn" data-close>OK</button>`);
       wsStop(); wsSend(x, text, secs, spoken, conf.length?Math.round(conf.reduce((a,b)=>a+b,0)/conf.length*100):null); };
