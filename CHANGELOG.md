@@ -20,13 +20,22 @@ A version with no student bullets (for example a quiet fix) does not pop up "Wha
 
 Versions before 2.1 were numbered afterwards from the project history.
 
-## 2.2.0 (2026-12-13)
+## 2.3.0 (2026-12-13)
 
 - IELTS course: new **Write & Speak** practice in Learn. Write Task 1 and Task 2 answers, or speak Part 1, 2 and 3 answers, and the AI examiner gives you an estimated band for each IELTS criterion, fixes your biggest mistakes and shows a better version.
 
 ### Teacher
 
 - Writing and Speaking feedback needs the AI tutor worker redeployed once (`cd worker && npx wrangler deploy`). Each student gets 5 feedbacks a day (FEEDBACK_LIMIT in worker/wrangler.toml).
+
+## 2.2.0 (2026-12-13)
+
+- New in IELTS: full mock tests. Practice › IELTS mock test gives you a timed Listening test (4 parts, each recording played once) and an Academic Reading test (3 passages in 60 minutes), with a band for each and an overall band. Two complete tests to start with.
+- After a mock test you can review every answer, read the recording transcripts and look back at the passages.
+
+### Teacher
+
+- Mock test content is in source/ielts/mock.js (all original). Students' mock bands show in the Mock column of the class roster.
 
 ## 2.1.1 (2026-12-12)
 

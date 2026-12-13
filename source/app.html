@@ -390,6 +390,33 @@ details.deck[open] summary{margin-bottom:10px}
 .mkrev p{margin:0}.mkrev .ans{font-weight:700}
 .mkhist{display:flex;gap:8px;flex-wrap:wrap}.mkhist span{border:2px solid var(--line);border-radius:12px;padding:6px 10px;display:flex;flex-direction:column;line-height:1.15}
 .mkhist b{font-family:var(--f-disp);font-size:20px}.mkhist small{font-size:12px;color:var(--muted)}
+/* IELTS mock test */
+.ls .hd.iemw,.ls .bd>.in.iemw,.ls .ft>.in.iemw{max-width:1180px}
+.iemgrid{display:grid;gap:16px}
+@media (min-width:900px){.iemgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}.iemgrid .iempass{position:sticky;top:0;max-height:calc(100dvh - 230px);overflow-y:auto}}
+.iempass h3{font-family:var(--f-disp)}
+.iemqs{display:flex;flex-direction:column;gap:18px}
+.iemg{display:flex;flex-direction:column;gap:10px}
+.iemins{margin:0;font-weight:800}.iemg>.lim{align-self:flex-start}
+.iemn{display:inline-flex;align-items:center;justify-content:center;min-width:28px;height:28px;padding:0 6px;border-radius:8px;background:var(--cobalt);color:var(--on);font-size:14px;font-weight:800;margin-right:6px;flex:none}
+.iemq{display:flex;flex-direction:column;gap:8px}.iemqt{margin:0;font-size:16px}
+.iemrow{flex-direction:row;align-items:center;gap:10px}.iemrow>span{flex:1}
+.iemtf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.iemtf .choice{justify-content:center;font-weight:800;font-size:14px;padding:10px 6px}
+.iemgapw{display:inline-flex;align-items:center;gap:2px;margin:2px 0;white-space:nowrap}
+.iemgap{display:inline-block;width:11em;max-width:60vw;padding:6px 10px;font-size:16px}
+.iemsel{width:auto;min-width:72px;padding:6px 10px;font-size:16px}
+.iemform{background:var(--surface);border:2px solid var(--line);border-radius:14px;padding:14px 16px;font-family:var(--f-read);font-size:16px;line-height:2}
+.iemform h4{margin:0 0 4px;font-family:var(--f-disp)}.iemform p{margin:0}.iemform ul{margin:0 0 6px;padding-left:20px}
+.iemsent{margin:0;padding-left:0;list-style:none;font-family:var(--f-read);font-size:16px;line-height:2}
+.iembox{background:var(--sunk);border-radius:14px;padding:12px 14px;font-size:15px}.iembox p{margin:0 0 4px}
+.iemkey{font-size:14px}
+.iemtabs{display:flex;gap:8px;flex-wrap:wrap}.iemtabs button{border:2px solid var(--line);background:var(--surface);border-radius:99px;padding:6px 14px;font-weight:800}.iemtabs button[aria-selected="true"]{background:var(--cobalt);border-color:var(--cobalt);color:var(--on)}
+.iemph{margin:8px 0 0;font-family:var(--f-disp)}
+@media (max-width:520px){.iemtabs{flex-wrap:nowrap;gap:6px}.iemtabs button{padding:5px 10px;font-size:13px;white-space:nowrap}}
+.iemjump{margin-left:auto;border:0;background:var(--sunk);border-radius:99px;padding:6px 14px;font-weight:800}@media (min-width:900px){.iemjump{display:none}}
+.iemtabs{position:sticky;top:-8px;z-index:2;background:var(--bg);padding:6px 0}
+.iemok{display:inline-flex;width:20px;height:20px;vertical-align:middle;margin-left:4px}.iemok svg{width:20px;height:20px}.iemok.ok{color:var(--good)}.iemok.no{color:var(--bad)}
+.iemans p{margin:0 0 6px;font-size:15px}
 .mksteps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.mksteps span{border:2px solid var(--line);border-radius:12px;padding:6px 4px;display:flex;flex-direction:column;align-items:center;line-height:1.15;text-align:center;position:relative}
 .mksteps b{font-family:var(--f-disp);font-size:18px}.mksteps small{font-size:11px;color:var(--muted)}.mksteps svg{width:14px;height:14px;position:absolute;top:4px;right:4px}
 .mksteps .done{border-color:var(--good);color:var(--good)}.mksteps .cur{border-color:var(--cobalt);color:var(--cobalt)}.mksteps .lock{opacity:.6}
@@ -1908,6 +1935,7 @@ function wireLb(){ view.querySelectorAll('[data-lbp]').forEach(b=>b.onclick=()=>
 function srIndex(){ const r=[]; const f=(k,t,s,tone,go,kw)=>r.push({k,t,s,tone,go,kw:(kw||'').toLowerCase()});
   f('Plan','Study plan','Home · path, daily time, forecast','good',()=>goTab('plan'),'goal schedule timeline');
   if(MOCK_ON) f('Mock','Mock test','Practice · 2 timed modules','cobalt',()=>goTab('practice'),'test exam full');
+  if(IEM_ON) f('Mock','IELTS mock test','Practice · Listening and Reading, timed','cobalt',()=>goTab('practice'),'test exam full mock band');
   f('Fix','Fix my mistakes','Practice','coral',()=>goTab('practice'),'review wrong errors');
   f('Review','Spaced review','Practice','turq',()=>goTab('practice'));
   f('Daily','Daily challenge','Practice · same for the class','plum',()=>goTab('practice'));
@@ -2063,7 +2091,7 @@ function climbCard(){ const done=UNITS.filter(u=>unitDone(u)); if(!done.length) 
    <p style="margin:0"><b>${tl} of ${MAXLV}</b> skill levels. ${next?`Next: <b>${next.title}</b>, Level ${mLevel(next)+1}.`:held?lvLock(nc.top,mLevel(nc.top)+1).why:'Every skill is at Master level. Amazing work!'}${all&&MOCK_ON?' Take a timed mock test to see where you stand.':''}</p>
    <div class="row">${next?`<button class="btn" id="clNext">Level up</button>`:''}${MOCK_ON?`<button class="btn ghost" id="clMock">Mock test</button>`:''}</div></div>`; }
 
-/* ---------- Mock test (2 adaptive modules, like the digital SAT). Off in IELTS until an IELTS mock exists. ---------- */
+/* ---------- Mock test (2 adaptive modules, like the digital SAT). The IELTS page has its own mock test, below. ---------- */
 const MOCK_BP=[['wic',4],['ts',2],['ct',2],['ci',2],['ev',2],['qe',1],['inf',2],['bd',4],['fss',3],['tr',3],['rs',2]];
 const MOCK_MIN=32, MOCK_W={m1:[.3,.4,.3], hard:[0,.4,.6], easy:[.45,.45,.1]};
 let MOCKT=null, MKHIDE=false;
@@ -2178,7 +2206,7 @@ function mockHist(h){ return `<div class="mkhist">${h.slice(0,6).map(x=>`<span><
 function mockLockTxt(lk){ return `Mock test ${lk.n} opens when every unit reaches <strong>Level ${lk.n} · ${LVN[lk.n]}</strong>. You have ${lk.at} of ${UNITS.length} there. Next up: <strong>${esc(lk.low.title)}</strong>${unitDone(lk.low)?'':' (finish its lessons first)'}.`; }
 function mockSteps(){ const d=mocksDone(); return `<div class="mksteps">${Array.from({length:MOCK_SEQ},(_,i)=>{ const n=i+1; const st=n<=d?'done':n===d+1?(mockLock()?'lock':'cur'):'lock';
     return `<span class="${st}">${st==='done'?I.check:st==='lock'?I.lock:''}<b>${n}</b><small>${n===1?'Start':'All Level '+n}</small></span>`; }).join('')}<span class="${d>=MOCK_SEQ?'cur':'lock'}"><b>${MOCK_SEQ+1}+</b><small>Free</small></span></div>`; }
-function mockCard(){ if(!MOCK_ON) return ''; const M=S.mockLive, h=S.mocks||[]; const full=h.filter(x=>x.mods===2); const best=full.length?Math.max(...full.map(x=>x.score)):null; const lk=M?null:mockLock(), no=M&&M.no?M.no:mockNo();
+function mockCard(){ if(!MOCK_ON) return IEM_ON?ieMockCard():''; const M=S.mockLive, h=S.mocks||[]; const full=h.filter(x=>x.mods===2); const best=full.length?Math.max(...full.map(x=>x.score)):null; const lk=M?null:mockLock(), no=M&&M.no?M.no:mockNo();
   return `<div class="card stack" style="gap:10px;border-color:var(--cobalt)"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h2 style="font-size:20px">Mock test ${no}</h2>${best!=null?`<span class="pill good">Best ${best}</span>`:''}</div>
    <p style="margin:0" class="muted">A timed test like the digital SAT: 2 modules of 27 questions, 32 minutes each. Module 2 gets harder if Module 1 goes well. Answers are shown at the end.</p>
    ${mockSteps()}
@@ -2186,7 +2214,213 @@ function mockCard(){ if(!MOCK_ON) return ''; const M=S.mockLive, h=S.mocks||[]; 
    ${h.length?mockHist(h):''}
    ${M?`<button class="btn saff" id="mkGo">${M.stage==='break'?'Continue to Module 2':'Resume Module '+M.mod+' · '+mmss(mockLeft())+' left'}</button>`:lk?`<div class="tipbox" style="--tone:var(--cobalt)"><b>Locked</b>${mockLockTxt(lk)}</div><button class="btn ghost" id="mkGo">${I.lock}<span>Mock test ${lk.n} locked</span></button>`:`<button class="btn" id="mkGo">Start mock test ${no}</button>`}
    ${S.mockRev&&!M?`<button class="btn ghost" id="mkRv">Review my last test</button>`:''}</div>`; }
-function wireMock(){ const g=document.getElementById('mkGo'); if(g) g.onclick=()=>S.mockLive?mockResume():mockStartAsk(); const r=document.getElementById('mkRv'); if(r) r.onclick=()=>mockReport(S.mockRev); }
+function wireMock(){ if(IE){ ieWire(); return; } const g=document.getElementById('mkGo'); if(g) g.onclick=()=>S.mockLive?mockResume():mockStartAsk(); const r=document.getElementById('mkRv'); if(r) r.onclick=()=>mockReport(S.mockRev); }
+/* ---------- IELTS mock test: Listening (4 parts, paced by the recording, like the real test) then Academic Reading
+   (3 passages, 60 minutes). Content: IE_MOCKS in source/ielts/mock.js. Bands from the usual raw-score tables. ---------- */
+const IEM=IE&&typeof IE_MOCKS!=='undefined'?IE_MOCKS:[], IEM_ON=IEM.length>0;
+const IE_PREP=30, IE_GAP=30, IE_LCHK=120, IE_RMIN=60;
+const IE_BAND={L:[[39,9],[37,8.5],[35,8],[32,7.5],[30,7],[26,6.5],[23,6],[18,5.5],[16,5],[13,4.5],[10,4],[8,3.5],[6,3],[4,2.5],[0,2]],
+               R:[[39,9],[37,8.5],[35,8],[33,7.5],[30,7],[27,6.5],[23,6],[19,5.5],[15,5],[13,4.5],[10,4],[8,3.5],[6,3],[4,2.5],[0,2]]};
+const ieBand=(sec,r)=>IE_BAND[sec].find(([m])=>r>=m)[1];
+const ieOverall=(l,r)=>Math.round(l+r)/2;   // the average, rounded to the nearest half band (.25 and .75 round up)
+const IESEC={L:'Listening', R:'Reading'}, ieT=id=>IEM.find(t=>t.id===id);
+let IET=null, IEHIDE=false;
+function ieQs(T, sec){ const out=[]; T[sec].forEach((p,pi)=>p.g.forEach(g=>{
+    if(g.k==='gap') Object.keys(g.a).forEach(n=>out.push({n:+n, sec, pi, g, key:sec+n}));
+    else if(g.k==='two') g.ns.forEach((n,j)=>out.push({n, sec, pi, g, key:sec+g.ns[0], j}));
+    else g.qs.forEach(q=>out.push({n:q.n, sec, pi, g, q, key:sec+q.n})); }));
+  return out.sort((a,b)=>a.n-b.n); }
+function ieOk(x, ans){ const v=ans[x.key], g=x.g; if(v==null) return false;
+  if(g.k==='gap') return gapOk(v, g.a[x.n]);
+  if(g.k==='two') return [].concat(v).filter(i=>g.a.includes(i)).length>x.j;
+  return v===x.q.a; }
+function ieDone(x, ans){ const v=ans[x.key]; if(x.g.k==='two') return [].concat(v||[]).length>x.j; return v!=null&&String(v).trim()!==''; }
+const IETF={T:['TRUE','YES'], F:['FALSE','NO'], N:['NOT GIVEN','NOT GIVEN']};
+function ieTxt(x, v){ const g=x.g; if(v==null||v===''||(Array.isArray(v)&&!v.length)) return null;
+  if(g.k==='gap') return String(v);
+  if(g.k==='two') return [].concat(v).map(i=>'ABCDE'[i]).sort().join(' and ');
+  if(g.k==='mc') return 'ABCD'[v]+'. '+x.q.c[v];
+  if(g.k==='tf'||g.k==='yn') return IETF[v][g.k==='yn'?1:0];
+  const o=g.opts.find(o=>o[0]===v); return o?o[0]+'. '+o[1]:String(v); }
+function ieRight(x){ const g=x.g; if(g.k==='gap'){ const A=[].concat(g.a[x.n]); return A[0]+(A.length>1?' (also accepted: '+A.slice(1).join(', ')+')':''); }
+  if(g.k==='two') return g.a.map(i=>'ABCDE'[i]).join(' and ')+' (in any order)';
+  return ieTxt(x, x.q.a); }
+
+/* question groups, drawn the same way in the test and in the review */
+function ieGroup(g, sec, ans, rev){
+  const key=n=>sec+n, lock=rev?' disabled':'';
+  const mark=(x)=>rev?`<span class="iemok ${ieOk(x,ans)?'ok':'no'}">${ieOk(x,ans)?I.check:I.x}</span>`:'';
+  const qx=(n,q)=>({n, sec, g, q, key:key(n)});
+  let h=`<div class="iemg"><p class="iemins">${g.ins}</p>${g.lim?`<span class="lim">Write ${esc(g.lim)} for each answer</span>`:''}`;
+  if(g.k==='gap'){
+    h+=g.body.replace(/\{(\d+)\}/g,(m,n)=>{ const x=qx(+n); const v=ans[x.key]||'';
+      return `<span class="iemgapw" id="iq-${x.key}"><b class="iemn">${n}</b><input class="field iemgap" data-k="${x.key}" value="${esc(v)}" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Answer ${n}"${lock}>${mark(x)}</span>`; });
+  } else if(g.k==='mc'){
+    h+=g.qs.map(q=>{ const x=qx(q.n,q); return `<div class="iemq" id="iq-${x.key}"><p class="iemqt"><b class="iemn">${q.n}</b> ${esc(q.q)} ${mark(x)}</p><div class="choices">${q.c.map((c,i)=>`<button class="choice" data-k="${x.key}" data-v="${i}" aria-pressed="${ans[x.key]===i}"${lock}><span class="letter">${'ABCD'[i]}</span><span>${escI(c)}</span></button>`).join('')}</div></div>`; }).join('');
+  } else if(g.k==='tf'||g.k==='yn'){
+    const yn=g.k==='yn'?1:0;
+    h+=`<div class="tipbox iemkey">${yn?'<b>YES</b> if the statement agrees with the views of the writer<br><b>NO</b> if the statement contradicts the views of the writer<br><b>NOT GIVEN</b> if it is impossible to say what the writer thinks about this':'<b>TRUE</b> if the statement agrees with the information<br><b>FALSE</b> if the statement contradicts the information<br><b>NOT GIVEN</b> if there is no information on this'}</div>`;
+    h+=g.qs.map(q=>{ const x=qx(q.n,q); return `<div class="iemq" id="iq-${x.key}"><p class="iemqt"><b class="iemn">${q.n}</b> ${esc(q.q)} ${mark(x)}</p><div class="iemtf">${'TFN'.split('').map(v=>`<button class="choice" data-k="${x.key}" data-v="${v}" aria-pressed="${ans[x.key]===v}"${lock}>${IETF[v][yn]}</button>`).join('')}</div></div>`; }).join('');
+  } else if(g.k==='match'){
+    const sel=x=>`<select class="field iemsel" data-k="${x.key}" aria-label="Answer ${x.n}"${lock}><option value="">–</option>${g.opts.map(o=>`<option value="${esc(o[0])}"${ans[x.key]===o[0]?' selected':''}>${esc(o[0])}</option>`).join('')}</select>`;
+    h+=`<div class="iembox"><p class="lbl">${esc(g.box||'Options')}</p>${g.opts.map(o=>`<p><b>${esc(o[0])}</b>&nbsp; ${esc(o[1])}</p>`).join('')}</div>`;
+    if(g.summary) h+=`<div class="iemform">`+g.summary.replace(/\{(\d+)\}/g,(m,n)=>{ const q=g.qs.find(q=>q.n===+n), x=qx(+n,q); return `<span class="iemgapw" id="iq-${x.key}"><b class="iemn">${n}</b>${sel(x)}${mark(x)}</span>`; })+`</div>`;
+    else h+=g.qs.map(q=>{ const x=qx(q.n,q); return `<div class="iemq iemrow" id="iq-${x.key}"><b class="iemn">${q.n}</b><span>${esc(q.q)}</span>${sel(x)}${mark(x)}</div>`; }).join('');
+  } else if(g.k==='two'){
+    const x=qx(g.ns[0]); const v=[].concat(ans[x.key]||[]);
+    h+=`<div class="iemq" id="iq-${x.key}"><p class="iemqt"><b class="iemn">${g.ns.join('–')}</b> ${esc(g.q)}${rev?` ${mark({...x,j:0})}${mark({...x,j:1})}`:''}</p><span class="lim">Choose TWO</span><div class="choices">${g.c.map((c,i)=>`<button class="choice" data-k2="${x.key}" data-v="${i}" aria-pressed="${v.includes(i)}"${lock}><span class="letter">${'ABCDE'[i]}</span><span>${escI(c)}</span></button>`).join('')}</div></div>`;
+  }
+  return h+'</div>'; }
+function ieWireQs(root, M){
+  root.querySelectorAll('.iemgap').forEach(el=>el.oninput=()=>{ M.ans[el.dataset.k]=el.value; save(false); });
+  root.querySelectorAll('.iemsel').forEach(el=>el.onchange=()=>{ if(el.value) M.ans[el.dataset.k]=el.value; else delete M.ans[el.dataset.k]; save(false); });
+  root.querySelectorAll('[data-k][data-v]').forEach(b=>b.onclick=()=>{ const k=b.dataset.k, v=/^\d+$/.test(b.dataset.v)?+b.dataset.v:b.dataset.v;
+    if(M.ans[k]===v) delete M.ans[k]; else M.ans[k]=v; root.querySelectorAll(`[data-k="${k}"][data-v]`).forEach(o=>o.setAttribute('aria-pressed', String(M.ans[k]===(/^\d+$/.test(o.dataset.v)?+o.dataset.v:o.dataset.v)))); sfx.tap(); save(false); });
+  root.querySelectorAll('[data-k2]').forEach(b=>b.onclick=()=>{ const k=b.dataset.k2, v=+b.dataset.v; let a=[].concat(M.ans[k]||[]);
+    a=a.includes(v)?a.filter(i=>i!==v):a.concat(v).slice(-2); M.ans[k]=a; root.querySelectorAll(`[data-k2="${k}"]`).forEach(o=>o.setAttribute('aria-pressed', String(a.includes(+o.dataset.v)))); sfx.tap(); save(false); }); }
+
+/* ---------- starting, leaving, the clock ---------- */
+function ieStartAsk(tid){ const T=ieT(tid); if(!T) return;
+  openModal(`<h2>Start ${esc(T.name)}?</h2><p>A full IELTS mock: <b>Listening</b> (4 parts, 40 questions, about 30 minutes), then <b>Academic Reading</b> (3 passages, 40 questions, 60 minutes). You get a band for each and an overall band.</p>
+   <div class="tipbox" style="--tone:var(--cobalt)"><b>Like the real test</b>${TTS?'Use headphones. Each recording plays <b>once</b>. You get 30 seconds to read the questions before each part and 2 minutes to check at the end.':'This device cannot play recordings, so in Listening you will read each transcript for a limited time instead.'} Answers are shown at the end. The clock keeps running if you leave the app.</div>
+   <div class="stack" style="gap:10px"><button class="btn" id="ieFull">Full test (about 1 hour 35 minutes)</button><div class="row"><button class="btn ghost" id="ieL">Listening only</button><button class="btn ghost" id="ieR">Reading only</button></div><button class="btn ghost" data-close>Not now</button></div>`);
+  const go=mode=>{ closeModal(); const M={tid, mode, ts:Date.now(), ans:{}, no:(S.mocks||[]).filter(x=>x.ie).length+1};
+    S.ieLive=M; if(mode==='R') ieRStart(M); else ieLStart(M); };
+  document.getElementById('ieFull').onclick=()=>go('full'); document.getElementById('ieL').onclick=()=>go('L'); document.getElementById('ieR').onclick=()=>go('R'); }
+function ieLStart(M){ M.sec='L'; M.lt=Date.now(); M.lp={part:0, ph:'prep', until:Date.now()+IE_PREP*1000}; save(false); ieOpen(); }
+function ieRStart(M){ M.sec='R'; M.rp=0; M.rdl=Date.now()+IE_RMIN*60000; M.rview='p'; save(false); ieOpen(); }
+function ieOpen(){ LS.hidden=false; document.body.style.overflow='hidden'; clearInterval(IET); IET=setInterval(ieTick,500); const M=S.ieLive;
+  if(M.sec==='L'&&M.lp.ph==='play'&&TTS) M.lp.stopped=1;   // the recording cannot continue after leaving the app
+  if(M.sec==='brk') ieBreak(); else ieShow(); ieTick(); }
+function ieResume(){ if(S.ieLive) ieOpen(); }
+function ieLeft(){ const M=S.ieLive; if(!M) return 0; const u=M.sec==='R'?M.rdl:M.lp&&M.lp.until; return u?Math.max(0,Math.ceil((u-Date.now())/1000)):0; }
+function ieTick(){ const M=S.ieLive; if(!M||LS.hidden||M.sec==='brk'){ clearInterval(IET); return; }
+  const s=ieLeft(), el=document.getElementById('iemClk');
+  if(M.sec==='R'){ if(el){ el.textContent=IEHIDE?'Show time':mmss(s); el.classList.toggle('low', s<=300); } if(s<=0){ clearInterval(IET); ieSubmit('R', true); } return; }
+  const lp=M.lp; if(el) el.textContent=lp.ph==='play'&&!lp.until?'Listening':(lp.ph==='chk'||lp.ph==='gap'?'Check ':'Read ')+mmss(s);
+  if(lp.ph==='play'&&!lp.until) return;
+  if(s<=0) ieNext(); }
+function ieNext(){ const M=S.ieLive, lp=M.lp, last=lp.part>=3;
+  if(lp.ph==='prep') return iePlay();
+  if(lp.ph==='play'){ auStop(); Object.assign(lp, last?{ph:'chk', until:Date.now()+IE_LCHK*1000}:{ph:'gap', until:Date.now()+IE_GAP*1000}); delete lp.stopped; save(false); return ieShow(); }
+  if(lp.ph==='gap'){ M.lp={part:lp.part+1, ph:'prep', until:Date.now()+IE_PREP*1000}; save(false); return ieShow(); }
+  if(lp.ph==='chk'){ clearInterval(IET); return ieSubmit('L', true); } }
+function iePlay(){ const M=S.ieLive, lp=M.lp, P=ieT(M.tid).L[lp.part]; lp.ph='play'; delete lp.stopped;
+  if(TTS){ lp.until=0; save(false); ieShow(); const id=M.ts; auPlay(P.au, ()=>{ const N=S.ieLive; if(N&&N.ts===id&&N.sec==='L'&&N.lp.ph==='play'&&N.lp.part===lp.part&&!LS.hidden) ieNext(); }); }
+  else { lp.until=Date.now()+Math.round(auWords(P)/2.4+10)*1000; save(false); ieShow(); } }
+function ieHead(title, sub){ return `<div class="hd iemw"><button class="x" id="iemX" aria-label="Pause and leave">${I.x}</button><div style="flex:1;min-width:0;line-height:1.2"><b>${title}</b><small class="muted" style="display:block;font-size:12px">${sub}</small></div><button class="mkclk" id="iemClk" aria-label="Time left">&nbsp;</button></div>`; }
+function ieWireHead(){ document.getElementById('iemX').onclick=iePause; const c=document.getElementById('iemClk'); c.onclick=()=>{ if(S.ieLive&&S.ieLive.sec==='R'){ IEHIDE=!IEHIDE; ieTick(); } }; }
+function iePause(){ openModal(`<h2>Leave the test?</h2><p class="muted">Your answers are saved and you can come back from the Practice tab. The clock keeps running while you are away, just like the real test.${S.ieLive&&S.ieLive.sec==='L'?' If you leave during a recording, it starts again from the beginning of that part when you come back.':''}</p>
+  <div class="stack" style="gap:10px"><button class="btn" data-close>Keep going</button><button class="btn ghost" id="ieLv">Leave for now</button><button class="btn ghost" id="ieDs" style="color:var(--bad)">Discard this test</button></div>`);
+  document.getElementById('ieLv').onclick=()=>{ closeModal(); clearInterval(IET); auStop(); save(); closeSession(); };
+  document.getElementById('ieDs').onclick=()=>{ closeModal(); clearInterval(IET); auStop(); delete S.ieLive; save(); closeSession(); }; }
+
+/* ---------- Listening ---------- */
+function ieShow(){ const M=S.ieLive; if(!M) return; return M.sec==='R'?ieRShow():ieLShow(); }
+function ieLShow(){ const M=S.ieLive, T=ieT(M.tid), lp=M.lp, P=T.L[lp.part]; const qs=ieQs(T,'L'), mine=qs.filter(x=>x.pi===lp.part);
+  const rng=`${mine[0].n}–${mine[mine.length-1].n}`;
+  let banner='', parts=[lp.part];
+  if(lp.ph==='prep') banner=`<div class="tipbox iemban" style="--tone:var(--cobalt)"><b>Part ${lp.part+1}: read the questions</b>You have 30 seconds to look at questions ${rng}. ${P.about}</div><button class="btn" id="iePlayNow">Start the recording now</button>`;
+  else if(lp.ph==='play'&&lp.stopped) banner=`<div class="tipbox iemban" style="--tone:var(--saffron)"><b>The recording stopped</b>It stopped when you left the test. Play Part ${lp.part+1} again from the beginning.</div><button class="btn" id="iePlayNow">Play Part ${lp.part+1}</button>`;
+  else if(lp.ph==='play') banner=TTS?`<div class="tipbox iemban" style="--tone:var(--cobalt)"><b>Part ${lp.part+1} is playing</b>Answer as you listen. The recording plays once.</div>`
+    :`<div class="tipbox iemban" style="--tone:var(--cobalt)"><b>Part ${lp.part+1}: read the transcript</b>This device cannot play recordings. The transcript closes when the time is up.</div>${auTrans(P,true)}`;
+  else if(lp.ph==='gap') banner=`<div class="tipbox iemban" style="--tone:var(--good)"><b>End of Part ${lp.part+1}</b>Check your answers. Part ${lp.part+2} starts when the time is up.</div><button class="btn ghost" id="ieGoOn">Go to Part ${lp.part+2} now</button>`;
+  else { parts=[0,1,2,3]; banner=`<div class="tipbox iemban" style="--tone:var(--good)"><b>End of the Listening test</b>You have 2 minutes to check all your answers. Check spelling: a wrongly spelt answer is marked wrong.</div>`; }
+  const n=qs.filter(x=>ieDone(x,M.ans)).length;
+  LS.innerHTML=ieHead(lp.ph==='chk'?'Listening: check your answers':`Listening · Part ${lp.part+1} of 4`, `${esc(T.name)} · ${n} of 40 answered`)
+   +`<div class="bd"><div class="in iemw" style="--tone:var(--cobalt)">${banner}${parts.map(pi=>`${parts.length>1?`<h3 class="iemph">Part ${pi+1}</h3>`:''}${T.L[pi].g.map(g=>ieGroup(g,'L',M.ans,false)).join('')}`).join('')}</div></div>
+   ${lp.ph==='chk'?`<div class="ft"><div class="in iemw"><button class="btn" id="ieSubL">Submit Listening</button></div></div>`:''}`;
+  ieWireHead(); ieWireQs(LS, M); ieTick();
+  const on=(id,f)=>{ const e=document.getElementById(id); if(e) e.onclick=f; };
+  on('iePlayNow', iePlay); on('ieGoOn', ieNext);
+  on('ieSubL', ()=>{ const left=40-qs.filter(x=>ieDone(x,M.ans)).length; if(!left) return ieSubmit('L',false);
+    openModal(`<h2>Submit with ${left} unanswered?</h2><p class="muted">A wrong answer does not lose marks in IELTS, so it is better to write something for every question.</p><div class="row"><button class="btn ghost" data-close>Go back</button><button class="btn" id="ieS2">Submit</button></div>`);
+    document.getElementById('ieS2').onclick=()=>{ closeModal(); ieSubmit('L',false); }; }); }
+
+/* ---------- Reading ---------- */
+function ieRShow(){ const M=S.ieLive, T=ieT(M.tid), qs=ieQs(T,'R'), n=qs.filter(x=>ieDone(x,M.ans)).length;
+  if(M.rview==='grid'){
+    LS.innerHTML=ieHead('Reading: check your work', `${esc(T.name)} · ${n} of 40 answered`)+`<div class="bd"><div class="in"><p class="muted" style="margin:0">Tap a number to go back to that question. After you submit, you cannot change your Reading answers.</p>
+     <div class="mkgrid">${qs.map(x=>`<button data-go="${x.n}" class="${ieDone(x,M.ans)?'done':''}" aria-label="Question ${x.n}, ${ieDone(x,M.ans)?'answered':'not answered'}">${x.n}</button>`).join('')}</div>
+     <div class="mkkey"><span><i class="k1"></i>Answered</span><span><i class="k2"></i>Not answered</span></div></div></div>
+     <div class="ft"><div class="in"><div class="row"><button class="btn ghost" id="ieBk">Back</button><button class="btn" id="ieSubR">Submit Reading</button></div></div></div>`;
+    ieWireHead(); ieTick();
+    LS.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{ const x=qs.find(q=>q.n===+b.dataset.go); M.rp=x.pi; M.rview='p'; save(false); ieRShow(); const el=document.getElementById('iq-'+x.key); if(el) el.scrollIntoView({block:'center'}); });
+    document.getElementById('ieBk').onclick=()=>{ M.rview='p'; ieRShow(); };
+    document.getElementById('ieSubR').onclick=()=>{ const left=40-n; if(!left) return ieSubmit('R',false);
+      openModal(`<h2>Submit with ${left} unanswered?</h2><p class="muted">A wrong answer does not lose marks in IELTS, so it is better to answer every question.</p><div class="row"><button class="btn ghost" data-close>Go back</button><button class="btn" id="ieS2">Submit</button></div>`);
+      document.getElementById('ieS2').onclick=()=>{ closeModal(); ieSubmit('R',false); }; };
+    return; }
+  const P=T.R[M.rp], mine=qs.filter(x=>x.pi===M.rp);
+  LS.innerHTML=ieHead(`Reading · Passage ${M.rp+1} of 3`, `${esc(T.name)} · Questions ${mine[0].n}–${mine[mine.length-1].n} · ${n} of 40 answered`)
+   +`<div class="bd"><div class="in iemw"><div class="iemtabs" role="tablist">${T.R.map((p,i)=>`<button role="tab" data-rp="${i}" aria-selected="${i===M.rp}">Passage ${i+1}</button>`).join('')}<button class="iemjump" id="ieJump">Questions ↓</button></div>
+     <div class="iemgrid"><div class="passage iempass"><h3 style="margin:0 0 8px">${esc(P.title)}</h3>${P.text}</div><div class="iemqs">${P.g.map(g=>ieGroup(g,'R',M.ans,false)).join('')}</div></div></div></div>
+   <div class="ft"><div class="in iemw"><div class="mkft"><button class="btn ghost" id="ieRB" ${M.rp===0?'disabled':''}>Back</button><button class="mknav" id="ieRG">${n} of 40</button><button class="btn" id="ieRN">${M.rp<2?'Next passage':'Check your work'}</button></div></div></div>`;
+  LS.querySelector('.bd').scrollTop=0; ieWireHead(); ieWireQs(LS, M); ieTick();
+  LS.querySelectorAll('[data-rp]').forEach(b=>b.onclick=()=>{ M.rp=+b.dataset.rp; save(false); ieRShow(); });
+  LS.querySelectorAll('.iemgap,.iemsel,[data-v]').forEach(el=>el.addEventListener(el.tagName==='BUTTON'?'click':'change', ()=>{ const g=document.getElementById('ieRG'); if(g) g.textContent=qs.filter(x=>ieDone(x,M.ans)).length+' of 40'; }));
+  document.getElementById('ieJump').onclick=()=>{ const bd=LS.querySelector('.bd'), q=LS.querySelector('.iemqs'), j=document.getElementById('ieJump'); const down=bd.scrollTop+40<q.offsetTop-bd.offsetTop;
+    bd.scrollTop=down?q.getBoundingClientRect().top-bd.getBoundingClientRect().top+bd.scrollTop-8:0; };
+  LS.querySelector('.bd').addEventListener('scroll', e=>{ const j=document.getElementById('ieJump'), q=LS.querySelector('.iemqs'); if(j&&q) j.textContent=q.getBoundingClientRect().top<e.target.getBoundingClientRect().top+120?'Passage ↑':'Questions ↓'; });
+  document.getElementById('ieRB').onclick=()=>{ M.rp=Math.max(0,M.rp-1); save(false); ieRShow(); };
+  document.getElementById('ieRN').onclick=()=>{ if(M.rp<2){ M.rp++; save(false); ieRShow(); } else { M.rview='grid'; ieRShow(); } };
+  document.getElementById('ieRG').onclick=()=>{ M.rview='grid'; ieRShow(); }; }
+
+/* ---------- submitting, the break, the result ---------- */
+function ieSubmit(sec, auto){ const M=S.ieLive; if(!M||M.sec!==sec) return; clearInterval(IET); auStop(); closeModal();
+  const T=ieT(M.tid), qs=ieQs(T,sec), r=qs.filter(x=>ieOk(x,M.ans)).length;
+  const secs=sec==='R'?Math.min(IE_RMIN*60, Math.round((Date.now()-(M.rdl-IE_RMIN*60000))/1000)):Math.round((Date.now()-M.lt)/1000);
+  M[sec+'res']={r, band:ieBand(sec,r), secs, auto:!!auto};
+  if(M.mode==='full'&&sec==='L'){ M.sec='brk'; save(); return ieBreak(); }
+  ieFinish(); }
+function ieBreak(){ const M=S.ieLive; LS.hidden=false; document.body.style.overflow='hidden';
+  LS.innerHTML=`<div class="bd"><div class="in"><div class="done-hero"><div class="crown" style="color:var(--cobalt)">${I.flag}</div><h1 style="color:var(--cobalt)">Listening done</h1><p class="muted" style="margin:0">${M.Lres&&M.Lres.auto?'Time ran out, so your answers were submitted. ':''}Take a short break and a deep breath.</p></div>
+   <div class="tipbox" style="--tone:var(--cobalt)"><b>Next: Academic Reading</b>3 passages and 40 questions in 60 minutes. That is about 20 minutes a passage. The clock starts when you tap Start.</div></div></div>
+   <div class="ft"><div class="in"><button class="btn" id="ieRGo">Start Reading</button><button class="btn ghost" id="ieRNo">Stop and see my Listening result</button></div></div>`;
+  document.getElementById('ieRGo').onclick=()=>ieRStart(S.ieLive);
+  document.getElementById('ieRNo').onclick=ieFinish; }
+function ieFinish(){ const M=S.ieLive; if(!M) return; clearInterval(IET); auStop(); const T=ieT(M.tid);
+  const L=M.Lres||null, R=M.Rres||null, both=!!(L&&R);
+  const score=both?ieOverall(L.band,R.band):(L||R).band, secs=(L?L.secs:0)+(R?R.secs:0);
+  const prev=(S.mocks||[]).filter(x=>x.ie&&x.mods===2).map(x=>x.score), pb=both&&prev.length&&score>Math.max(...prev);
+  const entry={ie:1, ts:Date.now(), no:M.no, test:M.tid, name:T?T.name:'', score, mods:both?2:1, L:L?L.band:null, R:R?R.band:null, lr:L?L.r:null, rr:R?R.r:null, r:(L?L.r:0)+(R?R.r:0), n:(L?40:0)+(R?40:0), secs};
+  (S.mocks=S.mocks||[]).unshift(entry); S.mocks=S.mocks.slice(0,20); S.secs+=secs;
+  S.ieRev={tid:M.tid, ans:M.ans, entry}; delete S.ieLive;
+  const xp=15*entry.mods+(pb?10:0), bumped=addXp(xp);
+  logEvent({k:'mock', l:`IELTS ${entry.name}${both?'':' ('+(L?'Listening':'Reading')+' only)'} · band ${fmtSc(score)}`, xp, acc:Math.round(entry.r/Math.max(1,entry.n)*100), dur:secs});
+  save(); sfx.done(); ieReport(S.ieRev, {xp, bumped, pb}); }
+function ieReport(rec, extra){ const e=rec.entry, T=ieT(rec.tid); LS.hidden=false; document.body.style.overflow='hidden';
+  if(!T){ closeSession(); return; }
+  const tile=(sec,c)=>e[sec]==null?'':`<div style="--c:var(--${c})"><span>${IESEC[sec]}</span><b>${fmtSc(e[sec])}</b></div>`;
+  const secRev=sec=>{ if(e[sec]==null) return ''; const qs=ieQs(T,sec), arr=sec==='L'?T.L:T.R;
+    return `<div class="card"><p class="lbl">${IESEC[sec]} · ${e[sec==='L'?'lr':'rr']} of 40 right · band ${fmtSc(e[sec])}</p>
+     <div class="mkrev">${arr.map((p,pi)=>`<details><summary><span>${sec==='L'?'Part '+(pi+1):'Passage '+(pi+1)+': '+esc(p.title)}</span><span class="pill">${qs.filter(x=>x.pi===pi&&ieOk(x,rec.ans)).length}/${qs.filter(x=>x.pi===pi).length}</span></summary>
+       ${sec==='L'?auTrans(p,false):`<details class="look"><summary>Show the passage</summary><div class="passage">${p.text}</div></details>`}
+       <div class="iemans">${qs.filter(x=>x.pi===pi).map(x=>{ const ok=ieOk(x,rec.ans), y=ieTxt(x, x.g.k==='two'?[].concat(rec.ans[x.key]||[]):rec.ans[x.key]);
+         return `<p><span class="iemok ${ok?'ok':'no'}">${ok?I.check:I.x}</span><b>${x.n}</b> ${y==null?'<span class="muted">No answer.</span>':'Your answer: '+esc(y)+'.'}${ok?'':` <span style="color:var(--good)">Correct: ${esc(ieRight(x))}</span>`}</p>`; }).join('')}</div>
+       <details class="look"><summary>See the questions</summary>${p.g.map(g=>ieGroup(g,sec,rec.ans,true)).join('')}</details></details>`).join('')}</div></div>`; };
+  LS.innerHTML=`<div class="hd"><button class="x" id="iemRX" aria-label="Close">${I.x}</button><div style="flex:1;font-weight:800">IELTS ${esc(e.name)} results</div></div><div class="bd"><div class="in">
+   <div class="done-hero" style="padding-top:8px"><p class="lbl" style="margin:0">${e.mods===2?'Overall band (Listening and Reading)':IESEC[e.L!=null?'L':'R']+' band'}</p><h1 class="mkscore">${fmtSc(e.score)}</h1><p class="muted" style="margin:0">${band(e.score)} user${e.mods<2?' · one section only':''}</p>
+    ${extra&&extra.pb?`<p style="font-weight:800;color:var(--good);margin:0">New personal best!</p>`:''}</div>
+   <div class="res" style="grid-template-columns:repeat(${(e.L!=null)+(e.R!=null)+1},minmax(0,1fr))">${tile('L','cobalt')}${tile('R','plum')}<div style="--c:var(--saffron)"><span>${extra?'XP earned':'Time'}</span><b>${extra?'+'+extra.xp:mmss(e.secs)}</b></div></div>
+   <p class="muted" style="margin:0;font-size:14px">Bands come from the raw-score tables usually used for IELTS Listening and Academic Reading${e.lr!=null?`: Listening ${e.lr}/40`:''}${e.rr!=null?`${e.lr!=null?',':':'} Reading ${e.rr}/40`:''}. It is a practice estimate, not an official IELTS result. Writing and Speaking are not included.</p>
+   ${secRev('L')}${secRev('R')}
+   ${extra&&extra.bumped?`<p style="color:var(--saffron);font-weight:800;text-align:center;margin:0">${S.streak}-day streak!</p>`:''}
+  </div></div><div class="ft"><div class="in"><button class="btn" id="iemRC">Done</button></div></div>`;
+  LS.querySelector('.bd').scrollTop=0;
+  document.getElementById('iemRX').onclick=closeSession; document.getElementById('iemRC').onclick=closeSession; }
+
+/* ---------- Practice tab card ---------- */
+function ieMockCard(){ const M=S.ieLive, h=(S.mocks||[]).filter(x=>x.ie), full=h.filter(x=>x.mods===2), best=full.length?Math.max(...full.map(x=>x.score)):null;
+  const cur=M&&ieT(M.tid), st=M?(M.sec==='brk'?'Continue to Reading':M.sec==='R'?`Resume Reading · ${mmss(ieLeft())} left`:`Resume Listening · Part ${M.lp.part+1}`):'';
+  return `<div class="card stack" style="gap:10px;border-color:var(--cobalt)"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h2 style="font-size:20px">IELTS mock test</h2>${best!=null?`<span class="pill good">Best ${fmtSc(best)}</span>`:''}</div>
+   <p style="margin:0" class="muted">A full timed test like the real one: Listening (4 parts, each recording played once) and Academic Reading (3 passages in 60 minutes), 80 questions in all. You get a band for each section and an overall band.</p>
+   ${h.length?`<div class="mkhist">${h.slice(0,6).map(x=>`<span><b>${fmtSc(x.score)}</b><small>${esc(x.name||'')} · ${new Date(x.ts).toLocaleDateString(undefined,{month:'short',day:'numeric'})}${x.mods<2?' · '+(x.L!=null?'L':'R')+' only':''}</small></span>`).join('')}</div>`:''}
+   ${M&&cur?`<button class="btn saff" id="ieGo">${esc(cur.name)}: ${st}</button>`:`<div class="stack" style="gap:8px">${IEM.map(t=>{ const d=full.filter(x=>x.test===t.id); return `<button class="btn${d.length?' ghost':''}" data-iet="${t.id}">${d.length?`${esc(t.name)} again · best ${fmtSc(Math.max(...d.map(x=>x.score)))}`:'Start '+esc(t.name)}</button>`; }).join('')}</div>`}
+   ${S.ieRev&&!M?`<button class="btn ghost" id="ieRv">Review my last test</button>`:''}</div>`; }
+function ieWire(){ const g=document.getElementById('ieGo'); if(g) g.onclick=()=>{ if(S.ieLive&&ieT(S.ieLive.tid)) ieResume(); };
+  document.querySelectorAll('[data-iet]').forEach(b=>b.onclick=()=>ieStartAsk(b.dataset.iet));
+  const r=document.getElementById('ieRv'); if(r) r.onclick=()=>ieReport(S.ieRev); }
 function growCard(st){ const h=st.mocks||[];
   return `<div class="card"><p class="lbl">Skill levels · ${totalLv(st)} of ${MAXLV}</p><div class="lvrows">${UNITS.map(u=>{ const lv=mLevel(u,st); return `<div class="lvrow"><span>${u.title}</span><span class="pips sm" style="--tone:var(--${toneOf(u)})" aria-label="Level ${lv} of 5">${pipsHtml(lv)}</span></div>`; }).join('')}</div>
    <p class="lbl" style="margin:14px 0 8px">Mock tests</p>${h.length?mockHist(h):`<p class="muted" style="margin:0;font-size:14px">No mock tests yet.</p>`}</div>`; }
