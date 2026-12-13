@@ -20,6 +20,15 @@ A version with no student bullets (for example a quiet fix) does not pop up "Wha
 
 Versions before 2.1 were numbered afterwards from the project history.
 
+## 2.2.0 (2026-12-13)
+
+- New in IELTS: full mock tests. Practice › IELTS mock test gives you a timed Listening test (4 parts, each recording played once) and an Academic Reading test (3 passages in 60 minutes), with a band for each and an overall band. Two complete tests to start with.
+- After a mock test you can review every answer, read the recording transcripts and look back at the passages.
+
+### Teacher
+
+- Mock test content is in source/ielts/mock.js (all original). Students' mock bands show in the Mock column of the class roster.
+
 ## 2.1.1 (2026-12-12)
 
 ### Teacher
