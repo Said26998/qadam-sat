@@ -20,6 +20,10 @@ A version with no student bullets (for example a quiet fix) does not pop up "Wha
 
 Versions before 2.1 were numbered afterwards from the project history.
 
+## 2.3.2 (2026-12-13)
+
+- IELTS Speaking: what you say now always appears in your answer box, also on iPhone and iPad and when you tap Next while still speaking.
+
 ## 2.3.1 (2026-12-13)
 
 ### Teacher
