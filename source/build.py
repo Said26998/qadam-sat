@@ -63,7 +63,7 @@ def page(exam, content, up):
     i = body.rfind('})();')
     body = body[:i] + '};' + body[i+5:]
     name = 'Qadam IELTS' if exam == 'ielts' else 'Qadam SAT'
-    sub = ('A few minutes of IELTS Reading, Listening and vocabulary every day.' if exam == 'ielts'
+    sub = ('A few minutes of IELTS Reading, Listening, Writing, Speaking and vocabulary every day.' if exam == 'ielts'
            else 'A few minutes of SAT Reading &amp; Writing every day.')
     gate = (rd('gate.html').replace('{{NAME}}', name).replace('{{SUB}}', sub)
             .replace('{{SAT_HREF}}', up + '?sat' if up else './').replace('{{IELTS_HREF}}', 'ielts/' if not up else './')
@@ -78,7 +78,7 @@ def page(exam, content, up):
         pre += "try{if(localStorage.getItem('qadam-exam')==='ielts'&&!/[?&]sat\\b/.test(location.search))location.replace('ielts/'+location.hash);else if(/[?&]sat\\b/.test(location.search))history.replaceState(null,'',location.pathname+location.hash);}catch(e){}"
     pre += "try{localStorage.setItem('qadam-exam','" + exam + "');}catch(e){}</script>\n"
     fb = ''.join(f'<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-{m}-compat.js"></script>\n' for m in ('app', 'auth', 'firestore'))
-    desc = 'Daily IELTS Reading, Listening and vocabulary practice' if exam == 'ielts' else 'Daily SAT Reading and Writing practice'
+    desc = 'Daily IELTS Reading, Listening, Writing and Speaking practice' if exam == 'ielts' else 'Daily SAT Reading and Writing practice'
     out = ('<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n'
            '<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">\n'
            + pre +

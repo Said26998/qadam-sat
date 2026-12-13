@@ -20,6 +20,12 @@ A version with no student bullets (for example a quiet fix) does not pop up "Wha
 
 Versions before 2.1 were numbered afterwards from the project history.
 
+## 2.3.1 (2026-12-13)
+
+### Teacher
+
+- The SAT / IELTS switch on the first page now says IELTS **Full course** instead of "Reading & Listening", and the IELTS welcome line mentions Writing and Speaking too. The band estimate still says Reading and Listening, because it is worked out from those answers only.
+
 ## 2.3.0 (2026-12-13)
 
 - IELTS course: new **Write & Speak** practice in Learn. Write Task 1 and Task 2 answers, or speak Part 1, 2 and 3 answers, and the AI examiner gives you an estimated band for each IELTS criterion, fixes your biggest mistakes and shows a better version.

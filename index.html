@@ -586,7 +586,7 @@ try{var qs=localStorage.getItem('qadam-season'),qm=new Date().getMonth();if(qs==
 </style>
 <div class="gate" id="gate">
   <div class="gin">
-    <nav class="gtabs" aria-label="Choose your course"><a href="./" aria-current="page" data-exam="sat">SAT<small>Reading &amp; Writing</small></a><a href="ielts/" data-exam="ielts">IELTS<small>Reading &amp; Listening</small></a></nav>
+    <nav class="gtabs" aria-label="Choose your course"><a href="./" aria-current="page" data-exam="sat">SAT<small>Reading &amp; Writing</small></a><a href="ielts/" data-exam="ielts">IELTS<small>Full course</small></a></nav>
     <div class="glogo">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 1.5l2.6 4.2 4.8-1.1-1.1 4.8 4.2 2.6-4.2 2.6 1.1 4.8-4.8-1.1L12 22.5l-2.6-4.2-4.8 1.1 1.1-4.8L1.5 12l4.2-2.6-1.1-4.8 4.8 1.1z"/><circle cx="12" cy="12" r="3.6" fill="var(--bg)"/></svg>
       <h1>Qadam SAT</h1>
@@ -7190,7 +7190,7 @@ const I = {
 const EXAM=window.QADAM_EXAM==='ielts'?'ielts':'sat', XN=EXAM==='ielts'?'IELTS':'SAT';
 const IE=EXAM==='ielts', MOCK_ON=!IE;
 /* App version and release notes: filled in by build.py from CHANGELOG.md (newest first: [version, date, [bullets]]). */
-const APP_VERSION="2.3.0", CHANGES=[["2.3.0", "2026-12-13", ["IELTS course: new **Write & Speak** practice in Learn. Write Task 1 and Task 2 answers, or speak Part 1, 2 and 3 answers, and the AI examiner gives you an estimated band for each IELTS criterion, fixes your biggest mistakes and shows a better version."]], ["2.2.0", "2026-12-13", ["New in IELTS: full mock tests. Practice › IELTS mock test gives you a timed Listening test (4 parts, each recording played once) and an Academic Reading test (3 passages in 60 minutes), with a band for each and an overall band. Two complete tests to start with.", "After a mock test you can review every answer, read the recording transcripts and look back at the passages."]]];
+const APP_VERSION="2.3.1", CHANGES=[["2.3.0", "2026-12-13", ["IELTS course: new **Write & Speak** practice in Learn. Write Task 1 and Task 2 answers, or speak Part 1, 2 and 3 answers, and the AI examiner gives you an estimated band for each IELTS criterion, fixes your biggest mistakes and shows a better version."]], ["2.2.0", "2026-12-13", ["New in IELTS: full mock tests. Practice › IELTS mock test gives you a timed Listening test (4 parts, each recording played once) and an Academic Reading test (3 passages in 60 minutes), with a band for each and an overall band. Two complete tests to start with.", "After a mock test you can review every answer, read the recording transcripts and look back at the passages."]]];
 const vShort=v=>String(v).replace(/\.0$/,'');
 const COURSE_URL={sat:EXAM==='ielts'?'../?sat':'./', ielts:EXAM==='ielts'?'./':'ielts/'};
 function courseSeg(){ return `<nav class="course" aria-label="Course">${[['sat','SAT'],['ielts','IELTS']].map(([k,l])=>`<a href="${COURSE_URL[k]}"${k===EXAM?' aria-current="page"':''}>${l}</a>`).join('')}</nav>`; }
