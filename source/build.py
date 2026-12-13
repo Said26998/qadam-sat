@@ -1,6 +1,6 @@
 """Build both courses from one app (source/app.html).
    ../index.html       -> Qadam SAT   (content.js)
-   ../ielts/index.html -> Qadam IELTS (ielts/content.js, plus the shared vocabulary, grammar and Reading Gym from content.js)
+   ../ielts/index.html -> Qadam IELTS (ielts/content.js, plus the shared vocabulary, grammar and Reading Gym from content.js, and the mock tests in ielts/mock.js)
    Both pages share sign-in (boot.js, config.js). The first page has SAT / IELTS tabs. See ../SETUP.md."""
 import os, re, json, hashlib
 here = os.path.dirname(os.path.abspath(__file__))
@@ -28,7 +28,7 @@ def ielts_content(sat):
     # IELTS topic word sets go first
     s = sub(r'^const WORDS = ', 'VSETS.unshift(...IELTS_VSETS);\nconst WORDS = ', s)
     s = sub(r'^(const ARTICLES = \[\n.*?^\];\n)', r'\1IELTS_ARTICLES(ARTICLES);\n', s)
-    return rd('ielts/content.js') + '\n' + s + '\n' + rd('ielts/after.js')
+    return rd('ielts/content.js') + '\n' + s + '\n' + rd('ielts/after.js') + '\n' + rd('ielts/mock.js')
 
 
 def changelog():
