@@ -1,6 +1,6 @@
 """Build both courses from one app (source/app.html).
    ../index.html       -> Qadam SAT   (content.js)
-   ../ielts/index.html -> Qadam IELTS (ielts/content.js, plus the shared vocabulary, grammar and Reading Gym from content.js, and the mock tests in ielts/mock.js)
+   ../ielts/index.html -> Qadam IELTS (ielts/content.js and ielts/plus.js, plus the shared vocabulary, grammar and Reading Gym from content.js, and the mock tests in ielts/mock.js)
    Both pages share sign-in (boot.js, config.js). The first page has SAT / IELTS tabs. See ../SETUP.md."""
 import os, re, json, hashlib
 here = os.path.dirname(os.path.abspath(__file__))
@@ -26,9 +26,10 @@ def ielts_content(sat):
     # SATashkent Vocabook word sets: SAT word lists, left out of IELTS (their articles are dropped below)
     s = sub(r'^/\* -+ SATashkent Vocabook.*?\n^VSETS\.push\(\n.*?^\);\n', 'const VOCABOOK_FROM = VSETS.length;\n', s)
     # IELTS topic word sets go first
-    s = sub(r'^const WORDS = ', 'VSETS.unshift(...IELTS_VSETS);\nconst WORDS = ', s)
+    # (the second batch, IELTS_VSETS2 from ielts/plus.js, goes last, so the numbers of the sets before it stay the same)
+    s = sub(r'^const WORDS = ', 'VSETS.unshift(...IELTS_VSETS);\nVSETS.push(...IELTS_VSETS2);\nconst WORDS = ', s)
     s = sub(r'^(const ARTICLES = \[\n.*?^\];\n)', r'\1IELTS_ARTICLES(ARTICLES);\n', s)
-    return rd('ielts/content.js') + '\n' + s + '\n' + rd('ielts/after.js') + '\n' + rd('ielts/mock.js') + '\n' + rd('ielts/output.js')
+    return rd('ielts/content.js') + '\n' + rd('ielts/plus.js') + '\n' + s + '\n' + rd('ielts/after.js') + '\n' + rd('ielts/mock.js') + '\n' + rd('ielts/output.js')
 
 
 def changelog():

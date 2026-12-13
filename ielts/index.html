@@ -343,6 +343,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .wotd .wd{font-family:var(--f-disp);font-weight:800;font-size:28px;color:var(--jade)}
 .wotd .wd span{font-family:var(--f-ui);font-size:14px;font-weight:500;font-style:italic;color:var(--muted)}
 .wotd .ex{font-family:var(--f-read);color:var(--muted);margin:6px 0 0}
+.trw{margin:4px 0 0;font-size:13px;color:var(--muted)}.trw b{font-weight:800;font-size:11px;letter-spacing:.04em;margin-right:3px}
 .vset{display:flex;flex-direction:column;gap:10px}
 .vset .vh{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
 .vset .k{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--jade)}
@@ -1256,6 +1257,447 @@ function IELTS_ARTICLES(list){
   list.splice(0, list.length, ...keep);
 }
 
+/* Qadam IELTS: second batch of lessons, word sets and word translations. All passages, recordings, questions and
+   example sentences are original. build.py puts this file right after content.js, so the helpers there (iTF, iYN,
+   iPAR, paras, orig, iFEAT) can be used here.
+
+   - IELTS_PLUS: extra lessons, by unit id. Each one is added after the unit's existing lessons, so lesson ids that
+     students already have progress on (tfng-1, tfng-2 ...) stay the same.
+   - IELTS_VSETS2: more IELTS word sets (same row format as IELTS_VSETS). build.py adds them at the END of the word
+     sets, so the numbers of the existing sets (and students' progress on them) do not change.
+   - IELTS_TR: Russian and Uzbek translations of the IELTS topic words, shown under the English definition. */
+
+/* ---------- passages ---------- */
+const P2_GLACIER = 'The Fedchenko Glacier in the Pamir Mountains of Tajikistan is more than 70 kilometres long, which makes it one of the longest glaciers in the world outside the polar regions. Measurements taken over the past century show that its lower end has moved back by about a kilometre and that the ice has become thinner. Like other Pamir glaciers, it feeds the rivers that flow down into the Amu Darya.';
+const P2_BIKE = 'The first bicycles, built in Germany in 1817, had no pedals: riders pushed themselves along with their feet. Pedals fixed to the front wheel appeared in the 1860s, and to go faster, makers made the front wheel larger and larger. These "high-wheelers" were fast but dangerous, because a rider who hit a stone could be thrown over the handlebars. The "safety bicycle" of the 1880s, with two wheels of equal size and a chain driving the back wheel, soon replaced them.';
+const P2_UNI = 'Every year more school leavers in our country apply to university, and politicians often celebrate this as progress. I am not so sure. A degree is valuable, but we also need electricians, nurses and skilled builders, and vocational colleges are too often treated as a second-best option. I would like to see the government spend as much on these colleges as on universities. Young people should choose a path because it suits them, not because of what the neighbours will think.';
+const P2_ZOO = 'Modern zoos like to describe themselves as centres of conservation, and some deserve the title: several species that had disappeared in the wild survive today only because zoos bred them. But many zoos still keep large animals, such as elephants, in spaces far too small for them. In my opinion, a zoo that cannot give an animal enough room should not keep that species at all.';
+const P2_SALT = paras([
+  'About 97 per cent of the water on Earth is in the oceans, too salty to drink or to use on farms. As populations grow and droughts become more frequent, more countries are turning to desalination, the removal of salt from seawater, to supply their cities.',
+  'The oldest method is simply to boil seawater and collect the steam, which leaves the salt behind. This works, but heating water needs a great deal of energy, so it has mostly been used in wealthy, oil-producing countries where fuel is cheap.',
+  'Most new plants use reverse osmosis instead: seawater is pushed at high pressure through a membrane with holes so small that salt cannot pass through. Improvements in these membranes have greatly reduced the energy needed since the 1980s, and the cost of desalinated water has fallen with it.',
+  'Desalination still has a serious side effect. For every litre of fresh water produced, plants release more than a litre of very salty water, called brine, often straight back into the sea, where it can harm fish and plants near the outlet. Engineers are now looking for ways to dilute the brine or to extract useful minerals from it.',
+]);
+const P2_FEAT = '<p>Why do so many people choose the car? <b>Dr Amini</b> surveyed 2,000 commuters and found that travel time mattered more than cost: most drivers said they would switch to the bus only if it was at least as fast as driving. <b>Professor Walsh</b> argues that habit is the real obstacle. People rarely think about how they travel, she says, except when their lives change, for example when they move house or start a new job, and that is the best moment to offer them alternatives.</p><p><b>Dr Tanaka</b> studied cities that made public transport free and found that most of the new passengers had previously walked or cycled rather than driven, so traffic hardly fell. <b>Dr Nazarov</b>, meanwhile, points to safety: in his interviews, many parents said they drove their children to school because the roads felt too dangerous for walking.</p>';
+const NAMES3 = ['Dr Amini','Professor Walsh','Dr Tanaka','Dr Nazarov'];
+const P2_CAMEL = 'Camels are famous for surviving in the desert, but the secret is not, as many people believe, water stored in their humps. The humps hold fat, which the animal can use for energy when food is scarce. Camels manage without water mainly because they lose so little of it: their kidneys waste very little water, and their body temperature can rise by several degrees during the day before they start to sweat. When they do find water, they can drink more than 100 litres in a few minutes.';
+const ENDS2 = ['a store of fat rather than water.','losing very little water from their bodies.','allowing their body temperature to rise.','drinking a very large amount very quickly.','storing water in their stomachs.','eating plants that contain water.','resting in the shade during the hottest hours.'];
+const iEND2 = (stem, k, others, e, d) => ({p:P2_CAMEL, q:`Choose the best ending for the sentence.<br><b>${stem} …</b>`, c:[ENDS2[k], ...others.map(i=>ENDS2[i])], e, d});
+const P2_SILKWORM = 'A silkworm spends about a month eating mulberry leaves, and in that time it grows to thousands of times its original weight. It then spins a cocoon from a single thread that can be several hundred metres long. To obtain the silk, producers usually heat the cocoons before the moth can break out, because a moth that escapes cuts the thread into short pieces.';
+const P2_WIND = 'Wind turbines are getting bigger. The blades of the largest offshore turbines are now more than 100 metres long, and a single turbine can supply enough electricity for thousands of homes. Offshore sites are popular because winds at sea are stronger and steadier than on land, and turbines there do not disturb neighbours with noise. However, building and repairing turbines at sea is costly, as ships and special equipment are needed.';
+const P2_MICRO = 'Microplastics are pieces of plastic smaller than five millimetres. Some are made small on purpose, such as the tiny beads once added to face scrubs, but most come from larger objects that slowly break apart in sunlight and waves. Washing synthetic clothes also releases tiny fibres, which pass through water treatment plants and reach rivers and the sea. Microplastics have now been found in fish, in drinking water and even in the air. Scientists do not yet know how harmful they are to human health, but many countries have already banned plastic beads in cosmetics.';
+const BOX2 = '<i>Box: size · sunlight · clothing · uncertain · cosmetics · treatment · proven · fish</i>';
+const iBOX2 = (sum, c, e, d) => ({p:P2_MICRO, q:`Complete the summary with a word from the box.<br>${BOX2}<br><b>${sum}</b>`, c, e, d});
+const P2_GLASS = 'At a glass recycling plant, used bottles are first sorted by colour, because clear, green and brown glass cannot be mixed if the new glass is to keep its colour. The bottles are then washed to remove labels and dirt, and crushed into small pieces known as cullet. Magnets remove any metal caps, and the cullet is melted in a furnace at around 1,500°C together with sand and other raw materials. Finally, the hot liquid glass is poured into moulds to form new bottles. Using cullet saves energy, because it melts at a lower temperature than the raw materials alone.';
+const P2_REDWOOD = 'The tallest trees in the world, the coast redwoods of California, can grow to more than 110 metres. At that height, lifting water from the roots to the top is extremely difficult, and researchers believe this sets a natural limit on how tall a tree can grow. The highest leaves are smaller and thicker than those lower down, a sign that they receive less water.';
+const P2_FLEMING = 'In 1928, Alexander Fleming returned from holiday to find that mould had grown on one of his dishes of bacteria, and that the bacteria around the mould had died. He published his observation, but he was unable to produce the substance, penicillin, in useful amounts. It was another team, working in Oxford more than ten years later, that turned it into a medicine.';
+const SPORT = '<p class="lead">Riverside Sports Centre: membership form</p>';
+const CARHIRE = '<p class="lead">Car hire booking</p>';
+
+const IELTS_PLUS = {
+/* ================= Reading ================= */
+tfng:[[
+  iTF(P2_GLACIER, 'The Fedchenko Glacier has become shorter over the past hundred years.', 'T',
+    'Its lower end "has moved back by about a kilometre," so the glacier is shorter than it was. Same idea, different words: TRUE.', 1),
+  iTF(P2_GLACIER, 'The ice of the glacier is thicker now than it was a century ago.', 'F',
+    'The passage says "the ice has become thinner." That is the opposite of the statement: FALSE.', 1),
+  iTF(P2_GLACIER, 'Water from the glacier is used to produce electricity.', 'N',
+    'The passage says the glacier feeds the rivers that flow into the Amu Darya, but it says nothing about electricity. It sounds possible, but it is NOT GIVEN.', 2),
+  iTF(P2_BIKE, 'Riders of the earliest bicycles moved them with their feet.', 'T',
+    'The first bicycles "had no pedals: riders pushed themselves along with their feet." TRUE.', 1),
+  iTF(P2_BIKE, 'High-wheelers cost more than safety bicycles.', 'N',
+    'The passage compares speed and safety, not price. There is no information about cost, so the answer is NOT GIVEN.', 2),
+  iTF(P2_BIKE, 'On the safety bicycle, the chain turned the front wheel.', 'F',
+    'The safety bicycle had "a chain driving the back wheel." The statement says the front wheel, so the passage contradicts it: FALSE. On the high-wheeler, the pedals were on the front wheel, which is the trap.', 3),
+]],
+ynng:[[
+  iYN(P2_UNI, 'The rise in university applications is entirely a good thing.', 'N',
+    'Politicians call it progress, but the writer says "I am not so sure." The writer does not agree that it is entirely good: NO.', 2),
+  iYN(P2_UNI, 'Vocational colleges should receive as much money as universities.', 'Y',
+    '"I would like to see the government spend as much on these colleges as on universities." YES.', 1),
+  iYN(P2_UNI, 'Some young people choose their studies because of what others think.', 'Y',
+    'The writer says young people should choose a path that suits them, "not because of what the neighbours will think." This shows the writer believes it happens: YES.', 3),
+  iYN(P2_UNI, 'Graduates of vocational colleges usually earn more than university graduates.', 'G',
+    'The writer says society needs electricians, nurses and builders, but gives no view on how much they earn: NOT GIVEN.', 2),
+  iYN(P2_ZOO, 'Some zoos have helped to save species from extinction.', 'Y',
+    'Several species "survive today only because zoos bred them," and the writer says some zoos "deserve the title" of conservation centres: YES.', 1),
+  iYN(P2_ZOO, 'Zoos should stop keeping all large animals.', 'N',
+    'The writer says only that a zoo which "cannot give an animal enough room" should not keep that species. Zoos with enough space may keep them, so the writer disagrees with "all": NO.', 3),
+]],
+head:[[
+  {p:'Octopuses can open jars, escape from tanks and recognise individual people. What makes this remarkable is that their nervous system is organised very differently from ours: most of their nerve cells are in their arms rather than in the brain, and each arm can react to touch and taste on its own. Scientists study them partly to understand whether intelligence can develop in more than one way.',
+   q:Q_HEAD, c:['A clever animal with an unusual design','How to keep octopuses in a tank','How the human brain works','Why octopuses have eight arms'],
+   e:'The paragraph links the octopus\'s intelligence to its very different nervous system. Tanks and the human brain are single details, and the number of arms is never explained.', d:1},
+  {p:'Until the 1990s, most people in the region bought bread every morning from the bakery on their street. Supermarkets have since taken a large share of the market, and many small bakeries have closed. In the last few years, however, a number of new bakeries have opened, selling more expensive bread made by hand. Their owners say customers are happy to pay more for quality and for knowing who made their food.',
+   q:Q_HEAD, c:['The decline and partial return of small bakeries','Why supermarket bread is cheaper','How to bake bread by hand','Shopping habits in the 1990s'],
+   e:'The paragraph has two parts: small bakeries closed, then some new ones opened. "However" introduces the second part, so the heading must include both.', d:2},
+  {p:'Open-plan offices were meant to encourage conversation and teamwork. Yet when researchers followed employees who moved from closed offices into open ones, they found that face-to-face conversation fell sharply, while emails and messages increased. Many workers, it seems, put on headphones to protect themselves from noise and interruptions, and so end up talking to each other less, not more.',
+   q:Q_HEAD, c:['A design that had the opposite effect','The benefits of teamwork','Choosing the right headphones','Why emails are better than meetings'],
+   e:'Open offices were meant to increase conversation, but conversation fell: the opposite of what was intended. Headphones and emails are details that explain the result.', d:2},
+  {p:'Desert locusts usually live alone and avoid one another. After heavy rain, however, plants grow quickly, the insects multiply and they are pushed into close contact. Being touched again and again on their back legs triggers a dramatic change: they change colour, become more active and begin to gather in groups. Within weeks, these groups can join into swarms of millions that travel long distances and destroy crops.',
+   q:Q_HEAD, c:['How a solitary insect becomes a dangerous swarm','The colours of desert insects','Rainfall patterns in deserts','Protecting crops with chemicals'],
+   e:'The paragraph follows the locust from living alone to forming destructive swarms. Colour and rain are steps in the process, and chemicals are not mentioned.', d:3},
+  {p:'In many countries, the number of people who live alone has risen sharply over the past fifty years. Part of the reason is that people live longer, so more elderly people outlive their partners. But the change is also driven by young adults, who marry later than their parents did and can now afford to rent a home on their own.',
+   q:Q_HEAD, c:['Several causes of a social change','Loneliness among elderly people','The rising cost of renting','Why people marry later'],
+   e:'The paragraph describes a change (more people living alone) and gives more than one reason for it. Each other heading covers just one detail, and loneliness is never mentioned.', d:3},
+]],
+info:[[
+  iPAR(P2_SALT, 'Which paragraph describes an environmental problem caused by desalination?', 'D',
+    'Paragraph D: the salty brine released into the sea "can harm fish and plants near the outlet."', 1),
+  iPAR(P2_SALT, 'Which paragraph describes a barrier that salt cannot pass through?', 'C',
+    'Paragraph C: a membrane "with holes so small that salt cannot pass through." A membrane is a kind of barrier.', 1),
+  iPAR(P2_SALT, 'Which paragraph gives reasons why the demand for desalination is growing?', 'A',
+    'Paragraph A: "As populations grow and droughts become more frequent, more countries are turning to desalination." Growing populations and droughts are the reasons.', 2),
+  iPAR(P2_SALT, 'Which paragraph explains why one method has been used mainly in certain countries?', 'B',
+    'Paragraph B: boiling needs a lot of energy, "so it has mostly been used in wealthy, oil-producing countries where fuel is cheap."', 2),
+  iPAR(P2_SALT, 'Which paragraph mentions a fall in the price of fresh water?', 'C',
+    'Paragraph C: "the cost of desalinated water has fallen." "Price" paraphrases "cost." Paragraph B mentions cheap fuel, not cheaper water, which is the trap.', 2),
+  iPAR(P2_SALT, 'Which paragraph mentions research into a use for a waste product?', 'D',
+    'Paragraph D: engineers are looking for ways "to extract useful minerals from" the brine, which is the waste product.', 3),
+]],
+feat:[[
+  iFEAT(P2_FEAT, NAMES3, 'Changes in people\'s lives are a good time to encourage new travel habits.', 'Professor Walsh',
+    'Professor Walsh says people reconsider how they travel when "they move house or start a new job, and that is the best moment to offer them alternatives."', 1),
+  iFEAT(P2_FEAT, NAMES3, 'For drivers, speed matters more than price.', 'Dr Amini',
+    'Dr Amini found "travel time mattered more than cost." Speed paraphrases travel time, and price paraphrases cost.', 1),
+  iFEAT(P2_FEAT, NAMES3, 'Worries about safety affect how children travel to school.', 'Dr Nazarov',
+    'Dr Nazarov found that parents drove their children to school "because the roads felt too dangerous for walking."', 1),
+  iFEAT(P2_FEAT, NAMES3, 'A policy attracted people who had not been driving before.', 'Dr Tanaka',
+    'Dr Tanaka found that free public transport mostly attracted people who "had previously walked or cycled rather than driven."', 2),
+  iFEAT(P2_FEAT, NAMES3, 'Most people do not often think about the way they travel.', 'Professor Walsh',
+    '"People rarely think about how they travel, she says." "Do not often" paraphrases "rarely." A name can be used more than once.', 2),
+]],
+ends:[[
+  iEND2('A camel\'s hump is', 0, [4,5,1],
+    'The passage says the secret is not water: "The humps hold fat." The ending "storing water" repeats the popular belief that the passage corrects.', 1),
+  iEND2('Camels can go without water mainly by', 1, [0,4,6],
+    '"Camels manage without water mainly because they lose so little of it." The hump stores fat for energy, not for water.', 2),
+  iEND2('Camels can delay sweating by', 2, [6,5,3],
+    'Their body temperature "can rise by several degrees during the day before they start to sweat." Resting in the shade is not mentioned.', 2),
+  iEND2('When camels finally reach water, they are capable of', 3, [5,4,1],
+    '"They can drink more than 100 litres in a few minutes": a very large amount, very quickly.', 1),
+]],
+gapr:[[
+  {t:'gap', p:P2_SILKWORM, q:'Complete the sentence with a word from the passage.', s:'A silkworm feeds on ___ leaves.', lim:'ONE WORD ONLY', ans:['mulberry'],
+   e:'"A silkworm spends about a month eating mulberry leaves."', d:1},
+  {t:'gap', p:P2_SILKWORM, q:'Complete the sentence with a word from the passage.', s:'The cocoon is made from one long ___.', lim:'ONE WORD ONLY', ans:['thread'],
+   e:'"It then spins a cocoon from a single thread." "One" paraphrases "a single."', d:1},
+  {t:'gap', p:P2_SILKWORM, q:'Complete the sentence with words from the passage.', s:'Cocoons are heated so that the moth cannot ___.', lim:'NO MORE THAN TWO WORDS', ans:['break out','escape'],
+   e:'Producers heat the cocoons "before the moth can break out." The passage also says a moth that "escapes" damages the thread, so "escape" is accepted.', d:2},
+  {t:'gap', p:P2_WIND, q:'Complete the sentence with a word from the passage.', s:'At sea, the wind is stronger and ___ than on land.', lim:'ONE WORD ONLY', ans:['steadier'],
+   e:'"Winds at sea are stronger and steadier than on land." Copy the word exactly as it is in the passage: steadier, not "more steady."', d:2},
+  {t:'gap', p:P2_WIND, q:'Complete the sentence with a word from the passage.', s:'People living near offshore turbines are not disturbed by ___.', lim:'ONE WORD ONLY', ans:['noise'],
+   e:'Turbines at sea "do not disturb neighbours with noise." "People living near" paraphrases "neighbours."', d:2},
+  {t:'gap', p:P2_WIND, q:'Complete the sentence with a word from the passage.', s:'Repairs at sea are expensive because ___ and special equipment are needed.', lim:'ONE WORD ONLY', ans:['ships'],
+   e:'"Building and repairing turbines at sea is costly, as ships and special equipment are needed." "Expensive" paraphrases "costly."', d:3},
+]],
+sbox:[[
+  iBOX2('Microplastics are defined by their ___, which is less than five millimetres.', ['size','fish','treatment','sunlight'],
+    '"Pieces of plastic smaller than five millimetres": the definition is about how big they are, their size.', 1),
+  iBOX2('Most form when larger objects are broken down by ___ and waves.', ['sunlight','clothing','treatment','size'],
+    'Most come from larger objects "that slowly break apart in sunlight and waves."', 1),
+  iBOX2('Fibres from synthetic ___ reach rivers after washing.', ['clothing','cosmetics','fish','size'],
+    '"Washing synthetic clothes also releases tiny fibres." The box word "clothing" means the same as "clothes."', 2),
+  iBOX2('The effect of microplastics on human health is still ___.', ['uncertain','proven','treatment','sunlight'],
+    '"Scientists do not yet know how harmful they are," so the effect is uncertain. "Proven" says the opposite: it is the trap.', 2),
+  iBOX2('Plastic beads in ___ have been banned in many countries.', ['cosmetics','clothing','treatment','fish'],
+    '"Many countries have already banned plastic beads in cosmetics." Face scrubs, mentioned earlier, are a kind of cosmetic.', 2),
+]],
+flow:[[
+  {t:'gap', p:P2_GLASS, q:'Complete the flow chart: <b>Recycling glass bottles</b>', s:'Stage 1: bottles are sorted by ___.', lim:'ONE WORD ONLY', ans:['colour','color'],
+   e:'"Used bottles are first sorted by colour."', d:1},
+  {t:'gap', p:P2_GLASS, q:'Complete the flow chart: <b>Recycling glass bottles</b>', s:'Stage 2: washed bottles are crushed into ___.', lim:'ONE WORD ONLY', ans:['cullet'],
+   e:'The bottles are "crushed into small pieces known as cullet." A new technical word is often the answer, so copy its spelling carefully.', d:2},
+  {t:'gap', p:P2_GLASS, q:'Complete the flow chart: <b>Recycling glass bottles</b>', s:'Stage 3: ___ remove metal caps.', lim:'ONE WORD ONLY', ans:['magnets'],
+   e:'"Magnets remove any metal caps." The verb "remove" (not "removes") tells you the answer is plural.', d:2},
+  {t:'gap', p:P2_GLASS, q:'Complete the flow chart: <b>Recycling glass bottles</b>', s:'Stage 4: the material is melted at about ___ °C.', lim:'A NUMBER', ans:['1,500','1500'],
+   e:'"Melted in a furnace at around 1,500°C." "About" paraphrases "around."', d:1},
+  {t:'gap', p:P2_GLASS, q:'Complete the flow chart: <b>Recycling glass bottles</b>', s:'Stage 5: the liquid glass is shaped in ___.', lim:'ONE WORD ONLY', ans:['moulds','molds'],
+   e:'"The hot liquid glass is poured into moulds to form new bottles."', d:2},
+  {t:'gap', p:P2_GLASS, q:'Complete the table: <b>Why use cullet?</b>', s:'It saves ___ because it melts at a lower temperature.', lim:'ONE WORD ONLY', ans:['energy'],
+   e:'"Using cullet saves energy, because it melts at a lower temperature than the raw materials alone."', d:3},
+]],
+pick:[[
+  {t:'two', p:P2_WIND, q:'Which TWO reasons for building wind turbines at sea does the writer give?', c:['stronger winds','no noise for neighbours','lower building costs','easier repairs','more space for longer blades'], a:[0,1],
+   e:'Winds at sea are "stronger and steadier," and turbines there "do not disturb neighbours with noise." Building and repairs at sea are more costly, not less, and space is not mentioned.', d:1},
+  {t:'two', p:P2_MICRO, q:'Which TWO sources of microplastics does the writer mention?', c:['larger plastic objects breaking apart','washing synthetic clothes','car tyres','burning plastic bags','old fishing nets'], a:[0,1],
+   e:'Most microplastics come "from larger objects that slowly break apart," and washing synthetic clothes "releases tiny fibres." The other sources are not in the passage, even if they are true in real life.', d:2},
+  {t:'two', q:'Which TWO facilities are available at the campsite this season?', c:['hot showers','a shop','a swimming pool','bicycle hire','a restaurant'], a:[0,1],
+   au:[['W','The campsite has hot showers, and this year we\'ve also opened a small shop selling basic food. The swimming pool is closed for the whole season, I\'m afraid, while it\'s being rebuilt. And we used to rent out bicycles, but we stopped because so many were damaged.']],
+   e:'Showers and the new shop are available. The pool is closed "for the whole season," and bicycle hire "used to" exist. A restaurant is never mentioned.', d:1},
+  {t:'two', q:'Which TWO things does the tutor advise the student to do?', c:['find more recent sources','add a graph or table','change the essay plan','make the essay shorter','interview an expert'], a:[0,1],
+   au:[['M','Your essay plan is fine as it is, so don\'t change it. What I\'d really like you to do is read two or three more recent studies, because most of your sources are quite old. And try to include a graph or a table; at the moment it\'s all text. You don\'t need to worry about the word count. You\'re well within the limit.'],['W','OK. More recent sources, and a graph or table.']],
+   e:'The tutor asks for more recent studies and a graph or table. The plan should not change, and the essay is already within the word limit.', d:2},
+]],
+mcq:[[
+  {p:P2_REDWOOD, q:'According to researchers, what limits how tall a tree can grow?', c:['the difficulty of moving water upwards','the strength of coastal winds','the size of the leaves at the top','a lack of sunlight near the ground'],
+   e:'"Lifting water from the roots to the top is extremely difficult, and researchers believe this sets a natural limit." Small top leaves are a sign of the problem, not its cause.', d:2},
+  {t:'gap', p:P2_REDWOOD, q:'Answer the question with a number from the passage.', s:'How tall can coast redwoods grow? More than ___ metres.', lim:'A NUMBER', ans:['110'],
+   e:'"Coast redwoods... can grow to more than 110 metres."', d:1},
+  {p:P2_FLEMING, q:'What does the passage say about Fleming?', c:['He noticed penicillin\'s effect but did not make it into a usable medicine.','He developed penicillin into a medicine in Oxford.','He grew mould on purpose to kill bacteria.','He kept his discovery secret for ten years.'],
+   e:'Fleming saw that bacteria near the mould had died, but "was unable to produce the substance... in useful amounts." It was "another team" in Oxford that made the medicine, and he published his observation rather than keeping it secret.', d:2},
+  {t:'gap', p:P2_FLEMING, q:'Answer the question with a word from the passage.', s:'What had grown on Fleming\'s dish while he was away? ___', lim:'ONE WORD ONLY', ans:['mould','mold'],
+   e:'"Mould had grown on one of his dishes of bacteria."', d:1},
+  {p:'A survey of 1,500 teenagers found that those who used social media for more than three hours a day were more likely to say they felt anxious. However, the researchers stressed that the study could not show which came first: heavy use might increase anxiety, or anxious teenagers might simply spend more time online.',
+   q:'What point do the researchers make about their study?', c:['It cannot show whether social media causes anxiety.','It proves that social media causes anxiety.','It shows that teenagers should spend less than three hours online.','It found that anxious teenagers rarely use social media.'],
+   e:'The researchers say the study "could not show which came first." A link between two things is not proof that one causes the other. "Proves" is too strong.', d:3},
+]],
+/* ================= Listening ================= */
+lform:[[
+  {t:'gap', q:'Listen and complete the membership form.', p:SPORT, s:'Surname: ___', lim:'ONE WORD', ans:['Fairbank'],
+   au:[['M','Can I have your surname, please?'],['W','Yes, it\'s Fairbank. F, A, I, R, B, A, N, K.'],['M','F, A, I, R, B, A, N, K. Thank you.']],
+   e:'The surname is spelt out: F-A-I-R-B-A-N-K. One wrong letter makes the answer wrong.', d:1},
+  {t:'gap', q:'Listen and complete the membership form.', p:SPORT, s:'Type of membership: ___', lim:'ONE WORD', ans:['individual'],
+   au:[['M','What type of membership would you like?'],['W','I was thinking of the family membership, but actually my husband doesn\'t want to join, so just an individual one, please.']],
+   e:'She first mentions family membership and then changes her mind: "just an individual one."', d:1},
+  {t:'gap', q:'Listen and complete the membership form.', p:SPORT, s:'Main activity: ___', lim:'ONE WORD', ans:['swimming'],
+   au:[['M','Which activities are you most interested in?'],['W','Mainly swimming. I used to play tennis, but I hurt my shoulder, so I\'ve had to give that up. Maybe I\'ll try yoga later in the year.']],
+   e:'"Mainly swimming." Tennis is in the past, and yoga is only a possibility for later.', d:2},
+  {t:'gap', q:'Listen and complete the membership form.', p:SPORT, s:'Monthly fee: £___', lim:'A NUMBER', ans:['35','thirty-five','thirty five'],
+   au:[['M','Individual membership is thirty-five pounds a month. But if you only come before four in the afternoon, it\'s twenty-eight.'],['W','I work during the day, so I\'ll have to come in the evenings.'],['M','OK, then it\'s the full price.']],
+   e:'The cheaper £28 price is only for people who come before 4 pm. She will come in the evenings, so she pays the full £35.', d:3},
+  {t:'gap', q:'Listen and complete the membership form.', p:SPORT, s:'Heard about the centre from: a ___', lim:'ONE WORD', ans:['colleague'],
+   au:[['M','And how did you hear about us?'],['W','A colleague told me about it. I\'d seen your adverts on the buses, but I hadn\'t really paid attention to them.']],
+   e:'"A colleague told me about it." The bus adverts are mentioned, but she did not pay attention to them.', d:2},
+  {t:'gap', q:'Listen and complete the membership form.', p:SPORT, s:'Induction session: ___ at 6.30 pm', lim:'ONE WORD', ans:['Wednesday','Weds'],
+   au:[['M','All new members need a short induction. There\'s one on Monday at six thirty, or on Wednesday at the same time.'],['W','Monday is my late night at work. Wednesday, please.']],
+   e:'Monday does not suit her, so she chooses Wednesday, "at the same time," 6.30.', d:1},
+]],
+lmc:[[
+  {q:'What is the main purpose of the talk?', c:['to explain plans for an old building','to describe the history of a mill','to raise money for the arts'],
+   au:[['N','Good evening, everyone. Tonight I\'m not going to talk about the history of the old mill, as many of you might expect. Instead, I want to explain the council\'s plans to turn it into a community arts centre, and to hear what you think about them.']],
+   e:'The speaker says he is "not going to talk about the history" and will "instead" explain the plans. Raising money is not mentioned.', d:1},
+  {q:'Why did the man change his job?', c:['He wanted to work with people.','He wanted a higher salary.','He wanted a shorter journey to work.'],
+   au:[['M','People assume I left for the money, but actually I\'m earning less now. And my journey to work is about the same. What I really wanted was to work with people, not just with spreadsheets.']],
+   e:'He now earns less, and his journey has not changed. "What I really wanted" introduces the real reason.', d:1},
+  {q:'What does the woman find most difficult about her course?', c:['speaking in seminars','writing essays','the amount of reading'],
+   au:[['W','The reading list is long, but I actually enjoy that. Writing essays used to be hard, but I\'ve got used to it. What I still find really tough is speaking in seminars. I always worry that I\'ll say something wrong.']],
+   e:'She enjoys the reading, and essays "used to be" hard. Speaking in seminars is what she "still" finds tough.', d:2},
+  {q:'How long will the repairs take?', c:['at least four weeks','two weeks','six weeks'],
+   au:[['M','The builders first said two weeks, but now they\'ve found damage to the roof as well, so they think it will be at least four. Hopefully not six, like last time.']],
+   e:'Two weeks was the first estimate, and six weeks was "last time." The new estimate is "at least four."', d:2},
+  {q:'According to the lecturer, why did early farmers settle near rivers?', c:['Floods kept the soil fertile.','Rivers gave them drinking water.','Rivers were useful for transport.'],
+   au:[['N','It\'s often said that early farmers settled by rivers for drinking water. Water was important, of course, but wells could provide that. The key attraction was the floods. Each year, the river left a layer of rich mud on the fields, which kept the soil fertile.']],
+   e:'The lecturer mentions drinking water as a popular idea and then rejects it: "wells could provide that." "The key attraction" signals the answer: the floods.', d:3},
+]],
+lnum:[[
+  {t:'gap', q:'Listen and complete the booking form.', p:CARHIRE, s:'Pick-up date: ___ July', lim:'A NUMBER', ans:['5','5th','fifth'],
+   au:[['W','When would you like to collect the car?'],['M','On the fifteenth of July. Oh, sorry, no, the fifth. My flight lands on the fifth.']],
+   e:'He says "fifteenth" and then corrects himself: "the fifth." Fifteen and fifth sound similar, so listen to the end.', d:2},
+  {t:'gap', q:'Listen and complete the booking form.', p:CARHIRE, s:'Driving licence number: ___', lim:'ONE WORD AND/OR A NUMBER', ans:['GJ4708','GJ 4708'],
+   au:[['W','Could I have your driving licence number?'],['M','Yes, it\'s G, J, four, seven, oh, eight. That\'s G for George and J for Juliet.']],
+   e:'G and J are easy to confuse, which is why he says "G for George, J for Juliet." "Oh" means zero: GJ4708.', d:2},
+  {t:'gap', q:'Listen and complete the booking form.', p:CARHIRE, s:'Number of days: ___', lim:'A NUMBER', ans:['6','six'],
+   au:[['W','And how many days do you need it for?'],['M','From the fifth to the twelfth, so seven days. No, wait. I fly home early on the twelfth, so I\'ll return it on the eleventh. Make it six.']],
+   e:'He first says seven, then changes it because he returns the car on the eleventh: "Make it six."', d:3},
+  {t:'gap', q:'Listen and complete the booking form.', p:CARHIRE, s:'Price per day: £___', lim:'A NUMBER', ans:['44','forty-four','forty four'],
+   au:[['W','A small car is forty-four pounds a day. Not fourteen, I\'m afraid. Forty-four.'],['M','Forty-four. OK.']],
+   e:'She repeats the price and contrasts it with fourteen: £44.', d:1},
+  {t:'gap', q:'Listen and complete the booking form.', p:CARHIRE, s:'Email: m.___@mailbox.com', lim:'ONE WORD', ans:['Sorensen'],
+   au:[['W','And your email address?'],['M','It\'s m dot Sorensen, that\'s S, O, R, E, N, S, E, N, at mailbox dot com.']],
+   e:'The name is spelt out: S-O-R-E-N-S-E-N.', d:1},
+  {t:'gap', q:'Listen and complete the booking form.', p:CARHIRE, s:'The office closes at ___ on the day he arrives.', lim:'A TIME', ans:['6','6 pm','6pm','6.00','6:00','6.00 pm','6:00 pm','18.00','18:00','six','six o\'clock'],
+   au:[['W','Our office is open until half past nine in the evening on weekdays, but on Saturdays we close at six.'],['M','My flight lands on a Saturday, so that\'s the one I need to know. Six o\'clock.']],
+   e:'Half past nine is the weekday time. He arrives on a Saturday, when the office closes at six.', d:3},
+]],
+/* ================= Paraphrase and Skills ================= */
+para:[[
+  {p:orig('The festival attracts visitors from as far away as Japan.'), q:Q_PARA,
+   c:['Some festival visitors come from distant countries such as Japan.','Most festival visitors come from Japan.','The festival is held in Japan every year.','Japanese visitors are the only foreign visitors.'],
+   e:'"As far away as Japan" shows how far some visitors travel. It does not say that most visitors are Japanese, or that they are the only foreigners.', d:1},
+  {p:orig('The bridge was closed owing to high winds.'), q:Q_PARA,
+   c:['High winds were the reason the bridge was closed.','The bridge was closed despite the high winds.','The winds were high because the bridge was closed.','The bridge stayed open in spite of the winds.'],
+   e:'"Owing to" means "because of." The winds caused the closure. The third choice swaps cause and effect.', d:1},
+  {p:orig('The new drug is likely to reduce the risk of heart disease.'), q:Q_PARA,
+   c:['The new drug will probably lower the risk of heart disease.','The new drug will definitely prevent heart disease.','The new drug may increase the risk of heart disease.','The new drug has been proven to cure heart disease.'],
+   e:'"Likely" means "probably," not "definitely" or "proven." "Reduce the risk" is also weaker than "prevent" or "cure."', d:2},
+  {p:orig('Unless the river is cleaned up, the fish will not return.'), q:Q_PARA,
+   c:['The fish will come back only if the river is cleaned.','The fish will return even if the river stays dirty.','The river will be cleaned when the fish return.','Cleaning the river will drive the fish away.'],
+   e:'"Unless" means "if not": no cleaning, no fish. So cleaning is needed before the fish return.', d:2},
+  {p:orig('The population of the town has almost doubled since 2010.'), q:Q_PARA,
+   c:['The town now has nearly twice as many people as it had in 2010.','The town\'s population has doubled every year since 2010.','The town has more than twice as many people as in 2010.','The town\'s population fell by half after 2010.'],
+   e:'"Almost doubled" means nearly twice as many, but not quite. "More than twice" is too much, and "every year" adds an idea that is not there.', d:2},
+  {p:orig('Only after the second test did scientists accept the result.'), q:Q_PARA,
+   c:['Scientists accepted the result once the second test had been done.','Scientists accepted the result before the second test.','The second test made scientists reject the result.','Scientists accepted only the result of the second test.'],
+   e:'"Only after X did Y" means Y happened after X, and not before. The last choice moves "only" and changes the meaning.', d:3},
+]],
+conf:[[
+  {p:'Buying a bigger packet is more ___ than buying several small ones.', q:'Which word correctly completes the sentence?', c:['economical','economic'],
+   e:'"Economical" means saving money. "Economic" is about the economy: economic growth, an economic crisis.', d:2},
+  {p:'The government has promised to ___ the minimum wage next year.', q:'Which word correctly completes the sentence?', c:['raise','rise'],
+   e:'"Raise" needs an object: someone raises something. "Rise" has no object: prices rise.', d:2},
+  {p:'House prices continued to ___ throughout the decade.', q:'Which word correctly completes the sentence?', c:['rise','raise'],
+   e:'Nothing comes after the gap, so we need "rise," which has no object. Compare "the bank raised its prices."', d:2},
+  {p:'There were ___ cars on the road during the holiday.', q:'Which word correctly completes the sentence?', c:['fewer','less'],
+   e:'Cars can be counted, so we use "fewer." "Less" goes with uncountable nouns: less traffic, less money.', d:1},
+  {p:'A large ___ of people now work from home at least one day a week.', q:'Which word correctly completes the sentence?', c:['number','amount'],
+   e:'"People" are countable, so we say "a number of people." "Amount" goes with uncountable nouns: an amount of money, of time.', d:1},
+  {p:'My teacher gave me some useful ___ about the speaking test.', q:'Which word correctly completes the sentence?', c:['advice','advise','advices'],
+   e:'"Advice" is an uncountable noun, so it has no plural: "some advice." "Advise" is the verb: "she advised me to practise."', d:1},
+]],
+};
+IELTS_UNITS.forEach(u=>{ (IELTS_PLUS[u.id]||[]).forEach(l=>u.lessons.push(l)); });
+
+/* ---------- More IELTS word sets (after all other sets, see build.py). Words 1, 5 and 9 become spelling questions. ---------- */
+const IELTS_VSETS2 = [
+{ title:'IELTS Topic: Crime and Law', d:2, words:[
+ ['offender','noun','a person who has committed a crime','Young offenders are sent to special centres.','The court treated him as a first-time ___ because he had never broken the law before.'],
+ ['deterrent','noun','something that makes people decide not to do something, for example a punishment','Heavy fines act as a deterrent to speeding.','The huge fine works as a ___: most drivers now slow down rather than risk paying it.'],
+ ['rehabilitation','noun','helping someone return to a normal, useful life, for example after prison','Prisons should focus on rehabilitation as well as punishment.','The prison offers job training as part of its ___ programme, so that prisoners can find work after release.'],
+ ['convict','verb','to decide officially in a court that someone is guilty of a crime','He was convicted of theft.','There was not enough evidence to ___ him, so the court let him go free.'],
+ ['legislation','noun','a law or a set of laws','New legislation bans smoking in restaurants.','Parliament passed new ___ that makes it illegal to sell cigarettes to anyone under twenty-one.'],
+ ['enforce','verb','to make sure that a law or rule is obeyed','Police enforce the speed limit with cameras.','A law is useless if the police do not ___ it and nobody is ever punished.'],
+ ['juvenile','adj','relating to young people who are not yet adults','Juvenile crime has fallen in the city.','Offenders under eighteen are tried in a ___ court, separately from adults.'],
+ ['penalty','noun','a punishment for breaking a law or rule','The penalty for dropping litter is a fine.','The ___ for parking in a space for disabled drivers is a fine of two hundred pounds.'],
+ ['vandalism','noun','deliberate damage to public or private property','The bus shelter was closed after repeated vandalism.','Someone smashed the windows and painted on the walls; the police are treating it as ___.'],
+ ['prosecute','verb','to officially accuse someone of a crime in a court of law','Shoplifters will be prosecuted.','The shop warned that it would ___ anyone caught stealing and take them to court.'],
+]},
+{ title:'IELTS Topic: Media and Advertising', d:2, words:[
+ ['broadcast','verb','to send out a programme on television or radio','The final will be broadcast live.','The match will be on national television; the channel will ___ it live at eight.'],
+ ['publicity','noun','attention given to someone or something by newspapers, television and so on','The film got a lot of publicity before it opened.','The scandal brought the company a great deal of unwanted ___ in the newspapers.'],
+ ['consumer','noun','a person who buys goods or services','Consumers are spending less on clothes.','Advertising tries to persuade every ___ to buy more than they need.'],
+ ['censorship','noun','the control of what people are allowed to read, watch or say','The film was banned because of censorship.','Under strict ___, newspapers could not publish anything the government disliked.'],
+ ['tabloid','noun','a newspaper with small pages, short stories and many photos, often about famous people','The tabloids printed photos of the singer\'s wedding.','The ___ filled its front page with gossip about a famous footballer.'],
+ ['sponsor','verb','to pay for an event or programme, usually to advertise your company','A bank sponsors the city marathon.','A local bank agreed to ___ the festival in return for having its name on every poster.'],
+ ['headline','noun','the title of a newspaper story, printed in large letters','The headline announced the end of the strike.','Most readers only glance at the ___ in large letters and never read the story itself.'],
+ ['persuasive','adj','able to make people believe or do something','The advert was short but very persuasive.','Her argument was so ___ that the whole committee changed its mind.'],
+ ['audience','noun','the people who watch, listen to or read something','The show has an audience of millions.','The programme is aimed at a young ___, so it is shown after school.'],
+ ['commercial','noun','an advertisement on television or radio','The film was interrupted by commercials every ten minutes.','The company paid a fortune for a thirty-second ___ during the final.'],
+]},
+{ title:'IELTS Topic: Travel and Tourism', d:1, words:[
+ ['destination','noun','the place someone is travelling to','Samarkand is a popular tourist destination.','Our final ___ was Khiva, where the trip ended.'],
+ ['itinerary','noun','a plan of a journey, with the places and times','The itinerary includes two days in Bukhara.','According to the ___, we visit the museum on Monday and the mountains on Tuesday.'],
+ ['accommodation','noun','a place to stay, such as a hotel or flat','The price includes flights and accommodation.','The price covers flights and ___ in a family-run hotel near the old town.'],
+ ['hostel','noun','a cheap place to stay, often with shared rooms, popular with young travellers','We stayed in a hostel near the station.','To save money, the students slept in a ___ where eight people shared one room.'],
+ ['souvenir','noun','something you buy to remind you of a place you visited','She bought a ceramic plate as a souvenir.','He bought a small painted plate as a ___ to remind him of his trip.'],
+ ['sightseeing','noun','visiting interesting places as a tourist','We spent the afternoon sightseeing in the old town.','After the conference, she had a free day for ___ and visited three museums.'],
+ ['ecotourism','noun','travel to natural areas that tries to protect the environment and help local people','Ecotourism has brought income to mountain villages.','Through ___, visitors to the national park help pay for protecting its wildlife.'],
+ ['landmark','noun','a famous building or place that is easy to recognise','The minaret is the city\'s best-known landmark.','The tall tower is such a famous ___ that you can use it to find your way around the city.'],
+ ['excursion','noun','a short trip, usually for a group of people','The hotel organises an excursion to the lake.','On the third day there is an optional ___ to the mountains, returning before dinner.'],
+ ['hospitality','noun','friendly and generous treatment of guests','We were amazed by the hospitality of the villagers.','The family showed us great ___, inviting us to dinner and offering us a bed for the night.'],
+]},
+{ title:'IELTS Topic: Food and Farming', d:1, words:[
+ ['crop','noun','a plant grown in large amounts, especially for food','Cotton is the region\'s main crop.','Wheat is the most important ___ in the north, where farmers grow little else.'],
+ ['harvest','noun','the time when crops are gathered, or the crops that are gathered','The apple harvest was larger than usual.','Farmers worked late every day in September to bring in the ___ before the rain.'],
+ ['fertiliser','noun','a natural or chemical substance added to soil to help plants grow','Too much fertiliser can pollute rivers.','The farmer spread ___ on the field so that the plants would grow faster.'],
+ ['pesticide','noun','a chemical used to kill insects that damage crops','Some pesticides harm bees.','Insects were destroying the crop, so the farmer sprayed a ___ on the plants.'],
+ ['organic','adj','grown or produced without artificial chemicals','Organic vegetables are often more expensive.','The farm is ___: it uses no artificial chemicals at all.'],
+ ['livestock','noun','animals kept on a farm, such as cows and sheep','The family keeps livestock in the mountains.','In winter, the farmers bring their ___, mainly sheep and goats, down from the mountains.'],
+ ['irrigation','noun','supplying water to land through pipes or channels','Irrigation made farming possible in the desert.','Without ___ canals bringing water from the river, nothing would grow in this dry region.'],
+ ['famine','noun','a situation in which many people have too little food for a long time','The drought led to famine.','After three years without rain, the region faced ___, and thousands of people had nothing to eat.'],
+ ['yield','noun','the amount of crops produced by an area of land','New seeds have doubled the yield.','Thanks to better seeds, the ___ per hectare has doubled in ten years.'],
+ ['processed','adj','(of food) changed in a factory, often with added salt, sugar or chemicals','Doctors advise eating less processed food.','Ready meals and sausages are examples of ___ food, which often contains a lot of salt.'],
+]},
+{ title:'IELTS Topic: Culture and Globalisation', d:2, words:[
+ ['globalisation','noun','the process by which countries become more connected through trade and culture','Globalisation has made foreign goods cheaper.','Because of ___, the same shops and brands can now be found in almost every country.'],
+ ['multicultural','adj','including people of many different cultures','London is a multicultural city.','The school is truly ___: its pupils come from forty different countries.'],
+ ['custom','noun','a traditional way of behaving in a society','It is a custom to take off your shoes at the door.','In many homes it is a ___ to offer guests tea as soon as they arrive.'],
+ ['migrant','noun','a person who moves to another place to find work or a better life','Many migrants send money home to their families.','Every spring, thousands of workers travel abroad; each ___ hopes to earn enough to support a family at home.'],
+ ['diversity','noun','a range of different people or things','The city is proud of its cultural diversity.','The festival celebrates the ___ of the region, with music and food from many cultures.'],
+ ['identity','noun','the qualities and history that make a person or group who they are','Language is an important part of national identity.','For many people, their language is a central part of their cultural ___.'],
+ ['indigenous','adj','belonging to a place naturally, rather than arriving from somewhere else','The indigenous people of the area have their own language.','The ___ people had lived in the valley for thousands of years before settlers arrived.'],
+ ['assimilate','verb','to become part of a new group or culture by adopting its ways','Children usually assimilate faster than their parents.','Young children often ___ quickly in a new country, picking up the language within months.'],
+ ['integrate','verb','to become, or help someone become, an accepted part of a group','Language classes help newcomers integrate.','Free language classes help new arrivals ___ into the local community.'],
+ ['cosmopolitan','adj','full of people and influences from many different countries','Dubai is a very cosmopolitan city.','The capital is a ___ city, where you can hear dozens of languages on one street.'],
+]},
+{ title:'IELTS Topic: Energy and Resources', d:2, words:[
+ ['fossil','noun','the remains of an ancient plant or animal; coal, oil and gas are fossil fuels','Coal is a fossil fuel formed from ancient plants.','Coal, oil and gas are called ___ fuels because they formed from plants and animals that lived millions of years ago.'],
+ ['wastage','noun','the loss of something through careless use','Old pipes cause a lot of water wastage.','Leaking pipes lead to huge ___: a third of the water never reaches people\'s homes.'],
+ ['consumption','noun','the amount of something that is used','Electricity consumption rises in summer.','Our electricity ___ doubles in summer, when everyone uses air conditioning.'],
+ ['solar','adj','relating to the sun or using its energy','The school has solar panels on its roof.','The village gets its electricity from ___ panels that collect sunlight.'],
+ ['nuclear','adj','using the energy released when atoms are split','The country plans to build a nuclear power station.','A ___ power station produces a huge amount of electricity from a small amount of uranium.'],
+ ['reservoir','noun','a large lake used to store water for a city or farms','The reservoir supplies water to the whole city.','The city\'s drinking water is stored in a ___ behind the dam.'],
+ ['grid','noun','the network of cables that carries electricity to homes and businesses','The solar farm is connected to the national grid.','Remote villages that are not connected to the electricity ___ often rely on small generators.'],
+ ['efficient','adj','working well without wasting time, energy or money','LED bulbs are more efficient than old bulbs.','The new fridge is more ___: it uses half the electricity of the old one.'],
+ ['shortage','noun','a situation in which there is not enough of something that people need','There is a shortage of doctors in rural areas.','Because of a ___ of teachers, some classes have more than forty pupils.'],
+ ['generate','verb','to produce energy, especially electricity','The dam generates electricity for the region.','The wind farm can ___ enough electricity for twenty thousand homes.'],
+]},
+{ title:'IELTS Writing Task 1: Describing Trends', d:2, words:[
+ ['plateau','noun','a period when a number stops rising or falling and stays at the same level','Sales reached a plateau in 2019.','After years of growth, sales reached a ___ and stayed at the same level for three years.'],
+ ['plummet','verb','to fall suddenly and by a large amount','Profits plummeted during the crisis.','After the factory closed, house prices in the town began to ___, losing half their value in a year.'],
+ ['surge','noun','a sudden, large increase','There was a surge in demand for bicycles.','When the new phone was launched, there was a ___ in sales: twice as many were sold in one week as in the whole previous month.'],
+ ['peak','noun','the highest point or level','Traffic reaches its peak at 8 a.m.','Traffic grows all morning and reaches its ___ at about eight, when the roads are fullest.'],
+ ['stabilise','verb','to stop changing and stay at about the same level','Prices stabilised after a difficult year.','After rising sharply for two years, prices began to ___ and stayed at about the same level.'],
+ ['gradual','adj','happening slowly over a long period','There has been a gradual rise in temperatures.','The change was ___: the number rose by just one or two per cent each year over two decades.'],
+ ['dramatic','adj','sudden and very large','There was a dramatic fall in sales in 2020.','The graph shows a ___ drop: sales fell by 80 per cent in a single month.'],
+ ['proportion','noun','a part of a total, compared with the whole','A large proportion of students live at home.','Only a small ___ of the population, about one person in twenty, cycles to work.'],
+ ['approximately','adv','close to an exact number, but not exactly','Approximately half of the class passed.','The tour lasts ___ two hours, give or take ten minutes.'],
+ ['trend','noun','the general direction in which something is changing','The graph shows an upward trend in car ownership.','Over twenty years the ___ is clear: every year, more people shop online than the year before.'],
+]},
+{ title:'IELTS Writing Task 2: Arguing a View', d:3, words:[
+ ['drawback','noun','a disadvantage or problem','The main drawback of the plan is its cost.','The flat is lovely; its only ___ is that it is far from the metro.'],
+ ['justify','verb','to give good reasons for a decision or opinion','How can the council justify the cost?','The council must ___ spending so much on a stadium when schools need repairs.'],
+ ['controversial','adj','causing a lot of disagreement','Testing on animals remains a controversial issue.','The plan to close the park is ___: half the town supports it, and half is strongly against it.'],
+ ['beneficial','adj','having a good or helpful effect','Regular exercise is beneficial to health.','A short walk after meals is ___ for digestion, according to several studies.'],
+ ['harmful','adj','causing damage or injury','Harmful chemicals were found in the river.','Using a phone late at night is ___ to sleep, because the light keeps the brain awake.'],
+ ['perspective','noun','a particular way of thinking about something','Travel gives young people a new perspective on life.','Living abroad gave her a fresh ___ and changed the way she saw her own country.'],
+ ['undeniable','adj','certainly true; impossible to argue against','The benefits of vaccination are undeniable.','The evidence is ___: every study shows the same result.'],
+ ['tackle','verb','to make an effort to deal with a difficult problem','The government must tackle unemployment.','The city introduced a charge for driving in the centre to ___ its traffic problem.'],
+ ['prioritise','verb','to treat something as more important than other things','Schools should prioritise reading.','With so little money, the council must ___ repairs to schools and hospitals over new parks.'],
+ ['resolve','verb','to find a solution to a problem or disagreement','The two sides met to resolve the dispute.','Building more homes would help to ___ the housing shortage, but only if they are affordable.'],
+]},
+];
+
+/* ---------- Russian and Uzbek translations of the IELTS topic words: word -> [Russian, Uzbek] ---------- */
+const IELTS_TR = {
+ // Environment
+ emissions:['выбросы','chiqindi gazlar'], renewable:['возобновляемый','qayta tiklanadigan'], conservation:['охрана природы','tabiatni muhofaza qilish'],
+ deforestation:['вырубка лесов','o‘rmonlarni kesish'], pollutant:['загрязняющее вещество','ifloslantiruvchi modda'], sustainable:['устойчивый, не вредящий природе','barqaror, tabiatga zarar yetkazmaydigan'],
+ biodiversity:['биоразнообразие','biologik xilma-xillik'], erosion:['эрозия','eroziya, yemirilish'], habitat:['среда обитания','yashash muhiti'], recycle:['перерабатывать','qayta ishlamoq'],
+ // Education
+ curriculum:['учебная программа','o‘quv dasturi'], assessment:['оценивание','baholash'], literacy:['грамотность','savodxonlik'], tuition:['обучение; плата за обучение','o‘qitish; o‘qish to‘lovi'],
+ graduate:['окончить (учёбу)','o‘qishni bitirmoq'], compulsory:['обязательный','majburiy'], vocational:['профессиональный (об обучении)','kasb-hunar (ta’limi)'], enrol:['записаться, поступить','o‘qishga yozilmoq'],
+ scholarship:['стипендия, грант на учёбу','grant, stipendiya'], dropout:['бросивший учёбу','o‘qishni tashlab ketgan talaba'],
+ // Technology
+ innovation:['инновация, новшество','innovatsiya, yangilik'], device:['устройство','qurilma'], automation:['автоматизация','avtomatlashtirish'], wireless:['беспроводной','simsiz'],
+ software:['программное обеспечение','dasturiy ta’minot'], database:['база данных','ma’lumotlar bazasi'], digital:['цифровой','raqamli'], surveillance:['наблюдение, слежка','kuzatuv'],
+ gadget:['гаджет, устройство','gadjet, moslama'], upgrade:['модернизировать, обновлять','yangilamoq, takomillashtirmoq'],
+ // Health
+ obesity:['ожирение','semizlik'], nutrition:['питание','ovqatlanish'], sedentary:['сидячий, малоподвижный','kam harakatli'], epidemic:['эпидемия','epidemiya'],
+ diagnosis:['диагноз','tashxis'], contagious:['заразный','yuqumli'], hygiene:['гигиена','gigiyena'], vaccinate:['вакцинировать, делать прививку','emlamoq'],
+ immunity:['иммунитет','immunitet'], 'well-being':['благополучие','farovonlik, sog‘lik'],
+ // Work and Economy
+ unemployment:['безработица','ishsizlik'], income:['доход','daromad'], recession:['экономический спад','iqtisodiy tanazzul'], incentive:['стимул','rag‘bat'],
+ salary:['зарплата','oylik maosh'], commute:['ездить на работу','ishga qatnamoq'], entrepreneur:['предприниматель','tadbirkor'], productivity:['производительность','unumdorlik'],
+ inflation:['инфляция','inflyatsiya'], outsource:['передавать работу сторонней фирме','ishni boshqa tashkilotga topshirmoq'],
+ // Cities and Society
+ infrastructure:['инфраструктура','infratuzilma'], congestion:['пробки, перегруженность','tirbandlik'], urbanisation:['урбанизация','urbanizatsiya, shaharlashuv'], residential:['жилой','turar-joy (hududi)'],
+ pedestrian:['пешеход','piyoda'], affordable:['доступный по цене','hamyonbop'], overcrowded:['переполненный','odam bilan to‘lib ketgan'], amenities:['удобства (магазины, парки и т. п.)','qulayliklar (do‘kon, bog‘ va h.k.)'],
+ suburb:['пригород','shahar chekkasi'], community:['сообщество, местные жители','jamoa, mahalla'],
+ // Crime and Law
+ offender:['правонарушитель','huquqbuzar'], deterrent:['сдерживающий фактор','to‘xtatuvchi omil'], rehabilitation:['реабилитация','reabilitatsiya'], convict:['признать виновным, осудить','aybdor deb topmoq'],
+ legislation:['законодательство','qonunchilik'], enforce:['обеспечивать соблюдение (закона)','ijrosini ta’minlamoq'], juvenile:['несовершеннолетний','voyaga yetmagan'], penalty:['наказание, штраф','jazo, jarima'],
+ vandalism:['вандализм','vandalizm, mulkni qasddan buzish'], prosecute:['привлекать к суду','sudga bermoq'],
+ // Media and Advertising
+ broadcast:['транслировать','efirga uzatmoq'], publicity:['огласка, внимание прессы','ommaviy e’tibor, shov-shuv'], consumer:['потребитель','iste’molchi'], censorship:['цензура','senzura'],
+ tabloid:['бульварная газета','sariq matbuot gazetasi'], sponsor:['спонсировать','homiylik qilmoq'], headline:['заголовок','sarlavha'], persuasive:['убедительный','ishonarli'],
+ audience:['аудитория, зрители','tomoshabinlar, auditoriya'], commercial:['рекламный ролик','reklama roligi'],
+ // Travel and Tourism
+ destination:['место назначения','manzil'], itinerary:['маршрут поездки','sayohat rejasi'], accommodation:['жильё, размещение','turar joy'], hostel:['хостел','hostel, arzon mehmonxona'],
+ souvenir:['сувенир','esdalik sovg‘a'], sightseeing:['осмотр достопримечательностей','diqqatga sazovor joylarni ko‘rish'], ecotourism:['экотуризм','ekoturizm'], landmark:['достопримечательность, ориентир','mashhur joy, mo‘ljal'],
+ excursion:['экскурсия, поездка','ekskursiya, qisqa sayohat'], hospitality:['гостеприимство','mehmondo‘stlik'],
+ // Food and Farming
+ crop:['сельскохозяйственная культура','ekin'], harvest:['урожай, сбор урожая','hosil, hosil yig‘imi'], fertiliser:['удобрение','o‘g‘it'], pesticide:['пестицид','pestitsid'],
+ organic:['органический','organik'], livestock:['скот','chorva mollari'], irrigation:['орошение','sug‘orish'], famine:['голод','ocharchilik'],
+ yield:['урожайность','hosildorlik'], processed:['переработанный (о продуктах)','qayta ishlangan (oziq-ovqat)'],
+ // Culture and Globalisation
+ globalisation:['глобализация','globallashuv'], multicultural:['многокультурный','ko‘p madaniyatli'], custom:['обычай','urf-odat'], migrant:['мигрант','migrant'],
+ diversity:['разнообразие','xilma-xillik'], identity:['идентичность','o‘zlik'], indigenous:['коренной (о народе)','tub (aholi)'], assimilate:['ассимилироваться','singib ketmoq'],
+ integrate:['интегрироваться, влиться','qo‘shilib ketmoq'], cosmopolitan:['космополитичный, многонациональный','ko‘p millatli, kosmopolit'],
+ // Energy and Resources
+ fossil:['ископаемое','qazilma'], wastage:['потери, растрата','isrof'], consumption:['потребление','iste’mol'], solar:['солнечный','quyosh (energiyasi)'],
+ nuclear:['ядерный, атомный','yadroviy, atom'], reservoir:['водохранилище','suv ombori'], grid:['энергосеть','elektr tarmog‘i'], efficient:['эффективный, экономичный','samarali, tejamkor'],
+ shortage:['нехватка','yetishmovchilik'], generate:['вырабатывать (энергию)','ishlab chiqarmoq (energiya)'],
+ // Writing Task 1
+ plateau:['плато, период без изменений','o‘zgarmay qolgan davr'], plummet:['резко упасть','keskin tushib ketmoq'], surge:['резкий рост','keskin o‘sish'], peak:['пик, высшая точка','eng yuqori nuqta'],
+ stabilise:['стабилизироваться','barqarorlashmoq'], gradual:['постепенный','asta-sekin'], dramatic:['резкий, разительный','keskin'], proportion:['доля','ulush'],
+ approximately:['приблизительно','taxminan'], trend:['тенденция','tendensiya'],
+ // Writing Task 2
+ drawback:['недостаток','kamchilik'], justify:['обосновать, оправдать','asoslamoq'], controversial:['спорный','munozarali'], beneficial:['полезный','foydali'],
+ harmful:['вредный','zararli'], perspective:['точка зрения, взгляд','nuqtai nazar'], undeniable:['неоспоримый','shubhasiz'], tackle:['браться за решение (проблемы)','hal qilishga kirishmoq'],
+ prioritise:['ставить на первое место','birinchi o‘ringa qo‘ymoq'], resolve:['решить, урегулировать','hal qilmoq'],
+};
+
 /* Qadam SAT: lesson content. All passages and questions are original, written in the style of the digital SAT.
    Item formats:
    - mcq: {p: passage html, q: question, c: [correct, wrong, wrong, wrong], e: explanation}  (choices are shuffled at run time)
@@ -1765,6 +2207,7 @@ const NEAR = [['corroborate','validate','substantiate','concur'],['tentative','p
  ['contemplate','speculate','deliberate'],['intuition','insight','discern'],['notion','premise','conjecture','hypothesis'],['conceive','devise','formulate','postulate'],['feasible','viable','plausible'],['dilemma','paradox'],
  ['aggregate','comprehensive','cumulative'],['magnitude','substantial','profound'],['threshold','premise'],['exemplify','epitomize','illustrate','embody'],['constitute','comprise'],['inherent','intrinsic'],['susceptible','vulnerable','prone'],['formulate','articulate'],['viable','pragmatic'],['poignant','candid']];
 VSETS.unshift(...IELTS_VSETS);
+VSETS.push(...IELTS_VSETS2);
 const WORDS = VSETS.flatMap(s=>s.words.map(w=>w.slice(0,4)));
 
 // Wrong meanings (definition choices) come from the same word set first, so students must tell close words apart.
@@ -3672,7 +4115,7 @@ const I = {
 const EXAM=window.QADAM_EXAM==='ielts'?'ielts':'sat', XN=EXAM==='ielts'?'IELTS':'SAT';
 const IE=EXAM==='ielts', MOCK_ON=!IE;
 /* App version and release notes: filled in by build.py from CHANGELOG.md (newest first: [version, date, [bullets]]). */
-const APP_VERSION="2.3.2", CHANGES=[["2.3.2", "2026-12-13", ["IELTS Speaking: what you say now always appears in your answer box, also on iPhone and iPad and when you tap Next while still speaking."]], ["2.3.0", "2026-12-13", ["IELTS course: new **Write & Speak** practice in Learn. Write Task 1 and Task 2 answers, or speak Part 1, 2 and 3 answers, and the AI examiner gives you an estimated band for each IELTS criterion, fixes your biggest mistakes and shows a better version."]]];
+const APP_VERSION="2.4.0", CHANGES=[["2.4.0", "2026-12-13", ["IELTS course: 87 new practice questions. Every Reading, Listening and Paraphrase unit has a new lesson, with new passages (desalination, camels, glass recycling, bicycles and more) and new recordings (a sports centre form, car hire, lectures and talks).", "8 new IELTS word sets, 80 words: Crime and Law, Media and Advertising, Travel and Tourism, Food and Farming, Culture and Globalisation, Energy and Resources, plus words for Writing Task 1 (describing trends) and Task 2 (arguing a view). You find them at the end of Learn › Words.", "IELTS topic words now show their meaning in Russian and Uzbek, under the English definition, in the word list, on flashcards and in Word of the day."]], ["2.3.2", "2026-12-13", ["IELTS Speaking: what you say now always appears in your answer box, also on iPhone and iPad and when you tap Next while still speaking."]]];
 const vShort=v=>String(v).replace(/\.0$/,'');
 const COURSE_URL={sat:EXAM==='ielts'?'../?sat':'./', ielts:EXAM==='ielts'?'./':'ielts/'};
 function courseSeg(){ return `<nav class="course" aria-label="Course">${[['sat','SAT'],['ielts','IELTS']].map(([k,l])=>`<a href="${COURSE_URL[k]}"${k===EXAM?' aria-current="page"':''}>${l}</a>`).join('')}</nav>`; }
@@ -4048,7 +4491,7 @@ function vWChest(u){
     h+=actRow({attr:`data-vl="${l.id}"`, st:r?'done':open?'':'locked', icon:r?I.check:open?I.star:I.lock, title:`Part ${l.li+1}`, sub:`${l.items.length} questions${r?` · best ${r.best}%`:open?' · +10 XP':' · finish the part before it'}`, pill:r?'Done':open?'Open':'Locked', good:!!r}); });
   h+=`</div><p class="lbl" style="margin:4px 0 0">Practice</p><div class="stack" style="gap:8px">`;
   h+=actRow({attr:'data-wf', icon:I.cards, title:'Flashcards for this set', sub:`All ${ws.length} words · Learned or Still learning · +5 XP`});
-  h+=`</div><p class="lbl" style="margin:4px 0 0">Words in this set</p><div class="card wlist">${ws.map(w=>{ const c=S.cards[w[0]]; return `<div class="wrow"><div><b>${w[0]}</b> <i>${w[1]}</i><p>${esc(w[2])}</p></div><span class="pill ${c&&c.box>=4?'good':''}">${!c?'New':c.box>=4?'Learned':'Learning'}</span></div>`; }).join('')}</div></div>`;
+  h+=`</div><p class="lbl" style="margin:4px 0 0">Words in this set</p><div class="card wlist">${ws.map(w=>{ const c=S.cards[w[0]]; return `<div class="wrow"><div><b>${w[0]}</b> <i>${w[1]}</i><p>${esc(w[2])}</p>${trw(w[0])}</div><span class="pill ${c&&c.box>=4?'good':''}">${!c?'New':c.box>=4?'Learned':'Learning'}</span></div>`; }).join('')}</div></div>`;
   view.innerHTML=h;
   document.getElementById('chBack').onclick=chestClose;
   view.querySelectorAll('[data-vl]').forEach(x=>x.onclick=()=>lessonSheet(LESSON[x.dataset.vl]));
@@ -4655,7 +5098,9 @@ const isLearned=w=>(S.cards[w[0]]||{}).box>=4, isLearning=w=>!!S.cards[w[0]]&&!i
 // Still-learning words come first, then new words, then learned words when their (longer) review date arrives.
 function dueCards(){ const t=today(); const due=WORDS.filter(w=>S.cards[w[0]] && S.cards[w[0]].due<=t); const fresh=WORDS.filter(w=>!S.cards[w[0]]); return due.filter(isLearning).concat(fresh, due.filter(isLearned)); }
 function wotd(){ return WORDS[Math.floor(Date.now()/864e5) % WORDS.length]; }
-function wotdCard(link){ const w=wotd(); return `<div class="card wotd"><p class="lbl">Word of the day</p><div class="wd">${w[0]} <span>${w[1]}</span></div><p style="margin:4px 0 0">${esc(w[2])}</p><p class="ex">“${esc(w[3])}”</p>${link?'<button class="btn ghost" id="wotdGo" style="margin-top:12px">Practice vocabulary</button>':''}</div>`; }
+/* Russian and Uzbek translations of a word (IELTS_TR in ielts/plus.js); empty for words without one and on the SAT page. */
+function trw(w){ const t=typeof IELTS_TR!=='undefined'&&IELTS_TR[w]; return t?`<p class="trw" lang="ru"><b>RU</b>${esc(t[0])} &nbsp; <b>UZ</b><span lang="uz">${esc(t[1])}</span></p>`:''; }
+function wotdCard(link){ const w=wotd(); return `<div class="card wotd"><p class="lbl">Word of the day</p><div class="wd">${w[0]} <span>${w[1]}</span></div><p style="margin:4px 0 0">${esc(w[2])}</p>${trw(w[0])}<p class="ex">“${esc(w[3])}”</p>${link?'<button class="btn ghost" id="wotdGo" style="margin-top:12px">Practice vocabulary</button>':''}</div>`; }
 function startQuiz(){
   const seen=WORDS.filter(w=>S.cards[w[0]]).sort((a,b)=>S.cards[a[0]].box-S.cards[b[0]].box);
   const base=(seen.length>=6?seen:WORDS.slice(0,10)).slice(0,12);
@@ -4701,7 +5146,7 @@ function cardSession(list){
       document.getElementById('fC').onclick=()=>{LS.hidden=true;LS.innerHTML='';document.body.style.overflow='';render();}; return; }
     const w=q[0]; const pct=Math.round(n/ (total+again.size) *100);
     LS.innerHTML=`<div class="hd"><button class="x" id="lsX" aria-label="Quit">${I.x}</button><div class="prog"><i style="width:${pct}%"></i></div><span class="pill">${q.length} left</span></div>
-      <div class="bd"><div class="in"><p class="muted" style="margin:0;text-align:center">Say the meaning out loud, then tap the card.</p><div class="fc" id="fc" role="button" tabindex="0" aria-label="Flip card"><div class="inner"><div class="face"><div class="wd">${w[0]}</div><div class="pos">${w[1]}</div></div><div class="face back"><div class="pos">${w[0]} · ${w[1]}</div><div class="df">${esc(w[2])}</div><div class="ex">“${esc(w[3])}”</div></div></div></div></div></div>
+      <div class="bd"><div class="in"><p class="muted" style="margin:0;text-align:center">Say the meaning out loud, then tap the card.</p><div class="fc" id="fc" role="button" tabindex="0" aria-label="Flip card"><div class="inner"><div class="face"><div class="wd">${w[0]}</div><div class="pos">${w[1]}</div></div><div class="face back"><div class="pos">${w[0]} · ${w[1]}</div><div class="df">${esc(w[2])}</div>${trw(w[0])}<div class="ex">“${esc(w[3])}”</div></div></div></div></div></div>
       <div class="ft"><div class="in"><div class="row" id="fcBtns" hidden><button class="btn bad" id="fA">Still learning</button><button class="btn good" id="fK">Learned</button></div><button class="btn" id="fF">Show meaning</button></div></div>`;
     const fc=document.getElementById('fc'); const flip=()=>{ fc.classList.add('flip'); document.getElementById('fcBtns').hidden=false; document.getElementById('fF').hidden=true; };
     fc.onclick=flip; fc.onkeydown=e=>{ if(e.key===' '||e.key==='Enter'){e.preventDefault();flip();} }; document.getElementById('fF').onclick=flip;
@@ -4956,7 +5401,7 @@ function openArticle(a){ if(!a) return; if(!modal.hidden) closeModal();
     LS.innerHTML=`<div class="hd"><button class="x" id="lsX" aria-label="Close">${I.x}</button><div style="flex:1;font-weight:800">Read in context</div></div>
      <div class="bd"><div class="in"><div class="qtype" style="--tone:var(--plum)">Set ${a.set+1} · ${esc(VSETS[a.set].title)} · ${a.topic}</div><h1 style="font-size:26px;margin:6px 0 4px">${esc(a.title)}</h1><p class="muted" style="margin:0 0 14px;font-size:14px">Tap a highlighted word to see what it means.</p>
      <div class="atext">${a.paras.map(p=>'<p>'+esc(p).replace(ART_RE,(m,f,h)=>`<button class="aw" data-aw="${h||f}" aria-expanded="${open===(h||f)}">${f}</button>`)+'</p>').join('')}</div>
-     ${w?`<div class="adef" role="status"><b style="font-family:var(--f-disp);font-size:20px;color:var(--plum)">${w[0]}</b> <i class="muted">${w[1]}</i><p style="margin:4px 0 0">${esc(w[2])}</p></div>`:''}
+     ${w?`<div class="adef" role="status"><b style="font-family:var(--f-disp);font-size:20px;color:var(--plum)">${w[0]}</b> <i class="muted">${w[1]}</i><p style="margin:4px 0 0">${esc(w[2])}</p>${trw(w[0])}</div>`:''}
      </div></div><div class="ft"><div class="in"><button class="btn" id="arQ" style="background:var(--plum);box-shadow:0 4px 0 var(--plum-d)">Check yourself · 5 questions</button></div></div>`;
     LS.querySelector('.bd').scrollTop=top;
     document.getElementById('lsX').onclick=()=>{ LS.hidden=true; LS.innerHTML=''; document.body.style.overflow=''; render(); };

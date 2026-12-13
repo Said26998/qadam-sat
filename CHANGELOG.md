@@ -20,6 +20,16 @@ A version with no student bullets (for example a quiet fix) does not pop up "Wha
 
 Versions before 2.1 were numbered afterwards from the project history.
 
+## 2.4.0 (2026-12-13)
+
+- IELTS course: 87 new practice questions. Every Reading, Listening and Paraphrase unit has a new lesson, with new passages (desalination, camels, glass recycling, bicycles and more) and new recordings (a sports centre form, car hire, lectures and talks).
+- 8 new IELTS word sets, 80 words: Crime and Law, Media and Advertising, Travel and Tourism, Food and Farming, Culture and Globalisation, Energy and Resources, plus words for Writing Task 1 (describing trends) and Task 2 (arguing a view). You find them at the end of Learn › Words.
+- IELTS topic words now show their meaning in Russian and Uzbek, under the English definition, in the word list, on flashcards and in Word of the day.
+
+### Teacher
+
+- New lessons, word sets and translations are in source/ielts/plus.js (all original). New lessons are added after the existing ones and the new word sets after the existing sets, so students keep all their progress. No worker or Firestore rules change.
+
 ## 2.3.2 (2026-12-13)
 
 - IELTS Speaking: what you say now always appears in your answer box, also on iPhone and iPad and when you tap Next while still speaking.
