@@ -14,6 +14,20 @@ prompt (True / False / Not Given, headings, listening traps and so on). If you a
 IELTS course was added, redeploy it once from this folder with `npx wrangler deploy` so it picks up the IELTS prompt.
 Until then, IELTS questions still get an AI explanation, written as if for an SAT question.
 
+## IELTS Writing and Speaking feedback
+
+The IELTS course has a **Write & Speak** page (Learn > Write & Speak). Students write Task 1 and Task 2 answers, or
+speak Part 1, 2 and 3 answers (the phone turns speech into text; they can also type). The app sends the answer with
+`mode: 'feedback'`, and the worker asks the model for an estimated band for each official criterion (Task Response or
+Achievement, Coherence and Cohesion, Lexical Resource, Grammar; for Speaking: Fluency and Coherence, Lexical Resource,
+Grammar). Pronunciation is not scored, because the model only sees the transcript. The overall band is the average,
+rounded to the nearest half band.
+
+- `FEEDBACK_LIMIT` (default 5): feedbacks per student per day, separate from `DAILY_LIMIT`.
+- `FEEDBACK_MODEL` (optional): a different model only for feedback. Leave it out to use `MODEL`.
+- Sending exactly the same answer again returns the saved feedback and does not count.
+- Free models are weaker in Uzbek, so the app tells students that English or Russian feedback is more reliable.
+
 ## How it works
 
 - A small Cloudflare Worker runs the AI. Everything here fits Cloudflare's **free plan**: no card, no API key.

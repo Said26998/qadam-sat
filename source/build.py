@@ -28,7 +28,7 @@ def ielts_content(sat):
     # IELTS topic word sets go first
     s = sub(r'^const WORDS = ', 'VSETS.unshift(...IELTS_VSETS);\nconst WORDS = ', s)
     s = sub(r'^(const ARTICLES = \[\n.*?^\];\n)', r'\1IELTS_ARTICLES(ARTICLES);\n', s)
-    return rd('ielts/content.js') + '\n' + s + '\n' + rd('ielts/after.js') + '\n' + rd('ielts/mock.js')
+    return rd('ielts/content.js') + '\n' + s + '\n' + rd('ielts/after.js') + '\n' + rd('ielts/mock.js') + '\n' + rd('ielts/output.js')
 
 
 def changelog():

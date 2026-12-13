@@ -1,5 +1,6 @@
 // Qadam AI tutor (SAT and IELTS): a small Cloudflare Worker that keeps the Anthropic API key on the server.
 // The app sends one question (passage, choices, the student's answer) plus the student's Firebase sign-in token.
+// Writing and Speaking answers (mode: 'feedback') get feedback with an estimated band for each IELTS criterion.
 // The worker checks the token, applies a daily limit per student, reuses saved explanations, and asks the AI model.
 // Two providers:
 //   free (default): Cloudflare Workers AI, an open model run by Cloudflare. No API key, no card: 10,000 free "neurons" a day.
@@ -38,6 +39,78 @@ Style:
 - Never refer to choices by letter (A, B, C, D): students may see them in a different order. Quote a few words of the choice instead.
 - Base everything on the passage or transcript and the given correct answer. Do not invent facts.
 - Write in the language you are told. Keep quotations from the passage, and the answer choices, in English.`;
+
+// Writing and Speaking feedback (the app sends mode: 'feedback'). The model answers in JSON; the worker checks it.
+const SYSTEM_FEEDBACK = `You are an experienced IELTS examiner and a kind teacher. Your students are teenagers and young adults in Uzbekistan who are learning English. You give feedback on one IELTS Academic Writing or Speaking answer and estimate a band from 0 to 9 (whole or half bands) for each official criterion.
+
+Criteria for Writing:
+- TR: Task Achievement (Task 1) or Task Response (Task 2). Task 1: a clear overview of the main trends or stages, key features selected and compared with accurate data, no personal opinion. Task 2: every part of the question answered, a clear position all the way through, main ideas extended and supported with examples.
+- CC: Coherence and Cohesion. Logical order, clear paragraphs with one central idea each, linking words used accurately and not too mechanically, clear reference (this, these, it).
+- LR: Lexical Resource. Range and precision of vocabulary, natural collocations, less common words used correctly, spelling and word formation.
+- GRA: Grammatical Range and Accuracy. A mix of simple and complex sentences, how many sentences are free of errors, punctuation.
+
+Criteria for Speaking (you only have a written transcript, so do not judge pronunciation):
+- FC: Fluency and Coherence. Length of answers, ability to keep going, ideas developed and linked, hesitation and fillers ("um", "er") in the transcript, and the speaking speed if it is given.
+- LR: Lexical Resource. Range of words, idiomatic and topic vocabulary, ability to paraphrase.
+- GRA: Grammatical Range and Accuracy. Range of structures and how many sentences are free of errors. A transcript from speech recognition has no reliable punctuation: ignore punctuation and capital letters, and ignore single words that look like recognition mistakes.
+
+How to judge, roughly:
+- Band 9: fully natural and accurate, only very rare slips. Band 8: wide range, very few errors. Band 7: a good range and some flexibility, many error-free sentences, a few mistakes. Band 6: an adequate range, a mix of simple and complex forms, errors that rarely block meaning, ideas not always fully developed. Band 5: limited range, frequent errors, ideas not always clear or relevant, mechanical linking. Band 4: basic words and sentences, errors often make it hard to follow, little development. Band 3 and below: very limited, mostly memorised or unclear.
+- Be realistic, not generous: most learners are between 4.5 and 7. Do not give 8 or 9 unless the answer is truly excellent.
+- Writing under the word limit (150 words for Task 1, 250 for Task 2) must lose marks in TR. An answer that is off-topic, misses part of the question, or is memorised text that does not fit the question must lose marks in TR.
+- Very short Speaking answers (one sentence each) mean low FC.
+
+Answer with ONE JSON object and nothing else, with exactly these keys:
+{"criteria": {"<code>": {"band": <number>, "comment": "<one or two short sentences>"}},
+ "strengths": ["<short point>", "<short point>"],
+ "improve": ["<specific, practical tip>", "<tip>", "<tip>"],
+ "corrections": [{"original": "<exact words copied from the answer>", "better": "<corrected English>", "why": "<very short reason>"}],
+ "model": "<a better version of one paragraph or one answer from the student, about one band higher, in English>"}
+Use the codes TR, CC, LR, GRA for Writing and FC, LR, GRA for Speaking.
+Give 3 to 6 corrections of the most important mistakes, copied exactly from the student's answer. If there are no mistakes, give an empty list.
+Write comment, strengths, improve and why in the language you are told, in short sentences and simple words. Keep original, better and model in English. Do not add any text outside the JSON.`;
+
+const FB_TASKS = { w1: 'IELTS Academic Writing Task 1', w2: 'IELTS Writing Task 2', s1: 'IELTS Speaking Part 1', s2: 'IELTS Speaking Part 2', s3: 'IELTS Speaking Part 3' };
+
+function buildFeedbackPrompt(f) {
+  const writing = f.task[0] === 'w';
+  const q = '"""';
+  return [
+    `Give feedback on this ${FB_TASKS[f.task]} answer. Write the comments in ${LANGS[f.lang] || 'English'}.`,
+    `The task:\n${q}\n${f.prompt}\n${q}`,
+    writing
+      ? `The student's answer (${f.words} words${f.secs ? ', written in ' + Math.max(1, Math.round(f.secs / 60)) + ' minutes' : ''}):\n${q}\n${f.answer}\n${q}`
+      : `${f.spoken ? 'Transcript made by speech recognition' : 'The student typed this answer instead of speaking'} (${f.words} words${f.secs && f.spoken ? ', spoken in ' + f.secs + ' seconds, about ' + Math.round(f.words / (f.secs / 60)) + ' words per minute' : ''}):\n${q}\n${f.answer}\n${q}`,
+  ].join('\n\n');
+}
+
+// Pulls the JSON object out of the model's answer and checks it. Returns null if it is not usable.
+function parseFeedback(text, task) {
+  const t = String(text || '').replace(/<think>[\s\S]*?<\/think>/g, '');
+  const a = t.indexOf('{'), b = t.lastIndexOf('}');
+  if (a < 0 || b <= a) return null;
+  let j;
+  try { j = JSON.parse(t.slice(a, b + 1)); } catch (e) { return null; }
+  const codes = task[0] === 'w' ? ['TR', 'CC', 'LR', 'GRA'] : ['FC', 'LR', 'GRA'];
+  const crit = {};
+  for (const c of codes) {
+    const x = j && j.criteria && (j.criteria[c] || j.criteria[c.toLowerCase()]);
+    const n = Number(x && typeof x === 'object' ? x.band : x);
+    if (!isFinite(n)) return null;
+    crit[c] = { band: Math.max(0, Math.min(9, Math.round(n * 2) / 2)), comment: clip(x && x.comment, 400) };
+  }
+  // Overall: the mean of the criteria, rounded to the nearest half band (.25 goes up to .5, .75 up to the next band).
+  const mean = codes.reduce((s, c) => s + crit[c].band, 0) / codes.length;
+  const overall = Math.floor(mean * 2 + 0.5) / 2;
+  const list = (v, n, m) => (Array.isArray(v) ? v : []).map(x => clip(x, m)).filter(Boolean).slice(0, n);
+  return {
+    criteria: crit, overall,
+    strengths: list(j.strengths, 4, 300), improve: list(j.improve, 5, 400),
+    corrections: (Array.isArray(j.corrections) ? j.corrections : []).filter(x => x && x.original && x.better)
+      .slice(0, 8).map(x => ({ original: clip(x.original, 300), better: clip(x.better, 300), why: clip(x.why, 300) })),
+    model: clip(j.model, 2500),
+  };
+}
 
 const LANGS = { en: 'English', ru: 'Russian', uz: 'Uzbek (Latin script)' };
 const JWKS_URL = 'https://www.googleapis.com/service_accounts/v1/jwk/securetoken@system.gserviceaccount.com';
@@ -84,33 +157,72 @@ function buildPrompt(q) {
 // Free: Cloudflare Workers AI. Over the daily free allowance the call fails, and the app says to try later.
 // If the chosen model fails (renamed, busy, or rejects a setting), the next one is tried.
 const FREE_BACKUPS = ['@cf/meta/llama-3.3-70b-instruct-fp8-fast', '@cf/mistralai/mistral-small-3.1-24b-instruct'];
-async function askWorkersAI(env, model, q) {
-  const messages = [{ role: 'system', content: q.exam === 'ielts' ? SYSTEM_IELTS : SYSTEM }, { role: 'user', content: buildPrompt(q) }];
+// check (optional) turns the text into the final result, or returns null so the next model is tried.
+async function askWorkersAI(env, model, system, user, maxTokens = 900, check = x => x) {
+  const messages = [{ role: 'system', content: system }, { role: 'user', content: user }];
   let last;
   for (const m of [model, ...FREE_BACKUPS.filter(x => x !== model)]) {
     try {
-      const r = await env.AI.run(m, { messages, max_tokens: 900 });
+      const r = await env.AI.run(m, { messages, max_tokens: maxTokens });
       const t = typeof r === 'string' ? r : r && (r.response ?? (r.choices && r.choices[0] && r.choices[0].message && r.choices[0].message.content));
-      const text = String(t || '').replace(/<think>[\s\S]*?<\/think>/g, '').trim();
-      if (text) return text;
-      last = new Error(m + ': empty answer');
+      const text = (t && typeof t === 'object' ? JSON.stringify(t) : String(t || '')).replace(/<think>[\s\S]*?<\/think>/g, '').trim();
+      const out = text ? check(text) : null;
+      if (out) return out;
+      last = new Error(m + (text ? ': answer not in the expected form' : ': empty answer'));
     } catch (e) { console.log('workers ai error', m, e && e.message); last = new Error(m + ': ' + (e && e.message)); }
   }
   throw last;
 }
 
 // Paid: Claude.
-async function askClaude(env, model, q) {
+async function askClaude(env, model, system, user, maxTokens = 4000, check = x => x) {
   const client = new Anthropic({ apiKey: env.ANTHROPIC_API_KEY });
   const msg = await client.beta.messages.create({
-    model, max_tokens: 4000,
+    model, max_tokens: Math.max(4000, maxTokens * 2),
     betas: ['server-side-fallback-2026-07-01'], fallbacks: 'default',
     output_config: { effort: 'low' },
-    system: q.exam === 'ielts' ? SYSTEM_IELTS : SYSTEM,
-    messages: [{ role: 'user', content: buildPrompt(q) }],
+    system,
+    messages: [{ role: 'user', content: user }],
   });
   if (msg.stop_reason === 'refusal') throw new Error('refusal');
-  return msg.content.filter(c => c.type === 'text').map(c => c.text).join('\n').trim();
+  const out = check(msg.content.filter(c => c.type === 'text').map(c => c.text).join('\n').trim());
+  if (!out) throw new Error('answer not in the expected form');
+  return out;
+}
+
+// Writing and Speaking feedback: its own daily limit (FEEDBACK_LIMIT), and saved by the exact text so sending it again is free.
+async function feedback(env, b, uid, cors) {
+  const f = {
+    task: FB_TASKS[b.task] ? b.task : '', lang: LANGS[b.lang] ? b.lang : 'en', prompt: clip(b.prompt, 3000), answer: clip(b.answer, 7000),
+    secs: Math.max(0, Math.min(7200, parseInt(b.secs, 10) || 0)), spoken: !!b.spoken,
+  };
+  f.words = (f.answer.match(/[A-Za-z0-9'’-]+/g) || []).length;
+  if (!f.task || !f.prompt) return json({ error: 'missing task' }, 400, cors);
+  if (f.words < 20) return json({ error: 'too short' }, 400, cors);
+  const model = env.FEEDBACK_MODEL || env.MODEL || '@cf/google/gemma-4-26b-a4b-it';
+  const free = model.startsWith('@cf/');
+  if (free ? !env.AI : !env.ANTHROPIC_API_KEY) return json({ error: 'tutor not configured' }, 503, cors);
+  const cacheKey = 'fb:' + await sha256(JSON.stringify([model, f.task, f.lang, f.prompt, f.answer, f.spoken, f.spoken ? f.secs : 0]));
+  if (env.TUTOR_KV) { const hit = await env.TUTOR_KV.get(cacheKey); if (hit) return json({ result: JSON.parse(hit), cached: true }, 200, cors); }
+
+  const limit = parseInt(env.FEEDBACK_LIMIT || '5', 10);
+  const rlKey = `fl:${uid}:${new Date().toISOString().slice(0, 10)}`;
+  let used = 0;
+  if (env.TUTOR_KV) {
+    used = parseInt(await env.TUTOR_KV.get(rlKey) || '0', 10);
+    if (used >= limit) return json({ error: 'daily limit', limit }, 429, cors);
+    await env.TUTOR_KV.put(rlKey, String(used + 1), { expirationTtl: 172800 });
+  }
+  const user = buildFeedbackPrompt(f), check = t => parseFeedback(t, f.task);
+  let result;
+  try { result = free ? await askWorkersAI(env, model, SYSTEM_FEEDBACK, user, 2000, check) : await askClaude(env, model, SYSTEM_FEEDBACK, user, 2000, check); }
+  catch (e) {
+    console.log('feedback error', model, e && e.message);
+    if (env.TUTOR_KV) await env.TUTOR_KV.put(rlKey, String(used), { expirationTtl: 172800 });
+    return json({ error: 'tutor unavailable', detail: String(e && e.message || '').slice(0, 200) }, 502, cors);
+  }
+  if (env.TUTOR_KV) await env.TUTOR_KV.put(cacheKey, JSON.stringify(result), { expirationTtl: 60 * 60 * 24 * 30 });
+  return json({ result, left: Math.max(0, limit - used - 1), limit }, 200, cors);
 }
 
 export default {
@@ -120,7 +232,7 @@ export default {
     const cors = allowed.includes(origin) ? { 'Access-Control-Allow-Origin': origin, 'Vary': 'Origin' } : {};
     if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: { ...cors, 'Access-Control-Allow-Methods': 'POST', 'Access-Control-Allow-Headers': 'Content-Type, Authorization', 'Access-Control-Max-Age': '86400' } });
     // Health check: open the worker URL in a browser to see whether it is set up.
-    if (request.method === 'GET') { const model = env.MODEL || '@cf/google/gemma-4-26b-a4b-it'; return json({ ok: true, model, ai: !!env.AI, kv: !!env.TUTOR_KV, claudeKey: !!env.ANTHROPIC_API_KEY, origins: env.ALLOWED_ORIGINS || '' }, 200, cors); }
+    if (request.method === 'GET') { const model = env.MODEL || '@cf/google/gemma-4-26b-a4b-it'; return json({ ok: true, model, feedbackModel: env.FEEDBACK_MODEL || model, ai: !!env.AI, kv: !!env.TUTOR_KV, claudeKey: !!env.ANTHROPIC_API_KEY, origins: env.ALLOWED_ORIGINS || '' }, 200, cors); }
     if (request.method !== 'POST') return json({ error: 'POST only' }, 405, cors);
     if (!cors['Access-Control-Allow-Origin']) return json({ error: 'origin not allowed' }, 403, cors);
 
@@ -130,6 +242,7 @@ export default {
 
     let b;
     try { b = await request.json(); } catch (e) { return json({ error: 'bad json' }, 400, cors); }
+    if (b && b.mode === 'feedback') return feedback(env, b, uid, cors);
     const q = {
       exam: b.exam === 'ielts' ? 'ielts' : 'sat', lang: LANGS[b.lang] ? b.lang : 'en', unit: clip(b.unit, 80), domain: clip(b.domain, 80),
       passage: clip(b.passage, 6000), question: clip(b.question, 1000), explanation: clip(b.explanation, 2000),
@@ -158,7 +271,8 @@ export default {
     }
 
     let text;
-    try { text = free ? await askWorkersAI(env, model, q) : await askClaude(env, model, q); }
+    const system = q.exam === 'ielts' ? SYSTEM_IELTS : SYSTEM;
+    try { text = free ? await askWorkersAI(env, model, system, buildPrompt(q)) : await askClaude(env, model, system, buildPrompt(q)); }
     catch (e) {
       console.log('model error', model, e && (e.status || ''), e && e.message);
       if (env.TUTOR_KV) { const used = parseInt(await env.TUTOR_KV.get(rlKey) || '1', 10); await env.TUTOR_KV.put(rlKey, String(Math.max(0, used - 1)), { expirationTtl: 172800 }); }

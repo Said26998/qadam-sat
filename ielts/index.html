@@ -501,6 +501,22 @@ textarea.field{resize:vertical;min-height:70px}
 .top .chip[hidden]{display:none}
 .lseg{display:flex;gap:4px;padding:4px;border-radius:14px;background:var(--sunk)}
 .lseg button{flex:1;min-height:40px;border:0;border-radius:10px;background:none;font:inherit;font-size:14px;font-weight:800;color:var(--muted);cursor:pointer}
+.lseg button{line-height:1.15;padding:2px 4px}
+.wsfig{background:var(--surface);border:2px solid var(--line);border-radius:14px;padding:10px}
+.wschart{width:100%;height:auto;display:block}.wschart .wsv{font-size:10px;fill:var(--muted)}.wschart .wsn{font-size:11px;font-weight:700;fill:var(--ink)}
+.wsleg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;margin-top:6px}.wsleg span{display:inline-flex;align-items:center;gap:6px}.wsleg i{width:12px;height:12px;border-radius:3px;display:inline-block}
+.wstbl{overflow-x:auto}.wstbl table{border-collapse:collapse;width:100%;font-size:14px}.wstbl th,.wstbl td{border:1px solid var(--line);padding:6px 8px;text-align:left}.wstbl td{text-align:right;font-variant-numeric:tabular-nums}.wstbl thead th{background:var(--sunk)}
+.wsproc{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:6px;font-size:15px}.wsproc li::marker{font-weight:800;color:var(--cobalt)}
+textarea.wsta{font-family:var(--f-read,inherit);font-size:17px;line-height:1.6}
+.wscard{border:2px solid var(--turq);border-radius:14px;padding:12px 14px;background:var(--surface)}.wscard ul{margin:0;padding-left:20px}
+.wslive{min-height:20px;margin:0;font-style:italic;font-size:14px}
+.row .btn.mic,.btn.mic{flex:0 0 auto;width:auto;display:inline-flex;align-items:center;gap:8px;padding-left:16px;padding-right:16px}.btn.mic.on{border-color:var(--bad);color:var(--bad)}
+.micdot{width:12px;height:12px;border-radius:50%;background:var(--bad);display:inline-block}.micdot.on{animation:micp 1s infinite}
+@keyframes micp{50%{opacity:.25}}
+.wsband{text-align:center;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 0}.wsband span{font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;font-size:12px}.wsband b{font-size:56px;line-height:1.1;color:var(--plum)}.wsband small{color:var(--muted);font-size:14px}
+.wscrit p{margin:4px 0 0;font-size:15px}.wsch{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.wsul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:4px;font-size:15px}
+.wsfix{display:flex;flex-direction:column;gap:2px;padding:8px 0;border-top:1px solid var(--line);font-size:15px}.wsfix:first-of-type{border-top:0}.wsfix s{color:var(--bad)}.wsfix b{color:var(--good)}.wsfix small{color:var(--muted);font-size:13px}
 .lseg button[aria-selected="true"]{background:var(--surface);color:var(--cobalt);box-shadow:0 1px 3px rgba(20,27,70,.15)}
 .secbtn{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;padding:0 4px;background:none;border:0;font:inherit;color:var(--ink);text-align:left;cursor:pointer}
 .secbtn .dot{width:10px;height:10px;border-radius:50%;background:var(--tone);flex:none}
@@ -3541,6 +3557,82 @@ const IE_MOCKS = [
  ]},
 ];
 
+/* Qadam IELTS: Writing and Speaking practice (Learn > Write & Speak). All tasks, charts and questions are original,
+   written in the style of IELTS Academic Writing and Speaking. The data in the charts is invented for practice.
+   The AI tutor worker (worker/src/index.js) gives feedback with an estimated band for each official criterion.
+
+   Writing Task 1: {id, kind:'bar'|'line'|'table'|'pie'|'process', title, unit, cats:[...], series:[{name, vals:[...]}], steps:[...]}
+     bar / line / table: cats are the x-axis labels or table rows; each series is one colour or table column.
+     pie: cats are the slices; each series is one pie (for example one year).
+     process: steps in order.
+   Writing Task 2: {id, type, q}. type is the essay type shown to the student.
+   Speaking: Part 1 {id, topic, qs:[...]}; Part 2 {id, topic, card, bullets:[...], p3:[...]}: p3 are the Part 3 questions
+   that follow the same card. */
+
+const IELTS_WS = {
+  w1: [
+    {id:'w1-bike', kind:'bar', title:'Cycling in four cities', unit:'km per person per week',
+     task:'The bar chart below shows the average distance cycled per person each week in four cities in 2005 and 2025.',
+     cats:['Arden', 'Belmont', 'Corvale', 'Dunmore'],
+     series:[{name:'2005', vals:[12, 30, 8, 21]}, {name:'2025', vals:[25, 34, 19, 15]}]},
+    {id:'w1-solar', kind:'line', title:'Electricity from solar power', unit:'% of all electricity',
+     task:'The line graph below shows the percentage of electricity produced from solar power in three countries between 2000 and 2025.',
+     cats:['2000', '2005', '2010', '2015', '2020', '2025'],
+     series:[{name:'Country A', vals:[0, 1, 3, 8, 15, 24]}, {name:'Country B', vals:[2, 3, 4, 5, 9, 12]}, {name:'Country C', vals:[0, 0, 1, 6, 14, 30]}]},
+    {id:'w1-library', kind:'table', title:'Library visits by age group', unit:'visits per year, in thousands',
+     task:'The table below shows the number of visits to public libraries in one town by different age groups in 2015 and 2025.',
+     cats:['Under 12', '12 to 17', '18 to 34', '35 to 59', '60 and over'],
+     series:[{name:'2015', vals:[40, 35, 28, 30, 45]}, {name:'2025', vals:[52, 18, 22, 31, 60]}]},
+    {id:'w1-budget', kind:'pie', title:'How students spend their money', unit:'% of the monthly budget',
+     task:'The pie charts below show how students at one college spent their monthly budget in 2010 and in 2025.',
+     cats:['Rent', 'Food', 'Transport', 'Phone and internet', 'Books', 'Other'],
+     series:[{name:'2010', vals:[35, 30, 12, 5, 10, 8]}, {name:'2025', vals:[42, 24, 9, 12, 4, 9]}]},
+    {id:'w1-paper', kind:'process', title:'How paper is recycled', unit:'',
+     task:'The diagram below shows how used paper is recycled to make new paper products.',
+     steps:['Used paper is collected from homes, offices and schools', 'It is taken by lorry to a recycling plant', 'The paper is sorted by type and quality', 'It is mixed with water and chemicals to make pulp', 'The pulp is cleaned and the ink is removed', 'The clean pulp is pressed flat between rollers', 'The sheets are dried with heated cylinders', 'The paper is cut and sent to factories to make new products']},
+    {id:'w1-coffee', kind:'bar', title:'Where people drink coffee', unit:'% of adults, at least once a week',
+     task:'The bar chart below shows the percentage of adults in one country who drank coffee in different places at least once a week, by age group.',
+     cats:['At home', 'At work', 'In cafés', 'While travelling'],
+     series:[{name:'18 to 30', vals:[55, 40, 62, 35]}, {name:'31 to 50', vals:[78, 66, 38, 22]}, {name:'Over 50', vals:[85, 20, 25, 10]}]},
+  ],
+  w2: [
+    {id:'w2-volunteer', type:'Opinion', q:'Some people think that every young person should do one year of unpaid work in their community before they start university or a job.\n\nTo what extent do you agree or disagree?'},
+    {id:'w2-language', type:'Discussion', q:'Some people believe that children should start learning a foreign language in their first year of primary school. Others think it is better to start in secondary school.\n\nDiscuss both these views and give your own opinion.'},
+    {id:'w2-home', type:'Advantages and disadvantages', q:'More and more people now work from home instead of going to an office.\n\nDo the advantages of this development outweigh the disadvantages?'},
+    {id:'w2-traffic', type:'Problem and solution', q:'In many cities, traffic gets worse every year.\n\nWhat are the causes of this problem, and what measures could be taken to solve it?'},
+    {id:'w2-social', type:'Two-part question', q:'Today many teenagers spend several hours a day on social media.\n\nWhy is this the case? Is this a positive or a negative development?'},
+    {id:'w2-sport', type:'Opinion', q:'Governments should spend more money on public sports facilities for ordinary people than on professional sports teams.\n\nTo what extent do you agree or disagree?'},
+    {id:'w2-museum', type:'Discussion', q:'Some people think that museums and art galleries should be free for everyone, while others believe that visitors should pay to enter.\n\nDiscuss both these views and give your own opinion.'},
+    {id:'w2-online', type:'Opinion', q:'Online learning will soon replace traditional classrooms in schools and universities.\n\nTo what extent do you agree or disagree?'},
+    {id:'w2-old', type:'Problem and solution', q:'In many countries, the number of older people is growing while the number of young workers is falling.\n\nWhat problems can this cause, and how can they be solved?'},
+    {id:'w2-tourism', type:'Advantages and disadvantages', q:'International tourism has grown quickly in many countries in recent years.\n\nDo the advantages of this outweigh the disadvantages?'},
+  ],
+  s1: [
+    {id:'s1-home', topic:'Your home town', qs:['Where is your home town?', 'What do you like most about it?', 'Has your home town changed much since you were a child?', 'Would you like to live there in the future? Why or why not?']},
+    {id:'s1-study', topic:'Studies', qs:['Are you a student, or do you work?', 'What subject do you enjoy most at the moment? Why?', 'Do you prefer to study alone or with other people?', 'What would you like to study in the future?']},
+    {id:'s1-free', topic:'Free time', qs:['What do you usually do in your free time?', 'Do you have more free time now than when you were younger?', 'Do you prefer to spend free time indoors or outdoors?', 'Is there a new hobby you would like to try?']},
+    {id:'s1-food', topic:'Food', qs:['What kind of food do you like to eat?', 'Do you often cook at home?', 'Is there any food you did not like as a child but like now?', 'How often do you eat in restaurants?']},
+    {id:'s1-phone', topic:'Phones and technology', qs:['How often do you use your phone each day?', 'What do you mostly use it for?', 'Could you live without your phone for a week?', 'Do you think people spend too much time on their phones?']},
+    {id:'s1-weather', topic:'Weather', qs:['What is the weather usually like where you live?', 'What kind of weather do you like best?', 'Does the weather change what you do in your free time?', 'Have you ever been in very bad weather?']},
+    {id:'s1-friends', topic:'Friends', qs:['How often do you see your friends?', 'What do you usually do together?', 'Is it easy for you to make new friends?', 'Are your friends mostly the same age as you?']},
+    {id:'s1-music', topic:'Music', qs:['What kind of music do you like?', 'When do you usually listen to music?', 'Did you learn to play a musical instrument at school?', 'Is music important in your culture?']},
+  ],
+  s2: [
+    {id:'s2-person', topic:'A person who helped you', card:'Describe a person who helped you to learn something important.', bullets:['who this person is', 'what they helped you to learn', 'how they helped you', 'and explain why this was important to you.'],
+     p3:['Who usually teaches children the most important things in life: parents or teachers?', 'Do you think older people are better teachers than young people? Why?', 'How will learning change in the next twenty years?']},
+    {id:'s2-place', topic:'A place you like to visit', card:'Describe a place in your country that you enjoy visiting.', bullets:['where it is', 'how often you go there', 'what you do there', 'and explain why you enjoy visiting it.'],
+     p3:['Why do people like to visit famous places in their own country?', 'Does tourism help local people, or does it cause problems?', 'Should historic places be protected even if this costs a lot of money?']},
+    {id:'s2-object', topic:'Something useful you own', card:'Describe an object you own that is very useful to you.', bullets:['what it is', 'when and how you got it', 'how often you use it', 'and explain why it is so useful.'],
+     p3:['Do people today own more things than they really need?', 'Why do some people always want the newest phone or computer?', 'Is it better to repair old things or to buy new ones?']},
+    {id:'s2-event', topic:'A celebration', card:'Describe a celebration or special event that you enjoyed.', bullets:['what the event was', 'where and when it took place', 'who was there', 'and explain why you enjoyed it.'],
+     p3:['Why are family celebrations important in many cultures?', 'Are traditional celebrations becoming less popular with young people?', 'Do you think big weddings and parties are a waste of money?']},
+    {id:'s2-skill', topic:'A skill you want to learn', card:'Describe a skill you would like to learn in the future.', bullets:['what the skill is', 'why you want to learn it', 'how you would learn it', 'and explain how this skill would help you.'],
+     p3:['Which skills are most important for young people to learn today?', 'Is it better to learn a skill from a teacher or by yourself online?', 'Should schools teach more practical skills, such as cooking or managing money?']},
+    {id:'s2-book', topic:'A book or film', card:'Describe a book you read or a film you watched that made you think.', bullets:['what it was', 'when you read or watched it', 'what it was about', 'and explain why it made you think.'],
+     p3:['Do young people read fewer books than in the past? Why?', 'Can films teach us as much as books?', 'Should the government control what is shown on television and online?']},
+  ],
+};
+
 </script>
 <script>
 window.startQadam=function(){
@@ -3580,7 +3672,7 @@ const I = {
 const EXAM=window.QADAM_EXAM==='ielts'?'ielts':'sat', XN=EXAM==='ielts'?'IELTS':'SAT';
 const IE=EXAM==='ielts', MOCK_ON=!IE;
 /* App version and release notes: filled in by build.py from CHANGELOG.md (newest first: [version, date, [bullets]]). */
-const APP_VERSION="2.2.0", CHANGES=[["2.2.0", "2026-12-13", ["New in IELTS: full mock tests. Practice › IELTS mock test gives you a timed Listening test (4 parts, each recording played once) and an Academic Reading test (3 passages in 60 minutes), with a band for each and an overall band. Two complete tests to start with.", "After a mock test you can review every answer, read the recording transcripts and look back at the passages."]], ["2.1.0", "2026-12-12", ["New: an IELTS course next to SAT. Pick SAT or IELTS on the first page, or switch any time in Me › Settings. Your progress in each course is kept separately.", "The app now has version numbers. You can see yours in Me › Settings, and this \"What's new\" note appears once after each update."]]];
+const APP_VERSION="2.3.0", CHANGES=[["2.3.0", "2026-12-13", ["IELTS course: new **Write & Speak** practice in Learn. Write Task 1 and Task 2 answers, or speak Part 1, 2 and 3 answers, and the AI examiner gives you an estimated band for each IELTS criterion, fixes your biggest mistakes and shows a better version."]], ["2.2.0", "2026-12-13", ["New in IELTS: full mock tests. Practice › IELTS mock test gives you a timed Listening test (4 parts, each recording played once) and an Academic Reading test (3 passages in 60 minutes), with a band for each and an overall band. Two complete tests to start with.", "After a mock test you can review every answer, read the recording transcripts and look back at the passages."]]];
 const vShort=v=>String(v).replace(/\.0$/,'');
 const COURSE_URL={sat:EXAM==='ielts'?'../?sat':'./', ielts:EXAM==='ielts'?'./':'ielts/'};
 function courseSeg(){ return `<nav class="course" aria-label="Course">${[['sat','SAT'],['ielts','IELTS']].map(([k,l])=>`<a href="${COURSE_URL[k]}"${k===EXAM?' aria-current="page"':''}>${l}</a>`).join('')}</nav>`; }
@@ -3893,7 +3985,7 @@ function unitInfo(u){ const ls=LESSONS.filter(l=>l.unit===u); const done=ls.filt
 function continueCard(){ const l=currentLesson(); if(!l) return '';
   const t=toneOf(l.unit); const first=l.n===0;
   return `<button class="cont" id="contGo" style="--tone:var(--${t});--toned:var(--${t}d)"><span class="ci">${chestSvg('closed')}</span><span class="ct"><small>${first?'Start here':'Continue'}</small><b>${l.unit.title}</b><span>Lesson ${l.li+1} of ${l.unit.lessons.length} · ${l.items.length} questions</span></span><span class="cgo">${I.star}</span></button>`; }
-function learnHead(){ return `<div><h1 style="font-size:28px">Learn</h1></div><div class="lseg" role="tablist" aria-label="What to learn">${[['skills','Skills'],['words','Words'],['grammar','Grammar'],['reading','Reading']].map(([k,l])=>`<button role="tab" data-lseg="${k}" aria-selected="${LSEG===k}">${l}</button>`).join('')}</div>`; }
+function learnHead(){ return `<div><h1 style="font-size:28px">Learn</h1></div><div class="lseg" role="tablist" aria-label="What to learn">${[['skills','Skills'],['words','Words'],['grammar','Grammar'],['reading','Reading'],...(IE&&WS?[['ws','Write &amp; Speak']]:[])].map(([k,l])=>`<button role="tab" data-lseg="${k}" aria-selected="${LSEG===k}">${l}</button>`).join('')}</div>`; }
 function wireLseg(){ view.querySelectorAll('[data-lseg]').forEach(b=>b.onclick=()=>{ LSEG=b.dataset.lseg; vLearn(); window.scrollTo(0,0); }); }
 function vLearn(){
   if(WCHEST && UNIT[WCHEST]) return vWChest(UNIT[WCHEST]);
@@ -3901,6 +3993,7 @@ function vLearn(){
   if(LSEG==='words') return vWords();
   if(LSEG==='grammar') return vGrammar();
   if(LSEG==='reading') return vReading();
+  if(LSEG==='ws' && IE && WS) return vWS();
   const cur=currentLesson();
   if(!OPENSEC){ OPENSEC=new Set([cur?cur.unit.sec:0]); }
   const done=LESSONS.filter(l=>S.lessons[l.id]).length;
@@ -4358,6 +4451,193 @@ function startReading(r){
   document.getElementById('rDone').onclick=()=>{ clearInterval(clk); const secs=Math.max(5,(Date.now()-t0)/1000); const wpm=Math.min(1500,Math.round(r.words/(secs/60))); S.secs+=Math.round(secs);
     LS.innerHTML=`<div class="bd"><div class="in"><div class="done-hero"><div style="width:96px;color:var(--plum)">${I.clock}</div><h1 style="color:var(--plum)">${wpm} words per minute</h1><p class="muted">${Math.floor(secs/60)}:${pad(Math.round(secs)%60)} for ${r.words} words. ${wpm<150?'Take your time, and try to read a little faster next time.':wpm>400?'Very fast! Make sure you are not skimming: the questions will tell.':'A good pace for the '+XN+'.'} Now answer five questions. You can look back at the passage if you need to.</p></div></div></div><div class="ft"><div class="in"><button class="btn" id="rQ">Start questions</button></div></div>`;
     document.getElementById('rQ').onclick=()=>startSession('reading', r.qs, {id:'rd-'+r.id, read:r, wpm, unit:UNIT.rd, li:0}); };
+}
+
+/* ---------- Write & Speak (IELTS only): Writing Task 1 and 2, Speaking Parts 1 to 3, with AI feedback ----------
+   Tasks are in ielts/output.js (IELTS_WS). The AI tutor worker returns an estimated band for each official criterion.
+   Speaking uses the browser's speech recognition for the transcript when it has it; students can also type. */
+const WS=typeof IELTS_WS==='object'?IELTS_WS:null;
+const WSK={w1:'Writing Task 1', w2:'Writing Task 2', s1:'Speaking Part 1', s2:'Speaking Part 2', s3:'Speaking Part 3'};
+const WSMIN={w1:150, w2:250}, WSTIME={w1:20, w2:40};
+const CRIT={TR:'Task Response', CC:'Coherence and Cohesion', LR:'Lexical Resource', GRA:'Grammatical Range and Accuracy', FC:'Fluency and Coherence', P:'Pronunciation'};
+const WSL={
+ en:{lang:'Feedback language', uzNote:'Feedback in Uzbek from the free AI can have language mistakes. English or Russian is more reliable.', overall:'Estimated band', str:'What you did well', imp:'How to improve', cor:'Mistakes to fix', model:'A better version', your:'Your answer', pron:'Not scored: the AI only sees your words. Record yourself and listen back, or ask your teacher.', clar:'The speech recognizer understood about {n}% of what you said with confidence. Clear speech helps your Pronunciation band.', note:'This is an AI estimate for practice, not an official IELTS score. AI can make mistakes.', wait:'The examiner is reading your answer…', err:'The AI tutor is not available right now. Your answer is saved: try again later.', limit:'You have used all of today\'s AI feedback. Your answer is saved: try again tomorrow.', short:'Write at least 20 words to get feedback.'},
+ ru:{lang:'Язык отзыва', uzNote:'Отзыв на узбекском от бесплатного ИИ может содержать языковые ошибки. Английский или русский надёжнее.', overall:'Примерный балл', str:'Что получилось хорошо', imp:'Как улучшить', cor:'Ошибки, которые стоит исправить', model:'Улучшенный вариант', your:'Ваш ответ', pron:'Не оценивается: ИИ видит только ваши слова. Запишите себя и послушайте или спросите учителя.', clar:'Распознаватель речи уверенно понял около {n}% сказанного. Чёткая речь помогает баллу за произношение.', note:'Это примерная оценка ИИ для практики, а не официальный балл IELTS. ИИ может ошибаться.', wait:'Экзаменатор читает ваш ответ…', err:'ИИ-репетитор сейчас недоступен. Ваш ответ сохранён: попробуйте позже.', limit:'Вы использовали все отзывы ИИ на сегодня. Ваш ответ сохранён: попробуйте завтра.', short:'Напишите хотя бы 20 слов, чтобы получить отзыв.'},
+ uz:{lang:'Izoh tili', uzNote:'Bepul AI o‘zbek tilida izoh berganda til xatolari bo‘lishi mumkin. Ingliz yoki rus tili ishonchliroq.', overall:'Taxminiy band', str:'Nima yaxshi chiqdi', imp:'Qanday yaxshilash mumkin', cor:'Tuzatish kerak bo‘lgan xatolar', model:'Yaxshiroq variant', your:'Sizning javobingiz', pron:'Baholanmaydi: AI faqat so‘zlaringizni ko‘radi. O‘zingizni yozib oling va tinglang yoki o‘qituvchingizdan so‘rang.', clar:'Nutqni aniqlash dasturi aytganlaringizning taxminan {n}% ini ishonch bilan tushundi. Aniq talaffuz Pronunciation bandiga yordam beradi.', note:'Bu mashq uchun AI bahosi, rasmiy IELTS natijasi emas. AI xato qilishi mumkin.', wait:'Imtihonchi javobingizni o‘qiyapti…', err:'AI ustoz hozir ishlamayapti. Javobingiz saqlandi: keyinroq urinib ko‘ring.', limit:'Bugungi AI izohlar tugadi. Javobingiz saqlandi: ertaga urinib ko‘ring.', short:'Izoh olish uchun kamida 20 ta so‘z yozing.'}};
+const wl=k=>(WSL[TLANG]||WSL.en)[k]||WSL.en[k];
+const SRC=window.SpeechRecognition||window.webkitSpeechRecognition||null;
+const wsWords=s=>(String(s||'').match(/[A-Za-z0-9'’-]+/g)||[]).length;
+const WSPAL=['var(--cobalt)','var(--coral)','var(--good)','var(--saffron)','var(--plum)','var(--turq)'];
+function wsTask(key){ if(!WS) return null; const [id,p3]=key.split(':');
+  for(const k of ['w1','w2','s1','s2']){ const t=(WS[k]||[]).find(x=>x.id===id); if(t) return {k:p3?'s3':k, key, t}; } return null; }
+function wsTitle(x){ return x.k==='w1'?x.t.title:x.k==='w2'?x.t.q.split('\n')[0].replace(/^(.{0,64}\S*).*$/s,(m,h)=>h.length<m.length?h.replace(/[,.]$/,'')+'…':m):x.k==='s3'?x.t.topic+' (discussion)':x.t.topic; }
+// The task as text, for the AI. Task 1 includes the chart's numbers.
+function wsPromptText(x){ const t=x.t;
+  if(x.k==='w1'){ let d='';
+    if(t.kind==='process') d=t.steps.map((s,i)=>`${i+1}. ${s}`).join('\n');
+    else if(t.kind==='pie') d=t.series.map(s=>`${s.name}: `+t.cats.map((c,i)=>`${c} ${s.vals[i]}%`).join(', ')).join('\n');
+    else d=t.cats.map((c,i)=>`${c}: `+t.series.map(s=>`${s.name} = ${s.vals[i]}`).join(', ')).join('\n');
+    return `${t.task}\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant. Write at least 150 words.\n\nThe ${t.kind==='process'?'diagram':t.kind==='table'?'table':t.kind==='pie'?'pie charts':t.kind==='line'?'line graph':'bar chart'} (${t.title}${t.unit?', '+t.unit:''}):\n${d}`; }
+  if(x.k==='w2') return t.q+'\nGive reasons for your answer and include any relevant examples from your own knowledge or experience. Write at least 250 words.';
+  if(x.k==='s1') return `Part 1 questions about ${t.topic}:\n`+t.qs.map((q,i)=>`${i+1}. ${q}`).join('\n');
+  if(x.k==='s2') return `${t.card}\nYou should say:\n`+t.bullets.map(b=>'- '+b).join('\n')+'\nThe student had 1 minute to prepare and should speak for 1 to 2 minutes.';
+  return `Part 3 discussion questions (topic: ${t.topic}):\n`+t.p3.map((q,i)=>`${i+1}. ${q}`).join('\n'); }
+
+/* Charts for Writing Task 1, drawn as SVG from the numbers in output.js. */
+function wsChart(t){ if(t.kind==='process') return `<ol class="wsproc">${t.steps.map(s=>`<li>${esc(s)}</li>`).join('')}</ol>`;
+  const W=360, H=230, L=40, R=350, T=34, B=186, sw=t.series.length;
+  const legend=`<div class="wsleg">${(t.kind==='pie'?t.cats:t.series.map(s=>s.name)).map((n,i)=>`<span><i style="background:${WSPAL[i%6]}"></i>${esc(n)}</span>`).join('')}</div>`;
+  if(t.kind==='table') return `<div class="wstbl"><table><thead><tr><th>${esc(t.unit)}</th>${t.series.map(s=>`<th>${esc(s.name)}</th>`).join('')}</tr></thead><tbody>${t.cats.map((c,i)=>`<tr><th>${esc(c)}</th>${t.series.map(s=>`<td>${s.vals[i]}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+  if(t.kind==='pie'){ const pie=(s,cx)=>{ let a=-Math.PI/2; return s.vals.map((v,i)=>{ const b=a+v/100*2*Math.PI, l=b-a>Math.PI?1:0, r=62;
+      const p=`<path d="M${cx},110 L${(cx+r*Math.cos(a)).toFixed(1)},${(110+r*Math.sin(a)).toFixed(1)} A${r},${r} 0 ${l} 1 ${(cx+r*Math.cos(b)).toFixed(1)},${(110+r*Math.sin(b)).toFixed(1)} Z" style="fill:${WSPAL[i%6]}" stroke="var(--surface)" stroke-width="2"/>`;
+      const m=(a+b)/2, tx=cx+(r+16)*Math.cos(m), ty=110+(r+16)*Math.sin(m); a=b;
+      return p+`<text x="${tx.toFixed(1)}" y="${(ty+4).toFixed(1)}" text-anchor="middle" class="wsv">${v}%</text>`; }).join('')+`<text x="${cx}" y="213" text-anchor="middle" class="wsn">${esc(s.name)}</text>`; };
+    return `<svg viewBox="0 0 ${W} 220" class="wschart" role="img" aria-label="${esc(t.title)}">${t.series.map((s,i)=>pie(s,sw===1?180:95+i*170)).join('')}</svg>${legend}`; }
+  const max=Math.max(...t.series.flatMap(s=>s.vals)), step=[1,2,5,10,20,25,50,100,200,500,1000].find(s=>max/s<=5)||Math.ceil(max/5), top=Math.ceil(max/step)*step||1;
+  const y=v=>B-(v/top)*(B-T), n=t.cats.length, cw=(R-L)/n; let g='';
+  for(let v=0;v<=top;v+=step) g+=`<line x1="${L}" x2="${R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${L-6}" y="${y(v)+4}" text-anchor="end" class="wsv">${v}</text>`;
+  const xl=t.cats.map((c,i)=>`<text x="${L+cw*(i+.5)}" y="${B+16}" text-anchor="middle" class="wsn">${esc(c)}</text>`).join('');
+  let marks='';
+  if(t.kind==='line') t.series.forEach((s,k)=>{ const pts=s.vals.map((v,i)=>[L+cw*(i+.5), y(v)]);
+    marks+=`<polyline fill="none" stroke-width="3" style="stroke:${WSPAL[k%6]}" points="${pts.map(p=>p.join(',')).join(' ')}"/>`+pts.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="3.5" style="fill:${WSPAL[k%6]}"/>`).join(''); });
+  else { const bw=Math.min(26,(cw-12)/sw); t.series.forEach((s,k)=>s.vals.forEach((v,i)=>{ const x=L+cw*(i+.5)-bw*sw/2+bw*k;
+    marks+=`<rect x="${x.toFixed(1)}" y="${y(v).toFixed(1)}" width="${(bw-2).toFixed(1)}" height="${(B-y(v)).toFixed(1)}" rx="2" style="fill:${WSPAL[k%6]}"/>`; })); }
+  return `<svg viewBox="0 0 ${W} ${H-20}" class="wschart" role="img" aria-label="${esc(t.title)}"><text x="${L}" y="16" class="wsn">${esc(t.unit)}</text>${g}${marks}${xl}</svg>${legend}`; }
+
+/* Saved work: drafts and the last feedback stay on this device; S.ws keeps the best band per task (synced). */
+const WSKEY='qadam-ielts-ws'+(window.QADAM_UID?'-'+window.QADAM_UID:'');
+function wsStore(){ try{ return JSON.parse(localStorage.getItem(WSKEY)||'{}'); }catch(e){ return {}; } }
+function wsPut(key, v){ const s=wsStore(); s[key]=Object.assign(s[key]||{}, v); const ks=Object.keys(s).sort((a,b)=>(s[b].ts||0)-(s[a].ts||0)); ks.slice(30).forEach(k=>delete s[k]); try{ localStorage.setItem(WSKEY, JSON.stringify(s)); }catch(e){} }
+
+function vWS(){
+  const rec=S.ws||{}, cfg=window.QADAM_CONFIG||{};
+  const row=(key, n, tone, sub)=>{ const x=wsTask(key), r=rec[key];
+    return `<button class="trow2 ${r?'done':''}" data-ws="${key}" style="--tone:var(--${tone})"><span class="tn">${r?I.check.replace('<svg','<svg width="18" height="18"'):n}</span><span class="tt"><b>${esc(wsTitle(x))}</b><small>${sub}</small></span><span class="tg">${r?'Band '+fmtSc(r.b):'New'}</span></button>`; };
+  const tl=`<div class="tlang" role="group" aria-label="${wl('lang')}">${Object.entries(TLANGS).map(([k,v])=>`<button class="chip${k===TLANG?' on':''}" data-tl="${k}" aria-pressed="${k===TLANG}">${v}</button>`).join('')}</div>`;
+  view.innerHTML=`<div class="wrap stack">${learnHead()}
+   <div class="card stack" style="gap:8px"><p style="margin:0">Write an answer or speak it, then the AI examiner gives you an <b>estimated band for each IELTS criterion</b>, fixes your biggest mistakes, and shows a better version.</p>
+    ${cfg.tutorUrl?'':'<p class="muted" style="margin:0;font-size:14px">The AI tutor is not switched on yet, so you can practise but not get feedback. Ask your teacher.</p>'}
+    <p class="lbl" style="margin:4px 0 0">${wl('lang')}</p>${tl}${TLANG==='uz'?`<p class="muted" style="margin:0;font-size:13px">${wl('uzNote')}</p>`:''}</div>
+   <p class="lbl" style="margin:6px 0 0">Writing Task 1 · 20 minutes · at least 150 words</p><div class="tlist">${WS.w1.map((t,i)=>row(t.id,i+1,'cobalt',{bar:'Bar chart',line:'Line graph',table:'Table',pie:'Pie charts',process:'Process diagram'}[t.kind])).join('')}</div>
+   <p class="lbl" style="margin:6px 0 0">Writing Task 2 · 40 minutes · at least 250 words</p><div class="tlist">${WS.w2.map((t,i)=>row(t.id,i+1,'plum','Essay · '+t.type)).join('')}</div>
+   <p class="lbl" style="margin:6px 0 0">Speaking Part 1 · short answers about you</p><div class="tlist">${WS.s1.map((t,i)=>row(t.id,i+1,'coral',t.qs.length+' questions')).join('')}</div>
+   <p class="lbl" style="margin:6px 0 0">Speaking Part 2 · talk for 2 minutes</p><div class="tlist">${WS.s2.map((t,i)=>row(t.id,i+1,'turq','Cue card · 1 minute to prepare')).join('')}</div>
+   <p class="lbl" style="margin:6px 0 0">Speaking Part 3 · discussion</p><div class="tlist">${WS.s2.map((t,i)=>row(t.id+':p3',i+1,'saffron',t.p3.length+' questions')).join('')}</div>
+   <p class="muted" style="font-size:13px;margin:0">${SRC?'Speaking: tap the microphone and talk. Your phone writes down what you say, and you can fix words it heard wrong.':'This browser cannot turn speech into text, so type your Speaking answers, or open the app in Chrome to speak.'} ${wl('note')}</p>
+  </div>`;
+  wireLseg();
+  view.querySelectorAll('[data-tl]').forEach(b=>b.onclick=()=>{ TLANG=b.dataset.tl; try{ localStorage.setItem('qadam-tutor-lang',TLANG); }catch(e){} vWS(); });
+  view.querySelectorAll('[data-ws]').forEach(b=>b.onclick=()=>wsOpen(b.dataset.ws));
+}
+
+let WSRUN=null;   // the open task: timers and the speech recognizer, so closing stops them
+function wsStop(){ if(!WSRUN) return; clearInterval(WSRUN.clk); if(WSRUN.mic) WSRUN.mic.stop(); auStop(); }
+function wsClose(){ wsStop(); WSRUN=null; LS.hidden=true; LS.innerHTML=''; document.body.style.overflow=''; render(); }
+function wsShell(title, body, foot, clock){ if(WSRUN) clearInterval(WSRUN.clk); LS.hidden=false; document.body.style.overflow='hidden';
+  LS.innerHTML=`<div class="hd"><button class="x" id="lsX" aria-label="Close">${I.x}</button><div style="flex:1;font-weight:800">${esc(title)}</div>${clock?'<span class="rclock" id="wsClk">0:00</span>':''}</div><div class="bd"><div class="in stack" style="gap:12px">${body}</div></div><div class="ft"><div class="in">${foot}</div></div>`;
+  LS.querySelector('.bd').scrollTop=0; document.getElementById('lsX').onclick=wsClose; }
+const mmss2=s=>Math.floor(s/60)+':'+pad(Math.floor(s)%60);
+
+/* Speech to text. Recognition stops after a pause on most phones, so it restarts until the student taps Stop.
+   Each finished phrase is added to the text box, which the student can also edit or type in. */
+function wsMic(box, live, onState){ if(!SRC) return null;
+  let r=null, on=false, t0=0; const m={secs:0, conf:[], used:false, on:()=>on};
+  const start1=()=>{ r=new SRC(); r.lang='en-GB'; r.continuous=false; r.interimResults=true; r.maxAlternatives=1;
+    r.onresult=e=>{ let tmp=''; for(let i=e.resultIndex;i<e.results.length;i++){ const x=e.results[i]; if(x.isFinal){ const w=x[0].transcript.trim(); if(w){ box.value=(box.value.trim()?box.value.trim()+' ':'')+w; m.used=true; box.dispatchEvent(new Event('input')); } if(x[0].confidence>0) m.conf.push(x[0].confidence); } else tmp+=x[0].transcript; } live.textContent=tmp; };
+    r.onerror=e=>{ if(e.error==='not-allowed'||e.error==='service-not-allowed'||e.error==='audio-capture'){ m.stop(); live.textContent=e.error==='audio-capture'?'No microphone found. Type your answer instead.':'Microphone permission is off. Allow it in your browser settings, or type your answer.'; } };
+    r.onend=()=>{ if(on){ try{ start1(); }catch(e){ m.stop(); } } };
+    r.start(); };
+  m.start=()=>{ if(on) return; on=true; t0=Date.now(); live.textContent=''; try{ start1(); }catch(e){ on=false; } onState(on); };
+  m.stop=()=>{ if(!on) return; on=false; m.secs+=Math.round((Date.now()-t0)/1000); try{ r&&r.stop(); }catch(e){} setTimeout(()=>{ live.textContent=''; },600); onState(false); };
+  return m; }
+const micBtn=on=>`<span class="micdot${on?' on':''}"></span>${on?'Stop':'Speak'}`;
+
+function wsOpen(key){ const x=wsTask(key); if(!x) return; const saved=wsStore()[key]||{};
+  if(x.k[0]==='w') return wsWrite(x, saved);
+  return wsSpeak(x, saved); }
+
+function wsWrite(x, saved){ const t=x.t, min=WSMIN[x.k], lim=WSTIME[x.k]*60; const t0=Date.now()-(saved.secs||0)*1000;
+  const task=x.k==='w1'?`<p style="margin:0"><b>${esc(t.task)}</b></p><p class="muted" style="margin:0;font-size:14px">Summarise the information by selecting and reporting the main features, and make comparisons where relevant. Write at least 150 words.</p><div class="wsfig">${wsChart(t)}</div>`
+    :`<div class="qtype" style="--tone:var(--plum)">${esc(t.type)}</div><div class="rtext" style="font-size:17px">${t.q.split('\n').filter(Boolean).map(p=>`<p>${esc(p)}</p>`).join('')}</div><p class="muted" style="margin:0;font-size:14px">Give reasons for your answer and include any relevant examples from your own knowledge or experience. Write at least 250 words.</p>`;
+  wsShell(WSK[x.k], `${task}<textarea class="field wsta" id="wsA" rows="14" spellcheck="false" autocapitalize="sentences" placeholder="Write your answer here. It is saved as you type.">${esc(saved.draft||'')}</textarea><p class="muted" id="wsN" style="margin:0;font-size:14px"></p>`,
+    `<button class="btn" id="wsGo">Get feedback</button>`, true);
+  WSRUN={clk:null}; const ta=document.getElementById('wsA'), n=document.getElementById('wsN');
+  const cnt=()=>{ const w=wsWords(ta.value); n.innerHTML=`<b style="color:var(--${w>=min?'good':'ink'})">${w} words</b> of at least ${min} · aim for ${WSTIME[x.k]} minutes`; wsPut(x.key,{draft:ta.value, secs:Math.round((Date.now()-t0)/1000), ts:Date.now()}); };
+  ta.oninput=cnt; cnt();
+  WSRUN.clk=setInterval(()=>{ const el=document.getElementById('wsClk'); if(!el) return clearInterval(WSRUN&&WSRUN.clk); const s=(Date.now()-t0)/1000; el.textContent=mmss2(s); el.style.color=s>lim?'var(--bad)':''; },500);
+  document.getElementById('wsGo').onclick=()=>{ const w=wsWords(ta.value); if(w<20) return openModal(`<p>${wl('short')}</p><button class="btn" data-close>OK</button>`);
+    const go=()=>{ wsStop(); wsSend(x, ta.value.trim(), Math.round((Date.now()-t0)/1000), false, null); };
+    if(w<min){ openModal(`<h2>Only ${w} words</h2><p class="muted">The real test needs at least ${min}. Shorter answers lose marks for ${x.k==='w1'?'Task Achievement':'Task Response'}. You can still get feedback now.</p><div class="row"><button class="btn ghost" data-close>Keep writing</button><button class="btn" id="wsAny">Get feedback</button></div>`); document.getElementById('wsAny').onclick=()=>{ closeModal(); go(); }; }
+    else go(); };
+}
+
+/* Speaking. Part 1 and Part 3: one answer per question. Part 2: one minute to prepare with notes, then up to two minutes. */
+function wsSpeak(x, saved){ const t=x.t, qs=x.k==='s1'?t.qs:x.k==='s3'?t.p3:[t.card]; const ans=(saved.ans||[]).slice(0,qs.length); let i=0, mic=null, secs=0, conf=[], spoken=false;
+  const p2=x.k==='s2';
+  const take=()=>{ if(mic){ mic.stop(); secs+=mic.secs; conf.push(...mic.conf); spoken=spoken||mic.used; mic=null; } };
+  const draw=()=>{ take();
+    const q=qs[i], last=i===qs.length-1;
+    const card=p2?`<div class="wscard"><b>${esc(t.card)}</b><p class="muted" style="margin:6px 0 4px">You should say:</p><ul>${t.bullets.map(b=>`<li>${esc(b)}</li>`).join('')}</ul></div>`
+      :`<div class="qtype" style="--tone:var(--coral)">Question ${i+1} of ${qs.length} · ${esc(t.topic)}</div><div class="rtext" style="font-size:19px"><p>${esc(q)}</p></div>`;
+    wsShell(WSK[x.k], `${card}<div class="row" style="gap:8px">${TTS?`<button class="btn ghost" id="wsHear" style="flex:1">${p2?'Hear the task':'Hear the question'}</button>`:''}</div>
+      ${p2?`<div class="tipbox" id="wsPrep"><b>Prepare: <span id="wsPT">1:00</span></b>Make short notes, then tap Speak and talk for up to 2 minutes. Try to cover every point on the card.<textarea class="field" id="wsNotes" rows="3" placeholder="Your notes (not sent to the examiner)" style="margin-top:8px">${esc(saved.notes||'')}</textarea></div>`:''}
+      <textarea class="field wsta" id="wsA" rows="${p2?8:5}" placeholder="${SRC?'Tap Speak and answer out loud. Your words appear here, and you can fix any word the phone heard wrong. You can also type.':'Type what you would say.'}">${esc(ans[i]||'')}</textarea>
+      <p class="wslive muted" id="wsLive" aria-live="polite"></p><p class="muted" id="wsN" style="margin:0;font-size:14px"></p>`,
+      `<div class="row" style="gap:8px">${SRC?`<button class="btn ghost mic" id="wsMic">${micBtn(false)}</button>`:''}<button class="btn" id="wsNext" style="flex:1">${last?'Get feedback':'Next question'}</button></div>`, true);
+    const ta=document.getElementById('wsA'), nn=document.getElementById('wsN'), mb=document.getElementById('wsMic'); const t0=Date.now();
+    const cnt=()=>{ ans[i]=ta.value; const w=wsWords(ta.value); nn.textContent=`${w} words`+(p2?' · aim for 200 to 300 words in 2 minutes':x.k==='s1'?' · aim for 2 to 4 sentences':' · aim for 4 to 6 sentences with a reason and an example'); wsPut(x.key,{ans, ts:Date.now()}); };
+    ta.oninput=cnt; cnt();
+    if(SRC){ mic=wsMic(ta, document.getElementById('wsLive'), on=>{ if(mb){ mb.innerHTML=micBtn(on); mb.classList.toggle('on',on); } if(on) auStop(); }); mb.onclick=()=>mic.on()?mic.stop():mic.start(); }
+    const hear=document.getElementById('wsHear'); if(hear) hear.onclick=()=>{ if(mic&&mic.on()) mic.stop(); auPlay([['N', p2?t.card+' You should say: '+t.bullets.join(', '):q]]); };
+    // Part 2: the clock counts the one minute of preparation, then the two minutes of speaking (it stops the microphone at 2:00).
+    let prep=p2&&!ans[0], st=null;
+    WSRUN={mic, clk:setInterval(()=>{ const el=document.getElementById('wsClk'); if(!el) return; const s=(Date.now()-t0)/1000;
+      if(p2){ if(prep){ const left=Math.max(0,60-s); const pt=document.getElementById('wsPT'); if(pt) pt.textContent=mmss2(left); el.textContent=mmss2(left); if(mic&&mic.on()||left<=0){ prep=false; st=Date.now(); const pb=document.getElementById('wsPrep'); if(pb) pb.querySelector('b').textContent='Speak now: up to 2 minutes'; } }
+        else { const sp=st?(Date.now()-st)/1000:s; el.textContent=mmss2(sp)+' / 2:00'; if(sp>=120&&mic&&mic.on()) mic.stop(); } }
+      else el.textContent=mmss2(s); },500)};
+    const notes=document.getElementById('wsNotes'); if(notes) notes.oninput=()=>wsPut(x.key,{notes:notes.value});
+    document.getElementById('wsNext').onclick=()=>{ ans[i]=ta.value;
+      if(!last){ i++; draw(); return; }
+      take();
+      const text=p2?(ans[0]||'').trim():qs.map((q,k)=>`${k+1}. ${(ans[k]||'').trim()||'(no answer)'}`).join('\n');
+      if(wsWords(ans.join(' '))<20) return openModal(`<p>${wl('short')}</p><button class="btn" data-close>OK</button>`);
+      wsStop(); wsSend(x, text, secs, spoken, conf.length?Math.round(conf.reduce((a,b)=>a+b,0)/conf.length*100):null); };
+  };
+  draw(); }
+
+async function wsSend(x, answer, secs, spoken, clarity){ const cfg=window.QADAM_CONFIG||{};
+  wsShell(WSK[x.k], `<div class="done-hero"><div style="width:84px;color:var(--cobalt)">${I.target}</div><h2>${wl('wait')}</h2><p class="muted">This can take up to a minute.</p></div>`, `<button class="btn ghost" id="wsBack">Back to my answer</button>`);
+  document.getElementById('wsBack').onclick=()=>wsOpen(x.key);
+  const fail=(msg, detail)=>{ const bd=LS.querySelector('.bd .in'); if(bd) bd.innerHTML=`<div class="done-hero"><h2>${msg}</h2>${detail?`<p class="muted" style="font-size:12px;word-break:break-word">(${esc(detail)})</p>`:''}</div>`; };
+  if(!cfg.tutorUrl || !window.QADAM_ID_TOKEN) return fail(cfg.tutorUrl?'Sign in to get AI feedback. Your answer is saved.':'The AI tutor is not switched on yet. Your answer is saved.');
+  try{ const tok=await window.QADAM_ID_TOKEN();
+    const r=await fetch(cfg.tutorUrl,{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+tok},body:JSON.stringify({mode:'feedback', exam:'ielts', task:x.k, lang:TLANG, prompt:wsPromptText(x), answer, secs, spoken})});
+    const j=await r.json().catch(()=>({}));
+    if(r.status===429) return fail(wl('limit'));
+    if(!r.ok||!j.result) throw new Error((j.error||'HTTP '+r.status)+(j.detail?': '+j.detail:''));
+    if(!LS.querySelector('#wsBack')) return;   // the student closed the screen while waiting
+    const res=j.result; res.clarity=clarity; wsPut(x.key,{last:{answer, res, ts:Date.now(), lang:TLANG}});
+    S.ws=S.ws||{}; const old=S.ws[x.key]; S.ws[x.key]={b:Math.max(res.overall, old?old.b:0), last:res.overall, n:((old&&old.n)||0)+1, ts:Date.now()};
+    const xp=j.cached?0:x.k[0]==='w'?20:10; addXp(xp); logEvent({k:'ws', l:WSK[x.k]+' · band '+fmtSc(res.overall), xp, acc:null}); save();
+    wsResult(x, answer, res, j.left);
+  }catch(e){ fail(wl('err'), String(e&&e.message||e).slice(0,240)); } }
+
+function wsResult(x, answer, res, left){ const w=x.k[0]==='w';
+  const codes=w?['TR','CC','LR','GRA']:['FC','LR','GRA','P'];
+  const name=c=>c==='TR'?(x.k==='w1'?'Task Achievement':'Task Response'):CRIT[c];
+  const crit=codes.map(c=>{ const v=res.criteria[c]; if(!v) return `<div class="wscrit"><div class="wsch"><b>${name(c)}</b><span class="pill">–</span></div><p class="muted">${wl('pron')}${res.clarity?' '+wl('clar').replace('{n}',res.clarity):''}</p></div>`;
+    return `<div class="wscrit"><div class="wsch"><b>${name(c)}</b><span class="pill ${v.band>=7?'good':v.band<5?'bad':''}">${fmtSc(v.band)}</span></div><span class="cbar"><i style="width:${v.band/9*100}%"></i></span>${v.comment?`<p>${esc(v.comment)}</p>`:''}</div>`; }).join('');
+  const list=(h, a)=>a&&a.length?`<div class="card"><p class="lbl">${h}</p><ul class="wsul">${a.map(s=>`<li>${esc(s)}</li>`).join('')}</ul></div>`:'';
+  wsShell(WSK[x.k]+' · feedback', `<div class="wsband"><span>${wl('overall')}</span><b>${fmtSc(res.overall)}</b><small>${band(res.overall)}${w?'':' · from Fluency, Vocabulary and Grammar'}</small></div>
+    <div class="card stack" style="gap:10px;--tone:var(--cobalt)">${crit}</div>
+    ${list(wl('str'), res.strengths)}${list(wl('imp'), res.improve)}
+    ${res.corrections&&res.corrections.length?`<div class="card"><p class="lbl">${wl('cor')}</p>${res.corrections.map(c=>`<div class="wsfix"><s>${esc(c.original)}</s><b>${esc(c.better)}</b>${c.why?`<small>${esc(c.why)}</small>`:''}</div>`).join('')}</div>`:''}
+    ${res.model?`<details class="look"><summary>${wl('model')}</summary><p class="rtext" style="font-size:16px;white-space:pre-wrap">${esc(res.model)}</p></details>`:''}
+    <details class="look"><summary>${wl('your')}</summary><p style="white-space:pre-wrap;font-size:15px">${esc(answer)}</p></details>
+    <p class="muted" style="font-size:13px;margin:0">${wl('note')}${left!=null?` AI feedback left today: ${left}.`:''}</p>`,
+    `<div class="row" style="gap:8px"><button class="btn ghost" id="wsAgain" style="flex:1">Improve my answer</button><button class="btn" id="wsDone" style="flex:1">Done</button></div>`);
+  document.getElementById('wsAgain').onclick=()=>wsOpen(x.key);
+  document.getElementById('wsDone').onclick=wsClose;
 }
 
 /* ---------- Words ---------- */
