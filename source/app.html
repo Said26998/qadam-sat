@@ -333,6 +333,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .wotd .wd{font-family:var(--f-disp);font-weight:800;font-size:28px;color:var(--jade)}
 .wotd .wd span{font-family:var(--f-ui);font-size:14px;font-weight:500;font-style:italic;color:var(--muted)}
 .wotd .ex{font-family:var(--f-read);color:var(--muted);margin:6px 0 0}
+.trw{margin:4px 0 0;font-size:13px;color:var(--muted)}.trw b{font-weight:800;font-size:11px;letter-spacing:.04em;margin-right:3px}
 .vset{display:flex;flex-direction:column;gap:10px}
 .vset .vh{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
 .vset .k{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--jade)}
@@ -983,7 +984,7 @@ function vWChest(u){
     h+=actRow({attr:`data-vl="${l.id}"`, st:r?'done':open?'':'locked', icon:r?I.check:open?I.star:I.lock, title:`Part ${l.li+1}`, sub:`${l.items.length} questions${r?` · best ${r.best}%`:open?' · +10 XP':' · finish the part before it'}`, pill:r?'Done':open?'Open':'Locked', good:!!r}); });
   h+=`</div><p class="lbl" style="margin:4px 0 0">Practice</p><div class="stack" style="gap:8px">`;
   h+=actRow({attr:'data-wf', icon:I.cards, title:'Flashcards for this set', sub:`All ${ws.length} words · Learned or Still learning · +5 XP`});
-  h+=`</div><p class="lbl" style="margin:4px 0 0">Words in this set</p><div class="card wlist">${ws.map(w=>{ const c=S.cards[w[0]]; return `<div class="wrow"><div><b>${w[0]}</b> <i>${w[1]}</i><p>${esc(w[2])}</p></div><span class="pill ${c&&c.box>=4?'good':''}">${!c?'New':c.box>=4?'Learned':'Learning'}</span></div>`; }).join('')}</div></div>`;
+  h+=`</div><p class="lbl" style="margin:4px 0 0">Words in this set</p><div class="card wlist">${ws.map(w=>{ const c=S.cards[w[0]]; return `<div class="wrow"><div><b>${w[0]}</b> <i>${w[1]}</i><p>${esc(w[2])}</p>${trw(w[0])}</div><span class="pill ${c&&c.box>=4?'good':''}">${!c?'New':c.box>=4?'Learned':'Learning'}</span></div>`; }).join('')}</div></div>`;
   view.innerHTML=h;
   document.getElementById('chBack').onclick=chestClose;
   view.querySelectorAll('[data-vl]').forEach(x=>x.onclick=()=>lessonSheet(LESSON[x.dataset.vl]));
@@ -1590,7 +1591,9 @@ const isLearned=w=>(S.cards[w[0]]||{}).box>=4, isLearning=w=>!!S.cards[w[0]]&&!i
 // Still-learning words come first, then new words, then learned words when their (longer) review date arrives.
 function dueCards(){ const t=today(); const due=WORDS.filter(w=>S.cards[w[0]] && S.cards[w[0]].due<=t); const fresh=WORDS.filter(w=>!S.cards[w[0]]); return due.filter(isLearning).concat(fresh, due.filter(isLearned)); }
 function wotd(){ return WORDS[Math.floor(Date.now()/864e5) % WORDS.length]; }
-function wotdCard(link){ const w=wotd(); return `<div class="card wotd"><p class="lbl">Word of the day</p><div class="wd">${w[0]} <span>${w[1]}</span></div><p style="margin:4px 0 0">${esc(w[2])}</p><p class="ex">“${esc(w[3])}”</p>${link?'<button class="btn ghost" id="wotdGo" style="margin-top:12px">Practice vocabulary</button>':''}</div>`; }
+/* Russian and Uzbek translations of a word (IELTS_TR in ielts/plus.js); empty for words without one and on the SAT page. */
+function trw(w){ const t=typeof IELTS_TR!=='undefined'&&IELTS_TR[w]; return t?`<p class="trw" lang="ru"><b>RU</b>${esc(t[0])} &nbsp; <b>UZ</b><span lang="uz">${esc(t[1])}</span></p>`:''; }
+function wotdCard(link){ const w=wotd(); return `<div class="card wotd"><p class="lbl">Word of the day</p><div class="wd">${w[0]} <span>${w[1]}</span></div><p style="margin:4px 0 0">${esc(w[2])}</p>${trw(w[0])}<p class="ex">“${esc(w[3])}”</p>${link?'<button class="btn ghost" id="wotdGo" style="margin-top:12px">Practice vocabulary</button>':''}</div>`; }
 function startQuiz(){
   const seen=WORDS.filter(w=>S.cards[w[0]]).sort((a,b)=>S.cards[a[0]].box-S.cards[b[0]].box);
   const base=(seen.length>=6?seen:WORDS.slice(0,10)).slice(0,12);
@@ -1636,7 +1639,7 @@ function cardSession(list){
       document.getElementById('fC').onclick=()=>{LS.hidden=true;LS.innerHTML='';document.body.style.overflow='';render();}; return; }
     const w=q[0]; const pct=Math.round(n/ (total+again.size) *100);
     LS.innerHTML=`<div class="hd"><button class="x" id="lsX" aria-label="Quit">${I.x}</button><div class="prog"><i style="width:${pct}%"></i></div><span class="pill">${q.length} left</span></div>
-      <div class="bd"><div class="in"><p class="muted" style="margin:0;text-align:center">Say the meaning out loud, then tap the card.</p><div class="fc" id="fc" role="button" tabindex="0" aria-label="Flip card"><div class="inner"><div class="face"><div class="wd">${w[0]}</div><div class="pos">${w[1]}</div></div><div class="face back"><div class="pos">${w[0]} · ${w[1]}</div><div class="df">${esc(w[2])}</div><div class="ex">“${esc(w[3])}”</div></div></div></div></div></div>
+      <div class="bd"><div class="in"><p class="muted" style="margin:0;text-align:center">Say the meaning out loud, then tap the card.</p><div class="fc" id="fc" role="button" tabindex="0" aria-label="Flip card"><div class="inner"><div class="face"><div class="wd">${w[0]}</div><div class="pos">${w[1]}</div></div><div class="face back"><div class="pos">${w[0]} · ${w[1]}</div><div class="df">${esc(w[2])}</div>${trw(w[0])}<div class="ex">“${esc(w[3])}”</div></div></div></div></div></div>
       <div class="ft"><div class="in"><div class="row" id="fcBtns" hidden><button class="btn bad" id="fA">Still learning</button><button class="btn good" id="fK">Learned</button></div><button class="btn" id="fF">Show meaning</button></div></div>`;
     const fc=document.getElementById('fc'); const flip=()=>{ fc.classList.add('flip'); document.getElementById('fcBtns').hidden=false; document.getElementById('fF').hidden=true; };
     fc.onclick=flip; fc.onkeydown=e=>{ if(e.key===' '||e.key==='Enter'){e.preventDefault();flip();} }; document.getElementById('fF').onclick=flip;
@@ -1891,7 +1894,7 @@ function openArticle(a){ if(!a) return; if(!modal.hidden) closeModal();
     LS.innerHTML=`<div class="hd"><button class="x" id="lsX" aria-label="Close">${I.x}</button><div style="flex:1;font-weight:800">Read in context</div></div>
      <div class="bd"><div class="in"><div class="qtype" style="--tone:var(--plum)">Set ${a.set+1} · ${esc(VSETS[a.set].title)} · ${a.topic}</div><h1 style="font-size:26px;margin:6px 0 4px">${esc(a.title)}</h1><p class="muted" style="margin:0 0 14px;font-size:14px">Tap a highlighted word to see what it means.</p>
      <div class="atext">${a.paras.map(p=>'<p>'+esc(p).replace(ART_RE,(m,f,h)=>`<button class="aw" data-aw="${h||f}" aria-expanded="${open===(h||f)}">${f}</button>`)+'</p>').join('')}</div>
-     ${w?`<div class="adef" role="status"><b style="font-family:var(--f-disp);font-size:20px;color:var(--plum)">${w[0]}</b> <i class="muted">${w[1]}</i><p style="margin:4px 0 0">${esc(w[2])}</p></div>`:''}
+     ${w?`<div class="adef" role="status"><b style="font-family:var(--f-disp);font-size:20px;color:var(--plum)">${w[0]}</b> <i class="muted">${w[1]}</i><p style="margin:4px 0 0">${esc(w[2])}</p>${trw(w[0])}</div>`:''}
      </div></div><div class="ft"><div class="in"><button class="btn" id="arQ" style="background:var(--plum);box-shadow:0 4px 0 var(--plum-d)">Check yourself · 5 questions</button></div></div>`;
     LS.querySelector('.bd').scrollTop=top;
     document.getElementById('lsX').onclick=()=>{ LS.hidden=true; LS.innerHTML=''; document.body.style.overflow=''; render(); };
