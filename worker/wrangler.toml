@@ -12,6 +12,11 @@ FIREBASE_PROJECT_ID = "qadam-sat"
 ALLOWED_ORIGINS = "https://said26998.github.io,capacitor://localhost,https://localhost"
 # AI explanations per student per day (explanations already saved do not count).
 DAILY_LIMIT = "10"
+# IELTS Writing and Speaking feedback per student per day (longer answers, so a separate, smaller limit).
+FEEDBACK_LIMIT = "5"
+# Optional: a different model only for Writing and Speaking feedback, for example a larger Workers AI model
+# (stronger at judging essays, fewer free answers a day). Leave it out to use MODEL.
+# FEEDBACK_MODEL = "@cf/meta/llama-3.3-70b-instruct-fp8-fast"
 # Free models (Workers AI): "@cf/google/gemma-4-26b-a4b-it" (default, about 300 explanations a day free)
 #                           "@cf/openai/gpt-oss-120b" (stronger reasoning, about 80 a day free)
 # Paid: "claude-opus-5-5" or "claude-haiku-5-5", after: npx wrangler secret put ANTHROPIC_API_KEY
