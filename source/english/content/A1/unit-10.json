@@ -1,0 +1,656 @@
+{
+  "id": "A1-unit-10",
+  "level": "A1",
+  "title": "Around Town",
+  "tag_names": {
+    "reading": "Reading",
+    "writing-paragraph": "Writing",
+    "imperatives-directions": "Imperatives; giving directions",
+    "vocab-town-a1": "Places in town and directions"
+  },
+  "grammar": {
+    "tag": "imperatives-directions",
+    "title": "Imperatives; giving directions",
+    "rule_md": "- The imperative is the verb with no subject. Use it for instructions, directions and signs: ***Turn** left. **Open** your books. **Be** quiet.*\n- Negative: **Don't** + verb: ***Don't run**. **Don't be** late.*\n- Add *please* to be polite: ***Please sit** down.*\n- **Let's** + verb for suggestions: ***Let's go** to the park.*\n- Directions: *go straight on, turn left / right, take the first / second street on the left, it's on the corner, it's opposite / next to / between…*",
+    "common_errors": [
+      {
+        "wrong": "You turn left at the bank, please.",
+        "right": "Turn left at the bank, please."
+      },
+      {
+        "wrong": "No run in the corridor!",
+        "right": "Don't run in the corridor!"
+      },
+      {
+        "wrong": "Let's to go home.",
+        "right": "Let's go home."
+      }
+    ]
+  },
+  "vocabulary": [
+    {
+      "id": "v1",
+      "term": "bank",
+      "pos": "noun",
+      "meaning": "a place where you keep or change money",
+      "example": "The bank is next to the post office."
+    },
+    {
+      "id": "v2",
+      "term": "post office",
+      "pos": "noun",
+      "meaning": "a place where you send letters and parcels",
+      "example": "I sent a parcel from the post office."
+    },
+    {
+      "id": "v3",
+      "term": "pharmacy",
+      "pos": "noun",
+      "meaning": "a shop that sells medicine",
+      "example": "You can buy medicine at the pharmacy."
+    },
+    {
+      "id": "v4",
+      "term": "bus stop",
+      "pos": "noun",
+      "meaning": "a place where buses stop for people",
+      "example": "Wait for me at the bus stop."
+    },
+    {
+      "id": "v5",
+      "term": "museum",
+      "pos": "noun",
+      "meaning": "a building where you can see old or interesting things",
+      "example": "The history museum is in the city centre."
+    },
+    {
+      "id": "v6",
+      "term": "park",
+      "pos": "noun",
+      "meaning": "a big public garden",
+      "example": "Children play in the park."
+    },
+    {
+      "id": "v7",
+      "term": "corner",
+      "pos": "noun",
+      "meaning": "the place where two streets meet",
+      "example": "The café is on the corner."
+    },
+    {
+      "id": "v8",
+      "term": "turn",
+      "pos": "verb",
+      "meaning": "go in a new direction",
+      "example": "Turn right at the traffic lights."
+    },
+    {
+      "id": "v9",
+      "term": "straight on",
+      "pos": "adverb",
+      "meaning": "forward, not left or right",
+      "example": "Go straight on for 200 metres."
+    },
+    {
+      "id": "v10",
+      "term": "traffic lights",
+      "pos": "noun",
+      "meaning": "red, yellow and green lights that control cars",
+      "example": "Stop at the traffic lights."
+    },
+    {
+      "id": "v11",
+      "term": "cross",
+      "pos": "verb",
+      "meaning": "go from one side to the other",
+      "example": "Cross the road carefully."
+    },
+    {
+      "id": "v12",
+      "term": "map",
+      "pos": "noun",
+      "meaning": "a picture that shows streets and places",
+      "example": "Look at the map on your phone."
+    }
+  ],
+  "lessons": [
+    {
+      "id": "A1-u10-l1",
+      "title": "Finding the museum",
+      "words": [
+        "v1",
+        "v3",
+        "v5",
+        "v6",
+        "v7",
+        "v8",
+        "v9",
+        "v10",
+        "v11"
+      ],
+      "input": {
+        "type": "reading",
+        "title": "Finding the museum",
+        "text_md": "**Excuse me, where's the museum?**\n\n**Tourist:** Excuse me! Can you help me? I'm looking for the history **museum**.\n**Bobur:** Sure. Go **straight on** to the **traffic lights**. Then **turn** left into Navoi Street.\n**Tourist:** Left at the traffic lights. OK.\n**Bobur:** Then take the second street on the right. The museum is on the **corner**, opposite the **park**. It's a big white building.\n**Tourist:** Is it far?\n**Bobur:** No, it's about ten minutes on foot. Don't take a taxi, it's very close!\n**Tourist:** Great. Is there a **bank** near the museum? I need some money.\n**Bobur:** Yes, there's one next to the museum, between the museum and a **pharmacy**.\n**Tourist:** Thank you very much!\n**Bobur:** You're welcome. Oh, and be careful when you **cross** Navoi Street. It's very busy!"
+      },
+      "activities": [
+        {
+          "id": "a1",
+          "type": "mcq",
+          "tags": [
+            "imperatives-directions"
+          ],
+          "prompt": "______ left at the traffic lights.",
+          "options": [
+            "Turn",
+            "You turn",
+            "Turning"
+          ],
+          "answer": 0,
+          "explanation": "Imperative: the verb with no subject."
+        },
+        {
+          "id": "a2",
+          "type": "mcq",
+          "tags": [
+            "imperatives-directions"
+          ],
+          "prompt": "______ take a taxi. It's very close!",
+          "options": [
+            "Don't",
+            "No",
+            "Not"
+          ],
+          "answer": 0,
+          "explanation": "Negative imperative: Don't + verb."
+        },
+        {
+          "id": "a3",
+          "type": "gapfill",
+          "tags": [
+            "imperatives-directions"
+          ],
+          "prompt": "______ careful when you cross the street.",
+          "answers": [
+            "Be"
+          ],
+          "explanation": "Imperative of be: Be careful."
+        },
+        {
+          "id": "a4",
+          "type": "gapfill",
+          "tags": [
+            "imperatives-directions"
+          ],
+          "prompt": "The museum is on the ______, opposite the park.",
+          "answers": [
+            "corner"
+          ],
+          "explanation": "corner = where two streets meet."
+        },
+        {
+          "id": "a5",
+          "type": "match",
+          "tags": [
+            "vocab-town-a1"
+          ],
+          "prompt": "Match each word to its meaning.",
+          "pairs": [
+            [
+              "museum",
+              "see old or interesting things"
+            ],
+            [
+              "pharmacy",
+              "a shop that sells medicine"
+            ],
+            [
+              "bank",
+              "keep or change money"
+            ],
+            [
+              "traffic lights",
+              "red, yellow and green lights"
+            ],
+            [
+              "straight on",
+              "forward, not left or right"
+            ]
+          ]
+        },
+        {
+          "id": "a6",
+          "type": "mcq",
+          "tags": [
+            "reading"
+          ],
+          "prompt": "Where is the bank?",
+          "options": [
+            "between the museum and a pharmacy",
+            "opposite the park",
+            "at the traffic lights"
+          ],
+          "answer": 0,
+          "explanation": "\"between the museum and a pharmacy\"."
+        },
+        {
+          "id": "a7",
+          "type": "writing",
+          "tags": [
+            "writing-paragraph",
+            "imperatives-directions"
+          ],
+          "prompt": "A tourist is at your school. Write directions to a place near your school, for example a park, a shop or a bus stop. Use imperatives: go, turn, take, cross, don't…",
+          "min_words": 30,
+          "max_words": 60
+        }
+      ],
+      "exit_check": [
+        {
+          "id": "x1",
+          "type": "mcq",
+          "tags": [
+            "imperatives-directions"
+          ],
+          "prompt": "______ go to the park. It's sunny!",
+          "options": [
+            "Let's",
+            "Let's to",
+            "We let"
+          ],
+          "answer": 0,
+          "explanation": "Let's + verb for suggestions."
+        },
+        {
+          "id": "x2",
+          "type": "mcq",
+          "tags": [
+            "imperatives-directions"
+          ],
+          "prompt": "Which is a correct sign?",
+          "options": [
+            "Don't touch.",
+            "No touch you.",
+            "Not touching."
+          ],
+          "answer": 0,
+          "explanation": "Negative imperative: Don't + verb."
+        },
+        {
+          "id": "x3",
+          "type": "gapfill",
+          "tags": [
+            "vocab-town-a1"
+          ],
+          "prompt": "Stop at the red traffic lights, then ______ the road.",
+          "answers": [
+            "cross"
+          ],
+          "explanation": "cross = go from one side to the other."
+        }
+      ]
+    },
+    {
+      "id": "A1-u10-l2",
+      "title": "Signs and notices",
+      "words": [
+        "v2",
+        "v4",
+        "v12"
+      ],
+      "input": {
+        "type": "reading",
+        "title": "Signs and notices",
+        "text_md": "**Signs around town**\n\n1. At the swimming pool: *Please shower before you swim. Don't run. Don't eat or drink near the water.*\n2. At the **bus stop**: *Have your ticket ready. Let people get off first.*\n3. In the museum: *Don't touch the paintings. Switch off your phone. Photos without flash only.*\n4. At the **post office**: *Wait here. Have your passport ready for parcels.*\n5. In the park: *Keep off the grass. Put your rubbish in the bins. Keep dogs on a lead.*\n6. On a door: *Push.* On another door: *Pull.*\n\nCan't find a place? Look at the **map** at the entrance of the park, or ask a police officer."
+      },
+      "activities": [
+        {
+          "id": "b1",
+          "type": "order",
+          "tags": [
+            "imperatives-directions"
+          ],
+          "prompt": "Put the words in the right order.",
+          "answers": [
+            "Don't eat or drink near the water"
+          ],
+          "explanation": "Negative imperative: Don't + verb."
+        },
+        {
+          "id": "b2",
+          "type": "order",
+          "tags": [
+            "imperatives-directions"
+          ],
+          "prompt": "Put the words in the right order.",
+          "answers": [
+            "Please switch off your phone"
+          ],
+          "explanation": "Please + imperative."
+        },
+        {
+          "id": "b3",
+          "type": "transform",
+          "tags": [
+            "imperatives-directions"
+          ],
+          "prompt": "Make the sentence an instruction. Use the word in capitals.\n\n*You must not touch the paintings.* (DON'T)",
+          "answers": [
+            "Don't touch the paintings",
+            "Do not touch the paintings"
+          ],
+          "explanation": "Negative imperative: Don't + verb."
+        },
+        {
+          "id": "b4a",
+          "type": "tfng",
+          "tags": [
+            "reading"
+          ],
+          "prompt": "In the museum, you can take photos without flash.",
+          "answer": "true",
+          "explanation": "\"Photos without flash only\"."
+        },
+        {
+          "id": "b4b",
+          "type": "tfng",
+          "tags": [
+            "reading"
+          ],
+          "prompt": "You can walk on the grass in the park.",
+          "answer": "false",
+          "explanation": "\"Keep off the grass\"."
+        },
+        {
+          "id": "b4c",
+          "type": "tfng",
+          "tags": [
+            "reading"
+          ],
+          "prompt": "The swimming pool is open on Sunday.",
+          "answer": "not given",
+          "explanation": "The signs do not say."
+        },
+        {
+          "id": "b4d",
+          "type": "mcq",
+          "tags": [
+            "reading"
+          ],
+          "prompt": "What do you need at the post office for parcels?",
+          "options": [
+            "your passport",
+            "your ticket",
+            "a map"
+          ],
+          "answer": 0,
+          "explanation": "\"Have your passport ready for parcels\"."
+        },
+        {
+          "id": "b5",
+          "type": "mcq",
+          "tags": [
+            "vocab-town-a1"
+          ],
+          "prompt": "I want to send a parcel to my cousin. I'm going to the ______.",
+          "options": [
+            "post office",
+            "pharmacy",
+            "bus stop"
+          ],
+          "answer": 0,
+          "explanation": "post office = send letters and parcels."
+        },
+        {
+          "id": "b6",
+          "type": "gapfill",
+          "tags": [
+            "vocab-town-a1"
+          ],
+          "prompt": "I don't know this city. Can I see your ______?",
+          "answers": [
+            "map"
+          ],
+          "explanation": "map = shows streets and places."
+        },
+        {
+          "id": "b7",
+          "type": "writing",
+          "tags": [
+            "writing-paragraph",
+            "imperatives-directions"
+          ],
+          "prompt": "Write five rules for your classroom or your home as signs. Use imperatives, Don't… and Please….",
+          "min_words": 25,
+          "max_words": 50
+        }
+      ],
+      "exit_check": [
+        {
+          "id": "y1",
+          "type": "mcq",
+          "tags": [
+            "imperatives-directions"
+          ],
+          "prompt": "______ quiet, please. The baby is sleeping.",
+          "options": [
+            "Be",
+            "Are",
+            "Is"
+          ],
+          "answer": 0,
+          "explanation": "Imperative of be: Be quiet."
+        },
+        {
+          "id": "y2",
+          "type": "mcq",
+          "tags": [
+            "imperatives-directions"
+          ],
+          "prompt": "Which sign means \"you can't walk here\"?",
+          "options": [
+            "Keep off the grass.",
+            "Let people get off first.",
+            "Push."
+          ],
+          "answer": 0,
+          "explanation": "Keep off = don't walk on it."
+        },
+        {
+          "id": "y3",
+          "type": "gapfill",
+          "tags": [
+            "vocab-town-a1"
+          ],
+          "prompt": "Wait for the number 12 bus at the bus ______.",
+          "answers": [
+            "stop"
+          ],
+          "explanation": "bus stop = where buses stop for people."
+        }
+      ]
+    }
+  ],
+  "unit_test": {
+    "pass_mark": 0.8,
+    "items": [
+      {
+        "id": "t1",
+        "type": "mcq",
+        "tags": [
+          "imperatives-directions"
+        ],
+        "prompt": "______ your books on page 20.",
+        "options": [
+          "Open",
+          "You open",
+          "Opening"
+        ],
+        "answer": 0,
+        "explanation": "Imperative: verb with no subject."
+      },
+      {
+        "id": "t2",
+        "type": "mcq",
+        "tags": [
+          "imperatives-directions"
+        ],
+        "prompt": "______ late! The bus leaves at eight.",
+        "options": [
+          "Don't be",
+          "Don't",
+          "Not be"
+        ],
+        "answer": 0,
+        "explanation": "Negative imperative of be: Don't be."
+      },
+      {
+        "id": "t3",
+        "type": "mcq",
+        "tags": [
+          "imperatives-directions"
+        ],
+        "prompt": "Take the ______ street on the left.",
+        "options": [
+          "second",
+          "two",
+          "twice"
+        ],
+        "answer": 0,
+        "explanation": "Order: first, second, third."
+      },
+      {
+        "id": "t4",
+        "type": "gapfill",
+        "tags": [
+          "imperatives-directions"
+        ],
+        "prompt": "\"I'm hungry.\" \"______ go to the café.\"",
+        "answers": [
+          "Let's",
+          "Let us"
+        ],
+        "explanation": "Suggestion: Let's + verb."
+      },
+      {
+        "id": "t5",
+        "type": "gapfill",
+        "tags": [
+          "imperatives-directions"
+        ],
+        "prompt": "Go ______ on, then turn right.",
+        "answers": [
+          "straight"
+        ],
+        "explanation": "go straight on = forward."
+      },
+      {
+        "id": "t6",
+        "type": "order",
+        "tags": [
+          "imperatives-directions"
+        ],
+        "prompt": "Put the words in the right order.",
+        "answers": [
+          "Turn right at the traffic lights"
+        ],
+        "explanation": "Imperative + direction."
+      },
+      {
+        "id": "t7",
+        "type": "transform",
+        "tags": [
+          "imperatives-directions"
+        ],
+        "prompt": "Make the sentence an instruction. Use the word in capitals.\n\n*You should cross the road at the lights.* (CROSS)",
+        "answers": [
+          "Cross the road at the lights"
+        ],
+        "explanation": "Imperative: verb with no subject."
+      },
+      {
+        "id": "t8",
+        "type": "match",
+        "tags": [
+          "vocab-town-a1"
+        ],
+        "prompt": "Match each word to its meaning.",
+        "pairs": [
+          [
+            "park",
+            "a big public garden"
+          ],
+          [
+            "corner",
+            "where two streets meet"
+          ],
+          [
+            "bus stop",
+            "where buses stop"
+          ],
+          [
+            "turn",
+            "go in a new direction"
+          ]
+        ]
+      },
+      {
+        "id": "t9",
+        "type": "reading",
+        "tags": [
+          "reading"
+        ],
+        "prompt": "Read the message, then answer the questions.",
+        "title": "Directions to a party",
+        "text_md": "Hi Kamila! The party is at my flat on Saturday at 5. Take the metro to Yunus Rajabi station. Go out of exit 2 and turn left. Walk past the pharmacy. My building is the tall grey one opposite the school. Flat 34, fourth floor. Don't bring food, we've got lots! Madina",
+        "questions": [
+          {
+            "id": "t9a",
+            "type": "tfng",
+            "tags": [
+              "reading"
+            ],
+            "prompt": "Kamila should turn left after the station.",
+            "answer": "true",
+            "explanation": "\"Go out of exit 2 and turn left\"."
+          },
+          {
+            "id": "t9b",
+            "type": "tfng",
+            "tags": [
+              "reading"
+            ],
+            "prompt": "Madina wants Kamila to bring food.",
+            "answer": "false",
+            "explanation": "\"Don't bring food\"."
+          },
+          {
+            "id": "t9c",
+            "type": "tfng",
+            "tags": [
+              "reading"
+            ],
+            "prompt": "There is a lift in the building.",
+            "answer": "not given",
+            "explanation": "The message does not say."
+          }
+        ]
+      },
+      {
+        "id": "t10",
+        "type": "mcq",
+        "tags": [
+          "vocab-town-a1"
+        ],
+        "prompt": "You can buy medicine at the ______.",
+        "options": [
+          "pharmacy",
+          "bank",
+          "museum"
+        ],
+        "answer": 0,
+        "explanation": "pharmacy = a shop that sells medicine."
+      }
+    ]
+  }
+}

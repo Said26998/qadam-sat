@@ -172,6 +172,10 @@ def ge_placement(src, dst):
             'n': p['core'] + p['texts'] * 5, 'writing': bool(p.get('writing'))}
 
 
+def where_was(lv, uid):
+    return lv + '/' + uid + ': "was" must be the old unit id, different from "id"'
+
+
 def english_content():
     """Checks every unit file named in english/content/levels.json, copies them to ../english/content/, and returns the
        small index (levels, units, lesson titles) that goes inside the page. Unit files themselves load on demand."""
@@ -196,9 +200,13 @@ def english_content():
             os.makedirs(os.path.join(dst, lv['id']), exist_ok=True)
             raw = json.dumps(u, ensure_ascii=False, separators=(',', ':'))
             open(os.path.join(dst, lv['id'], uid + '.json'), 'w', encoding='utf-8').write(raw)
-            units.append({'id': u['id'], 'file': lv['id'] + '/' + uid + '.json', 'title': u['title'], 'grammar': u['grammar']['title'],
+            entry = {'id': u['id'], 'file': lv['id'] + '/' + uid + '.json', 'title': u['title'], 'grammar': u['grammar']['title'],
                           'v': hashlib.sha1(raw.encode()).hexdigest()[:8],
-                          'lessons': [[L['id'], L['title']] for L in u['lessons']], 'test': sum(len(it['questions']) if it['type'] == 'reading' else 1 for it in (u.get('unit_test') or {}).get('items') or []), 'pass': (u.get('unit_test') or {}).get('pass_mark', 0.8)})
+                          'lessons': [[L['id'], L['title']] for L in u['lessons']], 'test': sum(len(it['questions']) if it['type'] == 'reading' else 1 for it in (u.get('unit_test') or {}).get('items') or []), 'pass': (u.get('unit_test') or {}).get('pass_mark', 0.8)}
+            if u.get('was'):  # the unit's old id, from before it moved to another level; the page carries progress over
+                assert isinstance(u['was'], str) and u['was'] != u['id'], where_was(lv['id'], uid)
+                entry['was'] = u['was']
+            units.append(entry)
         ex = None
         if lv.get('exit_test'):
             f = os.path.join(src, lv['id'], 'exit-test.json')

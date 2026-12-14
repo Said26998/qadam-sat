@@ -1,0 +1,686 @@
+{
+  "id": "A2-unit-17",
+  "level": "A2",
+  "title": "Cities: Comparing Things",
+  "tag_names": {
+    "reading": "Reading",
+    "writing-paragraph": "Writing",
+    "comparatives": "Comparatives, superlatives, (not) as … as, too and enough",
+    "vocab-cities": "Words for cities and places"
+  },
+  "grammar": {
+    "tag": "comparatives",
+    "title": "Comparatives, superlatives, too and enough",
+    "rule_md": "- Short adjectives: **-er / the -est**: *cheap → cheap**er** → the cheap**est**; big → bigg**er**; busy → bus**ier***\n- Long adjectives: **more / the most**: *modern → **more** modern → **the most** modern*\n- Irregular: *good → better → the best; bad → worse → the worst; far → further → the furthest*\n- Use **than** after a comparative: *Tashkent is bigger **than** Fergana.*\n- **(not) as … as**: *Fergana is**n't as big as** Tashkent.*\n- **too** + adjective (more than you want): *It's **too** noisy.* · adjective + **enough** (as much as you need): *It isn't **big enough**.*",
+    "common_errors": [
+      {
+        "wrong": "Bukhara is more old than Tashkent.",
+        "right": "Bukhara is older than Tashkent."
+      },
+      {
+        "wrong": "This is the most cheap shop.",
+        "right": "This is the cheapest shop."
+      },
+      {
+        "wrong": "The room isn't enough big.",
+        "right": "The room isn't big enough."
+      }
+    ]
+  },
+  "vocabulary": [
+    {
+      "id": "v1",
+      "term": "crowded",
+      "pos": "adjective",
+      "meaning": "full of people",
+      "example": "The metro is very crowded at 8 am."
+    },
+    {
+      "id": "v2",
+      "term": "quiet",
+      "pos": "adjective",
+      "meaning": "with little noise",
+      "example": "I live on a quiet street."
+    },
+    {
+      "id": "v3",
+      "term": "noisy",
+      "pos": "adjective",
+      "meaning": "with a lot of noise",
+      "example": "The bazaar is noisy and busy."
+    },
+    {
+      "id": "v4",
+      "term": "modern",
+      "pos": "adjective",
+      "meaning": "new, of the present time",
+      "example": "There are many modern buildings in the centre."
+    },
+    {
+      "id": "v5",
+      "term": "ancient",
+      "pos": "adjective",
+      "meaning": "very, very old",
+      "example": "Khiva has ancient walls."
+    },
+    {
+      "id": "v6",
+      "term": "polluted",
+      "pos": "adjective",
+      "meaning": "dirty because of smoke, rubbish or chemicals",
+      "example": "The air is more polluted in winter."
+    },
+    {
+      "id": "v7",
+      "term": "population",
+      "pos": "noun",
+      "meaning": "the number of people who live in a place",
+      "example": "Tashkent has a population of about three million."
+    },
+    {
+      "id": "v8",
+      "term": "public transport",
+      "pos": "noun",
+      "meaning": "buses, trains and metro that everyone can use",
+      "example": "Public transport here is cheap."
+    },
+    {
+      "id": "v9",
+      "term": "traffic",
+      "pos": "noun",
+      "meaning": "the cars and buses on the roads",
+      "example": "There's a lot of traffic in the evening."
+    },
+    {
+      "id": "v10",
+      "term": "capital",
+      "pos": "noun",
+      "meaning": "the most important city of a country, where the government is",
+      "example": "Tashkent is the capital of Uzbekistan."
+    },
+    {
+      "id": "v11",
+      "term": "square",
+      "pos": "noun",
+      "meaning": "an open place in a town with buildings around it",
+      "example": "We met in the main square."
+    },
+    {
+      "id": "v12",
+      "term": "suburbs",
+      "pos": "noun",
+      "meaning": "the areas outside the centre of a city where people live",
+      "example": "My cousins live in the suburbs."
+    },
+    {
+      "id": "v13",
+      "term": "safe",
+      "pos": "adjective",
+      "meaning": "not dangerous",
+      "example": "Is it safe to walk here at night?"
+    },
+    {
+      "id": "v14",
+      "term": "lively",
+      "pos": "adjective",
+      "meaning": "full of life and activity",
+      "example": "The old town is lively in the evening."
+    }
+  ],
+  "lessons": [
+    {
+      "id": "A2-u17-l1",
+      "title": "Two cities",
+      "words": [
+        "v1",
+        "v2",
+        "v3",
+        "v4",
+        "v5",
+        "v6",
+        "v7",
+        "v8",
+        "v9",
+        "v10",
+        "v13",
+        "v14"
+      ],
+      "input": {
+        "type": "reading",
+        "title": "Two cities",
+        "text_md": "**Two cities, two homes**\n\nRayhona moved from Tashkent to Bukhara last year when her mum got a new job. We asked her to compare the two cities.\n\n\"Tashkent is the **capital**, so of course it's much bigger than Bukhara. Its **population** is about ten times larger! It's more **modern**, too, with tall buildings and the metro. The **public transport** is the best in the country.\n\n\"But Tashkent is also more **crowded** and **noisy**, and there's too much **traffic**. In winter the air is more **polluted**, too.\n\n\"Bukhara isn't as big as Tashkent, but I think it's more beautiful. It's one of the most **ancient** cities in Central Asia. The old town is **quieter** than Tashkent's centre in the day, but it's very **lively** in the evening, especially around Lyabi-Hauz. And it's **safe**: I can walk everywhere.\n\n\"The only problem? In summer it's even hotter than Tashkent. Sometimes it's too hot to go outside!\" "
+      },
+      "activities": [
+        {
+          "id": "a1",
+          "type": "mcq",
+          "tags": [
+            "comparatives"
+          ],
+          "prompt": "Tashkent is much ______ than Bukhara.",
+          "options": [
+            "bigger",
+            "more big",
+            "biggest"
+          ],
+          "answer": 0,
+          "explanation": "big → bigger (double g)."
+        },
+        {
+          "id": "a2",
+          "type": "mcq",
+          "tags": [
+            "comparatives"
+          ],
+          "prompt": "Bukhara is one of ______ cities in Central Asia.",
+          "options": [
+            "the most ancient",
+            "the ancientest",
+            "more ancient"
+          ],
+          "answer": 0,
+          "explanation": "Long adjective: the most."
+        },
+        {
+          "id": "a3",
+          "type": "gapfill",
+          "tags": [
+            "comparatives"
+          ],
+          "prompt": "Bukhara isn't ______ big as Tashkent.",
+          "answers": [
+            "as"
+          ],
+          "explanation": "not as + adjective + as."
+        },
+        {
+          "id": "a4",
+          "type": "gapfill",
+          "tags": [
+            "comparatives"
+          ],
+          "prompt": "In summer it's even ______ (hot) than Tashkent.",
+          "answers": [
+            "hotter"
+          ],
+          "explanation": "hot → hotter (double t)."
+        },
+        {
+          "id": "a5",
+          "type": "match",
+          "tags": [
+            "vocab-cities"
+          ],
+          "prompt": "Match each word to its meaning.",
+          "pairs": [
+            [
+              "crowded",
+              "full of people"
+            ],
+            [
+              "capital",
+              "the most important city"
+            ],
+            [
+              "population",
+              "the number of people in a place"
+            ],
+            [
+              "ancient",
+              "very, very old"
+            ],
+            [
+              "lively",
+              "full of life and activity"
+            ]
+          ]
+        },
+        {
+          "id": "a6",
+          "type": "mcq",
+          "tags": [
+            "reading"
+          ],
+          "prompt": "What does Rayhona say about Tashkent in winter?",
+          "options": [
+            "The air is more polluted.",
+            "It's too hot.",
+            "It's very quiet."
+          ],
+          "answer": 0,
+          "explanation": "\"In winter the air is more polluted\"."
+        },
+        {
+          "id": "a7",
+          "type": "writing",
+          "tags": [
+            "writing-paragraph",
+            "comparatives"
+          ],
+          "prompt": "Compare two towns or cities you know. Use at least three comparatives, one superlative and one sentence with (not) as … as.",
+          "min_words": 60,
+          "max_words": 100
+        }
+      ],
+      "exit_check": [
+        {
+          "id": "x1",
+          "type": "mcq",
+          "tags": [
+            "comparatives"
+          ],
+          "prompt": "The metro is ______ way to travel in Tashkent.",
+          "options": [
+            "the fastest",
+            "the most fast",
+            "faster"
+          ],
+          "answer": 0,
+          "explanation": "Short adjective: the -est."
+        },
+        {
+          "id": "x2",
+          "type": "mcq",
+          "tags": [
+            "comparatives"
+          ],
+          "prompt": "It's ______ hot to go outside.",
+          "options": [
+            "too",
+            "enough",
+            "very much"
+          ],
+          "answer": 0,
+          "explanation": "too + adjective = more than you want."
+        },
+        {
+          "id": "x3",
+          "type": "gapfill",
+          "tags": [
+            "vocab-cities"
+          ],
+          "prompt": "There are no cars in the old town, so it's very ______ and safe.",
+          "answers": [
+            "quiet"
+          ],
+          "explanation": "quiet = with little noise."
+        }
+      ]
+    },
+    {
+      "id": "A2-u17-l2",
+      "title": "Choosing a flat",
+      "words": [
+        "v3",
+        "v11",
+        "v12",
+        "v13"
+      ],
+      "input": {
+        "type": "reading",
+        "title": "Choosing a flat",
+        "text_md": "**Bekzod and his wife are looking for a flat. Here are their notes on three flats.**\n\n**Flat A – city centre:** next to the main **square**. Very near Bekzod's office. But the street is **too noisy** at night, and the flat is the most expensive. Only one bedroom: not **big enough** for us and the baby.\n\n**Flat B – the suburbs:** the biggest flat, with three bedrooms and a garden. The cheapest, too! But it's the furthest from the city. The journey to work takes an hour, and the bus stop isn't **close enough**.\n\n**Flat C – near the park:** two bedrooms. More expensive than B but cheaper than A. It's quieter than A and much closer to the metro than B. The kitchen is a bit small, but it's **safe** and there's a good school nearby.\n\n*Our decision: Flat C. It isn't the best in every way, but it's the best for us.*"
+      },
+      "activities": [
+        {
+          "id": "b1",
+          "type": "order",
+          "tags": [
+            "comparatives"
+          ],
+          "prompt": "Put the words in the right order.",
+          "answers": [
+            "The flat isn't big enough for us"
+          ],
+          "explanation": "adjective + enough."
+        },
+        {
+          "id": "b2",
+          "type": "order",
+          "tags": [
+            "comparatives"
+          ],
+          "prompt": "Put the words in the right order.",
+          "answers": [
+            "Flat C is cheaper than Flat A"
+          ],
+          "explanation": "comparative + than."
+        },
+        {
+          "id": "b3",
+          "type": "transform",
+          "tags": [
+            "comparatives"
+          ],
+          "prompt": "Rewrite the sentence with the word in capitals.\n\n*Flat B is bigger than Flat C.* (AS)",
+          "answers": [
+            "Flat C isn't as big as Flat B",
+            "Flat C is not as big as Flat B"
+          ],
+          "explanation": "not as … as = less."
+        },
+        {
+          "id": "b4",
+          "type": "reading",
+          "tags": [
+            "reading"
+          ],
+          "prompt": "Read the advert, then answer the questions.",
+          "title": "An advert for a hotel",
+          "text_md": "**Hotel Navruz, Samarkand**\n\nThe best views of the Registan! We're not the biggest hotel in the city, but our rooms are bigger than most. Breakfast is included. Our prices are lower in winter. The nearest bus stop is two minutes away.",
+          "questions": [
+            {
+              "id": "b4a",
+              "type": "tfng",
+              "tags": [
+                "reading"
+              ],
+              "prompt": "The hotel says it has the best views of the Registan.",
+              "answer": "true",
+              "explanation": "\"The best views of the Registan!\""
+            },
+            {
+              "id": "b4b",
+              "type": "tfng",
+              "tags": [
+                "reading"
+              ],
+              "prompt": "It is the biggest hotel in Samarkand.",
+              "answer": "false",
+              "explanation": "\"We're not the biggest hotel\"."
+            },
+            {
+              "id": "b4c",
+              "type": "tfng",
+              "tags": [
+                "reading"
+              ],
+              "prompt": "The hotel has a swimming pool.",
+              "answer": "not given",
+              "explanation": "The advert does not say."
+            },
+            {
+              "id": "b4d",
+              "type": "mcq",
+              "tags": [
+                "reading"
+              ],
+              "prompt": "When is the hotel cheaper?",
+              "options": [
+                "in winter",
+                "in summer",
+                "at weekends"
+              ],
+              "answer": 0,
+              "explanation": "\"Our prices are lower in winter\"."
+            }
+          ]
+        },
+        {
+          "id": "b5",
+          "type": "mcq",
+          "tags": [
+            "vocab-cities"
+          ],
+          "prompt": "They don't live in the centre. They live in the ______.",
+          "options": [
+            "suburbs",
+            "square",
+            "capital"
+          ],
+          "answer": 0,
+          "explanation": "suburbs = areas outside the centre."
+        },
+        {
+          "id": "b6",
+          "type": "gapfill",
+          "tags": [
+            "vocab-cities"
+          ],
+          "prompt": "We met our friends in the main ______ in front of the theatre.",
+          "answers": [
+            "square"
+          ],
+          "explanation": "square = an open place with buildings around it."
+        },
+        {
+          "id": "b7",
+          "type": "writing",
+          "tags": [
+            "writing-paragraph",
+            "comparatives"
+          ],
+          "prompt": "Your family wants to move. Compare two places to live. Which is better for you and why? Use too, enough, a comparative and a superlative.",
+          "min_words": 60,
+          "max_words": 100
+        }
+      ],
+      "exit_check": [
+        {
+          "id": "y1",
+          "type": "mcq",
+          "tags": [
+            "comparatives"
+          ],
+          "prompt": "Flat B is ______ from the city.",
+          "options": [
+            "the furthest",
+            "the farest",
+            "the most far"
+          ],
+          "answer": 0,
+          "explanation": "far → further → the furthest."
+        },
+        {
+          "id": "y2",
+          "type": "mcq",
+          "tags": [
+            "comparatives"
+          ],
+          "prompt": "The bus stop isn't ______.",
+          "options": [
+            "close enough",
+            "enough close",
+            "too close enough"
+          ],
+          "answer": 0,
+          "explanation": "adjective + enough."
+        },
+        {
+          "id": "y3",
+          "type": "gapfill",
+          "tags": [
+            "vocab-cities"
+          ],
+          "prompt": "Is it ______ to walk in the park at night? Yes, there are lights and guards.",
+          "answers": [
+            "safe"
+          ],
+          "explanation": "safe = not dangerous."
+        }
+      ]
+    }
+  ],
+  "unit_test": {
+    "pass_mark": 0.8,
+    "items": [
+      {
+        "id": "t1",
+        "type": "mcq",
+        "tags": [
+          "comparatives"
+        ],
+        "prompt": "Today is ______ than yesterday.",
+        "options": [
+          "colder",
+          "more cold",
+          "coldest"
+        ],
+        "answer": 0,
+        "explanation": "Short adjective: -er."
+      },
+      {
+        "id": "t2",
+        "type": "mcq",
+        "tags": [
+          "comparatives"
+        ],
+        "prompt": "This is ______ restaurant in town.",
+        "options": [
+          "the best",
+          "the goodest",
+          "the better"
+        ],
+        "answer": 0,
+        "explanation": "good → better → the best."
+      },
+      {
+        "id": "t3",
+        "type": "mcq",
+        "tags": [
+          "comparatives"
+        ],
+        "prompt": "My brother is ______ me.",
+        "options": [
+          "taller than",
+          "taller as",
+          "more tall than"
+        ],
+        "answer": 0,
+        "explanation": "comparative + than."
+      },
+      {
+        "id": "t4",
+        "type": "gapfill",
+        "tags": [
+          "comparatives"
+        ],
+        "prompt": "The traffic is ______ (bad) in the evening than in the morning.",
+        "answers": [
+          "worse"
+        ],
+        "explanation": "bad → worse → the worst."
+      },
+      {
+        "id": "t5",
+        "type": "gapfill",
+        "tags": [
+          "comparatives"
+        ],
+        "prompt": "This is the most ______ building in the city. It's all glass and steel.",
+        "answers": [
+          "modern"
+        ],
+        "explanation": "the most + long adjective."
+      },
+      {
+        "id": "t6",
+        "type": "order",
+        "tags": [
+          "comparatives"
+        ],
+        "prompt": "Put the words in the right order.",
+        "answers": [
+          "The bag is too heavy to carry"
+        ],
+        "explanation": "too + adjective."
+      },
+      {
+        "id": "t7",
+        "type": "transform",
+        "tags": [
+          "comparatives"
+        ],
+        "prompt": "Rewrite the sentence with the word in capitals.\n\n*Fergana is smaller than Tashkent.* (AS)",
+        "answers": [
+          "Fergana isn't as big as Tashkent",
+          "Fergana is not as big as Tashkent"
+        ],
+        "explanation": "not as big as = smaller."
+      },
+      {
+        "id": "t8",
+        "type": "match",
+        "tags": [
+          "vocab-cities"
+        ],
+        "prompt": "Match each word to its meaning.",
+        "pairs": [
+          [
+            "polluted",
+            "dirty because of smoke"
+          ],
+          [
+            "noisy",
+            "with a lot of noise"
+          ],
+          [
+            "traffic",
+            "the cars on the roads"
+          ],
+          [
+            "public transport",
+            "buses, trains and metro"
+          ]
+        ]
+      },
+      {
+        "id": "t9",
+        "type": "reading",
+        "tags": [
+          "reading"
+        ],
+        "prompt": "Read the message, then answer the questions.",
+        "title": "A message from Shoira",
+        "text_md": "Hi Malika! I'm in Namangan now. It's smaller than Tashkent and much quieter. The flowers here are the most beautiful I've ever seen! The only problem is the bus: it's slower and less frequent. See you next week! Shoira",
+        "questions": [
+          {
+            "id": "t9a",
+            "type": "tfng",
+            "tags": [
+              "reading"
+            ],
+            "prompt": "Namangan is quieter than Tashkent.",
+            "answer": "true",
+            "explanation": "\"much quieter\"."
+          },
+          {
+            "id": "t9b",
+            "type": "tfng",
+            "tags": [
+              "reading"
+            ],
+            "prompt": "The buses in Namangan are faster.",
+            "answer": "false",
+            "explanation": "\"it's slower\"."
+          },
+          {
+            "id": "t9c",
+            "type": "tfng",
+            "tags": [
+              "reading"
+            ],
+            "prompt": "Shoira lives in Namangan.",
+            "answer": "not given",
+            "explanation": "She is there now, but we do not know if she lives there."
+          }
+        ]
+      },
+      {
+        "id": "t10",
+        "type": "mcq",
+        "tags": [
+          "vocab-cities"
+        ],
+        "prompt": "Tashkent is the ______ of Uzbekistan.",
+        "options": [
+          "capital",
+          "population",
+          "square"
+        ],
+        "answer": 0,
+        "explanation": "capital = the most important city."
+      }
+    ]
+  }
+}

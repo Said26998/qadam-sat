@@ -11,7 +11,7 @@
   "grammar": {
     "tag": "verb-patterns",
     "title": "Verb + -ing or verb + to",
-    "rule_md": "- **verb + -ing** after *enjoy, finish, mind, avoid, suggest, keep, practise, can't stand*: *I enjoy **playing** chess.*\n- **verb + to + verb** after *want, decide, hope, plan, agree, refuse, learn, promise, would like*: *She decided **to join** the club.*\n- Both are fine after *like, love, hate, start, begin*: *I love **swimming** / **to swim**.*\n- After a preposition, always **-ing**: *I'm good **at drawing**. She's interested **in learning** Korean.*",
+    "rule_md": "- **verb + -ing** after *enjoy, finish, mind, avoid, suggest, keep, practise, can't stand*: *I enjoy **playing** chess.*\n- **verb + to + verb** after *want, decide, hope, plan, agree, refuse, learn, promise, would like*: *She decided **to join** the club.*\n- Both are fine after *like, love, hate, start, begin*: *I love **swimming** / **to swim**.*\n- After a preposition, always **-ing**: *I'm good **at drawing**. She's interested **in learning** Korean.*\n- **to + verb for purpose** (why): *I went to the shop **to buy** milk.* (not *for buy*)\n- **-ing as the subject** of a sentence: ***Swimming** is good for you. **Learning** languages takes time.*\n- **adjective + to + verb**: *It's **easy to use**. I'm **happy to help**. It's **important to sleep** well.*",
     "common_errors": [
       {
         "wrong": "I enjoy to play football.",
@@ -125,6 +125,34 @@
       "pos": "phrase",
       "meaning": "hate, dislike very much",
       "example": "I can't stand waiting for buses."
+    },
+    {
+      "id": "v15",
+      "term": "sunbathe",
+      "pos": "verb",
+      "meaning": "lie in the sun to get warm or brown",
+      "example": "We sunbathed on the beach."
+    },
+    {
+      "id": "v16",
+      "term": "campsite",
+      "pos": "noun",
+      "meaning": "a place where people stay in tents",
+      "example": "The campsite was next to a lake."
+    },
+    {
+      "id": "v17",
+      "term": "pack",
+      "pos": "verb",
+      "meaning": "put things in a bag for a trip",
+      "example": "Don't forget to pack your sun cream."
+    },
+    {
+      "id": "v18",
+      "term": "relaxing",
+      "pos": "adjective",
+      "meaning": "making you feel calm",
+      "example": "Fishing is very relaxing."
     }
   ],
   "lessons": [
@@ -498,6 +526,170 @@
           "explanation": "relax = rest and feel calm."
         }
       ]
+    },
+    {
+      "id": "A2-u11-l3",
+      "title": "Holiday time",
+      "words": [
+        "v15",
+        "v16",
+        "v17",
+        "v18"
+      ],
+      "input": {
+        "type": "reading",
+        "title": "Holiday time",
+        "text_md": "**Summer at Lake Charvak**\n\nEvery July my family goes to Lake Charvak, two hours from Tashkent. We go there to escape the heat of the city.\n\nWe stay at a **campsite** near the water. **Camping** is cheaper than a hotel, and it's more fun. My dad gets up early to go fishing. He says **fishing** is the most **relaxing** thing in the world. My mum prefers to **sunbathe** and read.\n\nMy brother and I go to the lake to swim and play volleyball. **Swimming** in the lake is cold, but it's great! It's important to wear sun cream, because the sun is very strong in the mountains.\n\nIn the evening we light a fire to cook shashlik. It's easy to make, and it tastes amazing outside. Then we look at the stars. **Seeing** so many stars is always a surprise for city people like us!\n\nBefore we go, we **pack** the car carefully. It's difficult to fit everything in!"
+      },
+      "activities": [
+        {
+          "id": "c1",
+          "type": "mcq",
+          "tags": [
+            "verb-patterns"
+          ],
+          "prompt": "We go to Lake Charvak ______ the heat of the city.",
+          "options": [
+            "to escape",
+            "for escape",
+            "escaping"
+          ],
+          "answer": 0,
+          "explanation": "Purpose: to + verb."
+        },
+        {
+          "id": "c2",
+          "type": "mcq",
+          "tags": [
+            "verb-patterns"
+          ],
+          "prompt": "______ is cheaper than a hotel.",
+          "options": [
+            "Camping",
+            "Camp",
+            "To camping"
+          ],
+          "answer": 0,
+          "explanation": "-ing as the subject."
+        },
+        {
+          "id": "c3",
+          "type": "gapfill",
+          "tags": [
+            "verb-patterns"
+          ],
+          "prompt": "My dad gets up early ______ go fishing.",
+          "answers": [
+            "to"
+          ],
+          "explanation": "Purpose: to + verb."
+        },
+        {
+          "id": "c4",
+          "type": "gapfill",
+          "tags": [
+            "verb-patterns"
+          ],
+          "prompt": "It's important ______ (wear) sun cream.",
+          "answers": [
+            "to wear"
+          ],
+          "explanation": "adjective + to + verb."
+        },
+        {
+          "id": "c5",
+          "type": "order",
+          "tags": [
+            "verb-patterns"
+          ],
+          "prompt": "Put the words in the right order.",
+          "answers": [
+            "Swimming in the lake is great"
+          ],
+          "explanation": "-ing as the subject."
+        },
+        {
+          "id": "c6",
+          "type": "match",
+          "tags": [
+            "vocab-freetime"
+          ],
+          "prompt": "Match each word to its meaning.",
+          "pairs": [
+            [
+              "campsite",
+              "a place where people stay in tents"
+            ],
+            [
+              "sunbathe",
+              "lie in the sun"
+            ],
+            [
+              "pack",
+              "put things in a bag for a trip"
+            ],
+            [
+              "relaxing",
+              "making you feel calm"
+            ]
+          ]
+        },
+        {
+          "id": "c7",
+          "type": "writing",
+          "tags": [
+            "writing-paragraph",
+            "verb-patterns"
+          ],
+          "prompt": "Write about a holiday you enjoy. Why do you go there? (to + verb) What do you like doing? Start two sentences with an -ing word (Swimming is…, Walking…).",
+          "min_words": 50,
+          "max_words": 90
+        }
+      ],
+      "exit_check": [
+        {
+          "id": "z1",
+          "type": "mcq",
+          "tags": [
+            "verb-patterns"
+          ],
+          "prompt": "I went to the pharmacy ______ some medicine.",
+          "options": [
+            "to buy",
+            "for buy",
+            "for buying it"
+          ],
+          "answer": 0,
+          "explanation": "Purpose: to + verb."
+        },
+        {
+          "id": "z2",
+          "type": "mcq",
+          "tags": [
+            "verb-patterns"
+          ],
+          "prompt": "______ too much sugar is bad for your teeth.",
+          "options": [
+            "Eating",
+            "Eat",
+            "To eating"
+          ],
+          "answer": 0,
+          "explanation": "-ing as the subject."
+        },
+        {
+          "id": "z3",
+          "type": "gapfill",
+          "tags": [
+            "vocab-freetime"
+          ],
+          "prompt": "Don't forget to ______ your swimming things.",
+          "answers": [
+            "pack"
+          ],
+          "explanation": "pack = put things in a bag for a trip."
+        }
+      ]
     }
   ],
   "unit_test": {
@@ -666,6 +858,33 @@
             "explanation": "The message does not say."
           }
         ]
+      },
+      {
+        "id": "t11",
+        "type": "mcq",
+        "tags": [
+          "verb-patterns"
+        ],
+        "prompt": "She saved money ______ a new phone.",
+        "options": [
+          "to buy",
+          "for buy",
+          "buying"
+        ],
+        "answer": 0,
+        "explanation": "Purpose: to + verb."
+      },
+      {
+        "id": "t12",
+        "type": "transform",
+        "tags": [
+          "verb-patterns"
+        ],
+        "prompt": "Rewrite the sentence with the word in capitals.\n\n*It is fun to ride a bike.* (RIDING)",
+        "answers": [
+          "Riding a bike is fun"
+        ],
+        "explanation": "-ing as the subject."
       },
       {
         "id": "t10",

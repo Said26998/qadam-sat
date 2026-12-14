@@ -1,0 +1,905 @@
+{
+  "id": "A2-unit-16",
+  "level": "A2",
+  "title": "Experiences: the Present Perfect",
+  "tag_names": {
+    "reading": "Reading",
+    "writing-paragraph": "Writing",
+    "present-perfect": "The present perfect",
+    "vocab-experiences": "Words for experiences and news"
+  },
+  "grammar": {
+    "tag": "present-perfect",
+    "title": "The present perfect",
+    "rule_md": "- **have / has + past participle**: *I**'ve visited** Khiva. She**'s lost** her keys.*\n- Life experiences, with no time given: ***Have** you **ever been** to Turkey? I've **never** eaten sushi.*\n- Recent news and results: *I**'ve just finished**. Have you done it **yet**? She's **already** left.*\n- **just** and **already** go between *have* and the participle. **yet** goes at the end of questions and negatives.\n- With a finished time (*yesterday, last year, in 2019, ago*) use the **past simple**: *I've been to Bukhara. I **went** there **last summer**.*\n- **been** vs **gone**: *He's **been** to London* (and came back). *He's **gone** to London* (he's there now).\n- **How long…?** with **for** (a period: *for three years, for a week*) and **since** (a starting point: *since 2019, since Monday*): *I**'ve lived** here **for** ten years / **since** 2015.* (not *I live here since 2015*)\n- ***It's the first time*** + present perfect: *It's the first time I**'ve been** on a plane.*",
+    "common_errors": [
+      {
+        "wrong": "I have visited Samarkand last year.",
+        "right": "I visited Samarkand last year."
+      },
+      {
+        "wrong": "Did you ever eat sushi?",
+        "right": "Have you ever eaten sushi?"
+      },
+      {
+        "wrong": "I haven't finished already.",
+        "right": "I haven't finished yet."
+      }
+    ]
+  },
+  "vocabulary": [
+    {
+      "id": "v1",
+      "term": "experience",
+      "pos": "noun",
+      "meaning": "something that happens to you and that you remember",
+      "example": "Climbing the mountain was an amazing experience."
+    },
+    {
+      "id": "v2",
+      "term": "ever",
+      "pos": "adverb",
+      "meaning": "at any time in your life",
+      "example": "Have you ever ridden a horse?"
+    },
+    {
+      "id": "v3",
+      "term": "never",
+      "pos": "adverb",
+      "meaning": "not at any time",
+      "example": "I've never been on a plane."
+    },
+    {
+      "id": "v4",
+      "term": "abroad",
+      "pos": "adverb",
+      "meaning": "in or to another country",
+      "example": "My cousin has studied abroad."
+    },
+    {
+      "id": "v5",
+      "term": "try",
+      "pos": "verb",
+      "meaning": "do or taste something to see if you like it",
+      "example": "Have you tried Korean food?"
+    },
+    {
+      "id": "v6",
+      "term": "amazing",
+      "pos": "adjective",
+      "meaning": "very surprising and very good",
+      "example": "The view from the top was amazing."
+    },
+    {
+      "id": "v7",
+      "term": "scary",
+      "pos": "adjective",
+      "meaning": "making you feel afraid",
+      "example": "The roller coaster was really scary."
+    },
+    {
+      "id": "v8",
+      "term": "in my life",
+      "pos": "phrase",
+      "meaning": "in all the time I have lived",
+      "example": "I've never seen so much snow in my life."
+    },
+    {
+      "id": "v9",
+      "term": "already",
+      "pos": "adverb",
+      "meaning": "before now, earlier than expected",
+      "example": "I've already done my homework."
+    },
+    {
+      "id": "v10",
+      "term": "yet",
+      "pos": "adverb",
+      "meaning": "until now (in questions and negatives)",
+      "example": "Have you finished yet? No, not yet."
+    },
+    {
+      "id": "v11",
+      "term": "just",
+      "pos": "adverb",
+      "meaning": "a very short time ago",
+      "example": "She's just left. You missed her by a minute."
+    },
+    {
+      "id": "v12",
+      "term": "achievement",
+      "pos": "noun",
+      "meaning": "something good you have done with effort",
+      "example": "Passing the exam was a big achievement."
+    },
+    {
+      "id": "v13",
+      "term": "win a prize",
+      "pos": "phrase",
+      "meaning": "get a prize because you were the best",
+      "example": "Our school has won a prize for its garden."
+    },
+    {
+      "id": "v14",
+      "term": "ride",
+      "pos": "verb",
+      "meaning": "travel on a horse, bike or motorbike",
+      "example": "I've never ridden a camel."
+    },
+    {
+      "id": "v15",
+      "term": "for",
+      "pos": "preposition",
+      "meaning": "used with a period of time",
+      "example": "I've known her for six years."
+    },
+    {
+      "id": "v16",
+      "term": "since",
+      "pos": "preposition",
+      "meaning": "used with the time when something started",
+      "example": "He's worked here since 2018."
+    },
+    {
+      "id": "v17",
+      "term": "retire",
+      "pos": "verb",
+      "meaning": "stop working because you are older",
+      "example": "My grandfather retired last year."
+    }
+  ],
+  "lessons": [
+    {
+      "id": "A2-u16-l1",
+      "title": "Have you ever…?",
+      "words": [
+        "v1",
+        "v2",
+        "v3",
+        "v4",
+        "v5",
+        "v6",
+        "v7",
+        "v8",
+        "v12",
+        "v13",
+        "v14"
+      ],
+      "input": {
+        "type": "reading",
+        "title": "Have you ever…?",
+        "text_md": "**Class survey: \"Have you ever…?\"**\n\nWe asked students in Year 9 about their **experiences**. Here are some answers.\n\n**Dilshoda:** \"Have I **ever** been **abroad**? Yes, I have! I've been to Turkey twice. I went to Istanbul last summer with my parents. It was **amazing**.\"\n\n**Asadbek:** \"I've **never** been on a plane, but I've travelled by train to Nukus. It took twenty hours! I've also **ridden** a camel in the desert. That was a bit **scary**.\"\n\n**Mohinur:** \"I've **tried** a lot of different food. I've eaten sushi and Indian curry. But I've never tried snails, and I don't want to!\"\n\n**Jahongir:** \"My biggest **achievement**? I've **won a prize** in a maths competition. I got second place in the city last year. I've never been so happy **in my life**!\" "
+      },
+      "activities": [
+        {
+          "id": "a1",
+          "type": "mcq",
+          "tags": [
+            "present-perfect"
+          ],
+          "prompt": "Dilshoda ______ to Turkey twice.",
+          "options": [
+            "'s been",
+            "'s go",
+            "went"
+          ],
+          "answer": 0,
+          "explanation": "Experience, no time: present perfect."
+        },
+        {
+          "id": "a2",
+          "type": "mcq",
+          "tags": [
+            "present-perfect"
+          ],
+          "prompt": "She ______ to Istanbul last summer.",
+          "options": [
+            "went",
+            "'s been",
+            "'s gone"
+          ],
+          "answer": 0,
+          "explanation": "Finished time (last summer): past simple."
+        },
+        {
+          "id": "a3",
+          "type": "gapfill",
+          "tags": [
+            "present-perfect"
+          ],
+          "prompt": "Asadbek has never ______ (be) on a plane.",
+          "answers": [
+            "been"
+          ],
+          "explanation": "be → been."
+        },
+        {
+          "id": "a4",
+          "type": "gapfill",
+          "tags": [
+            "present-perfect"
+          ],
+          "prompt": "Mohinur has ______ (eat) sushi.",
+          "answers": [
+            "eaten"
+          ],
+          "explanation": "eat → ate → eaten."
+        },
+        {
+          "id": "a5",
+          "type": "match",
+          "tags": [
+            "vocab-experiences"
+          ],
+          "prompt": "Match each word to its meaning.",
+          "pairs": [
+            [
+              "abroad",
+              "in another country"
+            ],
+            [
+              "amazing",
+              "very surprising and very good"
+            ],
+            [
+              "scary",
+              "making you afraid"
+            ],
+            [
+              "try",
+              "do or taste to see if you like it"
+            ],
+            [
+              "achievement",
+              "something good done with effort"
+            ]
+          ]
+        },
+        {
+          "id": "a6",
+          "type": "mcq",
+          "tags": [
+            "reading"
+          ],
+          "prompt": "What does Mohinur NOT want to try?",
+          "options": [
+            "snails",
+            "sushi",
+            "Indian curry"
+          ],
+          "answer": 0,
+          "explanation": "\"I've never tried snails, and I don't want to!\""
+        },
+        {
+          "id": "a7",
+          "type": "writing",
+          "tags": [
+            "writing-paragraph",
+            "present-perfect"
+          ],
+          "prompt": "Answer the survey: write about three things you have done and two things you have never done. Add one sentence in the past simple to say when one of them happened.",
+          "min_words": 60,
+          "max_words": 100
+        }
+      ],
+      "exit_check": [
+        {
+          "id": "x1",
+          "type": "mcq",
+          "tags": [
+            "present-perfect"
+          ],
+          "prompt": "______ you ever ridden a horse?",
+          "options": [
+            "Have",
+            "Did",
+            "Has"
+          ],
+          "answer": 0,
+          "explanation": "Have you ever + past participle?"
+        },
+        {
+          "id": "x2",
+          "type": "mcq",
+          "tags": [
+            "present-perfect"
+          ],
+          "prompt": "I ______ Samarkand in 2022.",
+          "options": [
+            "visited",
+            "have visited",
+            "'ve been visit"
+          ],
+          "answer": 0,
+          "explanation": "Finished time (in 2022): past simple."
+        },
+        {
+          "id": "x3",
+          "type": "gapfill",
+          "tags": [
+            "vocab-experiences"
+          ],
+          "prompt": "I've ______ been abroad. This is my first time.",
+          "answers": [
+            "never"
+          ],
+          "explanation": "never = not at any time."
+        }
+      ]
+    },
+    {
+      "id": "A2-u16-l2",
+      "title": "Messages from the trip",
+      "words": [
+        "v9",
+        "v10",
+        "v11"
+      ],
+      "input": {
+        "type": "reading",
+        "title": "Messages from the trip",
+        "text_md": "**Class group chat – school trip to Bukhara**\n\n**Ms Rakhimova:** Good morning! Has everyone packed their bags **yet**?\n**Kamron:** I've **already** packed mine. I did it last night.\n**Nigora:** I haven't finished yet. I can't find my charger!\n**Ms Rakhimova:** The bus has **just** arrived at the school. Please be here in 20 minutes.\n**Kamron:** Has Timur left his house yet? He isn't answering his phone.\n**Timur:** Sorry! I've just woken up! 😱\n**Ms Rakhimova:** Timur!! Hurry up!\n**Nigora:** Good news, I've found my charger. It was in my bag all the time 😅\n**Ms Rakhimova:** Great. Where's Aziza? Has she gone to the bus already?\n**Aziza:** Yes, I'm on the bus. I've already eaten all my snacks 😄"
+      },
+      "activities": [
+        {
+          "id": "b1",
+          "type": "order",
+          "tags": [
+            "present-perfect"
+          ],
+          "prompt": "Put the words in the right order.",
+          "answers": [
+            "Has everyone packed their bags yet"
+          ],
+          "explanation": "yet at the end of questions."
+        },
+        {
+          "id": "b2",
+          "type": "order",
+          "tags": [
+            "present-perfect"
+          ],
+          "prompt": "Put the words in the right order.",
+          "answers": [
+            "I've just woken up"
+          ],
+          "explanation": "just between have and the participle."
+        },
+        {
+          "id": "b3",
+          "type": "transform",
+          "tags": [
+            "present-perfect"
+          ],
+          "prompt": "Rewrite the sentence with the word in capitals.\n\n*Kamron packed his bag earlier than expected.* (ALREADY)",
+          "answers": [
+            "Kamron has already packed his bag",
+            "Kamron's already packed his bag"
+          ],
+          "explanation": "already between has and the participle."
+        },
+        {
+          "id": "b4",
+          "type": "reading",
+          "tags": [
+            "reading"
+          ],
+          "prompt": "Read the email, then answer the questions.",
+          "title": "An email from a host family",
+          "text_md": "Dear Laylo, we're so happy you're coming to stay with us in Manchester! We've already prepared your room and we've just bought you a bus card for school. Have you ever been to England before? It's often rainy here, so bring a good coat! See you soon, the Brown family",
+          "questions": [
+            {
+              "id": "b4a",
+              "type": "tfng",
+              "tags": [
+                "reading"
+              ],
+              "prompt": "The Browns have prepared a room for Laylo.",
+              "answer": "true",
+              "explanation": "\"We've already prepared your room\"."
+            },
+            {
+              "id": "b4b",
+              "type": "tfng",
+              "tags": [
+                "reading"
+              ],
+              "prompt": "Laylo has to buy a bus card.",
+              "answer": "false",
+              "explanation": "\"we've just bought you a bus card\"."
+            },
+            {
+              "id": "b4c",
+              "type": "tfng",
+              "tags": [
+                "reading"
+              ],
+              "prompt": "Laylo has been to England before.",
+              "answer": "not given",
+              "explanation": "They ask, but we do not know the answer."
+            },
+            {
+              "id": "b4d",
+              "type": "mcq",
+              "tags": [
+                "reading"
+              ],
+              "prompt": "Why should Laylo bring a good coat?",
+              "options": [
+                "It's often rainy.",
+                "It's very cold in winter.",
+                "The school is far away."
+              ],
+              "answer": 0,
+              "explanation": "\"It's often rainy here\"."
+            }
+          ]
+        },
+        {
+          "id": "b5",
+          "type": "mcq",
+          "tags": [
+            "vocab-experiences"
+          ],
+          "prompt": "\"Is Aziza here?\" \"No, she's ______ gone. You missed her.\"",
+          "options": [
+            "just",
+            "yet",
+            "ever"
+          ],
+          "answer": 0,
+          "explanation": "just = a very short time ago."
+        },
+        {
+          "id": "b6",
+          "type": "gapfill",
+          "tags": [
+            "vocab-experiences"
+          ],
+          "prompt": "I haven't seen the new film ______. Is it good?",
+          "answers": [
+            "yet"
+          ],
+          "explanation": "yet = until now, in negatives."
+        },
+        {
+          "id": "b7",
+          "type": "writing",
+          "tags": [
+            "writing-paragraph",
+            "present-perfect"
+          ],
+          "prompt": "You are getting ready for a trip. Write a message to a friend: what have you already done, what have you just done, and what haven't you done yet?",
+          "min_words": 50,
+          "max_words": 90
+        }
+      ],
+      "exit_check": [
+        {
+          "id": "y1",
+          "type": "mcq",
+          "tags": [
+            "present-perfect"
+          ],
+          "prompt": "Timur ______ to the bus station. He isn't here now.",
+          "options": [
+            "'s gone",
+            "'s been",
+            "went yet"
+          ],
+          "answer": 0,
+          "explanation": "gone = he is there now."
+        },
+        {
+          "id": "y2",
+          "type": "mcq",
+          "tags": [
+            "present-perfect"
+          ],
+          "prompt": "We haven't eaten ______.",
+          "options": [
+            "yet",
+            "already",
+            "just"
+          ],
+          "answer": 0,
+          "explanation": "yet at the end of negatives."
+        },
+        {
+          "id": "y3",
+          "type": "gapfill",
+          "tags": [
+            "vocab-experiences"
+          ],
+          "prompt": "Don't worry, I've ______ done it. It was easy.",
+          "answers": [
+            "already"
+          ],
+          "explanation": "already = before now, earlier than expected."
+        }
+      ]
+    },
+    {
+      "id": "A2-u16-l3",
+      "title": "How long?",
+      "words": [
+        "v15",
+        "v16",
+        "v17"
+      ],
+      "input": {
+        "type": "reading",
+        "title": "How long?",
+        "text_md": "**Meet Bobo Normat, the oldest bus driver in Samarkand**\n\nBobo Normat is 68. He has driven bus number 14 **for** forty years. \"I've driven this route **since** 1985,\" he says proudly. \"I know every street and every passenger!\"\n\nHe has had the same bus **for** eleven years. It's old, but he keeps it very clean. \"How long have you lived in Samarkand?\" we ask. \"All my life. I've never lived anywhere else.\"\n\nSome passengers have known him **for** a very long time. \"He drove me to school when I was a child,\" says one woman. \"Now he drives my children!\"\n\nNext month Bobo Normat is going to **retire**. Last week his colleagues gave him a party. \"It's the first time I've cried in front of my colleagues,\" he laughs. \"I'm going to miss them, and my bus!\" "
+      },
+      "activities": [
+        {
+          "id": "c1",
+          "type": "mcq",
+          "tags": [
+            "present-perfect"
+          ],
+          "prompt": "He has driven bus number 14 ______ forty years.",
+          "options": [
+            "for",
+            "since",
+            "ago"
+          ],
+          "answer": 0,
+          "explanation": "A period of time: for."
+        },
+        {
+          "id": "c2",
+          "type": "mcq",
+          "tags": [
+            "present-perfect"
+          ],
+          "prompt": "I've driven this route ______ 1985.",
+          "options": [
+            "since",
+            "for",
+            "from"
+          ],
+          "answer": 0,
+          "explanation": "A starting point: since."
+        },
+        {
+          "id": "c3",
+          "type": "mcq",
+          "tags": [
+            "present-perfect"
+          ],
+          "prompt": "______ have you lived in Samarkand?",
+          "options": [
+            "How long",
+            "How much time ago",
+            "When long"
+          ],
+          "answer": 0,
+          "explanation": "Duration question: How long have you…?"
+        },
+        {
+          "id": "c4",
+          "type": "gapfill",
+          "tags": [
+            "present-perfect"
+          ],
+          "prompt": "It's the first time I ______ (cry) in front of my colleagues.",
+          "answers": [
+            "'ve cried",
+            "have cried"
+          ],
+          "explanation": "It's the first time + present perfect."
+        },
+        {
+          "id": "c5",
+          "type": "transform",
+          "tags": [
+            "present-perfect"
+          ],
+          "prompt": "Rewrite the sentence with the word in capitals.\n\n*I moved to Tashkent in 2020 and I still live here.* (SINCE)",
+          "answers": [
+            "I've lived in Tashkent since 2020",
+            "I have lived in Tashkent since 2020"
+          ],
+          "explanation": "Present perfect + since + starting point."
+        },
+        {
+          "id": "c6",
+          "type": "match",
+          "tags": [
+            "vocab-experiences"
+          ],
+          "prompt": "Match each word to its meaning.",
+          "pairs": [
+            [
+              "for",
+              "a period of time"
+            ],
+            [
+              "since",
+              "a starting point"
+            ],
+            [
+              "retire",
+              "stop working because you are older"
+            ],
+            [
+              "passenger",
+              "a person travelling on a bus or train"
+            ]
+          ]
+        },
+        {
+          "id": "c7",
+          "type": "writing",
+          "tags": [
+            "writing-paragraph",
+            "present-perfect"
+          ],
+          "prompt": "Write about someone you know who has done the same thing for a long time (a job, a hobby, a home). Use How long, for, since and It's the first time….",
+          "min_words": 50,
+          "max_words": 90
+        }
+      ],
+      "exit_check": [
+        {
+          "id": "z1",
+          "type": "mcq",
+          "tags": [
+            "present-perfect"
+          ],
+          "prompt": "We've known each other ______ we were five.",
+          "options": [
+            "since",
+            "for",
+            "during"
+          ],
+          "answer": 0,
+          "explanation": "A starting point: since."
+        },
+        {
+          "id": "z2",
+          "type": "mcq",
+          "tags": [
+            "present-perfect"
+          ],
+          "prompt": "I ______ here for three years.",
+          "options": [
+            "'ve lived",
+            "live",
+            "'m living"
+          ],
+          "answer": 0,
+          "explanation": "Present perfect + for (still true)."
+        },
+        {
+          "id": "z3",
+          "type": "gapfill",
+          "tags": [
+            "vocab-experiences"
+          ],
+          "prompt": "My grandmother will ______ next year and stop working.",
+          "answers": [
+            "retire"
+          ],
+          "explanation": "retire = stop working because you are older."
+        }
+      ]
+    }
+  ],
+  "unit_test": {
+    "pass_mark": 0.8,
+    "items": [
+      {
+        "id": "t1",
+        "type": "mcq",
+        "tags": [
+          "present-perfect"
+        ],
+        "prompt": "Have you ever ______ a famous person?",
+        "options": [
+          "met",
+          "meet",
+          "meeted"
+        ],
+        "answer": 0,
+        "explanation": "meet → met → met."
+      },
+      {
+        "id": "t2",
+        "type": "mcq",
+        "tags": [
+          "present-perfect"
+        ],
+        "prompt": "My dad ______ to China three times.",
+        "options": [
+          "has been",
+          "have been",
+          "was"
+        ],
+        "answer": 0,
+        "explanation": "He + has + been (experience)."
+      },
+      {
+        "id": "t3",
+        "type": "mcq",
+        "tags": [
+          "present-perfect"
+        ],
+        "prompt": "We ______ the museum yesterday.",
+        "options": [
+          "visited",
+          "have visited",
+          "has visited"
+        ],
+        "answer": 0,
+        "explanation": "yesterday = finished time: past simple."
+      },
+      {
+        "id": "t4",
+        "type": "gapfill",
+        "tags": [
+          "present-perfect"
+        ],
+        "prompt": "I haven't finished my project ______.",
+        "answers": [
+          "yet"
+        ],
+        "explanation": "yet at the end of negatives."
+      },
+      {
+        "id": "t5",
+        "type": "gapfill",
+        "tags": [
+          "present-perfect"
+        ],
+        "prompt": "She has ______ (write) three books.",
+        "answers": [
+          "written"
+        ],
+        "explanation": "write → wrote → written."
+      },
+      {
+        "id": "t6",
+        "type": "order",
+        "tags": [
+          "present-perfect"
+        ],
+        "prompt": "Put the words in the right order.",
+        "answers": [
+          "Have you ever tried Korean food"
+        ],
+        "explanation": "Have + you + ever + participle?"
+      },
+      {
+        "id": "t7",
+        "type": "transform",
+        "tags": [
+          "present-perfect"
+        ],
+        "prompt": "Rewrite the sentence with the word in capitals.\n\n*This is my first time on a plane.* (NEVER)",
+        "answers": [
+          "I've never been on a plane before",
+          "I have never been on a plane before",
+          "I've never been on a plane",
+          "I have never been on a plane"
+        ],
+        "explanation": "First time = never before."
+      },
+      {
+        "id": "t8",
+        "type": "match",
+        "tags": [
+          "vocab-experiences"
+        ],
+        "prompt": "Match each word to its meaning.",
+        "pairs": [
+          [
+            "ever",
+            "at any time in your life"
+          ],
+          [
+            "amazing",
+            "very surprising and good"
+          ],
+          [
+            "ride",
+            "travel on a horse or bike"
+          ],
+          [
+            "win a prize",
+            "get a prize for being the best"
+          ]
+        ]
+      },
+      {
+        "id": "t9",
+        "type": "reading",
+        "tags": [
+          "reading"
+        ],
+        "prompt": "Read the post, then answer the questions.",
+        "title": "A post from Otabek",
+        "text_md": "I've just got back from my first trip abroad! We went to Georgia for a week. I've never seen the sea before, so the beach in Batumi was amazing. I've already shown my photos to everyone in my family. Now I want to go to Turkey!",
+        "questions": [
+          {
+            "id": "t9a",
+            "type": "tfng",
+            "tags": [
+              "reading"
+            ],
+            "prompt": "Otabek hasn't been abroad before this trip.",
+            "answer": "true",
+            "explanation": "\"my first trip abroad\"."
+          },
+          {
+            "id": "t9b",
+            "type": "tfng",
+            "tags": [
+              "reading"
+            ],
+            "prompt": "Otabek has seen the sea many times.",
+            "answer": "false",
+            "explanation": "\"I've never seen the sea before\"."
+          },
+          {
+            "id": "t9c",
+            "type": "tfng",
+            "tags": [
+              "reading"
+            ],
+            "prompt": "Otabek went to Georgia with his class.",
+            "answer": "not given",
+            "explanation": "The post does not say who he went with."
+          }
+        ]
+      },
+      {
+        "id": "t11",
+        "type": "mcq",
+        "tags": [
+          "present-perfect"
+        ],
+        "prompt": "She has worked at the hospital ______ ten years.",
+        "options": [
+          "for",
+          "since",
+          "from"
+        ],
+        "answer": 0,
+        "explanation": "A period: for."
+      },
+      {
+        "id": "t12",
+        "type": "transform",
+        "tags": [
+          "present-perfect"
+        ],
+        "prompt": "Rewrite the sentence with the words in capitals.\n\n*I've never been to the sea before.* (FIRST TIME)",
+        "answers": [
+          "It's the first time I've been to the sea",
+          "It is the first time I've been to the sea",
+          "It is the first time I have been to the sea",
+          "It's the first time I have been to the sea"
+        ],
+        "explanation": "It's the first time + present perfect."
+      },
+      {
+        "id": "t10",
+        "type": "mcq",
+        "tags": [
+          "vocab-experiences"
+        ],
+        "prompt": "Winning the competition was a big ______ for our team.",
+        "options": [
+          "achievement",
+          "experience",
+          "abroad"
+        ],
+        "answer": 0,
+        "explanation": "achievement = something good done with effort."
+      }
+    ]
+  }
+}

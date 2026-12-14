@@ -1,0 +1,686 @@
+{
+  "id": "A2-unit-20",
+  "level": "A2",
+  "title": "Entertainment: Describing Things",
+  "tag_names": {
+    "reading": "Reading",
+    "writing-paragraph": "Writing",
+    "adjectives-degree": "-ing / -ed adjectives; very, quite, rather, too; adjective order",
+    "vocab-entertainment": "Words for films, music and shows"
+  },
+  "grammar": {
+    "tag": "adjectives-degree",
+    "title": "-ing / -ed adjectives; adverbs of degree; adjective order",
+    "rule_md": "- **-ing** adjectives describe the thing that causes a feeling: *The film was **boring**.*\n- **-ed** adjectives describe how a person feels: *I was **bored**.* (also *interesting / interested, exciting / excited, tiring / tired, surprising / surprised*)\n- Adverbs of degree, strongest to weakest: **too** (more than you want) → **very** → **quite / rather** → *a bit*: *It was **quite** good. The music was **too** loud.*\n- *rather* often goes with negative ideas: *The story was **rather** slow.*\n- Order of adjectives before a noun: **opinion → size → age → colour → origin → material**: *a **lovely big old** wooden house; a **beautiful red Uzbek** silk scarf*",
+    "common_errors": [
+      {
+        "wrong": "I was very interesting in the film.",
+        "right": "I was very interested in the film."
+      },
+      {
+        "wrong": "The concert was too good!",
+        "right": "The concert was very good!"
+      },
+      {
+        "wrong": "a red beautiful dress",
+        "right": "a beautiful red dress"
+      }
+    ]
+  },
+  "vocabulary": [
+    {
+      "id": "v1",
+      "term": "concert",
+      "pos": "noun",
+      "meaning": "a show where people play music",
+      "example": "We went to a concert in the park."
+    },
+    {
+      "id": "v2",
+      "term": "audience",
+      "pos": "noun",
+      "meaning": "the people who watch a show or film",
+      "example": "The audience clapped for five minutes."
+    },
+    {
+      "id": "v3",
+      "term": "stage",
+      "pos": "noun",
+      "meaning": "the place in a theatre where actors or singers perform",
+      "example": "The singer walked onto the stage."
+    },
+    {
+      "id": "v4",
+      "term": "performance",
+      "pos": "noun",
+      "meaning": "a show of music, dance or acting",
+      "example": "Her performance was amazing."
+    },
+    {
+      "id": "v5",
+      "term": "actor",
+      "pos": "noun",
+      "meaning": "a person who acts in films or plays",
+      "example": "He is a famous Uzbek actor."
+    },
+    {
+      "id": "v6",
+      "term": "comedy",
+      "pos": "noun",
+      "meaning": "a funny film or play",
+      "example": "I love comedies. They make me laugh."
+    },
+    {
+      "id": "v7",
+      "term": "horror film",
+      "pos": "noun",
+      "meaning": "a scary film",
+      "example": "I can't watch horror films alone."
+    },
+    {
+      "id": "v8",
+      "term": "series",
+      "pos": "noun",
+      "meaning": "a TV programme with many episodes",
+      "example": "We watched the whole series in a week."
+    },
+    {
+      "id": "v9",
+      "term": "plot",
+      "pos": "noun",
+      "meaning": "the story of a film or book",
+      "example": "The plot was very surprising."
+    },
+    {
+      "id": "v10",
+      "term": "ending",
+      "pos": "noun",
+      "meaning": "the last part of a story",
+      "example": "I didn't like the ending."
+    },
+    {
+      "id": "v11",
+      "term": "recommend",
+      "pos": "verb",
+      "meaning": "tell someone that something is good",
+      "example": "I recommend this film. It's great."
+    },
+    {
+      "id": "v12",
+      "term": "disappointed",
+      "pos": "adjective",
+      "meaning": "sad because something was not as good as you hoped",
+      "example": "I was disappointed with the ending."
+    },
+    {
+      "id": "v13",
+      "term": "exciting",
+      "pos": "adjective",
+      "meaning": "making you feel very happy and interested",
+      "example": "The match was really exciting."
+    },
+    {
+      "id": "v14",
+      "term": "embarrassed",
+      "pos": "adjective",
+      "meaning": "feeling shy or silly in front of people",
+      "example": "I was embarrassed when I fell over on stage."
+    }
+  ],
+  "lessons": [
+    {
+      "id": "A2-u20-l1",
+      "title": "A film review",
+      "words": [
+        "v2",
+        "v5",
+        "v9",
+        "v10",
+        "v11",
+        "v12",
+        "v13"
+      ],
+      "input": {
+        "type": "reading",
+        "title": "A film review",
+        "text_md": "**Film review: \"The Last Caravan\"** by Nodira, Year 9\n\nLast Saturday I went to see \"The Last Caravan\", the new Uzbek adventure film. Everyone at school was talking about it, so I was very **excited**.\n\nThe **plot** is about a young girl who travels across the desert with a camel caravan in the 15th century. The first half is quite slow, and some people in the **audience** looked **bored**. But the second half is really **exciting**, with storms, thieves and a surprising secret.\n\nThe **actors** are excellent, especially the girl. The music is beautiful, but sometimes it was too loud. And the costumes! The heroine wears a lovely long blue silk dress.\n\nThe **ending** was rather sad. I wasn't **disappointed**, though. I was quite **surprised**. I **recommend** this film to everyone over twelve. Don't forget your tissues!"
+      },
+      "activities": [
+        {
+          "id": "a1",
+          "type": "mcq",
+          "tags": [
+            "adjectives-degree"
+          ],
+          "prompt": "Some people in the audience looked ______.",
+          "options": [
+            "bored",
+            "boring",
+            "bore"
+          ],
+          "answer": 0,
+          "explanation": "How people feel: -ed."
+        },
+        {
+          "id": "a2",
+          "type": "mcq",
+          "tags": [
+            "adjectives-degree"
+          ],
+          "prompt": "The second half is really ______.",
+          "options": [
+            "exciting",
+            "excited",
+            "excite"
+          ],
+          "answer": 0,
+          "explanation": "The thing that causes the feeling: -ing."
+        },
+        {
+          "id": "a3",
+          "type": "mcq",
+          "tags": [
+            "adjectives-degree"
+          ],
+          "prompt": "She wears a ______ dress.",
+          "options": [
+            "lovely long blue silk",
+            "blue lovely silk long",
+            "silk long lovely blue"
+          ],
+          "answer": 0,
+          "explanation": "opinion → size → colour → material."
+        },
+        {
+          "id": "a4",
+          "type": "gapfill",
+          "tags": [
+            "adjectives-degree"
+          ],
+          "prompt": "The music was beautiful, but sometimes it was ______ loud.",
+          "answers": [
+            "too"
+          ],
+          "explanation": "too = more than you want."
+        },
+        {
+          "id": "a5",
+          "type": "match",
+          "tags": [
+            "vocab-entertainment"
+          ],
+          "prompt": "Match each word to its meaning.",
+          "pairs": [
+            [
+              "plot",
+              "the story of a film"
+            ],
+            [
+              "audience",
+              "the people who watch"
+            ],
+            [
+              "ending",
+              "the last part of a story"
+            ],
+            [
+              "recommend",
+              "say that something is good"
+            ],
+            [
+              "actor",
+              "a person who acts in films"
+            ]
+          ]
+        },
+        {
+          "id": "a6",
+          "type": "mcq",
+          "tags": [
+            "reading"
+          ],
+          "prompt": "What did Nodira think of the ending?",
+          "options": [
+            "It was rather sad, but she was surprised.",
+            "She was disappointed.",
+            "It was too long."
+          ],
+          "answer": 0,
+          "explanation": "\"The ending was rather sad. I wasn't disappointed… I was quite surprised.\""
+        },
+        {
+          "id": "a7",
+          "type": "writing",
+          "tags": [
+            "writing-paragraph",
+            "adjectives-degree"
+          ],
+          "prompt": "Write a short review of a film or series you saw. Use two -ing adjectives, two -ed adjectives, very / quite / too, and one noun with two or three adjectives before it.",
+          "min_words": 60,
+          "max_words": 100
+        }
+      ],
+      "exit_check": [
+        {
+          "id": "x1",
+          "type": "mcq",
+          "tags": [
+            "adjectives-degree"
+          ],
+          "prompt": "I was very ______ in the story.",
+          "options": [
+            "interested",
+            "interesting",
+            "interest"
+          ],
+          "answer": 0,
+          "explanation": "How a person feels: -ed."
+        },
+        {
+          "id": "x2",
+          "type": "mcq",
+          "tags": [
+            "adjectives-degree"
+          ],
+          "prompt": "The concert was ______ good! I loved it.",
+          "options": [
+            "very",
+            "too",
+            "rather"
+          ],
+          "answer": 0,
+          "explanation": "Positive, strong: very."
+        },
+        {
+          "id": "x3",
+          "type": "gapfill",
+          "tags": [
+            "vocab-entertainment"
+          ],
+          "prompt": "I ______ this book. You must read it!",
+          "answers": [
+            "recommend"
+          ],
+          "explanation": "recommend = tell someone it is good."
+        }
+      ]
+    },
+    {
+      "id": "A2-u20-l2",
+      "title": "The school concert",
+      "words": [
+        "v1",
+        "v3",
+        "v4",
+        "v6",
+        "v7",
+        "v8",
+        "v14"
+      ],
+      "input": {
+        "type": "reading",
+        "title": "The school concert",
+        "text_md": "**Our school concert: a blog post**\n\nLast Friday our school had its spring **concert**. I was so nervous! I was in the dance group, and it was my first **performance** on a real **stage**.\n\nThe hall was full. There were about 300 people in the audience. The first group sang some old Uzbek songs. They were quite good, but the songs were rather long. Then the drama club did a short **comedy** about a teacher and a naughty cat. It was really funny. Everyone laughed.\n\nThen it was our turn. The music started, and… I forgot the first steps! I was so **embarrassed**. But then I remembered, and the rest of the dance went well.\n\nAfter the concert my mum said, \"You were amazing! I wasn't worried at all.\" My little brother said it was \"boring\", but he only likes **horror films** and his favourite **series** about robots."
+      },
+      "activities": [
+        {
+          "id": "b1",
+          "type": "order",
+          "tags": [
+            "adjectives-degree"
+          ],
+          "prompt": "Put the words in the right order.",
+          "answers": [
+            "The songs were rather long"
+          ],
+          "explanation": "rather + adjective, often negative."
+        },
+        {
+          "id": "b2",
+          "type": "order",
+          "tags": [
+            "adjectives-degree"
+          ],
+          "prompt": "Put the words in the right order.",
+          "answers": [
+            "I was so embarrassed on the stage"
+          ],
+          "explanation": "How a person feels: -ed."
+        },
+        {
+          "id": "b3",
+          "type": "transform",
+          "tags": [
+            "adjectives-degree"
+          ],
+          "prompt": "Rewrite the sentence with an -ed adjective. Use the word in capitals.\n\n*The comedy amused everyone.* (AMUSED)",
+          "answers": [
+            "Everyone was amused by the comedy",
+            "Everyone was amused"
+          ],
+          "explanation": "How people feel: -ed."
+        },
+        {
+          "id": "b4",
+          "type": "reading",
+          "tags": [
+            "reading"
+          ],
+          "prompt": "Read the poster, then answer the questions.",
+          "title": "Concert poster",
+          "text_md": "**Summer Music Night** at the Open-Air Theatre, Saturday 7 pm. Three local bands and a surprise guest! Tickets: 50,000 som (students 30,000). Bring something warm, as it can be quite cold in the evening. No food or drinks from outside, please.",
+          "questions": [
+            {
+              "id": "b4a",
+              "type": "tfng",
+              "tags": [
+                "reading"
+              ],
+              "prompt": "Students pay less for tickets.",
+              "answer": "true",
+              "explanation": "\"students 30,000\"."
+            },
+            {
+              "id": "b4b",
+              "type": "tfng",
+              "tags": [
+                "reading"
+              ],
+              "prompt": "You can bring your own food.",
+              "answer": "false",
+              "explanation": "\"No food or drinks from outside\"."
+            },
+            {
+              "id": "b4c",
+              "type": "tfng",
+              "tags": [
+                "reading"
+              ],
+              "prompt": "The surprise guest is a famous singer.",
+              "answer": "not given",
+              "explanation": "The poster does not say who."
+            },
+            {
+              "id": "b4d",
+              "type": "mcq",
+              "tags": [
+                "reading"
+              ],
+              "prompt": "Why should you bring something warm?",
+              "options": [
+                "It can be cold in the evening.",
+                "The theatre has no roof and it may rain.",
+                "The concert is very long."
+              ],
+              "answer": 0,
+              "explanation": "\"it can be quite cold in the evening\"."
+            }
+          ]
+        },
+        {
+          "id": "b5",
+          "type": "mcq",
+          "tags": [
+            "vocab-entertainment"
+          ],
+          "prompt": "My brother loves scary films. His favourite are ______.",
+          "options": [
+            "horror films",
+            "comedies",
+            "concerts"
+          ],
+          "answer": 0,
+          "explanation": "horror film = a scary film."
+        },
+        {
+          "id": "b6",
+          "type": "gapfill",
+          "tags": [
+            "vocab-entertainment"
+          ],
+          "prompt": "There are ten episodes in this TV ______.",
+          "answers": [
+            "series"
+          ],
+          "explanation": "series = a TV programme with many episodes."
+        },
+        {
+          "id": "b7",
+          "type": "writing",
+          "tags": [
+            "writing-paragraph",
+            "adjectives-degree"
+          ],
+          "prompt": "Write a blog post about a concert, show or event you went to. How did you feel? What was it like? Use -ing and -ed adjectives and very / quite / rather / too.",
+          "min_words": 60,
+          "max_words": 100
+        }
+      ],
+      "exit_check": [
+        {
+          "id": "y1",
+          "type": "mcq",
+          "tags": [
+            "adjectives-degree"
+          ],
+          "prompt": "The long journey was very ______.",
+          "options": [
+            "tiring",
+            "tired",
+            "tire"
+          ],
+          "answer": 0,
+          "explanation": "The thing that causes the feeling: -ing."
+        },
+        {
+          "id": "y2",
+          "type": "mcq",
+          "tags": [
+            "adjectives-degree"
+          ],
+          "prompt": "This coffee is ______ hot. I can't drink it.",
+          "options": [
+            "too",
+            "very",
+            "quite"
+          ],
+          "answer": 0,
+          "explanation": "too = more than you want, a problem."
+        },
+        {
+          "id": "y3",
+          "type": "gapfill",
+          "tags": [
+            "vocab-entertainment"
+          ],
+          "prompt": "The singer walked onto the ______ and the audience clapped.",
+          "answers": [
+            "stage"
+          ],
+          "explanation": "stage = where performers stand."
+        }
+      ]
+    }
+  ],
+  "unit_test": {
+    "pass_mark": 0.8,
+    "items": [
+      {
+        "id": "t1",
+        "type": "mcq",
+        "tags": [
+          "adjectives-degree"
+        ],
+        "prompt": "The news was very ______.",
+        "options": [
+          "surprising",
+          "surprised",
+          "surprise"
+        ],
+        "answer": 0,
+        "explanation": "The thing that causes the feeling: -ing."
+      },
+      {
+        "id": "t2",
+        "type": "mcq",
+        "tags": [
+          "adjectives-degree"
+        ],
+        "prompt": "I was ______ because the film was so long.",
+        "options": [
+          "tired",
+          "tiring",
+          "tire"
+        ],
+        "answer": 0,
+        "explanation": "How a person feels: -ed."
+      },
+      {
+        "id": "t3",
+        "type": "mcq",
+        "tags": [
+          "adjectives-degree"
+        ],
+        "prompt": "She bought ______ bag.",
+        "options": [
+          "a beautiful small leather",
+          "a small leather beautiful",
+          "a leather beautiful small"
+        ],
+        "answer": 0,
+        "explanation": "opinion → size → material."
+      },
+      {
+        "id": "t4",
+        "type": "gapfill",
+        "tags": [
+          "adjectives-degree"
+        ],
+        "prompt": "This T-shirt is ______ big for me. I need a smaller one.",
+        "answers": [
+          "too"
+        ],
+        "explanation": "too = more than you want."
+      },
+      {
+        "id": "t5",
+        "type": "gapfill",
+        "tags": [
+          "adjectives-degree"
+        ],
+        "prompt": "Were you ______ (disappoint) with your exam result?",
+        "answers": [
+          "disappointed"
+        ],
+        "explanation": "How a person feels: -ed."
+      },
+      {
+        "id": "t6",
+        "type": "order",
+        "tags": [
+          "adjectives-degree"
+        ],
+        "prompt": "Put the words in the right order.",
+        "answers": [
+          "The plot was quite interesting"
+        ],
+        "explanation": "quite + adjective."
+      },
+      {
+        "id": "t7",
+        "type": "transform",
+        "tags": [
+          "adjectives-degree"
+        ],
+        "prompt": "Rewrite the sentence with the word in capitals.\n\n*The match excited us.* (EXCITING)",
+        "answers": [
+          "The match was exciting"
+        ],
+        "explanation": "The thing that causes the feeling: -ing."
+      },
+      {
+        "id": "t8",
+        "type": "match",
+        "tags": [
+          "vocab-entertainment"
+        ],
+        "prompt": "Match each word to its meaning.",
+        "pairs": [
+          [
+            "concert",
+            "a show where people play music"
+          ],
+          [
+            "comedy",
+            "a funny film or play"
+          ],
+          [
+            "performance",
+            "a show of music, dance or acting"
+          ],
+          [
+            "embarrassed",
+            "feeling shy or silly in front of people"
+          ]
+        ]
+      },
+      {
+        "id": "t9",
+        "type": "reading",
+        "tags": [
+          "reading"
+        ],
+        "prompt": "Read the message, then answer the questions.",
+        "title": "A message from Jasur",
+        "text_md": "Hi Timur! I watched that new series you recommended. The first episode was a bit boring, but now I'm really interested. Last night I watched five episodes! The ending of episode 5 was so shocking. Don't tell me what happens next! Jasur",
+        "questions": [
+          {
+            "id": "t9a",
+            "type": "tfng",
+            "tags": [
+              "reading"
+            ],
+            "prompt": "Timur recommended the series.",
+            "answer": "true",
+            "explanation": "\"that new series you recommended\"."
+          },
+          {
+            "id": "t9b",
+            "type": "tfng",
+            "tags": [
+              "reading"
+            ],
+            "prompt": "Jasur thought the first episode was exciting.",
+            "answer": "false",
+            "explanation": "\"a bit boring\"."
+          },
+          {
+            "id": "t9c",
+            "type": "tfng",
+            "tags": [
+              "reading"
+            ],
+            "prompt": "The series has ten episodes.",
+            "answer": "not given",
+            "explanation": "The message does not say how many."
+          }
+        ]
+      },
+      {
+        "id": "t10",
+        "type": "mcq",
+        "tags": [
+          "vocab-entertainment"
+        ],
+        "prompt": "The ______ clapped and shouted at the end of the show.",
+        "options": [
+          "audience",
+          "stage",
+          "plot"
+        ],
+        "answer": 0,
+        "explanation": "audience = the people who watch."
+      }
+    ]
+  }
+}

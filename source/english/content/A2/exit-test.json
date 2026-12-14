@@ -7,19 +7,22 @@
     "modal-ability": "can, could and be able to",
     "modal-obligation": "must, have to, don't have to, mustn't",
     "modal-advice": "should, ought to, had better",
-    "modal-deduction": "must, might and can't (deduction)",
     "passive-simple": "The passive: present and past simple",
-    "passive-more": "More passives and have something done",
-    "reported-speech": "Reported speech",
-    "reported-questions": "Reported questions and instructions",
     "conditional-1": "First conditional",
-    "conditional-2": "Second conditional and wish",
     "verb-patterns": "Verb + -ing or to",
     "relative-clauses": "Relative clauses",
-    "used-to": "used to, be used to, get used to",
     "future-forms": "Future forms",
     "vocabulary": "Vocabulary",
-    "reading": "Reading"
+    "reading": "Reading",
+    "past-continuous": "Past simple and past continuous",
+    "present-perfect": "The present perfect",
+    "comparatives": "Comparatives, superlatives, too and enough",
+    "quantifiers-articles": "Quantifiers and articles",
+    "requests-offers": "Requests, offers and permission",
+    "adjectives-degree": "-ing / -ed adjectives, very / quite / too, adjective order",
+    "like-stative": "What is it like? and state verbs",
+    "indefinite-compound": "something / anyone, one / ones, compound nouns",
+    "question-tags-adverbs": "Question tags and adverbs"
   },
   "items": [
     {
@@ -68,21 +71,6 @@
       "explanation": "had better + verb."
     },
     {
-      "id": "e4",
-      "type": "mcq",
-      "tags": [
-        "modal-deduction"
-      ],
-      "prompt": "He's wearing a white coat and a stethoscope. He ______ be a doctor.",
-      "options": [
-        "must",
-        "can't",
-        "mustn't"
-      ],
-      "answer": 0,
-      "explanation": "I'm sure: must."
-    },
-    {
       "id": "e5",
       "type": "mcq",
       "tags": [
@@ -98,51 +86,6 @@
       "explanation": "Present passive: is + past participle."
     },
     {
-      "id": "e6",
-      "type": "mcq",
-      "tags": [
-        "passive-more"
-      ],
-      "prompt": "I ______ at the optician's last week.",
-      "options": [
-        "had my eyes tested",
-        "tested my eyes",
-        "had tested my eyes"
-      ],
-      "answer": 0,
-      "explanation": "have + object + past participle."
-    },
-    {
-      "id": "e7",
-      "type": "mcq",
-      "tags": [
-        "reported-speech"
-      ],
-      "prompt": "\"I don't feel well,\" Laziz said. → Laziz said he ______ well.",
-      "options": [
-        "didn't feel",
-        "doesn't feel",
-        "hasn't felt"
-      ],
-      "answer": 0,
-      "explanation": "present simple → past simple."
-    },
-    {
-      "id": "e8",
-      "type": "mcq",
-      "tags": [
-        "reported-questions"
-      ],
-      "prompt": "\"Why are you late?\" → The teacher asked me ______.",
-      "options": [
-        "why I was late",
-        "why was I late",
-        "why am I late"
-      ],
-      "answer": 0,
-      "explanation": "Normal word order in reported questions."
-    },
-    {
       "id": "e9",
       "type": "mcq",
       "tags": [
@@ -156,21 +99,6 @@
       ],
       "answer": 0,
       "explanation": "if + present simple."
-    },
-    {
-      "id": "e10",
-      "type": "mcq",
-      "tags": [
-        "conditional-2"
-      ],
-      "prompt": "If I ______ a dog, I would walk it every day.",
-      "options": [
-        "had",
-        "have",
-        "would have"
-      ],
-      "answer": 0,
-      "explanation": "if + past simple."
     },
     {
       "id": "e11",
@@ -201,21 +129,6 @@
       ],
       "answer": 0,
       "explanation": "whose = her."
-    },
-    {
-      "id": "e13",
-      "type": "mcq",
-      "tags": [
-        "used-to"
-      ],
-      "prompt": "There ______ a cinema here, but now it's a bank.",
-      "options": [
-        "used to be",
-        "is used to be",
-        "use to be"
-      ],
-      "answer": 0,
-      "explanation": "There used to be."
     },
     {
       "id": "e14",
@@ -282,44 +195,6 @@
       "explanation": "refuse + to + verb."
     },
     {
-      "id": "e19",
-      "type": "transform",
-      "tags": [
-        "reported-speech"
-      ],
-      "prompt": "Report the sentence. Start with the words in capitals.\n\n*\"I will be there at six,\" Kamila said.* (KAMILA SAID)",
-      "answers": [
-        "Kamila said she would be there at six",
-        "Kamila said that she would be there at six"
-      ],
-      "explanation": "will → would."
-    },
-    {
-      "id": "e20",
-      "type": "transform",
-      "tags": [
-        "modal-deduction"
-      ],
-      "prompt": "Rewrite the sentence with the word in capitals.\n\n*I'm sure that isn't Rustam's car. His car is red.* (CAN'T)",
-      "answers": [
-        "That can't be Rustam's car",
-        "That cannot be Rustam's car"
-      ],
-      "explanation": "can't be = I'm sure it isn't."
-    },
-    {
-      "id": "e21",
-      "type": "transform",
-      "tags": [
-        "conditional-2"
-      ],
-      "prompt": "Rewrite the sentence with the word in capitals.\n\n*I don't live near the sea, and I want to.* (WISH)",
-      "answers": [
-        "I wish I lived near the sea"
-      ],
-      "explanation": "wish + past simple."
-    },
-    {
       "id": "e22",
       "type": "order",
       "tags": [
@@ -344,40 +219,6 @@
       "explanation": "A plan: going to."
     },
     {
-      "id": "e24",
-      "type": "match",
-      "tags": [
-        "vocabulary"
-      ],
-      "prompt": "Match each word to its meaning.",
-      "pairs": [
-        [
-          "reliable",
-          "you can trust this person"
-        ],
-        [
-          "deadline",
-          "the last day to finish something"
-        ],
-        [
-          "injury",
-          "damage to your body"
-        ],
-        [
-          "souvenir",
-          "something to remember a place"
-        ],
-        [
-          "afford",
-          "have enough money to buy"
-        ],
-        [
-          "colleague",
-          "a person you work with"
-        ]
-      ]
-    },
-    {
       "id": "e25",
       "type": "mcq",
       "tags": [
@@ -391,6 +232,278 @@
       ],
       "answer": 0,
       "explanation": "crowded = full of people."
+    },
+    {
+      "id": "e27",
+      "type": "mcq",
+      "tags": [
+        "past-continuous"
+      ],
+      "prompt": "I ______ my bike when a dog ran into the road.",
+      "options": [
+        "was riding",
+        "rode",
+        "were riding"
+      ],
+      "answer": 0,
+      "explanation": "Long action interrupted: past continuous."
+    },
+    {
+      "id": "e28",
+      "type": "gapfill",
+      "tags": [
+        "past-continuous"
+      ],
+      "prompt": "While we were waiting for the bus, it ______ (start) to snow.",
+      "answers": [
+        "started"
+      ],
+      "explanation": "Short action: past simple."
+    },
+    {
+      "id": "e29",
+      "type": "mcq",
+      "tags": [
+        "present-perfect"
+      ],
+      "prompt": "\"Have you ever been to Khiva?\" \"Yes, I ______ there in 2023.\"",
+      "options": [
+        "went",
+        "'ve been",
+        "'ve gone"
+      ],
+      "answer": 0,
+      "explanation": "A finished time (in 2023): past simple."
+    },
+    {
+      "id": "e30",
+      "type": "gapfill",
+      "tags": [
+        "present-perfect"
+      ],
+      "prompt": "Hurry up! The film has ______ started.",
+      "answers": [
+        "just",
+        "already"
+      ],
+      "explanation": "just / already between has and the participle."
+    },
+    {
+      "id": "e31",
+      "type": "transform",
+      "tags": [
+        "present-perfect"
+      ],
+      "prompt": "Rewrite the sentence with the word in capitals.\n\n*This is the first time I've eaten sushi.* (NEVER)",
+      "answers": [
+        "I've never eaten sushi before",
+        "I have never eaten sushi before"
+      ],
+      "explanation": "First time = never before."
+    },
+    {
+      "id": "e32",
+      "type": "mcq",
+      "tags": [
+        "comparatives"
+      ],
+      "prompt": "This is ______ day of the year so far.",
+      "options": [
+        "the hottest",
+        "the most hot",
+        "hotter"
+      ],
+      "answer": 0,
+      "explanation": "Short adjective: the -est."
+    },
+    {
+      "id": "e33",
+      "type": "transform",
+      "tags": [
+        "comparatives"
+      ],
+      "prompt": "Rewrite the sentence with the word in capitals.\n\n*My phone is cheaper than yours.* (AS)",
+      "answers": [
+        "My phone isn't as expensive as yours",
+        "My phone is not as expensive as yours"
+      ],
+      "explanation": "not as … as."
+    },
+    {
+      "id": "e34",
+      "type": "mcq",
+      "tags": [
+        "quantifiers-articles"
+      ],
+      "prompt": "There isn't ______ time before the bus leaves. Be quick!",
+      "options": [
+        "much",
+        "many",
+        "a few"
+      ],
+      "answer": 0,
+      "explanation": "Uncountable negative: much."
+    },
+    {
+      "id": "e35",
+      "type": "gapfill",
+      "tags": [
+        "quantifiers-articles"
+      ],
+      "prompt": "I only need ______ few minutes to get ready.",
+      "answers": [
+        "a"
+      ],
+      "explanation": "a few + countable plural."
+    },
+    {
+      "id": "e36",
+      "type": "match",
+      "tags": [
+        "vocabulary"
+      ],
+      "prompt": "Match each word to its meaning.",
+      "pairs": [
+        [
+          "reliable",
+          "always does what they promise"
+        ],
+        [
+          "injury",
+          "damage to your body"
+        ],
+        [
+          "souvenir",
+          "something to remember a place"
+        ],
+        [
+          "crowded",
+          "full of people"
+        ],
+        [
+          "achievement",
+          "something good done with effort"
+        ],
+        [
+          "ingredients",
+          "the foods you need for a dish"
+        ]
+      ]
+    },
+    {
+      "id": "e37",
+      "type": "mcq",
+      "tags": [
+        "requests-offers"
+      ],
+      "prompt": "It's cold in here. ______ I close the window?",
+      "options": [
+        "Shall",
+        "Would",
+        "Do"
+      ],
+      "answer": 0,
+      "explanation": "Offer: Shall I…?"
+    },
+    {
+      "id": "e38",
+      "type": "mcq",
+      "tags": [
+        "adjectives-degree"
+      ],
+      "prompt": "The lesson was so ______ that half the class fell asleep.",
+      "options": [
+        "boring",
+        "bored",
+        "bore"
+      ],
+      "answer": 0,
+      "explanation": "The thing that causes the feeling: -ing."
+    },
+    {
+      "id": "e39",
+      "type": "mcq",
+      "tags": [
+        "adjectives-degree"
+      ],
+      "prompt": "She has ______ hair.",
+      "options": [
+        "beautiful long black",
+        "long black beautiful",
+        "black beautiful long"
+      ],
+      "answer": 0,
+      "explanation": "opinion → size → colour."
+    },
+    {
+      "id": "e40",
+      "type": "mcq",
+      "tags": [
+        "like-stative"
+      ],
+      "prompt": "\"What's Bukhara like?\" \"______\"",
+      "options": [
+        "It's old and very beautiful.",
+        "It likes tourists.",
+        "I like it very much."
+      ],
+      "answer": 0,
+      "explanation": "What is X like? = describe it."
+    },
+    {
+      "id": "e41",
+      "type": "gapfill",
+      "tags": [
+        "indefinite-compound"
+      ],
+      "prompt": "I knocked, but ______ answered. The house was empty.",
+      "answers": [
+        "nobody",
+        "no one"
+      ],
+      "explanation": "no- = not any."
+    },
+    {
+      "id": "e42",
+      "type": "mcq",
+      "tags": [
+        "question-tags-adverbs"
+      ],
+      "prompt": "Your brother plays the guitar, ______?",
+      "options": [
+        "doesn't he",
+        "isn't he",
+        "don't he"
+      ],
+      "answer": 0,
+      "explanation": "Present simple, he → doesn't he?"
+    },
+    {
+      "id": "e43",
+      "type": "gapfill",
+      "tags": [
+        "present-perfect"
+      ],
+      "prompt": "My parents have been married ______ 2005.",
+      "answers": [
+        "since"
+      ],
+      "explanation": "A starting point: since."
+    },
+    {
+      "id": "e44",
+      "type": "mcq",
+      "tags": [
+        "verb-patterns"
+      ],
+      "prompt": "I called the cinema ______ the times of the film.",
+      "options": [
+        "to ask about",
+        "for ask about",
+        "asking about for"
+      ],
+      "answer": 0,
+      "explanation": "Purpose: to + verb."
     },
     {
       "id": "e26",

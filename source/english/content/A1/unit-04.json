@@ -1,0 +1,672 @@
+{
+  "id": "A1-unit-04",
+  "level": "A1",
+  "title": "Free Time: How Often?",
+  "tag_names": {
+    "reading": "Reading",
+    "writing-paragraph": "Writing",
+    "frequency-time": "always, usually, never; at, on, in for time",
+    "vocab-freetime-a1": "Free-time activities"
+  },
+  "grammar": {
+    "tag": "frequency-time",
+    "title": "Adverbs of frequency; at, on, in for time",
+    "rule_md": "- **always** (100%) → **usually** → **often** → **sometimes** → **never** (0%)\n- They go **before** most verbs: *I **often play** football.* but **after** *be*: *She **is always** late.*\n- Questions: ***How often** do you go swimming? Twice a week. Every day. Once a month.*\n- **at** + clock times and *night / the weekend*: *at 7 o'clock, at night*\n- **on** + days and dates: *on Monday, on 5 May*\n- **in** + months, seasons, years, parts of the day: *in July, in winter, in 2010, in the morning*",
+    "common_errors": [
+      {
+        "wrong": "I play always tennis.",
+        "right": "I always play tennis."
+      },
+      {
+        "wrong": "She always is happy.",
+        "right": "She is always happy."
+      },
+      {
+        "wrong": "I go swimming in Monday.",
+        "right": "I go swimming on Monday."
+      }
+    ]
+  },
+  "vocabulary": [
+    {
+      "id": "v1",
+      "term": "free time",
+      "pos": "phrase",
+      "meaning": "time when you are not working or studying",
+      "example": "What do you do in your free time?"
+    },
+    {
+      "id": "v2",
+      "term": "weekend",
+      "pos": "noun",
+      "meaning": "Saturday and Sunday",
+      "example": "At the weekend I visit my grandma."
+    },
+    {
+      "id": "v3",
+      "term": "go swimming",
+      "pos": "phrase",
+      "meaning": "swim as a sport or for fun",
+      "example": "I go swimming on Fridays."
+    },
+    {
+      "id": "v4",
+      "term": "play chess",
+      "pos": "phrase",
+      "meaning": "play a board game with kings and queens",
+      "example": "My grandfather and I play chess."
+    },
+    {
+      "id": "v5",
+      "term": "watch films",
+      "pos": "phrase",
+      "meaning": "look at films on TV or at the cinema",
+      "example": "We watch films on Saturday night."
+    },
+    {
+      "id": "v6",
+      "term": "read",
+      "pos": "verb",
+      "meaning": "look at and understand words in a book",
+      "example": "I read before I go to sleep."
+    },
+    {
+      "id": "v7",
+      "term": "listen to music",
+      "pos": "phrase",
+      "meaning": "hear music because you like it",
+      "example": "She listens to music on the bus."
+    },
+    {
+      "id": "v8",
+      "term": "go shopping",
+      "pos": "phrase",
+      "meaning": "go to shops to buy things",
+      "example": "Mum and I go shopping at the bazaar."
+    },
+    {
+      "id": "v9",
+      "term": "meet friends",
+      "pos": "phrase",
+      "meaning": "see your friends",
+      "example": "I meet my friends in the park."
+    },
+    {
+      "id": "v10",
+      "term": "draw",
+      "pos": "verb",
+      "meaning": "make pictures with a pencil or pen",
+      "example": "My little sister draws animals."
+    },
+    {
+      "id": "v11",
+      "term": "once",
+      "pos": "adverb",
+      "meaning": "one time",
+      "example": "I go to the cinema once a month."
+    },
+    {
+      "id": "v12",
+      "term": "twice",
+      "pos": "adverb",
+      "meaning": "two times",
+      "example": "We have English twice a week."
+    }
+  ],
+  "lessons": [
+    {
+      "id": "A1-u04-l1",
+      "title": "Free-time survey",
+      "words": [
+        "v1",
+        "v2",
+        "v3",
+        "v5",
+        "v6",
+        "v7",
+        "v8",
+        "v9",
+        "v10",
+        "v11",
+        "v12"
+      ],
+      "input": {
+        "type": "reading",
+        "title": "Free-time survey",
+        "text_md": "**How do you spend your free time?** Three students answer.\n\n**Shahzoda, 12:** I **always** **read** in bed **at night**. I love adventure stories. **At the weekend** I **often** **go shopping** with my mum. We go to Chorsu Bazaar **on Saturday** morning.\n\n**Akmal, 13:** I **go swimming** **twice** a week, **on Tuesday and Thursday**. I'm **usually** very hungry after swimming! I **never** **watch films** at home. I prefer the cinema. I go **once** a month.\n\n**Mohira, 14:** I **sometimes** **draw**, but I'm not very good. I **often** **listen to music**. **In summer** I **meet friends** in the park **in the evening**, because it's too hot **in the afternoon**."
+      },
+      "activities": [
+        {
+          "id": "a1",
+          "type": "mcq",
+          "tags": [
+            "frequency-time"
+          ],
+          "prompt": "Which sentence is correct?",
+          "options": [
+            "I always read in bed.",
+            "I read always in bed.",
+            "Always I read in bed."
+          ],
+          "answer": 0,
+          "explanation": "always goes before the main verb."
+        },
+        {
+          "id": "a2",
+          "type": "mcq",
+          "tags": [
+            "frequency-time"
+          ],
+          "prompt": "Akmal is ______ hungry after swimming.",
+          "options": [
+            "usually",
+            "never",
+            "once"
+          ],
+          "answer": 0,
+          "explanation": "\"I'm usually very hungry\"."
+        },
+        {
+          "id": "a3",
+          "type": "gapfill",
+          "tags": [
+            "frequency-time"
+          ],
+          "prompt": "Shahzoda goes to the bazaar ______ Saturday morning.",
+          "answers": [
+            "on"
+          ],
+          "explanation": "on + days."
+        },
+        {
+          "id": "a4",
+          "type": "gapfill",
+          "tags": [
+            "frequency-time"
+          ],
+          "prompt": "Mohira meets her friends ______ the evening.",
+          "answers": [
+            "in"
+          ],
+          "explanation": "in the morning / afternoon / evening."
+        },
+        {
+          "id": "a5",
+          "type": "match",
+          "tags": [
+            "vocab-freetime-a1"
+          ],
+          "prompt": "Match each word to its meaning.",
+          "pairs": [
+            [
+              "weekend",
+              "Saturday and Sunday"
+            ],
+            [
+              "once",
+              "one time"
+            ],
+            [
+              "twice",
+              "two times"
+            ],
+            [
+              "draw",
+              "make pictures"
+            ],
+            [
+              "free time",
+              "time when you are not working"
+            ]
+          ]
+        },
+        {
+          "id": "a6",
+          "type": "mcq",
+          "tags": [
+            "reading"
+          ],
+          "prompt": "Where does Akmal watch films?",
+          "options": [
+            "at the cinema",
+            "at home",
+            "in the park"
+          ],
+          "answer": 0,
+          "explanation": "\"I prefer the cinema\"."
+        },
+        {
+          "id": "a7",
+          "type": "writing",
+          "tags": [
+            "writing-paragraph",
+            "frequency-time"
+          ],
+          "prompt": "Answer the survey question: How do you spend your free time? Use always, usually, often, sometimes and never, and at, on or in.",
+          "min_words": 35,
+          "max_words": 70
+        }
+      ],
+      "exit_check": [
+        {
+          "id": "x1",
+          "type": "mcq",
+          "tags": [
+            "frequency-time"
+          ],
+          "prompt": "She ______ late for school.",
+          "options": [
+            "is never",
+            "never is",
+            "never"
+          ],
+          "answer": 0,
+          "explanation": "After be: is never."
+        },
+        {
+          "id": "x2",
+          "type": "mcq",
+          "tags": [
+            "frequency-time"
+          ],
+          "prompt": "My birthday is ______ July.",
+          "options": [
+            "in",
+            "on",
+            "at"
+          ],
+          "answer": 0,
+          "explanation": "in + months."
+        },
+        {
+          "id": "x3",
+          "type": "gapfill",
+          "tags": [
+            "vocab-freetime-a1"
+          ],
+          "prompt": "We have English ______ a week, on Monday and Wednesday.",
+          "answers": [
+            "twice"
+          ],
+          "explanation": "twice = two times."
+        }
+      ]
+    },
+    {
+      "id": "A1-u04-l2",
+      "title": "Grandpa's week",
+      "words": [
+        "v2",
+        "v4",
+        "v6",
+        "v11"
+      ],
+      "input": {
+        "type": "reading",
+        "title": "Grandpa's week",
+        "text_md": "My grandfather, Bobo Erkin, is seventy and he never stays at home!\n\n**On Monday** and **Wednesday** he **plays chess** in the park with his old friends. He usually wins. **On Tuesday** he goes to the mosque and then to the teahouse. He sometimes stays there for three hours.\n\n**On Friday** he visits our family. He always brings sweets for my little brother. My mum says, \"Too many sweets!\" but Grandpa only laughs.\n\n**At the weekend** he works in his garden. He gets up **at five o'clock**, **in summer** and **in winter**. \"How often do you rest, Grandpa?\" I ask. \"**Once** a year,\" he says, \"**on** my birthday!\" "
+      },
+      "activities": [
+        {
+          "id": "b1",
+          "type": "order",
+          "tags": [
+            "frequency-time"
+          ],
+          "prompt": "Put the words in the right order.",
+          "answers": [
+            "How often do you play chess"
+          ],
+          "explanation": "How often + do + you + verb?"
+        },
+        {
+          "id": "b2",
+          "type": "order",
+          "tags": [
+            "frequency-time"
+          ],
+          "prompt": "Put the words in the right order.",
+          "answers": [
+            "He always brings sweets for my brother"
+          ],
+          "explanation": "always before the main verb."
+        },
+        {
+          "id": "b3",
+          "type": "mcq",
+          "tags": [
+            "frequency-time"
+          ],
+          "prompt": "Grandpa gets up ______ five o'clock.",
+          "options": [
+            "at",
+            "on",
+            "in"
+          ],
+          "answer": 0,
+          "explanation": "at + clock times."
+        },
+        {
+          "id": "b4",
+          "type": "reading",
+          "tags": [
+            "reading"
+          ],
+          "prompt": "Read the notice, then answer the questions.",
+          "title": "Library notice",
+          "text_md": "**School library**\n\nOpen every day except Sunday. Monday to Friday: 8 am – 5 pm. Saturday: 9 am – 1 pm.\n\nYou can take two books for two weeks. Story club meets on Thursday at 3 pm. Everyone is welcome!",
+          "questions": [
+            {
+              "id": "b4a",
+              "type": "tfng",
+              "tags": [
+                "reading"
+              ],
+              "prompt": "The library is open on Saturday morning.",
+              "answer": "true",
+              "explanation": "\"Saturday: 9 am – 1 pm\"."
+            },
+            {
+              "id": "b4b",
+              "type": "tfng",
+              "tags": [
+                "reading"
+              ],
+              "prompt": "You can take five books.",
+              "answer": "false",
+              "explanation": "\"You can take two books\"."
+            },
+            {
+              "id": "b4c",
+              "type": "tfng",
+              "tags": [
+                "reading"
+              ],
+              "prompt": "The story club has twenty members.",
+              "answer": "not given",
+              "explanation": "The notice does not say."
+            },
+            {
+              "id": "b4d",
+              "type": "mcq",
+              "tags": [
+                "reading"
+              ],
+              "prompt": "When does the story club meet?",
+              "options": [
+                "on Thursday afternoon",
+                "on Sunday",
+                "every morning"
+              ],
+              "answer": 0,
+              "explanation": "\"on Thursday at 3 pm\"."
+            }
+          ]
+        },
+        {
+          "id": "b5",
+          "type": "mcq",
+          "tags": [
+            "vocab-freetime-a1"
+          ],
+          "prompt": "Do you want to ______ chess with me?",
+          "options": [
+            "play",
+            "go",
+            "do"
+          ],
+          "answer": 0,
+          "explanation": "play chess / play football."
+        },
+        {
+          "id": "b6",
+          "type": "gapfill",
+          "tags": [
+            "vocab-freetime-a1"
+          ],
+          "prompt": "I don't go to school at the ______. I go to my grandma's.",
+          "answers": [
+            "weekend"
+          ],
+          "explanation": "weekend = Saturday and Sunday."
+        },
+        {
+          "id": "b7",
+          "type": "writing",
+          "tags": [
+            "writing-paragraph",
+            "frequency-time"
+          ],
+          "prompt": "Write about the week of an older person you know. What do they do on different days? How often?",
+          "min_words": 35,
+          "max_words": 70
+        }
+      ],
+      "exit_check": [
+        {
+          "id": "y1",
+          "type": "mcq",
+          "tags": [
+            "frequency-time"
+          ],
+          "prompt": "We go to the mountains ______ winter.",
+          "options": [
+            "in",
+            "on",
+            "at"
+          ],
+          "answer": 0,
+          "explanation": "in + seasons."
+        },
+        {
+          "id": "y2",
+          "type": "mcq",
+          "tags": [
+            "frequency-time"
+          ],
+          "prompt": "\"How often do you go swimming?\" \"______.\"",
+          "options": [
+            "Twice a week.",
+            "At the pool.",
+            "Yes, I do."
+          ],
+          "answer": 0,
+          "explanation": "How often → a frequency."
+        },
+        {
+          "id": "y3",
+          "type": "gapfill",
+          "tags": [
+            "vocab-freetime-a1"
+          ],
+          "prompt": "I ______ a book every night before bed.",
+          "answers": [
+            "read"
+          ],
+          "explanation": "read a book."
+        }
+      ]
+    }
+  ],
+  "unit_test": {
+    "pass_mark": 0.8,
+    "items": [
+      {
+        "id": "t1",
+        "type": "mcq",
+        "tags": [
+          "frequency-time"
+        ],
+        "prompt": "I ______ to the cinema. I don't like it.",
+        "options": [
+          "never go",
+          "go never",
+          "always go"
+        ],
+        "answer": 0,
+        "explanation": "never (0%) before the verb."
+      },
+      {
+        "id": "t2",
+        "type": "mcq",
+        "tags": [
+          "frequency-time"
+        ],
+        "prompt": "Our lessons start ______ 8:30.",
+        "options": [
+          "at",
+          "on",
+          "in"
+        ],
+        "answer": 0,
+        "explanation": "at + clock times."
+      },
+      {
+        "id": "t3",
+        "type": "mcq",
+        "tags": [
+          "frequency-time"
+        ],
+        "prompt": "Navruz is ______ 21 March.",
+        "options": [
+          "on",
+          "in",
+          "at"
+        ],
+        "answer": 0,
+        "explanation": "on + dates."
+      },
+      {
+        "id": "t4",
+        "type": "gapfill",
+        "tags": [
+          "frequency-time"
+        ],
+        "prompt": "We usually visit my aunt ______ the weekend.",
+        "answers": [
+          "at"
+        ],
+        "explanation": "at the weekend."
+      },
+      {
+        "id": "t5",
+        "type": "gapfill",
+        "tags": [
+          "frequency-time"
+        ],
+        "prompt": "It's very cold here ______ January.",
+        "answers": [
+          "in"
+        ],
+        "explanation": "in + months."
+      },
+      {
+        "id": "t6",
+        "type": "order",
+        "tags": [
+          "frequency-time"
+        ],
+        "prompt": "Put the words in the right order.",
+        "answers": [
+          "My brother is often tired after school"
+        ],
+        "explanation": "After be: is often."
+      },
+      {
+        "id": "t7",
+        "type": "transform",
+        "tags": [
+          "frequency-time"
+        ],
+        "prompt": "Rewrite the sentence with the word in capitals.\n\n*I play football every Saturday and every Sunday.* (TWICE)",
+        "answers": [
+          "I play football twice a week"
+        ],
+        "explanation": "Two times a week = twice a week."
+      },
+      {
+        "id": "t8",
+        "type": "match",
+        "tags": [
+          "vocab-freetime-a1"
+        ],
+        "prompt": "Match each word to its meaning.",
+        "pairs": [
+          [
+            "go shopping",
+            "go to shops to buy things"
+          ],
+          [
+            "listen to music",
+            "hear music because you like it"
+          ],
+          [
+            "meet friends",
+            "see your friends"
+          ],
+          [
+            "read",
+            "look at words in a book"
+          ]
+        ]
+      },
+      {
+        "id": "t9",
+        "type": "reading",
+        "tags": [
+          "reading"
+        ],
+        "prompt": "Read the message, then answer the questions.",
+        "title": "A message from Bobur",
+        "text_md": "Hi Doniyor! Are you free on Sunday? I usually go swimming on Sunday morning, but the pool is closed this week. Do you want to play chess at my house in the afternoon? My dad sometimes plays with us. Bobur",
+        "questions": [
+          {
+            "id": "t9a",
+            "type": "tfng",
+            "tags": [
+              "reading"
+            ],
+            "prompt": "Bobur usually swims on Sunday morning.",
+            "answer": "true",
+            "explanation": "\"I usually go swimming on Sunday morning\"."
+          },
+          {
+            "id": "t9b",
+            "type": "tfng",
+            "tags": [
+              "reading"
+            ],
+            "prompt": "The pool is open this Sunday.",
+            "answer": "false",
+            "explanation": "\"the pool is closed this week\"."
+          },
+          {
+            "id": "t9c",
+            "type": "tfng",
+            "tags": [
+              "reading"
+            ],
+            "prompt": "Bobur's dad is a good chess player.",
+            "answer": "not given",
+            "explanation": "The message does not say."
+          }
+        ]
+      },
+      {
+        "id": "t10",
+        "type": "mcq",
+        "tags": [
+          "vocab-freetime-a1"
+        ],
+        "prompt": "What do you do in your ______ time?",
+        "options": [
+          "free",
+          "weekend",
+          "twice"
+        ],
+        "answer": 0,
+        "explanation": "free time = time when you are not working or studying."
+      }
+    ]
+  }
+}

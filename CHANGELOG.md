@@ -20,6 +20,20 @@ A version with no student bullets (for example a quiet fix) does not pop up "Wha
 
 Versions before 2.1 were numbered afterwards from the project history.
 
+## 2.7.0 (2026-12-14)
+
+- Qadam English: A1 is open! Twelve beginner units, from "Hello! People & Countries" to "Plans & Celebrations", and an A1 exit test that moves you up to A2.
+- A2 now has 17 units. New ones: Stories, Experiences, Cities, Cooking, Hotels & Restaurants, Entertainment, People & Places, Money & Shopping, and Work & School.
+- New third lessons in four A2 units: How long? (for and since), Holiday time, The trip timetable, and Nature facts.
+- Some harder units moved up a level: five to B1, and Have Something Done to B2. Your progress in them is kept.
+- Both exit tests now cover the new units.
+
+### Teacher
+
+- The levels now follow your school syllabus lists, shifted one level up: school A1 = app A2, school A2 = app B1, school B1 and B1+ = app B2, school B2 to C2 = app C1. The full plan is in source/english/SYLLABUS.md.
+- A unit a student has already started or passed stays open, and its scores carry over to its new place. Students already in A2 are sent to the new units they haven't done before the exit test.
+- All new A1 and A2 content is original. Nothing is copied from a book, the syllabus lists or your exams.
+
 ## 2.6.0 (2026-12-14)
 
 - Qadam English: A2 is complete! Eight new units: News & Reported Speech, Jobs & Reported Questions, The Environment & the First Conditional, Money & the Second Conditional, Free Time & Verb Patterns, Travel & Relative Clauses, Then and Now: used to, and Plans & Predictions.
