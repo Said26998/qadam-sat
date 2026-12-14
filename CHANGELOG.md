@@ -20,6 +20,16 @@ A version with no student bullets (for example a quiet fix) does not pop up "Wha
 
 Versions before 2.1 were numbered afterwards from the project history.
 
+## 2.6.0 (2026-12-14)
+
+- Qadam English: A2 is complete! Eight new units: News & Reported Speech, Jobs & Reported Questions, The Environment & the First Conditional, Money & the Second Conditional, Free Time & Verb Patterns, Travel & Relative Clauses, Then and Now: used to, and Plans & Predictions.
+- Finished all 14 A2 units? Take the A2 exit test. Pass it with 75% to move up to B1.
+
+### Teacher
+
+- Units 7–14 and the A2 exit test are new, original content. The grammar follows the usual A2→B1 order in grammar books (reported speech, reported questions, conditionals, verb patterns, relative clauses, used to, future forms). The words come from common A2–B1 topics. No text or exercise is copied from a book, and nothing repeats a question from your final exam or mid-course check.
+- B1 has no units yet. Students who pass the A2 exit test are told B1 is on the way, and all of A2 stays open for practice.
+
 ## 2.5.0 (2026-12-14)
 
 - New course: Qadam English, General English from A1 to C1 at your own pace. Find it in the course switch (SAT · IELTS · English). Six A2 units are ready: Ability & Personality, Rules & Responsibilities, Advice & Health, Deduction & Appearance, The Passive & Inventions, and Have Something Done.
