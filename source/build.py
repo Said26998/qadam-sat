@@ -1,8 +1,10 @@
-"""Build both courses from one app (source/app.html).
-   ../index.html       -> Qadam SAT   (content.js)
-   ../ielts/index.html -> Qadam IELTS (ielts/content.js and ielts/plus.js, plus the shared vocabulary, grammar and Reading Gym from content.js, and the mock tests in ielts/mock.js)
-   Both pages share sign-in (boot.js, config.js). The first page has SAT / IELTS tabs. See ../SETUP.md."""
-import os, re, json, hashlib
+"""Build the three courses.
+   ../index.html         -> Qadam SAT   (app.html + content.js)
+   ../ielts/index.html   -> Qadam IELTS (app.html + ielts/content.js and ielts/plus.js, plus the shared vocabulary, grammar and Reading Gym from content.js, and the mock tests in ielts/mock.js)
+   ../english/index.html -> Qadam General English (english/app.html, which borrows app.html's styles; unit files from english/content/ are
+                            checked and copied to ../english/content/, and loaded by the page only when a student opens a unit)
+   All pages share sign-in (boot.js, config.js). The first page has SAT / IELTS / English tabs. See ../SETUP.md."""
+import os, re, json, hashlib, shutil
 here = os.path.dirname(os.path.abspath(__file__))
 root = os.path.join(here, '..')
 rd = lambda p: open(os.path.join(here, p), encoding='utf-8').read()
@@ -32,6 +34,196 @@ def ielts_content(sat):
     return rd('ielts/content.js') + '\n' + rd('ielts/plus.js') + '\n' + s + '\n' + rd('ielts/after.js') + '\n' + rd('ielts/mock.js') + '\n' + rd('ielts/output.js')
 
 
+GE_TYPES = {'mcq', 'gapfill', 'match', 'order', 'transform', 'tfng', 'reading', 'writing', 'listening', 'speaking'}
+GE_LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1']
+
+
+GE_TFNG = {'true', 'false', 'not given'}
+
+
+def ge_check_item(it, where, ids, test=False, child=False):
+    """One General English activity. Same rules as geCheckItem() in english/app.html, so a broken file stops the build."""
+    w = where + ' item ' + str(it.get('id', '?'))
+    assert isinstance(it.get('id'), str) and it['id'], where + ': an item has no "id"'
+    assert it['id'] not in ids, w + ': the same id is used twice'
+    ids.add(it['id'])
+    t = it.get('type')
+    assert t in GE_TYPES, w + ': unknown type ' + repr(t)
+    assert isinstance(it.get('tags'), list) and it['tags'] and all(isinstance(x, str) and x for x in it['tags']), w + ': needs "tags", a list of words'
+    if t == 'mcq':
+        o = it.get('options')
+        assert isinstance(o, list) and 2 <= len(o) <= 5 and all(isinstance(x, str) and x for x in o), w + ': "options" needs 2 to 5 answers'
+        assert isinstance(it.get('answer'), int) and 0 <= it['answer'] < len(o), w + ': "answer" must be the number of the right option, counting from 0'
+        assert len(set(o)) == len(o), w + ': two options are the same'
+    if test and t == 'writing':
+        raise AssertionError(w + ': tests are marked automatically, so they cannot contain writing')
+    if t == 'tfng':
+        assert it.get('answer') in GE_TFNG, w + ': "answer" must be "true", "false" or "not given"'
+    if t == 'reading':
+        assert not child, w + ': a reading item cannot be inside another reading item'
+        assert isinstance(it.get('text_md'), str) and it['text_md'].strip(), w + ': needs "text_md", the text to read'
+        qs = it.get('questions')
+        assert isinstance(qs, list) and qs, w + ': needs "questions"'
+        for q in qs:
+            assert q.get('type') not in ('writing', 'reading'), w + ': its questions must be marked automatically'
+            ge_check_item(q, w, ids, test, True)
+    if t in ('gapfill', 'transform', 'order'):
+        a = it.get('answers')
+        assert isinstance(a, list) and a and all(isinstance(x, str) and x.strip() for x in a), w + ': "answers" needs at least one accepted answer'
+    if t == 'match':
+        pr = it.get('pairs')
+        assert isinstance(pr, list) and 2 <= len(pr) <= 8 and all(isinstance(x, list) and len(x) == 2 and all(isinstance(y, str) and y for y in x) for x in pr), w + ': "pairs" needs 2 to 8 [left, right] pairs'
+        assert len({x[0] for x in pr}) == len(pr) and len({x[1] for x in pr}) == len(pr), w + ': a left or right side appears twice'
+    if t == 'writing':
+        assert isinstance(it.get('min_words'), int) and isinstance(it.get('max_words'), int) and 0 < it['min_words'] <= it['max_words'], w + ': needs "min_words" and "max_words"'
+    if t not in ('match',):
+        assert isinstance(it.get('prompt'), str) and it['prompt'].strip(), w + ': needs a "prompt"'
+
+
+def ge_check_unit(u, level, uid):
+    where = level + '/' + uid
+    assert u.get('id') == level + '-' + uid, where + ': "id" must be "' + level + '-' + uid + '"'
+    assert u.get('level') == level, where + ': "level" must be ' + level
+    assert isinstance(u.get('title'), str) and u['title'], where + ': needs a "title"'
+    g = u.get('grammar') or {}
+    assert all(isinstance(g.get(k), str) and g[k] for k in ('tag', 'title', 'rule_md')), where + ': "grammar" needs "tag", "title" and "rule_md"'
+    vids = set()
+    for v in u.get('vocabulary') or []:
+        assert all(isinstance(v.get(k), str) and v[k] for k in ('id', 'term', 'pos', 'meaning', 'example')), where + ': a word needs "id", "term", "pos", "meaning" and "example"'
+        assert v['id'] not in vids, where + ': word id ' + v['id'] + ' is used twice'
+        vids.add(v['id'])
+    ls = u.get('lessons')
+    assert isinstance(ls, list) and ls, where + ': needs "lessons"'
+    lids = set()
+    for L in ls:
+        lw = where + ' lesson ' + str(L.get('id', '?'))
+        assert isinstance(L.get('id'), str) and L['id'] not in lids, lw + ': lesson ids must be there and different'
+        lids.add(L['id'])
+        assert isinstance(L.get('title'), str) and L['title'], lw + ': needs a "title"'
+        inp = L.get('input')
+        assert isinstance(inp, dict) and isinstance(inp.get('text_md'), str) and inp['text_md'].strip(), lw + ': needs "input" with "text_md"'
+        ids = set()
+        acts = L.get('activities')
+        assert isinstance(acts, list) and acts, lw + ': needs "activities"'
+        for it in acts:
+            ge_check_item(it, lw, ids)
+        for it in L.get('review') or []:
+            ge_check_item(it, lw + ' review', ids)
+        for x in L.get('exit_check') or []:
+            if isinstance(x, str):
+                assert x in ids, lw + ': exit_check names ' + x + ', which is not an activity in this lesson'
+            else:
+                ge_check_item(x, lw + ' exit_check', ids)
+    t = u.get('unit_test') or {}
+    assert isinstance(t.get('pass_mark', 0.8), (int, float)) and 0 < t.get('pass_mark', 0.8) <= 1, where + ': unit_test "pass_mark" must be between 0 and 1'
+    tids = set()
+    for it in t.get('items') or []:
+        ge_check_item(it, where + ' unit_test', tids, test=True)
+    for k, v in (u.get('tag_names') or {}).items():
+        assert isinstance(v, str) and v, where + ': tag_names needs a name for ' + k
+
+
+def ge_check_exit(x, level):
+    where = level + '/exit-test'
+    assert x.get('id') == level + '-exit' and x.get('level') == level, where + ': "id" must be "' + level + '-exit" and "level" ' + level
+    assert isinstance(x.get('pass_mark', 0.75), (int, float)) and 0 < x.get('pass_mark', 0.75) <= 1, where + ': "pass_mark" must be between 0 and 1'
+    assert isinstance(x.get('items'), list) and x['items'], where + ': needs "items"'
+    ids = set()
+    for it in x['items']:
+        ge_check_item(it, where, ids, test=True)
+
+
+def ge_placement(src, dst):
+    """Checks placement/items.json and copies it. Placement items are multiple choice or gap-fill, each tagged with a level;
+       reading texts carry the level for all their questions."""
+    f = os.path.join(src, 'placement', 'items.json')
+    if not os.path.exists(f):
+        return None
+    try:
+        p = json.load(open(f, encoding='utf-8'))
+    except ValueError as e:
+        raise SystemExit('english/content/placement/items.json is not valid JSON: ' + str(e))
+    w = 'placement/items.json'
+    for k in ('core', 'texts', 'min_items', 'retake_days'):
+        assert isinstance(p.get(k), int) and p[k] > 0, w + ': "' + k + '" must be a whole number above 0'
+    assert p.get('start') in GE_LEVELS, w + ': "start" must be a level'
+    assert isinstance(p.get('pass'), (int, float)) and 0 < p['pass'] <= 1, w + ': "pass" must be between 0 and 1'
+    ids, count = set(), {l: 0 for l in GE_LEVELS}
+    for it in p.get('items') or []:
+        assert it.get('level') in GE_LEVELS, w + ' item ' + str(it.get('id')) + ': "level" must be A1, A2, B1, B2 or C1'
+        assert it.get('type') in ('mcq', 'gapfill'), w + ' item ' + str(it.get('id')) + ': placement items are mcq or gapfill'
+        ge_check_item(it, w, ids, test=True)
+        count[it['level']] += 1
+    assert sum(count.values()) >= p['core'], w + ': needs at least ' + str(p['core']) + ' items (the "core" number)'
+    for l, n in count.items():
+        assert n >= 4, w + ': level ' + l + ' needs at least 4 items, it has ' + str(n)
+    texts = p.get('reading') or []
+    assert len(texts) >= p['texts'], w + ': needs at least ' + str(p['texts']) + ' reading texts'
+    for r in texts:
+        assert r.get('level') in GE_LEVELS, w + ' reading ' + str(r.get('id')) + ': needs a "level"'
+        ge_check_item(dict(r, type='reading', tags=['placement', 'reading'], prompt=r.get('title') or 'Reading'), w, ids, test=True)
+    if p.get('writing'):
+        x = p['writing']
+        assert isinstance(x.get('prompt'), str) and isinstance(x.get('min_words'), int) and isinstance(x.get('max_words'), int), w + ': "writing" needs prompt, min_words and max_words'
+    raw = json.dumps(p, ensure_ascii=False, separators=(',', ':'))
+    os.makedirs(os.path.join(dst, 'placement'), exist_ok=True)
+    open(os.path.join(dst, 'placement', 'items.json'), 'w', encoding='utf-8').write(raw)
+    return {'file': 'placement/items.json', 'v': hashlib.sha1(raw.encode()).hexdigest()[:8], 'retake_days': p['retake_days'],
+            'n': p['core'] + p['texts'] * 5, 'writing': bool(p.get('writing'))}
+
+
+def english_content():
+    """Checks every unit file named in english/content/levels.json, copies them to ../english/content/, and returns the
+       small index (levels, units, lesson titles) that goes inside the page. Unit files themselves load on demand."""
+    src = os.path.join(here, 'english', 'content')
+    dst = os.path.join(root, 'english', 'content')
+    levels = json.load(open(os.path.join(src, 'levels.json'), encoding='utf-8'))
+    assert [l.get('id') for l in levels] == GE_LEVELS, 'levels.json: levels must be ' + ', '.join(GE_LEVELS) + ' in that order'
+    if os.path.isdir(dst):
+        shutil.rmtree(dst)
+    out = []
+    for lv in levels:
+        assert lv.get('stage') in (1, 2, 3, 4) and isinstance(lv.get('title'), str), 'levels.json ' + lv['id'] + ': needs "stage" (1-4) and "title"'
+        units = []
+        for uid in lv.get('units') or []:
+            f = os.path.join(src, lv['id'], uid + '.json')
+            assert os.path.exists(f), 'levels.json lists ' + lv['id'] + '/' + uid + ' but ' + os.path.relpath(f, here) + ' does not exist'
+            try:
+                u = json.load(open(f, encoding='utf-8'))
+            except ValueError as e:
+                raise SystemExit('english/content/' + lv['id'] + '/' + uid + '.json is not valid JSON: ' + str(e))
+            ge_check_unit(u, lv['id'], uid)
+            os.makedirs(os.path.join(dst, lv['id']), exist_ok=True)
+            raw = json.dumps(u, ensure_ascii=False, separators=(',', ':'))
+            open(os.path.join(dst, lv['id'], uid + '.json'), 'w', encoding='utf-8').write(raw)
+            units.append({'id': u['id'], 'file': lv['id'] + '/' + uid + '.json', 'title': u['title'], 'grammar': u['grammar']['title'],
+                          'v': hashlib.sha1(raw.encode()).hexdigest()[:8],
+                          'lessons': [[L['id'], L['title']] for L in u['lessons']], 'test': sum(len(it['questions']) if it['type'] == 'reading' else 1 for it in (u.get('unit_test') or {}).get('items') or []), 'pass': (u.get('unit_test') or {}).get('pass_mark', 0.8)})
+        ex = None
+        if lv.get('exit_test'):
+            f = os.path.join(src, lv['id'], 'exit-test.json')
+            assert os.path.exists(f), 'levels.json: ' + lv['id'] + ' has "exit_test" but ' + os.path.relpath(f, here) + ' does not exist'
+            try:
+                x = json.load(open(f, encoding='utf-8'))
+            except ValueError as e:
+                raise SystemExit('english/content/' + lv['id'] + '/exit-test.json is not valid JSON: ' + str(e))
+            ge_check_exit(x, lv['id'])
+            raw = json.dumps(x, ensure_ascii=False, separators=(',', ':'))
+            os.makedirs(os.path.join(dst, lv['id']), exist_ok=True)
+            open(os.path.join(dst, lv['id'], 'exit-test.json'), 'w', encoding='utf-8').write(raw)
+            ex = {'id': x['id'], 'file': lv['id'] + '/exit-test.json', 'v': hashlib.sha1(raw.encode()).hexdigest()[:8], 'pass': x.get('pass_mark', 0.75)}
+        out.append({'id': lv['id'], 'stage': lv['stage'], 'title': lv['title'], 'units': units, 'exit': ex})
+    return ('const GE_INDEX = ' + json.dumps(out, ensure_ascii=False) + ';\n'
+            'const GE_PLACE = ' + json.dumps(ge_placement(src, dst)) + ';')
+
+
+COURSES = {  # page name, sign-in subtitle, meta description, folder
+    'sat': ('Qadam SAT', 'A few minutes of SAT Reading &amp; Writing every day.', 'Daily SAT Reading and Writing practice', ''),
+    'ielts': ('Qadam IELTS', 'A few minutes of IELTS Reading, Listening, Writing, Speaking and vocabulary every day.', 'Daily IELTS Reading, Listening, Writing and Speaking practice', 'ielts/'),
+    'english': ('Qadam English', 'General English from A1 to C1, at your own pace.', 'Self-paced General English from A1 to C1', 'english/'),
+}
+
+
 def changelog():
     """Versions from ../CHANGELOG.md, newest first: [(version, date, [student bullets])]. Bullets under '### Teacher' are left out."""
     out, cur, teacher = [], None, False
@@ -47,9 +239,13 @@ def changelog():
     return out
 
 
-def page(exam, content, up):
-    """exam: 'sat' or 'ielts'. up: path from the page to the site root ('' or '../')."""
-    app = rd('app.html')
+def page(exam, content, up, src='app.html'):
+    """exam: 'sat', 'ielts' or 'english'. up: path from the page to the site root ('' or '../')."""
+    app = rd(src)
+    if '/*QADAM_CSS*/' in app:  # a course with its own app file borrows the main app's styles, so the look stays the same
+        css = re.search(r'<style>\n(.*?)</style>', rd('app.html'), re.S)
+        assert css, 'app.html: <style> block not found'
+        app = app.replace('/*QADAM_CSS*/', css.group(1), 1)
     log = changelog()
     assert app.count("/*VERSION*/'0'") == 1 and app.count('/*CHANGES*/[]') == 1
     app = (app.replace("/*VERSION*/'0'", json.dumps(log[0][0]))
@@ -63,23 +259,21 @@ def page(exam, content, up):
     body = body.replace(start, "window.startQadam=function(){\n'use strict';")
     i = body.rfind('})();')
     body = body[:i] + '};' + body[i+5:]
-    name = 'Qadam IELTS' if exam == 'ielts' else 'Qadam SAT'
-    sub = ('A few minutes of IELTS Reading, Listening, Writing, Speaking and vocabulary every day.' if exam == 'ielts'
-           else 'A few minutes of SAT Reading &amp; Writing every day.')
-    gate = (rd('gate.html').replace('{{NAME}}', name).replace('{{SUB}}', sub)
-            .replace('{{SAT_HREF}}', up + '?sat' if up else './').replace('{{IELTS_HREF}}', 'ielts/' if not up else './')
-            .replace('{{SAT_CUR}}', ' aria-current="page"' if exam == 'sat' else '')
-            .replace('{{IELTS_CUR}}', ' aria-current="page"' if exam == 'ielts' else ''))
+    name, sub, desc, _ = COURSES[exam]
+    gate = rd('gate.html').replace('{{NAME}}', name).replace('{{SUB}}', sub)
+    for k, (_, _, _, folder) in COURSES.items():
+        href = ('./' if k == exam else (up + '?sat' if up else './') if k == 'sat' else up + folder)
+        gate = (gate.replace('{{' + k.upper() + '_HREF}}', href)
+                    .replace('{{' + k.upper() + '_CUR}}', ' aria-current="page"' if k == exam else ''))
     assert '{{' not in gate
     head = head.replace('<title>Qadam SAT</title>', '<title>' + name + '</title>')
     head = head.replace('<meta name="claude:viewport-fit-sides" content="cover">\n', '')
     # Which course this page is, set before anything else runs. The SAT page sends a returning IELTS student straight to IELTS.
     pre = "<script>window.QADAM_EXAM='" + exam + "';"
     if exam == 'sat':
-        pre += "try{if(localStorage.getItem('qadam-exam')==='ielts'&&!/[?&]sat\\b/.test(location.search))location.replace('ielts/'+location.hash);else if(/[?&]sat\\b/.test(location.search))history.replaceState(null,'',location.pathname+location.hash);}catch(e){}"
+        pre += "try{var qe=localStorage.getItem('qadam-exam');if((qe==='ielts'||qe==='english')&&!/[?&]sat\\b/.test(location.search))location.replace(qe+'/'+location.hash);else if(/[?&]sat\\b/.test(location.search))history.replaceState(null,'',location.pathname+location.hash);}catch(e){}"
     pre += "try{localStorage.setItem('qadam-exam','" + exam + "');}catch(e){}</script>\n"
     fb = ''.join(f'<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-{m}-compat.js"></script>\n' for m in ('app', 'auth', 'firestore'))
-    desc = 'Daily IELTS Reading, Listening, Writing and Speaking practice' if exam == 'ielts' else 'Daily SAT Reading and Writing practice'
     out = ('<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n'
            '<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">\n'
            + pre +
@@ -95,8 +289,9 @@ def page(exam, content, up):
 
 
 sat = rd('content.js')
-for exam, content, up, dest in (('sat', sat, '', 'index.html'), ('ielts', ielts_content(sat), '../', 'ielts/index.html')):
-    html = page(exam, content, up)
+for exam, content, up, dest, src in (('sat', sat, '', 'index.html', 'app.html'), ('ielts', ielts_content(sat), '../', 'ielts/index.html', 'app.html'),
+                                     ('english', english_content(), '../', 'english/index.html', 'english/app.html')):
+    html = page(exam, content, up, src)
     path = os.path.join(root, dest)
     os.makedirs(os.path.dirname(path), exist_ok=True)
     open(path, 'w', encoding='utf-8').write(html)

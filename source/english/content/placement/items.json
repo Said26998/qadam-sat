@@ -1,0 +1,1111 @@
+{
+ "id": "placement",
+ "core": 25,
+ "texts": 3,
+ "start": "A2",
+ "pass": 0.7,
+ "min_items": 3,
+ "retake_days": 30,
+ "writing": {
+  "prompt": "Write about yourself: your family, your school or work, what you like doing, and why you want to improve your English.",
+  "min_words": 80,
+  "max_words": 100
+ },
+ "items": [
+  {
+   "id": "a1-1",
+   "level": "A1",
+   "type": "mcq",
+   "tags": [
+    "placement",
+    "grammar"
+   ],
+   "prompt": "My sister ______ a teacher.",
+   "options": [
+    "is",
+    "am",
+    "are"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "a1-2",
+   "level": "A1",
+   "type": "mcq",
+   "tags": [
+    "placement",
+    "grammar"
+   ],
+   "prompt": "______ you like pizza?",
+   "options": [
+    "Do",
+    "Does",
+    "Are"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "a1-3",
+   "level": "A1",
+   "type": "mcq",
+   "tags": [
+    "placement",
+    "grammar"
+   ],
+   "prompt": "There ______ two cats in the garden.",
+   "options": [
+    "are",
+    "is",
+    "be"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "a1-4",
+   "level": "A1",
+   "type": "mcq",
+   "tags": [
+    "placement",
+    "grammar"
+   ],
+   "prompt": "He ______ to school every day.",
+   "options": [
+    "walks",
+    "walk",
+    "walking"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "a1-5",
+   "level": "A1",
+   "type": "mcq",
+   "tags": [
+    "placement",
+    "grammar"
+   ],
+   "prompt": "This is ______ book. It's mine.",
+   "options": [
+    "my",
+    "me",
+    "I"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "a1-6",
+   "level": "A1",
+   "type": "mcq",
+   "tags": [
+    "placement",
+    "vocabulary"
+   ],
+   "prompt": "We usually have breakfast in the ______.",
+   "options": [
+    "morning",
+    "night",
+    "evening"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "a1-7",
+   "level": "A1",
+   "type": "mcq",
+   "tags": [
+    "placement",
+    "grammar"
+   ],
+   "prompt": "I can't find my keys. ______ are they?",
+   "options": [
+    "Where",
+    "What",
+    "Who"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "a1-8",
+   "level": "A1",
+   "type": "gapfill",
+   "tags": [
+    "placement",
+    "grammar"
+   ],
+   "prompt": "I ______ (not / like) coffee.",
+   "answers": [
+    "don't like",
+    "do not like"
+   ]
+  },
+  {
+   "id": "a1-9",
+   "level": "A1",
+   "type": "gapfill",
+   "tags": [
+    "placement",
+    "grammar"
+   ],
+   "prompt": "She has two ______ (child).",
+   "answers": [
+    "children"
+   ]
+  },
+  {
+   "id": "a1-10",
+   "level": "A1",
+   "type": "gapfill",
+   "tags": [
+    "placement",
+    "grammar"
+   ],
+   "prompt": "My birthday is ______ May.",
+   "answers": [
+    "in"
+   ]
+  },
+  {
+   "id": "a2-1",
+   "level": "A2",
+   "type": "mcq",
+   "tags": [
+    "placement",
+    "grammar"
+   ],
+   "prompt": "Yesterday we ______ to the cinema.",
+   "options": [
+    "went",
+    "go",
+    "have gone"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "a2-2",
+   "level": "A2",
+   "type": "mcq",
+   "tags": [
+    "placement",
+    "grammar"
+   ],
+   "prompt": "She ______ TV when I called her.",
+   "options": [
+    "was watching",
+    "watched",
+    "is watching"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "a2-3",
+   "level": "A2",
+   "type": "mcq",
+   "tags": [
+    "placement",
+    "grammar"
+   ],
+   "prompt": "This box is ______ than that one.",
+   "options": [
+    "heavier",
+    "more heavy",
+    "heaviest"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "a2-4",
+   "level": "A2",
+   "type": "mcq",
+   "tags": [
+    "placement",
+    "grammar"
+   ],
+   "prompt": "You ______ wear a seatbelt in the car. It's the law.",
+   "options": [
+    "must",
+    "mustn't",
+    "don't have to"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "a2-5",
+   "level": "A2",
+   "type": "mcq",
+   "tags": [
+    "placement",
+    "grammar"
+   ],
+   "prompt": "I'm ______ to visit my grandparents this weekend.",
+   "options": [
+    "going",
+    "go",
+    "will"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "a2-6",
+   "level": "A2",
+   "type": "mcq",
+   "tags": [
+    "placement",
+    "vocabulary"
+   ],
+   "prompt": "Can you ______ me with my homework?",
+   "options": [
+    "help",
+    "make",
+    "do"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "a2-7",
+   "level": "A2",
+   "type": "mcq",
+   "tags": [
+    "placement",
+    "grammar"
+   ],
+   "prompt": "How ______ milk is there in the fridge?",
+   "options": [
+    "much",
+    "many",
+    "a lot"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "a2-8",
+   "level": "A2",
+   "type": "gapfill",
+   "tags": [
+    "placement",
+    "grammar"
+   ],
+   "prompt": "When I was a child, I ______ (not / like) vegetables.",
+   "answers": [
+    "didn't like",
+    "did not like"
+   ]
+  },
+  {
+   "id": "a2-9",
+   "level": "A2",
+   "type": "gapfill",
+   "tags": [
+    "placement",
+    "grammar"
+   ],
+   "prompt": "He is the ______ (tall) boy in our class.",
+   "answers": [
+    "tallest"
+   ]
+  },
+  {
+   "id": "a2-10",
+   "level": "A2",
+   "type": "gapfill",
+   "tags": [
+    "placement",
+    "grammar"
+   ],
+   "prompt": "I'm not very good ______ maths.",
+   "answers": [
+    "at"
+   ]
+  },
+  {
+   "id": "b1-1",
+   "level": "B1",
+   "type": "mcq",
+   "tags": [
+    "placement",
+    "grammar"
+   ],
+   "prompt": "I ______ here since 2020.",
+   "options": [
+    "have lived",
+    "live",
+    "am living"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "b1-2",
+   "level": "B1",
+   "type": "mcq",
+   "tags": [
+    "placement",
+    "grammar"
+   ],
+   "prompt": "If it rains tomorrow, we ______ at home.",
+   "options": [
+    "will stay",
+    "would stay",
+    "stayed"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "b1-3",
+   "level": "B1",
+   "type": "mcq",
+   "tags": [
+    "placement",
+    "grammar"
+   ],
+   "prompt": "The bridge ______ in 1990.",
+   "options": [
+    "was built",
+    "built",
+    "has built"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "b1-4",
+   "level": "B1",
+   "type": "mcq",
+   "tags": [
+    "placement",
+    "grammar"
+   ],
+   "prompt": "He asked me where I ______.",
+   "options": [
+    "lived",
+    "do live",
+    "did live"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "b1-5",
+   "level": "B1",
+   "type": "mcq",
+   "tags": [
+    "placement",
+    "grammar"
+   ],
+   "prompt": "I used to ______ football every weekend.",
+   "options": [
+    "play",
+    "playing",
+    "played"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "b1-6",
+   "level": "B1",
+   "type": "mcq",
+   "tags": [
+    "placement",
+    "vocabulary"
+   ],
+   "prompt": "I'm really ______ in history. I read about it all the time.",
+   "options": [
+    "interested",
+    "interesting",
+    "interest"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "b1-7",
+   "level": "B1",
+   "type": "mcq",
+   "tags": [
+    "placement",
+    "grammar"
+   ],
+   "prompt": "You look tired. You ______ go to bed early.",
+   "options": [
+    "should",
+    "mustn't",
+    "can't"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "b1-8",
+   "level": "B1",
+   "type": "gapfill",
+   "tags": [
+    "placement",
+    "grammar"
+   ],
+   "prompt": "I'm looking forward ______ seeing you.",
+   "answers": [
+    "to"
+   ]
+  },
+  {
+   "id": "b1-9",
+   "level": "B1",
+   "type": "gapfill",
+   "tags": [
+    "placement",
+    "grammar"
+   ],
+   "prompt": "She avoided ______ (answer) the question.",
+   "answers": [
+    "answering"
+   ]
+  },
+  {
+   "id": "b1-10",
+   "level": "B1",
+   "type": "gapfill",
+   "tags": [
+    "placement",
+    "grammar"
+   ],
+   "prompt": "There isn't ______ sugar left. We need to buy some.",
+   "answers": [
+    "much",
+    "any"
+   ]
+  },
+  {
+   "id": "b2-1",
+   "level": "B2",
+   "type": "mcq",
+   "tags": [
+    "placement",
+    "grammar"
+   ],
+   "prompt": "If I ______ more time, I would learn Japanese.",
+   "options": [
+    "had",
+    "have",
+    "would have"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "b2-2",
+   "level": "B2",
+   "type": "mcq",
+   "tags": [
+    "placement",
+    "grammar"
+   ],
+   "prompt": "By the time we arrived, the film ______.",
+   "options": [
+    "had started",
+    "started",
+    "has started"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "b2-3",
+   "level": "B2",
+   "type": "mcq",
+   "tags": [
+    "placement",
+    "grammar"
+   ],
+   "prompt": "I wish I ______ so much money last month.",
+   "options": [
+    "hadn't spent",
+    "didn't spend",
+    "wouldn't spend"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "b2-4",
+   "level": "B2",
+   "type": "mcq",
+   "tags": [
+    "placement",
+    "grammar"
+   ],
+   "prompt": "He must ______ the bus. He's never this late.",
+   "options": [
+    "have missed",
+    "miss",
+    "missed"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "b2-5",
+   "level": "B2",
+   "type": "mcq",
+   "tags": [
+    "placement",
+    "grammar"
+   ],
+   "prompt": "I'd rather you ______ smoke in here.",
+   "options": [
+    "didn't",
+    "don't",
+    "won't"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "b2-6",
+   "level": "B2",
+   "type": "mcq",
+   "tags": [
+    "placement",
+    "vocabulary"
+   ],
+   "prompt": "The company decided to ______ the meeting until next week.",
+   "options": [
+    "put off",
+    "put up",
+    "put out"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "b2-7",
+   "level": "B2",
+   "type": "mcq",
+   "tags": [
+    "placement",
+    "vocabulary"
+   ],
+   "prompt": "Her argument was very ______: everyone agreed with her.",
+   "options": [
+    "persuasive",
+    "persuaded",
+    "persuading"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "b2-8",
+   "level": "B2",
+   "type": "gapfill",
+   "tags": [
+    "placement",
+    "grammar"
+   ],
+   "prompt": "I'm used ______ getting up early.",
+   "answers": [
+    "to"
+   ]
+  },
+  {
+   "id": "b2-9",
+   "level": "B2",
+   "type": "gapfill",
+   "tags": [
+    "placement",
+    "grammar"
+   ],
+   "prompt": "Despite ______ (be) tired, she finished the race.",
+   "answers": [
+    "being"
+   ]
+  },
+  {
+   "id": "b2-10",
+   "level": "B2",
+   "type": "gapfill",
+   "tags": [
+    "placement",
+    "grammar"
+   ],
+   "prompt": "The man ______ car was stolen called the police.",
+   "answers": [
+    "whose"
+   ]
+  },
+  {
+   "id": "c1-1",
+   "level": "C1",
+   "type": "mcq",
+   "tags": [
+    "placement",
+    "grammar"
+   ],
+   "prompt": "Not only ______ late, but he also forgot the tickets.",
+   "options": [
+    "was he",
+    "he was",
+    "he is"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "c1-2",
+   "level": "C1",
+   "type": "mcq",
+   "tags": [
+    "placement",
+    "grammar"
+   ],
+   "prompt": "Had I known about the problem, I ______ something.",
+   "options": [
+    "would have done",
+    "would do",
+    "had done"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "c1-3",
+   "level": "C1",
+   "type": "mcq",
+   "tags": [
+    "placement",
+    "grammar"
+   ],
+   "prompt": "It's high time we ______ a decision.",
+   "options": [
+    "made",
+    "make",
+    "will make"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "c1-4",
+   "level": "C1",
+   "type": "mcq",
+   "tags": [
+    "placement",
+    "grammar"
+   ],
+   "prompt": "Little ______ that his life was about to change.",
+   "options": [
+    "did he know",
+    "he knew",
+    "he did know"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "c1-5",
+   "level": "C1",
+   "type": "mcq",
+   "tags": [
+    "placement",
+    "vocabulary"
+   ],
+   "prompt": "The new law will have far-______ consequences.",
+   "options": [
+    "reaching",
+    "going",
+    "getting"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "c1-6",
+   "level": "C1",
+   "type": "mcq",
+   "tags": [
+    "placement",
+    "vocabulary"
+   ],
+   "prompt": "Researchers have yet to ______ a satisfactory explanation.",
+   "options": [
+    "come up with",
+    "come across",
+    "come down with"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "c1-7",
+   "level": "C1",
+   "type": "mcq",
+   "tags": [
+    "placement",
+    "grammar"
+   ],
+   "prompt": "Under no circumstances ______ the door be left unlocked.",
+   "options": [
+    "should",
+    "should not",
+    "does"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "c1-8",
+   "level": "C1",
+   "type": "gapfill",
+   "tags": [
+    "placement",
+    "grammar"
+   ],
+   "prompt": "She is said ______ (be) the best surgeon in the country.",
+   "answers": [
+    "to be"
+   ]
+  },
+  {
+   "id": "c1-9",
+   "level": "C1",
+   "type": "gapfill",
+   "tags": [
+    "placement",
+    "grammar"
+   ],
+   "prompt": "Were it ______ for your help, we would have failed.",
+   "answers": [
+    "not"
+   ]
+  },
+  {
+   "id": "c1-10",
+   "level": "C1",
+   "type": "gapfill",
+   "tags": [
+    "placement",
+    "grammar"
+   ],
+   "prompt": "The more you practise, the ______ (good) you get.",
+   "answers": [
+    "better"
+   ]
+  }
+ ],
+ "reading": [
+  {
+   "id": "ra1",
+   "level": "A1",
+   "title": "My family",
+   "text_md": "My name is Laylo. I am twelve years old and I live in Samarkand with my family. My father is a doctor and my mother is a teacher. I have one brother. His name is Jasur and he is eight.\n\nWe have a cat, but we don't have a dog. On Sundays we visit my grandmother. She makes very good plov.",
+   "questions": [
+    {
+     "id": "ra1-1",
+     "type": "tfng",
+     "tags": [
+      "placement",
+      "reading"
+     ],
+     "prompt": "Laylo lives in Tashkent.",
+     "answer": "false"
+    },
+    {
+     "id": "ra1-2",
+     "type": "tfng",
+     "tags": [
+      "placement",
+      "reading"
+     ],
+     "prompt": "Laylo's mother is a teacher.",
+     "answer": "true"
+    },
+    {
+     "id": "ra1-3",
+     "type": "mcq",
+     "tags": [
+      "placement",
+      "reading"
+     ],
+     "prompt": "How old is Jasur?",
+     "options": [
+      "eight",
+      "twelve",
+      "ten"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "ra1-4",
+     "type": "tfng",
+     "tags": [
+      "placement",
+      "reading"
+     ],
+     "prompt": "The family has a dog.",
+     "answer": "false"
+    },
+    {
+     "id": "ra1-5",
+     "type": "tfng",
+     "tags": [
+      "placement",
+      "reading"
+     ],
+     "prompt": "Laylo's grandmother lives in Samarkand.",
+     "answer": "not given"
+    }
+   ]
+  },
+  {
+   "id": "ra2",
+   "level": "A2",
+   "title": "A new hobby",
+   "text_md": "Last year, Timur's doctor told him to do more exercise, so he joined a running club. At first he couldn't run for more than five minutes, and he wanted to stop. But the other members were friendly and helped him. They meet three times a week in the park near his house.\n\nAfter six months, Timur was able to run ten kilometres without stopping. Next spring he wants to run in his first race. He says running has also helped him to sleep better.",
+   "questions": [
+    {
+     "id": "ra2-1",
+     "type": "tfng",
+     "tags": [
+      "placement",
+      "reading"
+     ],
+     "prompt": "Timur started running because of his doctor.",
+     "answer": "true"
+    },
+    {
+     "id": "ra2-2",
+     "type": "mcq",
+     "tags": [
+      "placement",
+      "reading"
+     ],
+     "prompt": "How often does the club meet?",
+     "options": [
+      "three times a week",
+      "every day",
+      "once a week"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "ra2-3",
+     "type": "tfng",
+     "tags": [
+      "placement",
+      "reading"
+     ],
+     "prompt": "Timur enjoyed running from the first day.",
+     "answer": "false"
+    },
+    {
+     "id": "ra2-4",
+     "type": "tfng",
+     "tags": [
+      "placement",
+      "reading"
+     ],
+     "prompt": "Timur's first race will be in Tashkent.",
+     "answer": "not given"
+    },
+    {
+     "id": "ra2-5",
+     "type": "mcq",
+     "tags": [
+      "placement",
+      "reading"
+     ],
+     "prompt": "What else has running helped Timur with?",
+     "options": [
+      "his sleep",
+      "his studies",
+      "his diet"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "id": "rb1",
+   "level": "B1",
+   "title": "Phones at dinner",
+   "text_md": "A recent survey of 2,000 families found that more than half of parents check their phones during family meals. Interestingly, children were less likely to do so than their parents. Many of the teenagers who took part said they found it annoying when adults looked at screens while talking to them.\n\nSome families have introduced a simple rule: everyone puts their phone in a box before dinner. Those who tried it reported longer conversations and said meals felt more relaxed. However, a few parents admitted that they found it difficult to follow the rule for more than a week.",
+   "questions": [
+    {
+     "id": "rb1-1",
+     "type": "tfng",
+     "tags": [
+      "placement",
+      "reading"
+     ],
+     "prompt": "Children used phones at meals more than their parents did.",
+     "answer": "false"
+    },
+    {
+     "id": "rb1-2",
+     "type": "tfng",
+     "tags": [
+      "placement",
+      "reading"
+     ],
+     "prompt": "Some teenagers dislike adults using screens during conversations.",
+     "answer": "true"
+    },
+    {
+     "id": "rb1-3",
+     "type": "mcq",
+     "tags": [
+      "placement",
+      "reading"
+     ],
+     "prompt": "What happened in families that used the phone box?",
+     "options": [
+      "conversations lasted longer",
+      "children ate more",
+      "meals were shorter"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "rb1-4",
+     "type": "tfng",
+     "tags": [
+      "placement",
+      "reading"
+     ],
+     "prompt": "The survey took place in the United Kingdom.",
+     "answer": "not given"
+    },
+    {
+     "id": "rb1-5",
+     "type": "mcq",
+     "tags": [
+      "placement",
+      "reading"
+     ],
+     "prompt": "What problem did some parents have?",
+     "options": [
+      "keeping the rule for a long time",
+      "finding a box",
+      "buying new phones"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "id": "rb2",
+   "level": "B2",
+   "title": "Bees in the city",
+   "text_md": "Over the past decade, beekeeping has become surprisingly popular in large cities. Rooftops in London, Paris and New York now host thousands of hives. Supporters argue that urban bees benefit from the wide variety of plants found in parks and gardens, and that city honey can be of excellent quality.\n\nSome scientists, however, warn that the trend may be doing more harm than good. Honeybees compete with wild bees for the same flowers, and in areas where hives are crowded together, there may simply not be enough food to go round. These researchers suggest that planting more flowers would help pollinators far more than adding further hives.",
+   "questions": [
+    {
+     "id": "rb2-1",
+     "type": "tfng",
+     "tags": [
+      "placement",
+      "reading"
+     ],
+     "prompt": "Urban beekeeping has grown in popularity in recent years.",
+     "answer": "true"
+    },
+    {
+     "id": "rb2-2",
+     "type": "tfng",
+     "tags": [
+      "placement",
+      "reading"
+     ],
+     "prompt": "All scientists support beekeeping in cities.",
+     "answer": "false"
+    },
+    {
+     "id": "rb2-3",
+     "type": "mcq",
+     "tags": [
+      "placement",
+      "reading"
+     ],
+     "prompt": "According to some researchers, what is the main risk?",
+     "options": [
+      "wild bees may not find enough food",
+      "pollution may spoil the honey",
+      "hives may fall from roofs"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "rb2-4",
+     "type": "tfng",
+     "tags": [
+      "placement",
+      "reading"
+     ],
+     "prompt": "City honey is more expensive than honey from the countryside.",
+     "answer": "not given"
+    },
+    {
+     "id": "rb2-5",
+     "type": "mcq",
+     "tags": [
+      "placement",
+      "reading"
+     ],
+     "prompt": "What do these researchers recommend?",
+     "options": [
+      "planting more flowers",
+      "banning hives",
+      "moving hives to the countryside"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "id": "rc1",
+   "level": "C1",
+   "title": "In defence of boredom",
+   "text_md": "Boredom has long been regarded as a trivial, if unpleasant, state to be eliminated as swiftly as possible. Yet a growing body of research suggests that it may serve a purpose. Psychologists argue that boredom functions as a signal, alerting us that our current activity is failing to satisfy our needs and prompting us to seek alternatives.\n\nIn one frequently cited study, participants who first completed a deliberately tedious task subsequently generated more inventive ideas than a control group. Critics caution, though, that such findings are hard to generalise: chronic boredom, unlike its fleeting counterpart, is associated with poorer mental health. The challenge, it seems, lies not in abolishing boredom but in responding to it constructively.",
+   "questions": [
+    {
+     "id": "rc1-1",
+     "type": "mcq",
+     "tags": [
+      "placement",
+      "reading"
+     ],
+     "prompt": "What is the writer's main point?",
+     "options": [
+      "boredom can be useful if we respond to it well",
+      "boredom should always be avoided",
+      "boredom is a sign of poor mental health"
+     ],
+     "answer": 0
+    },
+    {
+     "id": "rc1-2",
+     "type": "tfng",
+     "tags": [
+      "placement",
+      "reading"
+     ],
+     "prompt": "Boredom has traditionally been seen as important.",
+     "answer": "false"
+    },
+    {
+     "id": "rc1-3",
+     "type": "tfng",
+     "tags": [
+      "placement",
+      "reading"
+     ],
+     "prompt": "In the study, participants did a dull task before producing ideas.",
+     "answer": "true"
+    },
+    {
+     "id": "rc1-4",
+     "type": "tfng",
+     "tags": [
+      "placement",
+      "reading"
+     ],
+     "prompt": "The study was carried out with schoolchildren.",
+     "answer": "not given"
+    },
+    {
+     "id": "rc1-5",
+     "type": "mcq",
+     "tags": [
+      "placement",
+      "reading"
+     ],
+     "prompt": "What do critics point out?",
+     "options": [
+      "long-term boredom may be harmful",
+      "the study was too small",
+      "boredom cannot be measured"
+     ],
+     "answer": 0
+    }
+   ]
+  }
+ ]
+}
