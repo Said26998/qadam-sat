@@ -1,0 +1,686 @@
+{
+  "id": "B1-unit-09",
+  "level": "B1",
+  "title": "Rules & Abilities: Allowed, Supposed, Managed",
+  "tag_names": {
+    "reading": "Reading",
+    "writing-paragraph": "Writing",
+    "modals-obligation-ability": "be allowed to, be supposed to, need to; could / was able to / managed to",
+    "vocab-rules-b1": "Words for rules and achievements"
+  },
+  "grammar": {
+    "tag": "modals-obligation-ability",
+    "title": "Obligation, permission and ability in the past",
+    "rule_md": "- **Permission:** *can / be allowed to*: *We **are allowed to** use phones at break.* · **Prohibition:** *can't / not be allowed to*: *You **aren't allowed to** park here.*\n- **Obligation:** *have to, need to, be obliged to* (formal): *Drivers **are obliged to** wear a seat belt.*\n- **be supposed to** = it's the rule or plan, but people often don't do it: *We**'re supposed to** wear a tie, but nobody does.*\n- **Past ability (general):** *could / couldn't*: *My dad **could** run very fast when he was young.*\n- **One success on one occasion:** *was / were able to* or *managed to* (not *could*): *The fire was big, but everyone **managed to** get out.*\n- **couldn't** is fine for both: *I **couldn't** open the door.*",
+    "common_errors": [
+      {
+        "wrong": "The bus was full, but I could get on it.",
+        "right": "The bus was full, but I managed to get on it."
+      },
+      {
+        "wrong": "We are not allow to use phones.",
+        "right": "We are not allowed to use phones."
+      },
+      {
+        "wrong": "You suppose to be here at eight.",
+        "right": "You're supposed to be here at eight."
+      }
+    ]
+  },
+  "vocabulary": [
+    {
+      "id": "v1",
+      "term": "permission",
+      "pos": "noun",
+      "meaning": "being told that you may do something",
+      "example": "You need permission to leave early."
+    },
+    {
+      "id": "v2",
+      "term": "forbidden",
+      "pos": "adjective",
+      "meaning": "not allowed",
+      "example": "Smoking is forbidden in the building."
+    },
+    {
+      "id": "v3",
+      "term": "compulsory",
+      "pos": "adjective",
+      "meaning": "that you must do because of a rule",
+      "example": "PE is compulsory for all students."
+    },
+    {
+      "id": "v4",
+      "term": "optional",
+      "pos": "adjective",
+      "meaning": "that you can choose to do or not",
+      "example": "The art club is optional."
+    },
+    {
+      "id": "v5",
+      "term": "dress code",
+      "pos": "noun",
+      "meaning": "rules about what clothes you can wear",
+      "example": "The company has a strict dress code."
+    },
+    {
+      "id": "v6",
+      "term": "break a rule",
+      "pos": "phrase",
+      "meaning": "do something that is not allowed",
+      "example": "If you break a rule, you get a warning."
+    },
+    {
+      "id": "v7",
+      "term": "punishment",
+      "pos": "noun",
+      "meaning": "something bad that happens to you because you broke a rule",
+      "example": "The punishment was a week of extra homework."
+    },
+    {
+      "id": "v8",
+      "term": "manage to",
+      "pos": "phrase",
+      "meaning": "succeed in doing something difficult",
+      "example": "I managed to fix my bike by myself."
+    },
+    {
+      "id": "v9",
+      "term": "rescue",
+      "pos": "verb",
+      "meaning": "save someone from a dangerous situation",
+      "example": "Firefighters rescued a family from the building."
+    },
+    {
+      "id": "v10",
+      "term": "stuck",
+      "pos": "adjective",
+      "meaning": "not able to move or get out",
+      "example": "We were stuck in the lift for an hour."
+    },
+    {
+      "id": "v11",
+      "term": "in time",
+      "pos": "phrase",
+      "meaning": "early enough",
+      "example": "We got to the station just in time."
+    },
+    {
+      "id": "v12",
+      "term": "give up",
+      "pos": "phrasal verb",
+      "meaning": "stop trying",
+      "example": "Don't give up! You can do it."
+    },
+    {
+      "id": "v13",
+      "term": "flexible",
+      "pos": "adjective",
+      "meaning": "able to change easily",
+      "example": "My working hours are flexible."
+    },
+    {
+      "id": "v14",
+      "term": "employee",
+      "pos": "noun",
+      "meaning": "a person who works for a company",
+      "example": "The company has 200 employees."
+    }
+  ],
+  "lessons": [
+    {
+      "id": "B1-u09-l1",
+      "title": "Rules around the world",
+      "words": [
+        "v1",
+        "v2",
+        "v3",
+        "v4",
+        "v5",
+        "v6",
+        "v7",
+        "v13",
+        "v14"
+      ],
+      "input": {
+        "type": "reading",
+        "title": "Rules around the world",
+        "text_md": "**Who makes the rules? Readers from four countries**\n\n**Azamat, Tashkent (school):** \"At my lyceum, uniform is **compulsory**. We're supposed to wear a tie every day, but most boys only wear it when the director is around! We aren't allowed to use phones in lessons, but we're allowed to use them at break.\"\n\n**Yuki, Tokyo (office):** \"My company has a strict **dress code**: dark suits only. Employees aren't allowed to leave before their manager. In theory we're supposed to finish at six, but people often stay until nine.\"\n\n**Lars, Oslo (office):** \"Our hours are **flexible**. We don't have to be in the office at a fixed time, and we're allowed to work from home on Fridays. Long meetings are almost **forbidden**: our boss says 30 minutes is enough!\"\n\n**Gulnora, Fergana (sports school):** \"Training at 6 am is compulsory, even in winter. Sweets are not allowed in the dormitory. If you **break a rule**, the **punishment** is extra running. Weekend activities are **optional**, but everyone goes because they're fun.\" "
+      },
+      "activities": [
+        {
+          "id": "a1",
+          "type": "mcq",
+          "tags": [
+            "modals-obligation-ability"
+          ],
+          "prompt": "Azamat ______ wear a tie, but he often doesn't.",
+          "options": [
+            "'s supposed to",
+            "is allowed to",
+            "managed to"
+          ],
+          "answer": 0,
+          "explanation": "The rule, but people don't follow it: be supposed to."
+        },
+        {
+          "id": "a2",
+          "type": "mcq",
+          "tags": [
+            "modals-obligation-ability"
+          ],
+          "prompt": "In Lars's company, employees ______ work from home on Fridays.",
+          "options": [
+            "are allowed to",
+            "are supposed not",
+            "must not"
+          ],
+          "answer": 0,
+          "explanation": "Permission: be allowed to."
+        },
+        {
+          "id": "a3",
+          "type": "gapfill",
+          "tags": [
+            "modals-obligation-ability"
+          ],
+          "prompt": "Students ______ allowed to use phones in lessons. (negative)",
+          "answers": [
+            "aren't",
+            "are not"
+          ],
+          "explanation": "Prohibition: not be allowed to."
+        },
+        {
+          "id": "a4",
+          "type": "gapfill",
+          "tags": [
+            "modals-obligation-ability"
+          ],
+          "prompt": "Lars doesn't ______ to be in the office at a fixed time.",
+          "answers": [
+            "have"
+          ],
+          "explanation": "No obligation: don't have to."
+        },
+        {
+          "id": "a5",
+          "type": "match",
+          "tags": [
+            "vocab-rules-b1"
+          ],
+          "prompt": "Match each word to its meaning.",
+          "pairs": [
+            [
+              "compulsory",
+              "you must do it"
+            ],
+            [
+              "optional",
+              "you can choose"
+            ],
+            [
+              "forbidden",
+              "not allowed"
+            ],
+            [
+              "dress code",
+              "rules about clothes"
+            ],
+            [
+              "flexible",
+              "able to change easily"
+            ]
+          ]
+        },
+        {
+          "id": "a6",
+          "type": "mcq",
+          "tags": [
+            "reading"
+          ],
+          "prompt": "What happens at Gulnora's school if you break a rule?",
+          "options": [
+            "You have to do extra running.",
+            "You can't go home at the weekend.",
+            "You get extra homework."
+          ],
+          "answer": 0,
+          "explanation": "\"the punishment is extra running\"."
+        },
+        {
+          "id": "a7",
+          "type": "writing",
+          "tags": [
+            "writing-paragraph",
+            "modals-obligation-ability"
+          ],
+          "prompt": "Describe the rules at your school or a workplace you know. What are you allowed / not allowed to do? What are you supposed to do? Which rules do you agree with?",
+          "min_words": 90,
+          "max_words": 140
+        }
+      ],
+      "exit_check": [
+        {
+          "id": "x1",
+          "type": "mcq",
+          "tags": [
+            "modals-obligation-ability"
+          ],
+          "prompt": "Passengers ______ to wear seat belts. (formal obligation)",
+          "options": [
+            "are obliged",
+            "are allowed",
+            "manage"
+          ],
+          "answer": 0,
+          "explanation": "Formal obligation: be obliged to."
+        },
+        {
+          "id": "x2",
+          "type": "mcq",
+          "tags": [
+            "modals-obligation-ability"
+          ],
+          "prompt": "We're ______ to arrive by 8:00, but the teacher is often late herself.",
+          "options": [
+            "supposed",
+            "allowed",
+            "able"
+          ],
+          "answer": 0,
+          "explanation": "be supposed to = the rule/plan."
+        },
+        {
+          "id": "x3",
+          "type": "gapfill",
+          "tags": [
+            "vocab-rules-b1"
+          ],
+          "prompt": "PE is ______. Every student must take part.",
+          "answers": [
+            "compulsory"
+          ],
+          "explanation": "compulsory = you must do it."
+        }
+      ]
+    },
+    {
+      "id": "B1-u09-l2",
+      "title": "They managed it!",
+      "words": [
+        "v8",
+        "v9",
+        "v10",
+        "v11",
+        "v12"
+      ],
+      "input": {
+        "type": "reading",
+        "title": "They managed it!",
+        "text_md": "**Local news: Boy, 12, saves grandmother**\n\nTwelve-year-old Ulugbek Karimov is being called a hero after he **rescued** his grandmother during a flood in their village near Termez last week.\n\nHeavy rain had been falling for two days when the river suddenly rose. Ulugbek's grandmother, who is 78, couldn't walk fast because of a bad knee, and the water was already up to her waist. \"I couldn't carry her,\" Ulugbek said, \"but I was able to find a small boat in our neighbour's yard.\"\n\nHe managed to pull his grandmother into the boat and push it to the school on higher ground. \"My arms were shaking, but I didn't **give up**,\" he said.\n\nMeanwhile, three neighbours were **stuck** on the roof of their house. Firefighters were able to reach them **in time** by using a ladder from a fire truck.\n\nUlugbek's grandmother said: \"When he was little, he couldn't even swim. Now he's my hero.\" "
+      },
+      "activities": [
+        {
+          "id": "b1",
+          "type": "order",
+          "tags": [
+            "modals-obligation-ability"
+          ],
+          "prompt": "Put the words in the right order.",
+          "answers": [
+            "He managed to pull her into the boat"
+          ],
+          "explanation": "One success: managed to."
+        },
+        {
+          "id": "b2",
+          "type": "order",
+          "tags": [
+            "modals-obligation-ability"
+          ],
+          "prompt": "Put the words in the right order.",
+          "answers": [
+            "The firefighters were able to reach them in time"
+          ],
+          "explanation": "A single achievement: was / were able to."
+        },
+        {
+          "id": "b3",
+          "type": "mcq",
+          "tags": [
+            "modals-obligation-ability"
+          ],
+          "prompt": "The exam was very difficult, but in the end I ______ pass it.",
+          "options": [
+            "managed to",
+            "could",
+            "can"
+          ],
+          "answer": 0,
+          "explanation": "One success on one occasion: managed to (not could)."
+        },
+        {
+          "id": "b4",
+          "type": "reading",
+          "tags": [
+            "reading"
+          ],
+          "prompt": "Read the notice, then answer the questions.",
+          "title": "Swimming pool rules",
+          "text_md": "**City Pool – Rules for swimmers**\n\nChildren under 10 are not allowed to swim without an adult. Swimming caps are compulsory. You are allowed to bring water, but food is forbidden near the pool. Running is not allowed. Lifeguards are on duty from 8 am to 8 pm. Please follow their instructions.",
+          "questions": [
+            {
+              "id": "b4a",
+              "type": "tfng",
+              "tags": [
+                "reading"
+              ],
+              "prompt": "A nine-year-old must swim with an adult.",
+              "answer": "true",
+              "explanation": "\"Children under 10… without an adult\"."
+            },
+            {
+              "id": "b4b",
+              "type": "tfng",
+              "tags": [
+                "reading"
+              ],
+              "prompt": "You can eat next to the pool.",
+              "answer": "false",
+              "explanation": "\"food is forbidden near the pool\"."
+            },
+            {
+              "id": "b4c",
+              "type": "tfng",
+              "tags": [
+                "reading"
+              ],
+              "prompt": "The pool is closed on Mondays.",
+              "answer": "not given",
+              "explanation": "The notice does not say."
+            },
+            {
+              "id": "b4d",
+              "type": "mcq",
+              "tags": [
+                "reading"
+              ],
+              "prompt": "What are you allowed to bring?",
+              "options": [
+                "water",
+                "food",
+                "your own lifeguard"
+              ],
+              "answer": 0,
+              "explanation": "\"You are allowed to bring water\"."
+            }
+          ]
+        },
+        {
+          "id": "b5",
+          "type": "mcq",
+          "tags": [
+            "vocab-rules-b1"
+          ],
+          "prompt": "We were ______ in the lift for an hour until someone helped us.",
+          "options": [
+            "stuck",
+            "rescued",
+            "flexible"
+          ],
+          "answer": 0,
+          "explanation": "stuck = not able to move or get out."
+        },
+        {
+          "id": "b6",
+          "type": "gapfill",
+          "tags": [
+            "vocab-rules-b1"
+          ],
+          "prompt": "Don't give ______! You're almost at the top.",
+          "answers": [
+            "up"
+          ],
+          "explanation": "give up = stop trying."
+        },
+        {
+          "id": "b7",
+          "type": "writing",
+          "tags": [
+            "writing-paragraph",
+            "modals-obligation-ability"
+          ],
+          "prompt": "Write about a time when you or someone you know managed to do something difficult. What couldn't you do at first? How were you able to succeed in the end?",
+          "min_words": 90,
+          "max_words": 140
+        }
+      ],
+      "exit_check": [
+        {
+          "id": "y1",
+          "type": "mcq",
+          "tags": [
+            "modals-obligation-ability"
+          ],
+          "prompt": "My grandmother ______ read when she was only four.",
+          "options": [
+            "could",
+            "managed to",
+            "was able to once"
+          ],
+          "answer": 0,
+          "explanation": "General ability in the past: could."
+        },
+        {
+          "id": "y2",
+          "type": "mcq",
+          "tags": [
+            "modals-obligation-ability"
+          ],
+          "prompt": "The shop was closed, so we ______ buy any bread.",
+          "options": [
+            "couldn't",
+            "didn't manage",
+            "weren't allow to"
+          ],
+          "answer": 0,
+          "explanation": "couldn't for general or single occasions."
+        },
+        {
+          "id": "y3",
+          "type": "gapfill",
+          "tags": [
+            "vocab-rules-b1"
+          ],
+          "prompt": "We got to the airport just in ______ for our flight.",
+          "answers": [
+            "time"
+          ],
+          "explanation": "in time = early enough."
+        }
+      ]
+    }
+  ],
+  "unit_test": {
+    "pass_mark": 0.8,
+    "items": [
+      {
+        "id": "t1",
+        "type": "mcq",
+        "tags": [
+          "modals-obligation-ability"
+        ],
+        "prompt": "Visitors ______ take photos in the museum. It's forbidden.",
+        "options": [
+          "aren't allowed to",
+          "don't have to",
+          "aren't supposed"
+        ],
+        "answer": 0,
+        "explanation": "Prohibition: not be allowed to."
+      },
+      {
+        "id": "t2",
+        "type": "mcq",
+        "tags": [
+          "modals-obligation-ability"
+        ],
+        "prompt": "The traffic was terrible, but we ______ catch the train.",
+        "options": [
+          "managed to",
+          "could",
+          "can"
+        ],
+        "answer": 0,
+        "explanation": "One success: managed to."
+      },
+      {
+        "id": "t3",
+        "type": "mcq",
+        "tags": [
+          "modals-obligation-ability"
+        ],
+        "prompt": "You ______ to switch off your phone in the theatre, but some people don't.",
+        "options": [
+          "'re supposed",
+          "'re able",
+          "'re allowed not"
+        ],
+        "answer": 0,
+        "explanation": "be supposed to = the rule."
+      },
+      {
+        "id": "t4",
+        "type": "gapfill",
+        "tags": [
+          "modals-obligation-ability"
+        ],
+        "prompt": "My grandfather ______ speak four languages when he was young.",
+        "answers": [
+          "could"
+        ],
+        "explanation": "General past ability: could."
+      },
+      {
+        "id": "t5",
+        "type": "gapfill",
+        "tags": [
+          "modals-obligation-ability"
+        ],
+        "prompt": "After three hours, the climbers were ______ to reach the top.",
+        "answers": [
+          "able"
+        ],
+        "explanation": "A single achievement: was / were able to."
+      },
+      {
+        "id": "t6",
+        "type": "order",
+        "tags": [
+          "modals-obligation-ability"
+        ],
+        "prompt": "Put the words in the right order.",
+        "answers": [
+          "Are we allowed to use dictionaries"
+        ],
+        "explanation": "Question: Are + we + allowed to…?"
+      },
+      {
+        "id": "t7",
+        "type": "transform",
+        "tags": [
+          "modals-obligation-ability"
+        ],
+        "prompt": "Rewrite the sentence with the word in capitals.\n\n*It was difficult, but I succeeded in finding the address.* (MANAGED)",
+        "answers": [
+          "I managed to find the address"
+        ],
+        "explanation": "succeed in doing = manage to do."
+      },
+      {
+        "id": "t8",
+        "type": "match",
+        "tags": [
+          "vocab-rules-b1"
+        ],
+        "prompt": "Match each word to its meaning.",
+        "pairs": [
+          [
+            "permission",
+            "being told you may do something"
+          ],
+          [
+            "punishment",
+            "what happens when you break a rule"
+          ],
+          [
+            "rescue",
+            "save from danger"
+          ],
+          [
+            "employee",
+            "a person who works for a company"
+          ]
+        ]
+      },
+      {
+        "id": "t9",
+        "type": "reading",
+        "tags": [
+          "reading"
+        ],
+        "prompt": "Read the email, then answer the questions.",
+        "title": "An email from a manager",
+        "text_md": "Dear all, from Monday, employees are allowed to start work at any time between 8 and 10 am, but everyone is supposed to be in the office from 10 to 4. The dress code is now more relaxed: jeans are allowed on Fridays. Thank you, Dilnoza Saidova, Manager",
+        "questions": [
+          {
+            "id": "t9a",
+            "type": "tfng",
+            "tags": [
+              "reading"
+            ],
+            "prompt": "Employees can start work at 9:30.",
+            "answer": "true",
+            "explanation": "Any time between 8 and 10."
+          },
+          {
+            "id": "t9b",
+            "type": "tfng",
+            "tags": [
+              "reading"
+            ],
+            "prompt": "Jeans are allowed every day.",
+            "answer": "false",
+            "explanation": "\"jeans are allowed on Fridays\"."
+          },
+          {
+            "id": "t9c",
+            "type": "tfng",
+            "tags": [
+              "reading"
+            ],
+            "prompt": "The employees asked for these changes.",
+            "answer": "not given",
+            "explanation": "The email does not say why."
+          }
+        ]
+      },
+      {
+        "id": "t10",
+        "type": "mcq",
+        "tags": [
+          "vocab-rules-b1"
+        ],
+        "prompt": "The art club isn't compulsory. It's ______.",
+        "options": [
+          "optional",
+          "forbidden",
+          "stuck"
+        ],
+        "answer": 0,
+        "explanation": "optional = you can choose."
+      }
+    ]
+  }
+}

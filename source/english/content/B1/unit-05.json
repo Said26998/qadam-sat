@@ -12,7 +12,7 @@
   "grammar": {
     "tag": "conditional-2",
     "title": "The second conditional and wish",
-    "rule_md": "- **if + past simple, would + verb** for an imaginary or unlikely situation now or in the future: *If I **had** a lot of money, I **would travel** round the world.*\n- The past tense here does not mean the past. It means *not real* or *not likely*.\n- With *be*, we often say **were** for all persons: *If I **were** you, I'd save the money.* (= my advice)\n- Compare: *If I **win** the match, I'll be happy.* (possible) / *If I **won** the lottery, I'd buy a house.* (unlikely)\n- **I wish + past simple** = I want the present to be different: *I **wish** I **had** more money.* (but I don't)",
+    "rule_md": "- **if + past simple, would + verb** for an imaginary or unlikely situation now or in the future: *If I **had** a lot of money, I **would travel** round the world.*\n- The past tense here does not mean the past. It means *not real* or *not likely*.\n- With *be*, we often say **were** for all persons: *If I **were** you, I'd save the money.* (= my advice)\n- Compare: *If I **win** the match, I'll be happy.* (possible) / *If I **won** the lottery, I'd buy a house.* (unlikely)\n- **I wish + past simple** = I want the present to be different: *I **wish** I **had** more money.* (but I don't)\n- **Third conditional** for an imaginary past (it didn't happen): **if + had + past participle, would have + past participle**:\n  *If I **had saved** my money, I **would have bought** the bike.* (I didn't save, so I didn't buy it.)\n- Negative: *If she **hadn't missed** the bus, she **wouldn't have been** late.*\n- Short forms: *If I'd known, I'd have helped.* (*'d* = *had* in the if-part, *would* in the other part)",
     "common_errors": [
       {
         "wrong": "If I would have money, I would buy it.",
@@ -126,6 +126,27 @@
       "pos": "phrasal verb",
       "meaning": "give back money that you borrowed",
       "example": "I'll pay you back on Monday."
+    },
+    {
+      "id": "v15",
+      "term": "regret",
+      "pos": "verb",
+      "meaning": "feel sorry about something you did or didn't do",
+      "example": "I regret not studying harder."
+    },
+    {
+      "id": "v16",
+      "term": "lucky",
+      "pos": "adjective",
+      "meaning": "having good things happen by chance",
+      "example": "We were lucky: the shop was still open."
+    },
+    {
+      "id": "v17",
+      "term": "miss",
+      "pos": "verb",
+      "meaning": "be too late for a bus, train or plane",
+      "example": "If we hadn't stopped, we wouldn't have missed the train."
     }
   ],
   "lessons": [
@@ -501,6 +522,168 @@
           "explanation": "wish + past simple negative."
         }
       ]
+    },
+    {
+      "id": "B1-u05-l3",
+      "title": "If only…",
+      "words": [
+        "v15",
+        "v16",
+        "v17"
+      ],
+      "input": {
+        "type": "reading",
+        "title": "If only…",
+        "text_md": "**\"The day everything went wrong\" – a story by Kamron**\n\nLast March I had an important football trial with a big club in Tashkent. It was my dream.\n\nThe night before, I stayed up late playing computer games. **If I had gone** to bed early, **I wouldn't have overslept**. But I did. I woke up at 8:15 – the bus was at 8:00. I **missed** it.\n\nI took a taxi, but it was very expensive, and I didn't have enough money. **If I had saved** my pocket money, **I would have had** enough. My mum had to send money to the driver by phone.\n\nWhen I arrived, the trial had started. The coach let me play the last 20 minutes. I scored a goal! He said: \"**If you'd been** here from the start, **I would have seen** more of you. Come back next year.\"\n\nDo I **regret** it? Yes. But I was also **lucky**: the coach remembered my goal. If I hadn't scored, he **wouldn't have invited** me back. Now I go to bed at ten every night before training!"
+      },
+      "activities": [
+        {
+          "id": "a1",
+          "type": "mcq",
+          "tags": [
+            "conditional-2"
+          ],
+          "prompt": "If I had gone to bed early, I ______ overslept.",
+          "options": [
+            "wouldn't have",
+            "won't have",
+            "didn't"
+          ],
+          "answer": 0,
+          "explanation": "Third conditional: would (not) have + past participle."
+        },
+        {
+          "id": "a2",
+          "type": "mcq",
+          "tags": [
+            "conditional-2"
+          ],
+          "prompt": "If I ______ my pocket money, I would have had enough.",
+          "options": [
+            "had saved",
+            "saved",
+            "would save"
+          ],
+          "answer": 0,
+          "explanation": "if + had + past participle."
+        },
+        {
+          "id": "a3",
+          "type": "gapfill",
+          "tags": [
+            "conditional-2"
+          ],
+          "prompt": "If he hadn't scored, the coach ______ (not / invite) him back.",
+          "answers": [
+            "wouldn't have invited",
+            "would not have invited"
+          ],
+          "explanation": "would not have + past participle."
+        },
+        {
+          "id": "a4",
+          "type": "order",
+          "tags": [
+            "conditional-2"
+          ],
+          "prompt": "Put the words in the right order.",
+          "answers": [
+            "If I had known I would have helped"
+          ],
+          "explanation": "Third conditional."
+        },
+        {
+          "id": "a5",
+          "type": "transform",
+          "tags": [
+            "conditional-2"
+          ],
+          "prompt": "Rewrite the sentence with the word in capitals.\n\n*I didn't know about the party, so I didn't go.* (IF)",
+          "answers": [
+            "If I had known about the party, I would have gone",
+            "If I'd known about the party, I'd have gone",
+            "I would have gone if I had known about the party"
+          ],
+          "explanation": "Third conditional for an imaginary past."
+        },
+        {
+          "id": "a6",
+          "type": "match",
+          "tags": [
+            "vocab-money"
+          ],
+          "prompt": "Match each word to its meaning.",
+          "pairs": [
+            [
+              "regret",
+              "feel sorry about the past"
+            ],
+            [
+              "lucky",
+              "having good things happen by chance"
+            ],
+            [
+              "miss",
+              "be too late for a bus or train"
+            ]
+          ]
+        },
+        {
+          "id": "a7",
+          "type": "writing",
+          "tags": [
+            "writing-paragraph",
+            "conditional-2"
+          ],
+          "prompt": "Write about a day when something went wrong, or a decision you regret. What would have happened if you had done something differently? Use at least three third conditional sentences.",
+          "min_words": 90,
+          "max_words": 140
+        }
+      ],
+      "exit_check": [
+        {
+          "id": "x1",
+          "type": "mcq",
+          "tags": [
+            "conditional-2"
+          ],
+          "prompt": "Which sentence is about the past?",
+          "options": [
+            "If it had rained, we would have stayed at home.",
+            "If it rained, we would stay at home.",
+            "If it rains, we will stay at home."
+          ],
+          "answer": 0,
+          "explanation": "had + past participle → past."
+        },
+        {
+          "id": "x2",
+          "type": "mcq",
+          "tags": [
+            "conditional-2"
+          ],
+          "prompt": "If we ______ the map, we wouldn't have got lost.",
+          "options": [
+            "had taken",
+            "took",
+            "would take"
+          ],
+          "answer": 0,
+          "explanation": "if + had + past participle."
+        },
+        {
+          "id": "x3",
+          "type": "gapfill",
+          "tags": [
+            "vocab-money"
+          ],
+          "prompt": "We were ______. The last bus was late, so we caught it.",
+          "answers": [
+            "lucky"
+          ],
+          "explanation": "lucky = good things happen by chance."
+        }
+      ]
     }
   ],
   "unit_test": {
@@ -666,6 +849,34 @@
             "explanation": "The text does not compare girls and boys."
           }
         ]
+      },
+      {
+        "id": "t11",
+        "type": "mcq",
+        "tags": [
+          "conditional-2"
+        ],
+        "prompt": "If she had studied harder, she ______ the exam.",
+        "options": [
+          "would have passed",
+          "would pass",
+          "had passed"
+        ],
+        "answer": 0,
+        "explanation": "would have + past participle."
+      },
+      {
+        "id": "t12",
+        "type": "gapfill",
+        "tags": [
+          "conditional-2"
+        ],
+        "prompt": "If we ______ (leave) earlier, we wouldn't have missed the plane.",
+        "answers": [
+          "had left",
+          "'d left"
+        ],
+        "explanation": "if + had + past participle."
       },
       {
         "id": "t10",

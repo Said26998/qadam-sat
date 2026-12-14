@@ -12,7 +12,7 @@
   "grammar": {
     "tag": "reported-questions",
     "title": "Reported questions and instructions",
-    "rule_md": "- Yes/no questions: **asked + if / whether** + normal word order: *\"Do you speak English?\"* → *She asked **if I spoke** English.*\n- Wh- questions: **asked + question word** + normal word order, with no *do / did*: *\"Where do you live?\"* → *He asked **where I lived**.*\n- The verb moves back in time, as in reported statements: *\"Have you worked before?\"* → *She asked if I **had worked** before.*\n- Instructions and requests: **told / asked + person + to + verb**: *\"Sit down.\"* → *He told me **to sit** down.* Negative: **not to**: *She asked us **not to** be late.*",
+    "rule_md": "- Yes/no questions: **asked + if / whether** + normal word order: *\"Do you speak English?\"* → *She asked **if I spoke** English.*\n- Wh- questions: **asked + question word** + normal word order, with no *do / did*: *\"Where do you live?\"* → *He asked **where I lived**.*\n- The verb moves back in time, as in reported statements: *\"Have you worked before?\"* → *She asked if I **had worked** before.*\n- Instructions and requests: **told / asked + person + to + verb**: *\"Sit down.\"* → *He told me **to sit** down.* Negative: **not to**: *She asked us **not to** be late.*\n- **Indirect questions** are more polite. After *Could you tell me…? / Do you know…? / I wonder…* use **normal word order** and no *do / did*:\n  *Where is the station?* → *Could you tell me **where the station is**?*\n  *What time does it open?* → *Do you know **what time it opens**?*\n- Yes/no questions use **if / whether**: *Is it free?* → *I wonder **if it's** free.*",
     "common_errors": [
       {
         "wrong": "She asked me where did I live.",
@@ -126,6 +126,27 @@
       "pos": "phrasal verb",
       "meaning": "write information in the spaces on a form",
       "example": "Please fill in this form with your name and address."
+    },
+    {
+      "id": "v15",
+      "term": "reception",
+      "pos": "noun",
+      "meaning": "the place at the entrance of a hotel or office where people are welcomed",
+      "example": "Ask at reception."
+    },
+    {
+      "id": "v16",
+      "term": "available",
+      "pos": "adjective",
+      "meaning": "free to use or to talk to",
+      "example": "Is the manager available?"
+    },
+    {
+      "id": "v17",
+      "term": "enquiry",
+      "pos": "noun",
+      "meaning": "a question you ask to get information",
+      "example": "Thank you for your enquiry."
     }
   ],
   "lessons": [
@@ -499,6 +520,166 @@
           "explanation": "asked + person + to + verb."
         }
       ]
+    },
+    {
+      "id": "B1-u04-l3",
+      "title": "Could you tell me…?",
+      "words": [
+        "v15",
+        "v16",
+        "v17"
+      ],
+      "input": {
+        "type": "reading",
+        "title": "Could you tell me…?",
+        "text_md": "**A phone call to a language school**\n\n**Receptionist:** Good morning, Sunrise Language School. How can I help you?\n**Bobur:** Hello. I'm calling about the summer course. Could you tell me **when it starts**?\n**Receptionist:** Of course. It starts on 1 July.\n**Bobur:** And do you know **how much it costs**?\n**Receptionist:** It's 900,000 sum a month. Is there anything else?\n**Bobur:** Yes. I wonder **if there are** any places **available** in the evening group.\n**Receptionist:** Let me check… Yes, there are three places left.\n**Bobur:** Great. Could you tell me **what I need to bring** to the first lesson?\n**Receptionist:** Just your passport and a photo. You can pay at **reception**.\n**Bobur:** One more question. Do you know **whether the teacher is** a native speaker?\n**Receptionist:** I'm not sure, I'm afraid. I'll send your **enquiry** to the director and she'll call you back.\n**Bobur:** Thank you very much!"
+      },
+      "activities": [
+        {
+          "id": "a1",
+          "type": "mcq",
+          "tags": [
+            "reported-questions"
+          ],
+          "prompt": "Could you tell me when ______?",
+          "options": [
+            "the course starts",
+            "does the course start",
+            "starts the course"
+          ],
+          "answer": 0,
+          "explanation": "Normal word order, no does."
+        },
+        {
+          "id": "a2",
+          "type": "mcq",
+          "tags": [
+            "reported-questions"
+          ],
+          "prompt": "Do you know how much ______?",
+          "options": [
+            "it costs",
+            "does it cost",
+            "costs it"
+          ],
+          "answer": 0,
+          "explanation": "Normal word order."
+        },
+        {
+          "id": "a3",
+          "type": "gapfill",
+          "tags": [
+            "reported-questions"
+          ],
+          "prompt": "I wonder ______ there are any places left.",
+          "answers": [
+            "if",
+            "whether"
+          ],
+          "explanation": "Yes/no question: if / whether."
+        },
+        {
+          "id": "a4",
+          "type": "order",
+          "tags": [
+            "reported-questions"
+          ],
+          "prompt": "Put the words in the right order.",
+          "answers": [
+            "Could you tell me where the toilets are"
+          ],
+          "explanation": "Indirect question: normal word order."
+        },
+        {
+          "id": "a5",
+          "type": "transform",
+          "tags": [
+            "reported-questions"
+          ],
+          "prompt": "Make the question polite. Use the words in capitals.\n\n*What time does the library close?* (DO YOU KNOW)",
+          "answers": [
+            "Do you know what time the library closes"
+          ],
+          "explanation": "No does; add -s to the verb."
+        },
+        {
+          "id": "a6",
+          "type": "match",
+          "tags": [
+            "vocab-work"
+          ],
+          "prompt": "Match each word to its meaning.",
+          "pairs": [
+            [
+              "reception",
+              "where visitors are welcomed"
+            ],
+            [
+              "available",
+              "free to use or talk to"
+            ],
+            [
+              "enquiry",
+              "a question to get information"
+            ]
+          ]
+        },
+        {
+          "id": "a7",
+          "type": "writing",
+          "tags": [
+            "writing-paragraph",
+            "reported-questions"
+          ],
+          "prompt": "Write an email to a sports club, school or hotel asking for information. Ask at least four indirect questions (Could you tell me…? Do you know…? I wonder if…).",
+          "min_words": 80,
+          "max_words": 130
+        }
+      ],
+      "exit_check": [
+        {
+          "id": "x1",
+          "type": "mcq",
+          "tags": [
+            "reported-questions"
+          ],
+          "prompt": "Do you know ______ the bus leaves?",
+          "options": [
+            "what time",
+            "what time does",
+            "does what time"
+          ],
+          "answer": 0,
+          "explanation": "Question word + normal word order."
+        },
+        {
+          "id": "x2",
+          "type": "mcq",
+          "tags": [
+            "reported-questions"
+          ],
+          "prompt": "I wonder ______ she's coming.",
+          "options": [
+            "whether",
+            "does",
+            "is"
+          ],
+          "answer": 0,
+          "explanation": "Yes/no → whether / if."
+        },
+        {
+          "id": "x3",
+          "type": "gapfill",
+          "tags": [
+            "vocab-work"
+          ],
+          "prompt": "Sorry, the doctor isn't ______ today. Can you come tomorrow?",
+          "answers": [
+            "available"
+          ],
+          "explanation": "available = free to see you."
+        }
+      ]
     }
   ],
   "unit_test": {
@@ -665,6 +846,34 @@
             "explanation": "The email does not say."
           }
         ]
+      },
+      {
+        "id": "t11",
+        "type": "mcq",
+        "tags": [
+          "reported-questions"
+        ],
+        "prompt": "Could you tell me where ______?",
+        "options": [
+          "the bank is",
+          "is the bank",
+          "the bank does"
+        ],
+        "answer": 0,
+        "explanation": "Normal word order."
+      },
+      {
+        "id": "t12",
+        "type": "transform",
+        "tags": [
+          "reported-questions"
+        ],
+        "prompt": "Make the question polite. Use the words in capitals.\n\n*Did Aziz pass the exam?* (I WONDER)",
+        "answers": [
+          "I wonder if Aziz passed the exam",
+          "I wonder whether Aziz passed the exam"
+        ],
+        "explanation": "if / whether + past simple, no did."
       },
       {
         "id": "t10",

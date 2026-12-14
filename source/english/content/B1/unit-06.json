@@ -12,7 +12,7 @@
   "grammar": {
     "tag": "used-to",
     "title": "used to, be used to and get used to",
-    "rule_md": "- **used to + verb** = a habit or a state in the past that is not true now: *I **used to live** in a village.* (now I don't)\n- Negative: **didn't use to**. Question: **Did you use to…?** (no *d* after *did*)\n- For one action at one time, use the past simple, not used to: *I moved to Tashkent in 2020.*\n- **be used to + -ing / noun** = something is normal for you: *I'm used to getting up early.*\n- **get used to + -ing / noun** = something becomes normal for you: *It took me a month to **get used to** the noise.*",
+    "rule_md": "- **used to + verb** = a habit or a state in the past that is not true now: *I **used to live** in a village.* (now I don't)\n- Negative: **didn't use to**. Question: **Did you use to…?** (no *d* after *did*)\n- For one action at one time, use the past simple, not used to: *I moved to Tashkent in 2020.*\n- **be used to + -ing / noun** = something is normal for you: *I'm used to getting up early.*\n- **get used to + -ing / noun** = something becomes normal for you: *It took me a month to **get used to** the noise.*\n- **would + verb** for repeated actions in the past (not states): *Every summer we **would go** to my grandmother's village.* (not *I would live in a village*: for states use *used to*)\n- **always + present continuous** for a habit that annoys you: *My brother**'s always taking** my charger!* In the past: *She **was always complaining** about the food.*",
     "common_errors": [
       {
         "wrong": "I use to play football when I was young.",
@@ -126,6 +126,27 @@
       "pos": "phrase",
       "meaning": "go to live in a different home",
       "example": "We moved house three times when I was a child."
+    },
+    {
+      "id": "v15",
+      "term": "tease",
+      "pos": "verb",
+      "meaning": "laugh at someone in an unkind or playful way",
+      "example": "My cousins used to tease me about my glasses."
+    },
+    {
+      "id": "v16",
+      "term": "get into trouble",
+      "pos": "phrase",
+      "meaning": "do something that makes an adult angry with you",
+      "example": "We would often get into trouble at school."
+    },
+    {
+      "id": "v17",
+      "term": "borrow",
+      "pos": "verb",
+      "meaning": "take something that you will give back",
+      "example": "He's always borrowing my pens!"
     }
   ],
   "lessons": [
@@ -499,6 +520,168 @@
           "explanation": "modern = new."
         }
       ]
+    },
+    {
+      "id": "B1-u06-l3",
+      "title": "Summers with Grandma",
+      "words": [
+        "v15",
+        "v16",
+        "v17"
+      ],
+      "input": {
+        "type": "reading",
+        "title": "Summers with Grandma",
+        "text_md": "**Summers with Grandma** – a memory by Iroda\n\nWhen I was little, my parents worked all summer, so my brother and I **would** spend every July at our grandmother's house near Shahrisabz.\n\nWe'd wake up early because of the roosters. Grandma would already be in the kitchen making bread. After breakfast we would run to the river with the other children from the village, and we wouldn't come back until lunchtime.\n\nMy brother was a terrible guest. He **was always** **getting into trouble**. He was always climbing the apricot trees, even though Grandma told him not to, and he was always **teasing** the neighbour's dog. Grandma used to shake her head and say, \"This boy will be the end of me!\"\n\nNow my brother is 22 and he's still the same. He**'s always borrowing** my things and forgetting to give them back! But every summer he drives Grandma to the river, and they sit there for hours, just like we used to."
+      },
+      "activities": [
+        {
+          "id": "a1",
+          "type": "mcq",
+          "tags": [
+            "used-to"
+          ],
+          "prompt": "Every July, we ______ spend a month at Grandma's.",
+          "options": [
+            "would",
+            "are always",
+            "were used to"
+          ],
+          "answer": 0,
+          "explanation": "Repeated past action: would + verb."
+        },
+        {
+          "id": "a2",
+          "type": "mcq",
+          "tags": [
+            "used-to"
+          ],
+          "prompt": "My brother ______ getting into trouble.",
+          "options": [
+            "was always",
+            "would always to",
+            "used always"
+          ],
+          "answer": 0,
+          "explanation": "Annoying past habit: was always + -ing."
+        },
+        {
+          "id": "a3",
+          "type": "mcq",
+          "tags": [
+            "used-to"
+          ],
+          "prompt": "Which sentence is NOT correct?",
+          "options": [
+            "We would live in a small village.",
+            "We used to live in a small village.",
+            "We would swim in the river every day."
+          ],
+          "answer": 0,
+          "explanation": "live is a state, so we can't use would: use used to."
+        },
+        {
+          "id": "a4",
+          "type": "gapfill",
+          "tags": [
+            "used-to"
+          ],
+          "prompt": "He's always ______ (borrow) my things!",
+          "answers": [
+            "borrowing"
+          ],
+          "explanation": "always + present continuous for an annoying habit."
+        },
+        {
+          "id": "a5",
+          "type": "order",
+          "tags": [
+            "used-to"
+          ],
+          "prompt": "Put the words in the right order.",
+          "answers": [
+            "We would wake up early every morning"
+          ],
+          "explanation": "would + verb for repeated past actions."
+        },
+        {
+          "id": "a6",
+          "type": "match",
+          "tags": [
+            "vocab-places"
+          ],
+          "prompt": "Match each word to its meaning.",
+          "pairs": [
+            [
+              "tease",
+              "laugh at someone unkindly or playfully"
+            ],
+            [
+              "get into trouble",
+              "make an adult angry with you"
+            ],
+            [
+              "borrow",
+              "take something you will give back"
+            ]
+          ]
+        },
+        {
+          "id": "a7",
+          "type": "writing",
+          "tags": [
+            "writing-paragraph",
+            "used-to"
+          ],
+          "prompt": "Write about your childhood holidays or weekends. What would you do every year? Who was always doing something annoying? Use would, used to and always + -ing.",
+          "min_words": 90,
+          "max_words": 140
+        }
+      ],
+      "exit_check": [
+        {
+          "id": "x1",
+          "type": "mcq",
+          "tags": [
+            "used-to"
+          ],
+          "prompt": "My sister ______ using my phone without asking!",
+          "options": [
+            "'s always",
+            "would always",
+            "always is"
+          ],
+          "answer": 0,
+          "explanation": "Present annoying habit: is always + -ing."
+        },
+        {
+          "id": "x2",
+          "type": "mcq",
+          "tags": [
+            "used-to"
+          ],
+          "prompt": "When I was a child, I ______ have long hair.",
+          "options": [
+            "used to",
+            "would",
+            "was always"
+          ],
+          "answer": 0,
+          "explanation": "A state (have hair): used to, not would."
+        },
+        {
+          "id": "x3",
+          "type": "gapfill",
+          "tags": [
+            "vocab-places"
+          ],
+          "prompt": "My friends used to ______ me because I was short.",
+          "answers": [
+            "tease"
+          ],
+          "explanation": "tease = laugh at someone."
+        }
+      ]
     }
   ],
   "unit_test": {
@@ -665,6 +848,33 @@
             "explanation": "Javohir asks, but we do not know the answer."
           }
         ]
+      },
+      {
+        "id": "t11",
+        "type": "mcq",
+        "tags": [
+          "used-to"
+        ],
+        "prompt": "On Sundays my grandfather ______ tell us stories.",
+        "options": [
+          "would",
+          "is always",
+          "was used to"
+        ],
+        "answer": 0,
+        "explanation": "Repeated past action: would."
+      },
+      {
+        "id": "t12",
+        "type": "gapfill",
+        "tags": [
+          "used-to"
+        ],
+        "prompt": "Our neighbour is ______ playing loud music late at night!",
+        "answers": [
+          "always"
+        ],
+        "explanation": "Annoying habit: always + continuous."
       },
       {
         "id": "t10",
