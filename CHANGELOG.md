@@ -20,6 +20,20 @@ A version with no student bullets (for example a quiet fix) does not pop up "Wha
 
 Versions before 2.1 were numbered afterwards from the project history.
 
+## 2.5.0 (2026-12-14)
+
+- New course: Qadam English, General English from A1 to C1 at your own pace. Find it in the course switch (SAT · IELTS · English). Two A2 units are ready: Ability & Personality, and Rules & Responsibilities.
+- Every lesson mixes grammar, new words and a reading text, then practice: multiple choice, gap-fill, matching, word order, rewriting sentences, and True / False / Not Given.
+- Pass a unit test (80%) to open the next unit. Already know a unit? Skip ahead and take its test straight away. If you don't pass, the app shows which areas to practise and which lessons help.
+- The Path tab shows every level from A1 to C1 and where you are.
+- New to Qadam English? Take the placement test first: 40 questions that get harder or easier as you go, and it tells you your level, from A1 to C1. You can take it again after 30 days.
+
+### Teacher
+
+- General English lives at english/ (source: source/english/app.html and source/english/content/). Units are JSON files, one per unit; build.py checks every file and stops with a clear message if one is broken. This covers milestones M1 and M2 of the spec: lesson player with all v1 activity types, unit tests with weak-area report, unlock rules (including skip ahead), level exit tests (add "exit_test": true for a level in levels.json and an exit-test.json file) and the path map. Writing is saved for your review; the review screen comes in M5.
+- M3, placement test: questions are in source/english/content/placement/items.json (original, 10 per level plus one reading text per level). The new **Class** tab in Qadam English (only on your account) shows each student's placement result and writing sample, and lets you set their level. The new level reaches the student the next time they open the app.
+- **Paste the new database rules** in Firebase > Firestore > Rules (with your email filled in). They add english_students, english_reviews and english_class. Until then, English progress is saved only on each student's phone.
+
 ## 2.4.0 (2026-12-13)
 
 - IELTS course: 87 new practice questions. Every Reading, Listening and Paraphrase unit has a new lesson, with new passages (desalination, camels, glass recycling, bicycles and more) and new recordings (a sports centre form, car hire, lectures and talks).

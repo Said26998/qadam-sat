@@ -199,7 +199,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .seg{display:flex;gap:8px;flex-wrap:wrap}
 .seg button{border:2px solid var(--line);background:var(--surface);border-radius:12px;padding:8px 12px;font-weight:700}
 .seg button[aria-pressed="true"]{border-color:var(--cobalt);color:var(--cobalt);background:var(--sunk)}
-.course{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:14px;background:var(--sunk);border:2px solid var(--line)}
+.course{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px;padding:4px;border-radius:14px;background:var(--sunk);border:2px solid var(--line)}
 .course a{text-align:center;padding:7px 8px;border-radius:10px;text-decoration:none;color:var(--muted);font-weight:800}
 .course a[aria-current]{background:var(--surface);color:var(--cobalt);box-shadow:0 2px 0 var(--line)}
 .field{width:100%;font:inherit;padding:12px;border-radius:12px;border:2px solid var(--line);background:var(--surface);color:var(--ink)}
@@ -610,8 +610,8 @@ const IE=EXAM==='ielts', MOCK_ON=!IE;
 /* App version and release notes: filled in by build.py from CHANGELOG.md (newest first: [version, date, [bullets]]). */
 const APP_VERSION=/*VERSION*/'0', CHANGES=/*CHANGES*/[];
 const vShort=v=>String(v).replace(/\.0$/,'');
-const COURSE_URL={sat:EXAM==='ielts'?'../?sat':'./', ielts:EXAM==='ielts'?'./':'ielts/'};
-function courseSeg(){ return `<nav class="course" aria-label="Course">${[['sat','SAT'],['ielts','IELTS']].map(([k,l])=>`<a href="${COURSE_URL[k]}"${k===EXAM?' aria-current="page"':''}>${l}</a>`).join('')}</nav>`; }
+const COURSE_URL={sat:EXAM==='ielts'?'../?sat':'./', ielts:EXAM==='ielts'?'./':'ielts/', english:EXAM==='ielts'?'../english/':'english/'};
+function courseSeg(){ return `<nav class="course" aria-label="Course">${[['sat','SAT'],['ielts','IELTS'],['english','English']].map(([k,l])=>`<a href="${COURSE_URL[k]}"${k===EXAM?' aria-current="page"':''}>${l}</a>`).join('')}</nav>`; }
 
 /* ---------- content index ---------- */
 const LESSONS = []; const ITEM = {};
@@ -1724,7 +1724,7 @@ function vMe(){
    <div class="card"><p class="lbl">Accuracy by skill</p>${skillRows(S.unit)}<p class="muted" style="font-size:13px;margin:8px 0 0">Green 80%+, amber 60–79%, red below 60%. First tries only.</p></div>
    <div class="card"><p class="lbl">Recent activity</p>${logRows(S.log)}</div>
    <div class="card stack" style="gap:12px"><p class="lbl" style="margin:0">Settings</p>
-    <div><p style="margin:0 0 8px;font-weight:700">Course</p>${courseSeg()}<p class="muted" style="margin:6px 0 0;font-size:13px">Same account for both. SAT and IELTS progress are kept separately.</p></div>
+    <div><p style="margin:0 0 8px;font-weight:700">Course</p>${courseSeg()}<p class="muted" style="margin:6px 0 0;font-size:13px">Same account for all courses. Each course keeps its own progress.</p></div>
     <label for="nick" style="font-weight:700">Nickname shown to your teacher if your name is unavailable</label><input class="field" id="nick" maxlength="40" value="${esc(S.nick)}" placeholder="e.g. Aziza K.">
     <div><p style="margin:0 0 8px;font-weight:700">Daily goal</p><div class="seg" id="goalSeg">${[[10,'Casual'],[20,'Regular'],[30,'Serious'],[50,'Intense']].map(([g,l])=>`<button data-g="${g}" aria-pressed="${S.goal===g}">${l} · ${g} XP</button>`).join('')}</div></div>
     <div><p style="margin:0 0 8px;font-weight:700">Theme</p><div class="seg" id="thSeg">${[['auto','Match my phone'],['light','Light'],['dark','Dark']].map(([k,l])=>{ let cur='auto'; try{ cur=localStorage.getItem('qadam-theme')||'auto'; }catch(e){} return `<button data-th="${k}" aria-pressed="${cur===k}">${l}</button>`; }).join('')}</div></div>

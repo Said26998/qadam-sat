@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<script>window.QADAM_EXAM='sat';try{if(localStorage.getItem('qadam-exam')==='ielts'&&!/[?&]sat\b/.test(location.search))location.replace('ielts/'+location.hash);else if(/[?&]sat\b/.test(location.search))history.replaceState(null,'',location.pathname+location.hash);}catch(e){}try{localStorage.setItem('qadam-exam','sat');}catch(e){}</script>
+<script>window.QADAM_EXAM='sat';try{var qe=localStorage.getItem('qadam-exam');if((qe==='ielts'||qe==='english')&&!/[?&]sat\b/.test(location.search))location.replace(qe+'/'+location.hash);else if(/[?&]sat\b/.test(location.search))history.replaceState(null,'',location.pathname+location.hash);}catch(e){}try{localStorage.setItem('qadam-exam','sat');}catch(e){}</script>
 <meta name="description" content="Daily SAT Reading and Writing practice">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -209,7 +209,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .seg{display:flex;gap:8px;flex-wrap:wrap}
 .seg button{border:2px solid var(--line);background:var(--surface);border-radius:12px;padding:8px 12px;font-weight:700}
 .seg button[aria-pressed="true"]{border-color:var(--cobalt);color:var(--cobalt);background:var(--sunk)}
-.course{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:14px;background:var(--sunk);border:2px solid var(--line)}
+.course{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px;padding:4px;border-radius:14px;background:var(--sunk);border:2px solid var(--line)}
 .course a{text-align:center;padding:7px 8px;border-radius:10px;text-decoration:none;color:var(--muted);font-weight:800}
 .course a[aria-current]{background:var(--surface);color:var(--cobalt);box-shadow:0 2px 0 var(--line)}
 .field{width:100%;font:inherit;padding:12px;border-radius:12px;border:2px solid var(--line);background:var(--surface);color:var(--ink)}
@@ -579,7 +579,7 @@ try{var qs=localStorage.getItem('qadam-season'),qm=new Date().getMonth();if(qs==
 .gmsg{margin:0;font-size:14px;min-height:1em}.gmsg.bad{color:var(--bad);font-weight:600}
 .gate .gg{display:flex;align-items:center;justify-content:center;gap:10px;text-transform:none;letter-spacing:0}
 .gate .gg svg{width:20px;height:20px}
-.gtabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:16px;background:var(--sunk);border:2px solid var(--line)}
+.gtabs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px;padding:4px;border-radius:16px;background:var(--sunk);border:2px solid var(--line)}
 .gtabs a{display:flex;flex-direction:column;align-items:center;gap:1px;padding:10px 8px;border-radius:12px;text-decoration:none;color:var(--muted);font-weight:800;font-size:18px;line-height:1.15}
 .gtabs a small{font-weight:600;font-size:12px}
 .gtabs a[aria-current]{background:var(--surface);color:var(--cobalt);box-shadow:0 2px 0 var(--line)}
@@ -587,7 +587,7 @@ try{var qs=localStorage.getItem('qadam-season'),qm=new Date().getMonth();if(qs==
 </style>
 <div class="gate" id="gate">
   <div class="gin">
-    <nav class="gtabs" aria-label="Choose your course"><a href="./" aria-current="page" data-exam="sat">SAT<small>Reading &amp; Writing</small></a><a href="ielts/" data-exam="ielts">IELTS<small>Full course</small></a></nav>
+    <nav class="gtabs" aria-label="Choose your course"><a href="./" aria-current="page" data-exam="sat">SAT<small>Reading &amp; Writing</small></a><a href="ielts/" data-exam="ielts">IELTS<small>Full course</small></a><a href="english/" data-exam="english">English<small>A1 to C1</small></a></nav>
     <div class="glogo">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 1.5l2.6 4.2 4.8-1.1-1.1 4.8 4.2 2.6-4.2 2.6 1.1 4.8-4.8-1.1L12 22.5l-2.6-4.2-4.8 1.1 1.1-4.8L1.5 12l4.2-2.6-1.1-4.8 4.8 1.1z"/><circle cx="12" cy="12" r="3.6" fill="var(--bg)"/></svg>
       <h1>Qadam SAT</h1>
@@ -606,7 +606,7 @@ try{var qs=localStorage.getItem('qadam-season'),qm=new Date().getMonth();if(qs==
       </form>
     </div>
     <p class="gmsg" id="gMsg" role="status"></p>
-    <p class="muted" style="text-align:center;margin:0;font-size:13px">One account works for both courses. Your SAT and IELTS progress are saved separately.</p>
+    <p class="muted" style="text-align:center;margin:0;font-size:13px">One account works for every course. Each course saves its own progress.</p>
   </div>
 </div>
 <div class="app" id="app" hidden>
@@ -7191,10 +7191,10 @@ const I = {
 const EXAM=window.QADAM_EXAM==='ielts'?'ielts':'sat', XN=EXAM==='ielts'?'IELTS':'SAT';
 const IE=EXAM==='ielts', MOCK_ON=!IE;
 /* App version and release notes: filled in by build.py from CHANGELOG.md (newest first: [version, date, [bullets]]). */
-const APP_VERSION="2.4.0", CHANGES=[["2.4.0", "2026-12-13", ["IELTS course: 87 new practice questions. Every Reading, Listening and Paraphrase unit has a new lesson, with new passages (desalination, camels, glass recycling, bicycles and more) and new recordings (a sports centre form, car hire, lectures and talks).", "8 new IELTS word sets, 80 words: Crime and Law, Media and Advertising, Travel and Tourism, Food and Farming, Culture and Globalisation, Energy and Resources, plus words for Writing Task 1 (describing trends) and Task 2 (arguing a view). You find them at the end of Learn › Words.", "IELTS topic words now show their meaning in Russian and Uzbek, under the English definition, in the word list, on flashcards and in Word of the day."]], ["2.3.2", "2026-12-13", ["IELTS Speaking: what you say now always appears in your answer box, also on iPhone and iPad and when you tap Next while still speaking."]]];
+const APP_VERSION="2.5.0", CHANGES=[["2.5.0", "2026-12-14", ["New course: Qadam English, General English from A1 to C1 at your own pace. Find it in the course switch (SAT · IELTS · English). Two A2 units are ready: Ability & Personality, and Rules & Responsibilities.", "Every lesson mixes grammar, new words and a reading text, then practice: multiple choice, gap-fill, matching, word order, rewriting sentences, and True / False / Not Given.", "Pass a unit test (80%) to open the next unit. Already know a unit? Skip ahead and take its test straight away. If you don't pass, the app shows which areas to practise and which lessons help.", "The Path tab shows every level from A1 to C1 and where you are.", "New to Qadam English? Take the placement test first: 40 questions that get harder or easier as you go, and it tells you your level, from A1 to C1. You can take it again after 30 days."]], ["2.4.0", "2026-12-13", ["IELTS course: 87 new practice questions. Every Reading, Listening and Paraphrase unit has a new lesson, with new passages (desalination, camels, glass recycling, bicycles and more) and new recordings (a sports centre form, car hire, lectures and talks).", "8 new IELTS word sets, 80 words: Crime and Law, Media and Advertising, Travel and Tourism, Food and Farming, Culture and Globalisation, Energy and Resources, plus words for Writing Task 1 (describing trends) and Task 2 (arguing a view). You find them at the end of Learn › Words.", "IELTS topic words now show their meaning in Russian and Uzbek, under the English definition, in the word list, on flashcards and in Word of the day."]]];
 const vShort=v=>String(v).replace(/\.0$/,'');
-const COURSE_URL={sat:EXAM==='ielts'?'../?sat':'./', ielts:EXAM==='ielts'?'./':'ielts/'};
-function courseSeg(){ return `<nav class="course" aria-label="Course">${[['sat','SAT'],['ielts','IELTS']].map(([k,l])=>`<a href="${COURSE_URL[k]}"${k===EXAM?' aria-current="page"':''}>${l}</a>`).join('')}</nav>`; }
+const COURSE_URL={sat:EXAM==='ielts'?'../?sat':'./', ielts:EXAM==='ielts'?'./':'ielts/', english:EXAM==='ielts'?'../english/':'english/'};
+function courseSeg(){ return `<nav class="course" aria-label="Course">${[['sat','SAT'],['ielts','IELTS'],['english','English']].map(([k,l])=>`<a href="${COURSE_URL[k]}"${k===EXAM?' aria-current="page"':''}>${l}</a>`).join('')}</nav>`; }
 
 /* ---------- content index ---------- */
 const LESSONS = []; const ITEM = {};
@@ -8307,7 +8307,7 @@ function vMe(){
    <div class="card"><p class="lbl">Accuracy by skill</p>${skillRows(S.unit)}<p class="muted" style="font-size:13px;margin:8px 0 0">Green 80%+, amber 60–79%, red below 60%. First tries only.</p></div>
    <div class="card"><p class="lbl">Recent activity</p>${logRows(S.log)}</div>
    <div class="card stack" style="gap:12px"><p class="lbl" style="margin:0">Settings</p>
-    <div><p style="margin:0 0 8px;font-weight:700">Course</p>${courseSeg()}<p class="muted" style="margin:6px 0 0;font-size:13px">Same account for both. SAT and IELTS progress are kept separately.</p></div>
+    <div><p style="margin:0 0 8px;font-weight:700">Course</p>${courseSeg()}<p class="muted" style="margin:6px 0 0;font-size:13px">Same account for all courses. Each course keeps its own progress.</p></div>
     <label for="nick" style="font-weight:700">Nickname shown to your teacher if your name is unavailable</label><input class="field" id="nick" maxlength="40" value="${esc(S.nick)}" placeholder="e.g. Aziza K.">
     <div><p style="margin:0 0 8px;font-weight:700">Daily goal</p><div class="seg" id="goalSeg">${[[10,'Casual'],[20,'Regular'],[30,'Serious'],[50,'Intense']].map(([g,l])=>`<button data-g="${g}" aria-pressed="${S.goal===g}">${l} · ${g} XP</button>`).join('')}</div></div>
     <div><p style="margin:0 0 8px;font-weight:700">Theme</p><div class="seg" id="thSeg">${[['auto','Match my phone'],['light','Light'],['dark','Dark']].map(([k,l])=>{ let cur='auto'; try{ cur=localStorage.getItem('qadam-theme')||'auto'; }catch(e){} return `<button data-th="${k}" aria-pressed="${cur===k}">${l}</button>`; }).join('')}</div></div>
@@ -9353,6 +9353,6 @@ connect();
 try{ if(window.top===window && location.protocol==='https:' && !/claude\.ai|claudeusercontent/.test(location.host)){ const l=document.createElement('link'); l.rel='manifest'; const up=IE?'../':''; l.href=up+'manifest.webmanifest'; document.head.appendChild(l); if('serviceWorker' in navigator) navigator.serviceWorker.register(up+'sw.js').catch(()=>{}); } }catch(e){}
 };
 </script>
-<script src="boot.js?v=dd744f80"></script>
+<script src="boot.js?v=d642246d"></script>
 </body>
 </html>

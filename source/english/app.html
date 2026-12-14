@@ -1,0 +1,727 @@
+<title>Qadam SAT</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="theme-color" content="#1F45C8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;600;700;800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
+<style>
+/*QADAM_CSS*/
+/* ---------- Qadam General English: additions on top of the main app's styles (copied in by build.py) ---------- */
+.gek{font-family:var(--f-ui);font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--turq);align-self:center;margin-left:4px}
+.chip.lvl{color:var(--plum);font-family:var(--f-disp);font-size:17px}
+.gelv{display:flex;flex-direction:column;gap:10px;background:var(--surface);border:2px solid var(--line);border-top:6px solid var(--tone);border-radius:var(--r);padding:14px}
+.gelv .k{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--tone)}
+.gelv h1{font-size:26px;line-height:1.15}
+.gelv p{margin:0;font-size:14px;color:var(--muted)}
+.unitc{display:flex;flex-direction:column;gap:10px;background:var(--surface);border:2px solid var(--line);border-top:6px solid var(--tone);border-radius:var(--r);padding:14px}
+.unitc.locked{border-top-color:var(--line);background:var(--bg)}
+.unitc .k{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--tone)}
+.unitc.locked .k,.unitc.locked h2{color:var(--muted)}
+.unitc h2{font-size:20px;line-height:1.2}
+.unitc>p{margin:0;font-size:14px;color:var(--muted)}
+.act[disabled]{cursor:default;box-shadow:none;background:var(--bg)}
+.act[disabled] .ai{background:var(--sunk);color:var(--muted);box-shadow:none}
+.act.done .ai{background:var(--good);box-shadow:0 3px 0 color-mix(in srgb,var(--good) 70%,#000)}
+.act.test .ai{background:var(--saffron);box-shadow:0 3px 0 var(--saffron-d)}
+.act.skip{border-style:dashed;box-shadow:none}
+.steplbl{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--turq);margin:0}
+.rule ul{margin:0;padding-left:20px}.rule li{margin:0 0 8px}.rule li:last-child{margin:0}
+.errs{display:flex;flex-direction:column;gap:8px;margin:0;padding:0;list-style:none}
+.errs li{background:var(--sunk);border-radius:12px;padding:10px 12px;font-size:15px}
+.errs s{color:var(--bad);text-decoration-thickness:2px}.errs b{color:var(--good)}
+.wlist{display:flex;flex-direction:column;gap:8px}
+.wlist div{background:var(--surface);border:2px solid var(--line);border-radius:12px;padding:10px 12px}
+.wlist b{font-size:17px}.wlist em{color:var(--muted);font-size:13px;margin-left:6px}
+.wlist p{margin:2px 0 0;font-size:15px}.wlist i{display:block;color:var(--muted);font-size:14px;margin-top:2px;font-family:var(--f-read)}
+.blank{display:inline-block;min-width:72px;border-bottom:2.5px solid var(--cobalt);height:1em;vertical-align:-2px}
+.mrow{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:10px;align-items:start}
+.mcol{display:flex;flex-direction:column;gap:8px}
+.mcol .choice{font-size:15px;padding:10px 12px;align-items:center}
+.choice .num{flex:none;margin-left:auto;width:24px;height:24px;border-radius:50%;background:var(--cobalt);color:var(--on);display:grid;place-items:center;font-size:13px;font-weight:800}
+.choice.paired{border-color:color-mix(in srgb,var(--cobalt) 50%,var(--line))}
+textarea.field{min-height:200px;resize:vertical;font-family:var(--f-read);font-size:17px;line-height:1.5}
+.wc{font-size:14px;font-weight:700;color:var(--muted);margin:0}.wc.ok{color:var(--good)}.wc.over{color:var(--bad)}
+.gerr{border-color:var(--bad)}.gerr h2{color:var(--bad)}
+.quitask{display:flex;flex-direction:column;gap:10px}
+.quitask p{margin:0;font-weight:700}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+/* passage shown with a question (reading items, True/False/Not Given) */
+.psg summary{cursor:pointer;font-weight:800;color:var(--cobalt);padding:4px 0;margin-bottom:8px}
+.psg .passage{font-size:16px}
+.inst{margin:0;color:var(--muted);font-size:15px}
+/* word order */
+.otray{display:flex;flex-wrap:wrap;gap:8px;min-height:64px;padding:10px;border:2px dashed var(--line);border-radius:14px;align-content:flex-start}
+.otray:empty::before{content:"Tap the words below in the right order";color:var(--muted);font-size:14px;align-self:center}
+.otray.right{border:2px solid var(--good)}.otray.wrong{border:2px solid var(--bad)}
+.opool{display:flex;flex-wrap:wrap;gap:8px}
+.tok{border:2px solid var(--line);background:var(--surface);border-radius:12px;padding:8px 12px;font-weight:700;font-size:16px;box-shadow:0 3px 0 var(--line)}
+.tok:disabled{cursor:default}
+.tok.gone{background:var(--sunk);color:transparent;box-shadow:none;border-color:var(--sunk)}
+/* path map */
+.lvhead{display:flex;align-items:center;gap:12px;margin:18px 0 12px}
+.lvhead .lb2{flex:none;width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:var(--tone);color:var(--on);font-family:var(--f-disp);font-weight:800;font-size:18px}
+.lvhead.locked .lb2{background:var(--sunk);color:var(--muted)}
+.lvhead div{min-width:0}.lvhead b{display:block;font-family:var(--f-disp);font-size:20px}.lvhead small{display:block;color:var(--muted);font-size:13px}
+.pnode{display:flex;gap:12px;align-items:flex-start;position:relative;padding-bottom:16px}
+.pnode::before{content:"";position:absolute;left:21px;top:46px;bottom:0;width:4px;border-radius:2px;background:var(--line)}
+.pnode:last-child::before{display:none}
+.pnode.done::before{background:var(--tone)}
+.pdot{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--sunk);color:var(--muted);font-weight:800;font-family:var(--f-disp);font-size:18px;border:3px solid var(--line);position:relative;z-index:1}
+.pnode.open .pdot{background:var(--surface);color:var(--tone);border-color:var(--tone)}
+.pnode.done .pdot{background:var(--tone);color:var(--on);border-color:var(--tone)}
+.pdot svg{width:22px;height:22px}
+.pbody{flex:1;min-width:0}
+.phead{width:100%;text-align:left;background:none;border:0;padding:6px 0 2px;display:block}
+.phead b{display:block;font-family:var(--f-disp);font-size:18px;line-height:1.2}
+.phead small{display:block;color:var(--muted);font-size:13px;margin-top:2px}
+.pnode.locked .phead b{color:var(--muted)}
+.pbody>.stack{margin-top:10px}
+/* test results */
+.weak{display:flex;flex-direction:column;gap:10px}
+.weak .w{background:var(--surface);border:2px solid var(--line);border-left:6px solid var(--saffron);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:8px}
+.weak .w b{font-size:16px}.weak .row{display:flex;flex-wrap:wrap;gap:8px}
+.rvl{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.rvl li{background:var(--surface);border:2px solid var(--line);border-left:6px solid var(--bad);border-radius:12px;padding:10px 12px;font-size:15px}
+.rvl p{margin:3px 0 0}.rvl .ok{color:var(--good);font-weight:700}
+.tleft{text-align:left;width:100%}
+.lvrows{display:flex;flex-direction:column;gap:8px;width:100%}
+.lvrow{display:flex;align-items:center;gap:12px;background:var(--surface);border:2px solid var(--line);border-radius:14px;padding:10px 12px;text-align:left}
+.lvrow b{font-family:var(--f-disp);font-size:20px;width:36px;flex:none;color:var(--tone)}
+.lvrow div{flex:1;min-width:0}.lvrow small{display:block;color:var(--muted);font-size:13px}
+.plist{margin:0;padding-left:20px}.plist li{margin:0 0 6px}
+/* teacher: class */
+.stu{display:flex;flex-direction:column;gap:8px}
+.stu h2{font-size:19px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.stu p{margin:0;font-size:14px}
+.stu details summary{cursor:pointer;font-weight:700;color:var(--cobalt);font-size:14px}
+.stu details p{font-family:var(--f-read);font-size:16px;line-height:1.5;margin-top:6px;white-space:pre-wrap}
+.srow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+select.field{width:auto;padding:8px 10px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+</style>
+<script>try{var qt=localStorage.getItem('qadam-theme');if(qt==='light'||qt==='dark')document.documentElement.setAttribute('data-theme',qt);}catch(e){}
+try{var qs=localStorage.getItem('qadam-season'),qm=new Date().getMonth();if(qs==='on'||(qs!=='off'&&(qm===11||qm<2)))document.documentElement.classList.add('winter');}catch(e){}</script>
+
+<div class="app" id="app">
+  <header class="top">
+    <div class="brand"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 1.5l2.6 4.2 4.8-1.1-1.1 4.8 4.2 2.6-4.2 2.6 1.1 4.8-4.8-1.1L12 22.5l-2.6-4.2-4.8 1.1 1.1-4.8L1.5 12l4.2-2.6-1.1-4.8 4.8 1.1z"/><circle cx="12" cy="12" r="3.6" fill="var(--bg)"/></svg>Qadam<span class="gek">English</span></div>
+    <button class="chip theme" id="cTheme" aria-label="Switch theme"></button>
+    <span class="chip lvl" id="cLevel"></span>
+  </header>
+  <main id="view"></main>
+</div>
+<nav class="nav" aria-label="Main"><div class="in" id="nav"></div></nav>
+<div id="lesson" class="ls" hidden></div>
+
+<script>
+/*CONTENT*/
+</script>
+<script>
+(function(){
+'use strict';
+/* Qadam General English. Content: GE_INDEX (built from source/english/content/levels.json) lists levels, units and lessons;
+   each unit's full file (content/<level>/unit-NN.json) is fetched only when a student opens one of its lessons or its test.
+   Progress: one state object, saved in this browser first and then in Firestore english_students/{uid}. */
+const I = {
+  sun:'<svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></g></svg>',
+  moon:'<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.5 14.6A8.6 8.6 0 0 1 9.4 3.5 8.7 8.7 0 1 0 20.5 14.6z"/></svg>',
+  check:'<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.5l5 5L19.5 7"/></svg>',
+  lock:'<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 10V7.5a5 5 0 0 1 10 0V10h1a1.5 1.5 0 0 1 1.5 1.5v8A1.5 1.5 0 0 1 18 21H6a1.5 1.5 0 0 1-1.5-1.5v-8A1.5 1.5 0 0 1 6 10zm2.5 0h5V7.5a2.5 2.5 0 0 0-5 0z"/></svg>',
+  x:'<svg viewBox="0 0 24 24" aria-hidden="true"><path stroke="currentColor" stroke-width="2.6" stroke-linecap="round" d="M6 6l12 12M18 6 6 18"/></svg>',
+  learn:'<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" d="M3 10.5 12 4l9 6.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>',
+  path:'<svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="5" r="2.5"/><path d="M8.5 19H15a3.5 3.5 0 0 0 0-7H9a3.5 3.5 0 0 1 0-7h6.5"/></g></svg>',
+  me:'<svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="8" r="4"/><path stroke-linecap="round" d="M4 21c1.2-4 4.3-6 8-6s6.8 2 8 6"/></g></svg>',
+  book:'<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 3h11a3 3 0 0 1 3 3v15H7a2 2 0 0 1-2-2zm2 14v2h10v-2z"/></svg>',
+  flag:'<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 21V3.5h11.5l-2 4 2 4H7V21z"/></svg>',
+  cls:'<svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c.8-3.4 3.2-5 6-5s5.2 1.6 6 5"/><path d="M16 5.2a3 3 0 0 1 0 5.6M18 15c1.6.6 2.6 2.2 3 5"/></g></svg>',
+  play:'<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5.5v13l10.5-6.5z"/></svg>',
+};
+const APP_VERSION=/*VERSION*/'0', CHANGES=/*CHANGES*/[];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+// A very small Markdown: **bold**, *italic*, "- " bullet lists, blank line = new paragraph.
+const inl=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\*(.+?)\*/g,'<i>$1</i>');
+const md=s=>String(s||'').trim().split(/\n\s*\n/).map(b=>{ const ls=b.split('\n'); return ls.every(l=>/^\s*- /.test(l)) ? '<ul>'+ls.map(l=>'<li>'+inl(l.replace(/^\s*- /,''))+'</li>').join('')+'</ul>' : '<p>'+ls.map(inl).join('<br>')+'</p>'; }).join('');
+const blanks=h=>h.replace(/_{3,}/g,'<span class="blank"></span>');
+const pad=n=>String(n).padStart(2,'0');
+const dkey=(d=new Date())=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const shuffle=a=>{ a=a.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; };
+const words=t=>(String(t||'').trim().match(/\S+/g)||[]).length;
+const pc=x=>Math.round(100*x)+'%';
+// Answer checking for typed answers: spaces, capitals, curly apostrophes and a final full stop don't matter.
+const norm=s=>String(s||'').replace(/[‘’ʼ`´]/g,"'").replace(/[“”]/g,'"').replace(/\s+/g,' ').trim().replace(/\.$/,'').trim().toLowerCase();
+// Word order: punctuation doesn't matter either.
+const normO=s=>norm(s).replace(/[.,!?;:"]/g,'').replace(/\s+/g,' ').trim();
+const TFNG=[['true','True'],['false','False'],['not given','Not given']];
+
+/* ---------- content ---------- */
+const STAGE={1:'Foundations',2:'Independent user',3:'Exam bridge',4:'Exam mastery'};
+const TONE={A1:['--turq','--turq-d'],A2:['--cobalt','--cobalt-d'],B1:['--jade','--jade-d'],B2:['--plum','--plum-d'],C1:['--coral','--coral-d']};
+const tone=lv=>`--tone:var(${TONE[lv][0]});--toned:var(${TONE[lv][1]})`;
+const LEVELS=GE_INDEX, LV=Object.fromEntries(LEVELS.map(l=>[l.id,l]));
+const levelIdx=lv=>LEVELS.findIndex(l=>l.id===lv);
+const PL=GE_PLACE, DAY=864e5;
+const fmtDate=t=>new Date(t).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
+const AUTO=new Set(['mcq','gapfill','transform','match','order','tfng']); // marked automatically in this version
+const TYPES=new Set(['mcq','gapfill','match','order','transform','tfng','reading','writing','listening','speaking']);
+// Same checks as build.py, so a broken file shows a clear message instead of a crash (in case one reached the site anyway).
+function checkItem(it, where, ids, test, child){
+  if(!it||typeof it.id!=='string'||!it.id) return where+': an item has no id';
+  const w=where+' item '+it.id;
+  if(ids.has(it.id)) return w+': the same id is used twice'; ids.add(it.id);
+  if(!TYPES.has(it.type)) return w+': unknown type "'+it.type+'"';
+  if(!Array.isArray(it.tags)||!it.tags.length) return w+': needs tags';
+  if(it.type!=='match'&&!(typeof it.prompt==='string'&&it.prompt.trim())) return w+': needs a prompt';
+  if(test&&it.type==='writing') return w+': a test cannot contain writing';
+  if(it.type==='mcq'&&!(Array.isArray(it.options)&&it.options.length>=2&&Number.isInteger(it.answer)&&it.answer>=0&&it.answer<it.options.length)) return w+': options or answer are wrong';
+  if(['gapfill','transform','order'].includes(it.type)&&!(Array.isArray(it.answers)&&it.answers.length)) return w+': needs answers';
+  if(it.type==='tfng'&&!TFNG.some(t=>t[0]===it.answer)) return w+': answer must be true, false or not given';
+  if(it.type==='match'&&!(Array.isArray(it.pairs)&&it.pairs.length>=2&&it.pairs.every(p=>Array.isArray(p)&&p.length===2))) return w+': needs pairs';
+  if(it.type==='writing'&&!(it.min_words>0&&it.max_words>=it.min_words)) return w+': needs min_words and max_words';
+  if(it.type==='reading'){
+    if(child) return w+': a reading item cannot be inside another one';
+    if(!it.text_md||!Array.isArray(it.questions)||!it.questions.length) return w+': needs text_md and questions';
+    for(const q of it.questions){ if(q.type==='writing'||q.type==='reading') return w+': its questions must be marked automatically'; const e=checkItem(q,w,ids,test,true); if(e) return e; }
+  }
+  return '';
+}
+function checkUnit(u){
+  if(!u||typeof u!=='object') return 'the file is empty';
+  if(!u.id||!u.title||!u.grammar||!u.grammar.rule_md) return 'the unit needs id, title and grammar';
+  if(!Array.isArray(u.lessons)||!u.lessons.length) return 'the unit has no lessons';
+  for(const L of u.lessons){
+    if(!L.id||!L.title||!L.input||!L.input.text_md) return 'lesson '+(L.id||'?')+' needs id, title and input text';
+    if(!Array.isArray(L.activities)||!L.activities.length) return 'lesson '+L.id+' has no activities';
+    const ids=new Set();
+    for(const it of L.activities.concat(L.review||[])){ const e=checkItem(it,'lesson '+L.id,ids); if(e) return e; }
+    for(const x of L.exit_check||[]){ if(typeof x==='string'){ if(!ids.has(x)) return 'lesson '+L.id+': exit_check names '+x+', which is not in the lesson'; } else { const e=checkItem(x,'lesson '+L.id+' exit_check',ids); if(e) return e; } }
+  }
+  const ids=new Set(); for(const it of (u.unit_test&&u.unit_test.items)||[]){ const e=checkItem(it,'unit test',ids,true); if(e) return e; }
+  return '';
+}
+function checkExit(x){
+  if(!x||!Array.isArray(x.items)||!x.items.length) return 'the exit test has no items';
+  const ids=new Set(); for(const it of x.items){ const e=checkItem(it,'exit test',ids,true); if(e) return e; }
+  return '';
+}
+function checkPlace(p){
+  if(!p||!Array.isArray(p.items)||!p.items.length||!Array.isArray(p.reading)) return 'the placement file has no items';
+  const ids=new Set();
+  for(const it of p.items){ if(!LV[it.level]) return 'placement item '+it.id+' has no level'; const e=checkItem(it,'placement',ids,true); if(e) return e; }
+  for(const r of p.reading){ if(!LV[r.level]) return 'placement text '+r.id+' has no level'; const e=checkItem(Object.assign({},r,{type:'reading',tags:['reading'],prompt:r.title||'Reading'}),'placement',ids,true); if(e) return e; }
+  return '';
+}
+const FCACHE={};
+async function loadFile(meta,check){
+  if(FCACHE[meta.file]) return FCACHE[meta.file];
+  let r; try{ r=await fetch('content/'+meta.file+'?v='+meta.v); }catch(e){ throw new Error('net'); }
+  if(!r.ok) throw new Error(r.status===404?'bad:This file is missing from the website.':'net');
+  let u; try{ u=await r.json(); }catch(e){ throw new Error('bad:This file is not valid JSON.'); }
+  const err=check(u); if(err) throw new Error('bad:'+err);
+  return FCACHE[meta.file]=u;
+}
+// Every auto-marked item of a lesson, with reading questions unpacked
+const flat=items=>items.flatMap(it=>it.type==='reading'?it.questions:[it]);
+const lessonItems=L=>flat(L.activities.concat((L.exit_check||[]).filter(x=>typeof x!=='string')));
+function tagName(t,src){
+  if(src&&src.tag_names&&src.tag_names[t]) return src.tag_names[t];
+  if(src&&src.grammar&&src.grammar.tag===t) return src.grammar.title;
+  const s=t.replace(/^vocab-/,'words: ').replace(/-/g,' '); return s.charAt(0).toUpperCase()+s.slice(1);
+}
+
+/* ---------- state ---------- */
+const KEY='qadam-english-v1'+(window.QADAM_UID?'-'+window.QADAM_UID:'');
+function fresh(){ return {v:1, level:'A2', placement:null, started:dkey(), lastDay:'', lessons:{}, units:{}, levels:{}, items:{}, tags:{}, subs:[], levelSet:null, updatedAt:0}; }
+let S=fresh();
+try{ const raw=localStorage.getItem(KEY); if(raw) S=Object.assign(fresh(),JSON.parse(raw)); }catch(e){}
+if(!LV[S.level]) S.level='A2';
+let DB=null, USER=null, UID=null, OWNER=false, SYNC='local', writing=false, again=false, retryT=0;
+function saveLocal(){ try{ localStorage.setItem(KEY,JSON.stringify(S)); }catch(e){} }
+function save(){ S.updatedAt=Date.now(); S.lastDay=dkey(); saveLocal(); push(); }
+function summary(){
+  const done=Object.values(S.lessons).filter(x=>x.done);
+  return {level:S.level, lessonsDone:done.length, unitsPassed:Object.values(S.units).filter(x=>x.passed).length,
+    avg:done.length?Math.round(100*done.reduce((a,x)=>a+x.best,0)/done.length):null,
+    lastDay:S.lastDay, pendingWriting:S.subs.filter(s=>s.status==='pending').length};
+}
+// Answers are kept in this browser first; if saving online fails (no signal mid-lesson), it tries again later.
+async function push(){
+  if(!DB||!UID) return; if(writing){ again=true; return; } writing=true; clearTimeout(retryT);
+  try{ const doc={summary:summary(), state:S, updatedAt:S.updatedAt}; if(window.QADAM_PROFILE) doc.profile=window.QADAM_PROFILE; await DB.doc('students/'+UID).set(doc); SYNC='ok'; }
+  catch(e){ SYNC='err'; retryT=setTimeout(push,30000); }
+  writing=false; if(again){ again=false; push(); }
+  if(TAB==='me'&&LS.hidden) render();
+}
+addEventListener('online',()=>{ if(SYNC==='err') push(); });
+
+/* ---------- progress rules (spec section 7) ---------- */
+const canRetake=()=>!S.placement||Date.now()-S.placement.at>=PL.retake_days*DAY;
+const isNew=()=>!S.placement&&!S.levelSet&&!Object.keys(S.lessons).length&&!Object.keys(S.units).length;
+const lrec=id=>S.lessons[id]||null;
+const urec=id=>S.units[id]||{};
+const lessonDone=id=>!!(lrec(id)&&lrec(id).done);
+const lessonsDone=u=>u.lessons.every(l=>lessonDone(l[0]));
+// A unit is complete when its test is passed (also by skipping ahead). A unit whose test isn't written yet is complete when its lessons are.
+const unitDone=u=>!!urec(u.id).passed||(!u.test&&lessonsDone(u));
+// Units open in order inside the student's level. Levels below it stay open for practice. The teacher can open any unit (M5).
+function unitOpen(lv,ui){ const us=LV[lv].units, u=us[ui]; if(!u) return false; if(urec(u.id).unlocked) return true;
+  const a=levelIdx(lv), b=levelIdx(S.level); if(a<b) return true; if(a>b) return false;
+  return ui===0||unitDone(us[ui-1]); }
+const lessonOpen=(u,li)=>li===0||lessonDone(u.lessons[li-1][0])||unitDone(u);
+const levelDone=lv=>LV[lv].units.length>0&&LV[lv].units.every(unitDone);
+const exitOpen=lv=>lv===S.level&&!!LV[lv].exit&&levelDone(lv);
+function nextStep(){
+  const us=LV[S.level].units;
+  for(let ui=0;ui<us.length;ui++){ if(!unitOpen(S.level,ui)) break; const u=us[ui]; if(unitDone(u)) continue;
+    const li=u.lessons.findIndex(l=>!lessonDone(l[0])); if(li>=0) return {t:'lesson',u,ui,li}; if(u.test) return {t:'test',u,ui}; }
+  if(exitOpen(S.level)) return {t:'exit',lv:S.level};
+  return null;
+}
+function stageStats(st){ let n=0,d=0; LEVELS.filter(l=>l.stage===st).forEach(l=>l.units.forEach(u=>u.lessons.forEach(x=>{ n++; if(lessonDone(x[0])) d++; }))); return {n,d}; }
+
+/* ---------- shell ---------- */
+const view=$('view'), LS=$('lesson');
+let TAB='home', OPENU=null, CLASS=null, CLASS_ERR='', REVIEWS={};
+function themeNow(){ const t=document.documentElement.getAttribute('data-theme'); if(t) return t; try{ return matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'; }catch(e){ return 'light'; } }
+function setTheme(t){ document.documentElement.setAttribute('data-theme',t); try{ localStorage.setItem('qadam-theme',t); }catch(e){} renderTop(); }
+function renderTop(){ const dark=themeNow()==='dark'; $('cTheme').innerHTML=dark?I.sun:I.moon; $('cTheme').setAttribute('aria-label',dark?'Switch to light theme':'Switch to dark theme'); $('cLevel').textContent=S.level; $('cLevel').setAttribute('aria-label','Your level: '+S.level); }
+$('cTheme').onclick=()=>setTheme(themeNow()==='dark'?'light':'dark');
+function renderNav(){ $('nav').innerHTML=[['home','Learn',I.learn],['path','Path',I.path]].concat(OWNER?[['class','Class',I.cls]]:[]).concat([['me','Me',I.me]]).map(([k,l,ic])=>`<button data-tab="${k}"${TAB===k?' aria-current="page"':''}><span class="ic">${ic}</span>${l}</button>`).join('');
+  $('nav').querySelectorAll('button').forEach(b=>b.onclick=()=>goTab(b.dataset.tab)); }
+function goTab(t){ TAB=t; render(); scrollTo(0,0); }
+function render(){ renderTop(); renderNav(); if(TAB==='me') vMe(); else if(TAB==='path') vPath(); else if(TAB==='class'&&OWNER) vClass(); else vHome(); }
+// A level with no units yet and nothing below to practise (A1 today): offer the first level above that has units.
+const fallbackLevel=()=>{ const i=levelIdx(S.level); if(LEVELS.slice(0,i+1).some(l=>l.units.length)) return null; const n=LEVELS.slice(i+1).find(l=>l.units.length); return n?n.id:null; };
+const levelFrom=()=>{ const l=S.levelSet||{}; return l.by==='self'?'You chose to start here': l.by==='placement'&&S.placement?'From your placement test on '+fmtDate(S.placement.at):l.by==='teacher'?'Set by your teacher':l.by==='exit'?'You moved up by passing the level exit test':''; };
+function wirePlace(){ const g=$('plGo'); if(g) g.onclick=openPlacement; const k=$('plSkip'); if(k) k.onclick=()=>{ S.levelSet={by:'default',at:Date.now()}; save(); render(); }; }
+const small=svg=>svg.replace('<svg','<svg style="width:16px;height:16px;vertical-align:-3px"');
+
+// The lessons and test of one unit, as buttons (used on Learn and on the path map)
+function unitActs(lv,ui){
+  const u=LV[lv].units[ui], r=urec(u.id); let h='';
+  u.lessons.forEach(([id,title],li)=>{ const lr=lrec(id), ok=lessonOpen(u,li), d=lessonDone(id);
+    h+=`<button class="act${d?' done':''}" data-lv="${lv}" data-u="${ui}" data-l="${li}"${ok?'':' disabled'}><span class="ai">${d?I.check:ok?I.book:I.lock}</span><span class="at"><b>${esc(title)}</b><small>Lesson ${li+1}${lr?' · best '+pc(lr.best):ok?'':' · finish the lesson before'}</small></span></button>`; });
+  if(u.test){ const all=lessonsDone(u);
+    h+=r.passed?`<button class="act done" data-lv="${lv}" data-t="${ui}"><span class="ai">${I.check}</span><span class="at"><b>Unit test</b><small>Passed · best ${pc(r.best)} · take it again any time</small></span></button>`
+      :all?`<button class="act test" data-lv="${lv}" data-t="${ui}"><span class="ai">${I.flag}</span><span class="at"><b>Unit test</b><small>${u.test} questions · pass with ${pc(u.pass||0.8)}${r.attempts?' · best so far '+pc(r.best):''}</small></span></button>`
+      :`<button class="act skip" data-lv="${lv}" data-t="${ui}"><span class="ai">${I.flag}</span><span class="at"><b>Skip ahead: take the unit test</b><small>Already know this? Pass with ${pc(u.pass||0.8)} to finish the unit now.</small></span></button>`;
+  } else h+=`<p class="muted" style="margin:0;font-size:14px">The unit test for this unit is being written. Finish the lessons to move on.</p>`;
+  return h;
+}
+function wireActs(root){
+  root.querySelectorAll('.act[data-l]').forEach(b=>b.onclick=()=>openLesson(LV[b.dataset.lv].units[+b.dataset.u],+b.dataset.l));
+  root.querySelectorAll('.act[data-t]').forEach(b=>b.onclick=()=>openTest('unit',LV[b.dataset.lv].units[+b.dataset.t]));
+  root.querySelectorAll('[data-exit]').forEach(b=>b.onclick=()=>openTest('exit',LV[b.dataset.exit]));
+}
+
+function vHome(){
+  const lv=LV[S.level], st=stageStats(lv.stage), nx=nextStep();
+  const pct=st.n?Math.round(100*st.d/st.n):0;
+  let h=`<div class="wrap stack">`;
+  if(PL&&isNew()) h+=`<section class="card stack" style="gap:10px;border-color:var(--saffron)"><h2>Find your level</h2><p class="muted" style="margin:0">A short test puts you at the right level, from A1 to C1: ${PL.n} questions, about 20–25 minutes.</p><button class="btn saff" id="plGo">Take the placement test</button><button class="glink2" id="plSkip">Skip for now and start at ${S.level}</button></section>`;
+  h+=`<section class="gelv" style="${tone(lv.id)}"><span class="k">Stage ${lv.stage} · ${STAGE[lv.stage]}</span><h1>${lv.id} · ${esc(lv.title)}</h1>${levelFrom()?`<p>${esc(levelFrom())}</p>`:''}
+    ${st.n?`<div><span class="cbar" role="progressbar" aria-label="Stage progress" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100"><i style="width:${pct}%"></i></span><p>${st.d} of ${st.n} lesson${st.n===1?'':'s'} in this stage done</p></div>`:''}</section>`;
+  if(nx&&nx.t==='lesson') h+=`<button class="cont" id="goNext" style="${tone(S.level)}"><span class="ci">${I.book}</span><span class="ct"><small>${lrec(nx.u.lessons[nx.li][0])||nx.li||nx.ui?'Continue':'Start'} · Unit ${nx.ui+1}</small><b>${esc(nx.u.lessons[nx.li][1])}</b><span>Lesson ${nx.li+1} of ${nx.u.lessons.length} · ${esc(nx.u.title)}</span></span><span class="cgo">${I.play}</span></button>`;
+  else if(nx&&nx.t==='test') h+=`<button class="cont" id="goNext" style="--tone:var(--saffron);--toned:var(--saffron-d)"><span class="ci">${I.flag}</span><span class="ct"><small>Unit ${nx.ui+1} test</small><b>${esc(nx.u.title)}</b><span>${nx.u.test} questions · pass with ${pc(nx.u.pass||0.8)} to open the next unit</span></span><span class="cgo">${I.play}</span></button>`;
+  else if(nx&&nx.t==='exit') h+=`<button class="cont" id="goNext" style="--tone:var(--saffron);--toned:var(--saffron-d)"><span class="ci">${I.flag}</span><span class="ct"><small>Level exit test</small><b>Finish ${lv.id}</b><span>Pass it to move up a level</span></span><span class="cgo">${I.play}</span></button>`;
+  else if(!lv.units.length){ const up=fallbackLevel();
+    h+=`<div class="card stack" style="gap:10px"><h2>${lv.id} units are on the way</h2><p class="muted" style="margin:0">Lessons for ${lv.id} are being written.${up?` Until they are ready, you can start with ${up}. Take it slowly.`:' Until they are ready, the levels below yours are open for practice on your Path.'}</p>${up?`<button class="btn" id="useUp">Start with ${up} for now</button>`:''}</div>`; }
+  else h+=`<div class="card"><h2>You're up to date</h2><p class="muted" style="margin:6px 0 0">You've finished everything that is ready at ${S.level}. New units are on the way.</p></div>`;
+  const ui=nx&&nx.u?nx.ui:Math.max(0,lv.units.findIndex((u,i)=>!unitOpen(lv.id,i+1)));
+  if(lv.units[ui]){ const u=lv.units[ui];
+    h+=`<div class="sechead"><h3>This unit</h3><span>Unit ${ui+1} of ${lv.units.length}</span></div><section class="unitc" style="${tone(lv.id)}"><span class="k">Unit ${ui+1}${unitDone(u)?' · done':''}</span><h2>${esc(u.title)}</h2><p>Grammar: ${esc(u.grammar)}</p>${unitActs(lv.id,ui)}</section>`; }
+  h+=`<button class="btn ghost" id="toPath">See the whole path</button></div>`;
+  view.innerHTML=h;
+  const g=$('goNext'); if(g) g.onclick=()=>nx.t==='lesson'?openLesson(nx.u,nx.li):nx.t==='test'?openTest('unit',nx.u):openTest('exit',LV[nx.lv]);
+  $('toPath').onclick=()=>goTab('path');
+  wireActs(view); wirePlace();
+  const uu=$('useUp'); if(uu) uu.onclick=()=>{ S.level=fallbackLevel(); S.levelSet={by:'self',at:Date.now()}; save(); render(); };
+}
+
+// Path map: every level and unit as a vertical path (locked / open / done), with lessons and the unit test inside.
+function vPath(){
+  const nx=nextStep(); if(OPENU===null&&nx&&nx.u) OPENU=nx.u.id;
+  let h=`<div class="wrap"><h1 style="font-size:28px">Your path</h1><p class="muted" style="margin:4px 0 0">A1 to C1. Pass each unit test to open the next unit.</p>`;
+  LEVELS.forEach(lv=>{
+    const a=levelIdx(lv.id), b=levelIdx(S.level), lr=S.levels[lv.id]||{};
+    const state=lr.passed||a<b?'done':a===b?'yours':'locked';
+    h+=`<div class="lvhead${state==='locked'?' locked':''}" style="${tone(lv.id)}"><span class="lb2">${lv.id}</span><div><b>${esc(lv.title)}</b><small>Stage ${lv.stage} · ${STAGE[lv.stage]} · ${lr.passed?'completed':a<b?'below your level'+(lv.units.length?' · open for practice':''):state==='yours'?'your level':lv.units.length?'locked':'coming soon'}</small></div></div>`;
+    if(!lv.units.length){ h+=`<p class="muted" style="margin:0 0 4px 58px;font-size:14px">Units for this level are being written.</p>`; return; }
+    h+=`<div class="pth">`;
+    lv.units.forEach((u,ui)=>{ const open=unitOpen(lv.id,ui), done=unitDone(u), exp=open&&OPENU===u.id;
+      const nd=u.lessons.filter(l=>lessonDone(l[0])).length, r=urec(u.id);
+      h+=`<div class="pnode${done?' done':open?' open':' locked'}" style="${tone(lv.id)}"><span class="pdot">${done?I.check:open?ui+1:I.lock}</span><div class="pbody">
+        <button class="phead" data-open="${u.id}"${open?` aria-expanded="${exp}"`:' disabled'}><b>${esc(u.title)}</b><small>Unit ${ui+1} · ${esc(u.grammar)}<br>${nd} of ${u.lessons.length} lesson${u.lessons.length===1?'':'s'}${u.test?(r.passed?' · test passed ('+pc(r.best)+')':r.attempts?' · test best '+pc(r.best):''):''}${open?'':' · finish the unit before'}</small></button>
+        ${exp?`<div class="stack" style="gap:10px">${unitActs(lv.id,ui)}</div>`:''}</div></div>`; });
+    if(lv.exit){ const ok=exitOpen(lv.id)||lr.passed;
+      h+=`<div class="pnode${lr.passed?' done':ok?' open':' locked'}" style="${tone(lv.id)}"><span class="pdot">${lr.passed?I.check:ok?I.flag:I.lock}</span><div class="pbody"><button class="phead" data-exit="${lv.id}"${ok?'':' disabled'}><b>Level exit test</b><small>${lr.passed?'Passed · '+pc(lr.best):ok?'Pass with '+pc(lv.exit.pass||0.75)+' to move up a level':'Pass every unit in '+lv.id+' first'}</small></button></div></div>`; }
+    h+=`</div>`;
+  });
+  view.innerHTML=h+`</div>`;
+  view.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>{ OPENU=OPENU===b.dataset.open?'':b.dataset.open; vPath(); const nb=view.querySelector(`[data-open="${b.dataset.open}"]`); if(nb) nb.focus(); });
+  wireActs(view);
+}
+
+function vMe(){
+  const p=window.QADAM_PROFILE||{}, sm=summary();
+  const url={sat:'../?sat',ielts:'../ielts/',english:'./'};
+  view.innerHTML=`<div class="wrap stack">
+  <h1 style="font-size:28px">${esc(p.name||'Me')}</h1>
+  <div class="tiles"><div class="tile"><div><b>${S.level}</b><span>Your level</span></div></div><div class="tile"><div><b>${sm.lessonsDone}</b><span>Lessons done</span></div></div><div class="tile"><div><b>${sm.unitsPassed}</b><span>Unit tests passed</span></div></div><div class="tile"><div><b>${sm.pendingWriting}</b><span>Writing with teacher</span></div></div></div>
+  ${PL?`<div class="card stack" style="gap:8px"><h2>Placement test</h2>${S.placement?`<p style="margin:0">Last result: <b>${S.placement.level}</b> on ${fmtDate(S.placement.at)}.</p>`:`<p class="muted" style="margin:0">You haven't taken it yet. It finds your level, from A1 to C1.</p>`}${canRetake()?`<button class="btn ghost" id="plGo">${S.placement?'Take it again':'Take the placement test'}</button>`:`<p class="muted" style="margin:0;font-size:14px">You can take it again on ${fmtDate(S.placement.at+PL.retake_days*DAY)}.</p>`}</div>`:''}
+  <div class="card stack" style="gap:10px"><div><p style="margin:0 0 8px;font-weight:700">Course</p><nav class="course" aria-label="Course">${[['sat','SAT'],['ielts','IELTS'],['english','English']].map(([k,l])=>`<a href="${url[k]}"${k==='english'?' aria-current="page"':''}>${l}</a>`).join('')}</nav>
+    <p class="muted" style="margin:6px 0 0;font-size:13px">Same account for all courses. Each course keeps its own progress.</p></div>
+    <p class="muted" style="margin:0;font-size:14px">${SYNC==='ok'?'Progress saved online.':SYNC==='err'?'Saved on this phone. It will be saved online when you are connected.':'Saved on this phone.'}</p>
+    ${window.QADAM_SIGNOUT?`<p class="muted" style="margin:0;font-size:14px">Signed in as ${esc(p.email||('username '+(p.username||'')))}</p><button class="btn ghost" id="sgo">Sign out</button>`:''}
+    <p class="muted" style="margin:0;font-size:13px">Qadam English · version ${esc(APP_VERSION)}</p></div></div>`;
+  const so=$('sgo'); if(so) so.onclick=()=>window.QADAM_SIGNOUT();
+  wirePlace();
+}
+
+/* ---------- teacher: class (placement results and level changes; the full dashboard comes in M5) ---------- */
+const stuName=d=>{ const p=d.profile||{}; return p.name||p.username||p.email||'Student'; };
+async function loadClass(){
+  try{ const [s,r]=await Promise.all([DB.collection('students').get(), DB.collection('reviews').get().catch(()=>({docs:[]}))]);
+    CLASS=s.docs.map(d=>Object.assign({id:d.id},d.data())); REVIEWS=Object.fromEntries(r.docs.map(d=>[d.id,d.data()])); CLASS_ERR=''; }
+  catch(e){ CLASS_ERR=(e&&e.code)||'error'; }
+  if(TAB==='class'&&LS.hidden) render();
+}
+function vClass(){
+  if(!CLASS){ view.innerHTML=`<div class="wrap stack"><h1 style="font-size:28px">Class</h1><p class="muted">${CLASS_ERR?'Could not load the class ('+esc(CLASS_ERR)+'). Paste the new database rules in Firebase, then reload.':'Loading…'}</p></div>`; return; }
+  const list=CLASS.slice().sort((a,b)=>stuName(a).localeCompare(stuName(b)));
+  view.innerHTML=`<div class="wrap stack"><h1 style="font-size:28px">Class</h1><p class="muted" style="margin:0">Placement results and levels. A level you set here reaches the student the next time they open Qadam English.</p>`+
+  (list.map(d=>{ const st=d.state||{}, pl=st.placement, ls=st.levelSet||{}, rv=REVIEWS[d.id]||{}, sm=d.summary||{};
+    const waiting=rv.level&&(rv.levelAt||0)>(ls.at||0), cur=st.level||'A2', w=(st.subs||[]).filter(x=>x.kind==='placement').pop();
+    const by=ls.by==='placement'?'placement test':ls.by==='teacher'?'set by you':ls.by==='exit'?'exit test':ls.by==='self'?'student chose it (no lessons at their level yet)':'not placed yet';
+    return `<section class="card stu"><h2>${esc(stuName(d))} <span class="pill">${esc(cur)}</span>${waiting?`<span class="pill good">→ ${esc(rv.level)} next time</span>`:''}</h2>
+      <p class="muted">Level from: ${by}${pl?` · placement ${esc(pl.level)} on ${fmtDate(pl.at)}`:''}</p>
+      ${pl&&pl.per?`<p>${LEVELS.filter(l=>pl.per[l.id]).map(l=>`${l.id} ${pc(pl.per[l.id].ok/pl.per[l.id].n)} (${pl.per[l.id].n})`).join(' · ')}</p>`:''}
+      <p class="muted">${sm.lessonsDone||0} lessons · ${sm.unitsPassed||0} unit test${sm.unitsPassed===1?'':'s'} passed${sm.lastDay?' · last active '+esc(sm.lastDay):''}</p>
+      ${w?`<details><summary>Placement writing (${w.words} words)</summary><p>${esc(w.text)}</p></details>`:''}
+      <div class="srow"><label class="sr" for="lv-${esc(d.id)}">Level for ${esc(stuName(d))}</label><select class="field" id="lv-${esc(d.id)}" data-uid="${esc(d.id)}">${LEVELS.map(l=>`<option${l.id===(waiting?rv.level:cur)?' selected':''}>${l.id}</option>`).join('')}</select><button class="btn sm" data-set="${esc(d.id)}">Set level</button></div>
+      <p class="muted" data-msg="${esc(d.id)}" role="status"></p></section>`; }).join('')||'<p class="muted">No students have opened Qadam English yet.</p>')+`</div>`;
+  view.querySelectorAll('[data-set]').forEach(b=>b.onclick=()=>{ const id=b.dataset.set; setLevel(id,view.querySelector(`select[data-uid="${CSS.escape(id)}"]`).value,view.querySelector(`[data-msg="${CSS.escape(id)}"]`)); });
+}
+async function setLevel(uid,lv,msg){
+  msg.textContent='Saving…';
+  try{ const ref=DB.doc('reviews/'+uid), cur=await ref.get(); const d=Object.assign({},cur.exists?cur.data():{},{level:lv,levelAt:Date.now(),levelBy:'teacher'});
+    await ref.set(d); REVIEWS[uid]=d; msg.textContent='Saved. Their level changes to '+lv+' the next time they open Qadam English.'; }
+  catch(e){ msg.textContent='Could not save ('+((e&&e.code)||'error')+'). Paste the new database rules in Firebase, then try again.'; }
+}
+
+/* ---------- player: lessons and tests ---------- */
+// Lessons: Review → Input → Language focus → Practice → Output → Check, one screen per activity, feedback after each answer.
+// Tests (unit and level exit): the same screens with no feedback until the end.
+const KIND={review:'Review · from an earlier lesson',input:'Read',focus:'Language focus',practice:'Practice',output:'Your turn: write',check:'Check',test:'Unit test',exit:'Level exit test',pintro:'Placement test',place:'Placement test',pwrite:'Optional: writing sample'};
+let L=null;
+// One step per question; a reading item becomes one step per question, each showing the text.
+const expand=(items,k)=>items.flatMap(it=>it.type==='reading'?it.questions.map(q=>({k,it:q,passage:it})):[{k,it}]);
+function reviewItems(u,lesson){
+  // Items from earlier lessons of this unit that the student got wrong at least once (up to 6), plus any review items in the file.
+  const out=(lesson.review||[]).slice(), li=u.lessons.indexOf(lesson);
+  u.lessons.slice(0,li).forEach(pl=>pl.activities.forEach(it=>{ const r=S.items[pl.id+'/'+it.id]; if(AUTO.has(it.type)&&it.type!=='tfng'&&r&&r.ok<r.n) out.push(Object.assign({},it,{_key:pl.id+'/'+it.id})); }));
+  return shuffle(out).slice(0,6);
+}
+function sheet(title){
+  LS.hidden=false; document.body.style.overflow='hidden';
+  LS.innerHTML=`<div class="hd"><button class="x" id="lsX" aria-label="Close">${I.x}</button><div style="flex:1;font-weight:800">${esc(title)}</div></div><div class="bd"><div class="in"><p class="muted">Loading…</p></div></div>`;
+  $('lsX').onclick=()=>closeLesson();
+  try{ history.pushState({ge:1},''); }catch(e){}
+}
+function loadFail(e,retry){
+  const bad=/^bad:/.test(e.message);
+  LS.querySelector('.bd .in').innerHTML=`<div class="card gerr stack" style="gap:8px"><h2>${bad?'This unit has a problem':'Could not load it'}</h2><p style="margin:0">${bad?esc(e.message.slice(4))+'<br>Please tell your teacher.':'Check your internet connection and try again.'}</p>${bad?'':'<button class="btn" id="rt">Try again</button>'}</div>`;
+  const rt=$('rt'); if(rt) rt.onclick=()=>{ closeLesson(true); retry(); };
+}
+async function openLesson(meta,li){
+  sheet(meta.lessons[li][1]);
+  let u; try{ u=await loadFile(meta,checkUnit); }catch(e){ loadFail(e,()=>openLesson(meta,li)); return; }
+  if(LS.hidden) return;
+  const lesson=u.lessons.find(l=>l.id===meta.lessons[li][0]); if(!lesson){ closeLesson(); return; }
+  const acts=lesson.activities, steps=[];
+  reviewItems(u,lesson).forEach(it=>steps.push({k:'review',it}));
+  steps.push({k:'input'},{k:'focus'});
+  steps.push(...expand(acts.filter(a=>a.type!=='writing'),'practice'));
+  acts.filter(a=>a.type==='writing').forEach(it=>steps.push({k:'output',it}));
+  steps.push(...expand((lesson.exit_check||[]).map(x=>typeof x==='string'?acts.find(a=>a.id===x):x).filter(Boolean),'check'));
+  L={mode:'lesson',meta,li,u,src:u,lesson,steps,key:lesson.id,i:0,got:0,tot:0,tagRes:{},log:[],phase:'ask',quit:false,done:false};
+  enter();
+}
+async function openTest(kind,meta){
+  sheet(kind==='exit'?'Level exit test':meta.title);
+  let src; try{ src=await loadFile(meta.exit||meta, kind==='exit'?checkExit:checkUnit); }catch(e){ loadFail(e,()=>openTest(kind,meta)); return; }
+  if(LS.hidden) return;
+  const items=kind==='exit'?src.items:src.unit_test.items, pass=(kind==='exit'?src.pass_mark:src.unit_test.pass_mark)||(kind==='exit'?0.75:0.8);
+  L={mode:kind,meta,src,u:kind==='unit'?src:null,lv:kind==='exit'?meta.id:src.level,pass,steps:expand(items,kind==='exit'?'exit':'test'),
+     key:kind==='exit'?meta.id+'/exit':src.id+'/test',i:0,got:0,tot:0,tagRes:{},log:[],phase:'ask',quit:false,done:false};
+  enter();
+}
+/* ---------- placement test (spec section 5) ----------
+   Grammar and vocabulary first: it starts at the file's start level (A2), moves up a level after 2 right answers in a row
+   and down after 2 wrong. Then short reading texts, chosen near the student's level (4+ of 5 right: up; 2 or fewer: down).
+   Result: the highest level with at least 70% right (and enough questions to count). */
+async function openPlacement(){
+  if(!PL||!canRetake()) return;
+  sheet('Placement test');
+  let p; try{ p=await loadFile(PL,checkPlace); }catch(e){ loadFail(e,openPlacement); return; }
+  if(LS.hidden) return;
+  L={mode:'place',src:p,P:{lv:Math.max(0,levelIdx(p.start)),streak:0,used:new Set(),usedT:new Set(),per:{},core:p.core,coreDone:0,ntexts:p.texts,textsDone:0,cur:null,wrote:false,total:p.core+p.texts*5},
+     steps:[{k:'pintro'}],key:'placement',i:0,got:0,tot:0,tagRes:{},log:[],phase:'ask',quit:false,done:false};
+  enter();
+}
+const NEAR=[0,1,-1,2,-2,3,-3,4,-4];
+function pickCore(){ const P=L.P;
+  for(const d of NEAR){ const lv=LEVELS[P.lv+d]; if(!lv) continue; const c=L.src.items.filter(x=>x.level===lv.id&&!P.used.has(x.id)); if(c.length){ const x=c[Math.floor(Math.random()*c.length)]; P.used.add(x.id); return x; } }
+  return null; }
+function pickText(){ const P=L.P;
+  for(const d of NEAR){ const lv=LEVELS[P.lv+d]; if(!lv) continue; const t=L.src.reading.find(x=>x.level===lv.id&&!P.usedT.has(x.id)); if(t){ P.usedT.add(t.id); return t; } }
+  return null; }
+function placeNext(){
+  const P=L.P;
+  if(P.cur){ const x=P.cur.ok/P.cur.n; if(x>=0.8&&P.lv<LEVELS.length-1) P.lv++; else if(x<=0.4&&P.lv>0) P.lv--; P.cur=null; P.textsDone++; }
+  if(P.coreDone<P.core){ const it=pickCore(); if(it){ L.steps.push({k:'place',it}); L.i++; enter(); return; } P.coreDone=P.core; }
+  if(P.textsDone<P.ntexts){ const t=pickText(); if(t){ P.cur={ok:0,n:0}; const pas=Object.assign({prompt:'Read the text, then answer the questions.'},t);
+      t.questions.forEach(q=>L.steps.push({k:'place',it:Object.assign({},q,{level:t.level}),passage:pas})); L.i++; enter(); return; } P.textsDone=P.ntexts; }
+  if(L.src.writing&&!P.wrote){ P.wrote=true; L.steps.push({k:'pwrite',it:Object.assign({id:'writing',type:'writing',tags:['placement','writing']},L.src.writing)}); L.i++; enter(); return; }
+  finish();
+}
+function closeLesson(silent){ LS.hidden=true; LS.innerHTML=''; document.body.style.overflow=''; L=null; if(history.state&&history.state.ge&&silent!==true){ try{ history.back(); }catch(e){} } render(); }
+addEventListener('popstate',()=>{ if(LS.hidden) return; if(!L||L.done){ closeLesson(true); return; } try{ history.pushState({ge:1},''); }catch(e){} L.quit=true; draw(); });
+
+function enter(){ // set up the current step's own state
+  const s=L.steps[L.i], it=s.it; L.phase='ask'; L.cur={};
+  if(it&&it.type==='mcq') L.cur.order=shuffle(it.options.map((_,i)=>i));
+  if(it&&it.type==='match') L.cur={right:shuffle(it.pairs.map((_,i)=>i)),map:{},pick:null};
+  if(it&&it.type==='order'){ const toks=it.words||it.answers[0].replace(/[.,!?;:"]/g,'').trim().split(/\s+/);
+    let o=shuffle(toks.map((_,i)=>i)); for(let n=0;n<10&&toks.length>1&&o.every((x,i)=>x===i);n++) o=shuffle(o);
+    L.cur={toks,pool:o,built:[]}; }
+  draw(true);
+}
+const itemKey=it=>it._key||(L.key+'/'+it.id);
+const isTest=()=>L.mode!=='lesson';
+function passageHtml(s){
+  const p=s.passage||(s.it&&s.it.type==='tfng'&&!isTest()?{title:'Read the text again',text_md:L.lesson.input.text_md,closed:true}:s.it&&s.it.text_md&&s.it.type!=='reading'?{title:'Text',text_md:s.it.text_md}:null);
+  if(!p) return '';
+  return `${s.passage&&s.passage.prompt?`<p class="inst">${inl(s.passage.prompt)}</p>`:''}<details class="psg"${p.closed?'':' open'}><summary>${esc(p.title||'Text')}</summary><div class="passage">${md(p.text_md)}</div></details>`;
+}
+function draw(first){
+  if(L.done) return drawDone();
+  const s=L.steps[L.i], place=L.mode==='place', test=isTest();
+  const pct=Math.round(100*(place?Math.min(L.i/(L.P.total+1),1):L.i/L.steps.length));
+  const pill=place?(s.k==='pintro'?'':s.k==='pwrite'?'Last step':`${L.i} / ${L.P.total}`):test?`${L.i+1} / ${L.steps.length}`:'';
+  const hd=`<div class="hd"><button class="x" id="lsX" aria-label="Leave">${I.x}</button><div class="prog" role="progressbar" aria-label="Progress" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100"><i style="width:${pct}%"></i></div>${pill?`<span class="pill" style="font-size:14px">${pill}</span>`:''}</div>`;
+  let body=`<p class="steplbl">${KIND[s.k]}</p>`, foot='', ftc='';
+  const lesson=L.lesson, u=L.u, fb=L.phase==='fb', btn=test?(L.i===L.steps.length-1?'Finish':'Next'):'Check';
+  if(s.k==='pintro'){
+    const p=L.src;
+    body+=`<h2 style="font-size:26px">Find your level</h2><ul class="plist"><li>${p.core} grammar and vocabulary questions, then ${p.texts} short texts to read.</li><li>The questions get harder or easier depending on your answers, so don't worry if some are very hard.</li><li>You'll see your result at the end, not after each question.</li><li>If you don't know an answer, choose the one you think is best.</li>${p.writing?'<li>At the end you can write a short text about yourself for your teacher. This is optional.</li>':''}</ul><p class="muted" style="margin:0">It takes about 20–25 minutes. You can take it again after ${PL.retake_days} days.</p>`;
+    foot=`<button class="btn" id="go">Start the test</button>`;
+  } else if(s.k==='input'){
+    body+=`<h2 style="font-size:24px">${esc(lesson.input.title||lesson.title)}</h2><div class="passage">${md(lesson.input.text_md)}</div><p class="muted" style="margin:0;font-size:14px">Words in <b>bold</b> are new. You'll see them in a moment.</p>`;
+    foot=`<button class="btn" id="go">Continue</button>`;
+  } else if(s.k==='focus'){
+    const g=u.grammar, ws=(lesson.words?lesson.words.map(id=>u.vocabulary.find(v=>v.id===id)).filter(Boolean):u.vocabulary||[]);
+    body+=`<div class="card stack rule" style="gap:10px"><h2>Grammar: ${esc(g.title)}</h2>${md(g.rule_md)}</div>`;
+    if((g.common_errors||[]).length) body+=`<div class="card stack" style="gap:10px"><h2>Don't say … say …</h2><ul class="errs">${g.common_errors.map(e=>`<li><s>${esc(e.wrong)}</s><br><b>${esc(e.right)}</b></li>`).join('')}</ul></div>`;
+    if(ws.length) body+=`<h2 style="font-size:20px;margin-top:4px">Words</h2><div class="wlist">${ws.map(v=>`<div><b>${esc(v.term)}</b><em>${esc(v.pos)}</em><p>${esc(v.meaning)}</p><i>${esc(v.example)}</i></div>`).join('')}</div>`;
+    foot=`<button class="btn" id="go">Start practice</button>`;
+  } else {
+    const it=s.it; body+=passageHtml(s);
+    if(it.type==='mcq'){
+      body+=`<p class="qtext">${blanks(inl(it.prompt))}</p><div class="choices" role="group" aria-label="Answers">${L.cur.order.map((oi,k)=>{
+        const sel=L.cur.sel===oi, cls=fb?(oi===it.answer?' right':sel?' wrong':''):'';
+        return `<button class="choice${cls}" data-o="${oi}" aria-pressed="${sel}"${fb?' disabled':''}><span class="letter">${'ABCDE'[k]}</span><span>${esc(it.options[oi])}</span></button>`; }).join('')}</div>`;
+      foot=fb?'':`<button class="btn" id="go"${L.cur.sel==null?' disabled':''}>${btn}</button>`;
+    } else if(it.type==='tfng'){
+      body+=`<p class="inst">True, false or not given?</p><p class="qtext">${inl(it.prompt)}</p><div class="choices" role="group" aria-label="Answers">${TFNG.map(([v,l],k)=>{
+        const sel=L.cur.sel===v, cls=fb?(v===it.answer?' right':sel?' wrong':''):'';
+        return `<button class="choice${cls}" data-o="${v}" aria-pressed="${sel}"${fb?' disabled':''}><span class="letter">${'ABC'[k]}</span><span>${l}</span></button>`; }).join('')}</div>`;
+      foot=fb?'':`<button class="btn" id="go"${L.cur.sel==null?' disabled':''}>${btn}</button>`;
+    } else if(it.type==='gapfill'||it.type==='transform'){
+      const pr=it.prompt.split(/\n\s*\n/);
+      body+=(pr.length>1?`<p class="inst">${inl(pr[0])}</p>`:'')+`<p class="gapsent">${blanks(inl(pr.slice(pr.length>1?1:0).join(' ')))}</p><label for="gin" class="muted" style="font-size:14px;font-weight:700">${it.type==='transform'?'Write the new sentence':'Type the missing words'}</label><input class="field gapin" id="gin" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" value="${esc(L.cur.val||'')}"${fb?' disabled':''}>`;
+      foot=fb?'':`<button class="btn" id="go"${(L.cur.val||'').trim()?'':' disabled'}>${btn}</button>`;
+    } else if(it.type==='order'){
+      const c=L.cur, cls=fb?(L.cur.res.ok?' right':' wrong'):'';
+      body+=`<p class="qtext">${inl(it.prompt)}</p><div class="otray${cls}" id="otray" aria-label="Your sentence" aria-live="polite">${c.built.map((ti,k)=>`<button class="tok" data-b="${k}"${fb?' disabled':''}>${esc(c.toks[ti])}</button>`).join('')}</div>
+        <div class="opool" role="group" aria-label="Words">${c.pool.map(ti=>{ const used=c.built.includes(ti); return `<button class="tok${used?' gone':''}" data-p="${ti}"${used||fb?' disabled':''}${used?' aria-hidden="true" tabindex="-1"':''}>${esc(c.toks[ti])}</button>`; }).join('')}</div>`;
+      foot=fb?'':`<button class="btn" id="go"${c.built.length===c.toks.length?'':' disabled'}>${btn}</button>`;
+    } else if(it.type==='match'){
+      const m=L.cur, inv={}; Object.entries(m.map).forEach(([l,r])=>inv[r]=+l);
+      const num=l=>Object.keys(m.map).map(Number).sort((a,b)=>a-b).indexOf(l)+1;
+      body+=`<p class="qtext">${esc(it.prompt||'Match the pairs.')}</p><p class="muted" style="margin:0;font-size:14px">Tap a word, then tap its meaning. Tap again to undo.</p><div class="mrow"><div class="mcol">${it.pairs.map((p,l)=>{
+        const pr=m.map[l]!=null, cls=fb?(m.map[l]===l?' right':' wrong'):pr?' paired':'';
+        return `<button class="choice${cls}" data-l="${l}" aria-pressed="${m.pick===l}"${fb?' disabled':''}><span>${esc(p[0])}</span>${pr?`<span class="num">${num(l)}</span>`:''}</button>`; }).join('')}</div><div class="mcol">${m.right.map(r=>{
+        const pl=inv[r], pr=pl!=null, cls=fb&&pr?(pl===r?' right':' wrong'):pr?' paired':'';
+        return `<button class="choice${cls}" data-r="${r}" aria-pressed="false"${fb?' disabled':''}><span>${esc(it.pairs[r][1])}</span>${pr?`<span class="num">${num(pl)}</span>`:''}</button>`; }).join('')}</div></div>`;
+      foot=fb?'':`<button class="btn" id="go"${Object.keys(m.map).length===it.pairs.length?'':' disabled'}>${btn}</button>`;
+    } else if(it.type==='writing'){
+      const wc=words(L.cur.val), ok=wc>=it.min_words&&wc<=it.max_words;
+      body+=`<p class="qtext">${inl(it.prompt)}</p><label for="gwr" class="muted" style="font-size:14px;font-weight:700">Your answer (${it.min_words}–${it.max_words} words). ${s.k==='pwrite'?'Your teacher reads it and may change your level.':'Your teacher will read it and give you feedback.'}</label><textarea class="field" id="gwr" maxlength="2000"${fb?' disabled':''}>${esc(L.cur.val||'')}</textarea><p class="wc${ok?' ok':wc>it.max_words?' over':''}" id="wc" aria-live="polite">${wc} word${wc===1?'':'s'}</p>`;
+      foot=fb?'':`<button class="btn" id="go"${ok?'':' disabled'}>${s.k==='pwrite'?'Send and see my result':'Send to my teacher'}</button>${s.k==='pwrite'?'<button class="btn ghost" id="skip">Skip and see my result</button>':''}`;
+    } else {
+      body+=`<div class="card"><p style="margin:0">This kind of activity (${esc(it.type)}) arrives in a later update. Tap Continue to go on.</p></div>`;
+      foot=`<button class="btn" id="skip">Continue</button>`;
+    }
+    if(fb){ const r=L.cur.res; ftc=r.ok||r.type==='sent'?'good':'bad';
+      foot=`<div class="fb" role="status"><h3>${r.type==='sent'?small(I.check)+' Sent to your teacher':r.ok?'Correct!':r.part?'Nearly!':'Not quite'}</h3>${r.ans?`<p class="ans">${r.ans}</p>`:''}${it.explanation?`<p>${esc(it.explanation)}</p>`:''}</div><button class="btn${ftc==='bad'?' bad':' good'}" id="go">Continue</button>`; }
+  }
+  if(L.quit) foot=`<div class="quitask"><p>${place?'Leave the placement test? Your answers will not count.':test?'Leave the test? Your answers will not count.':"Leave this lesson? You'll start it again next time."}</p><div class="two"><button class="btn ghost" id="qNo">Keep going</button><button class="btn bad" id="qYes">Leave</button></div></div>`, ftc='';
+  LS.innerHTML=hd+`<div class="bd"><div class="in">${body}</div></div><div class="ft${ftc?' '+ftc:''}"><div class="in">${foot}</div></div>`;
+  wire(first);
+}
+function wire(first){
+  const s=L.steps[L.i], it=s.it;
+  $('lsX').onclick=()=>{ L.quit=true; draw(); };
+  if(L.quit){ $('qNo').onclick=()=>{ L.quit=false; draw(); }; $('qYes').onclick=()=>closeLesson(); $('qNo').focus(); return; }
+  const go=$('go'), sk=$('skip');
+  if(sk) sk.onclick=next;
+  if(go) go.onclick=()=>{ if(!it||L.phase==='fb') next(); else check(); };
+  if(first){ const bd=LS.querySelector('.bd'); if(bd) bd.scrollTop=0; }
+  if(!it||L.phase==='fb'){ if(go&&L.phase==='fb') go.focus(); return; }
+  if(it.type==='mcq'||it.type==='tfng') LS.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{ const v=b.dataset.o; L.cur.sel=it.type==='mcq'?+v:v; draw(false); LS.querySelector(`[data-o="${v}"]`).focus(); });
+  if(it.type==='gapfill'||it.type==='transform'){ const inp=$('gin');
+    inp.oninput=()=>{ L.cur.val=inp.value; go.disabled=!inp.value.trim(); };
+    inp.onkeydown=e=>{ if(e.key==='Enter'&&inp.value.trim()){ e.preventDefault(); check(); } };
+    if(first) setTimeout(()=>inp.focus({preventScroll:true}),50); }
+  if(it.type==='order'){ const c=L.cur;
+    LS.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{ c.built.push(+b.dataset.p); draw(false); const nx=LS.querySelector('.opool .tok:not(.gone)'); (nx||$('go')).focus(); });
+    LS.querySelectorAll('[data-b]').forEach(b=>b.onclick=()=>{ c.built.splice(+b.dataset.b,1); draw(false); const t=LS.querySelector('#otray .tok:last-child')||LS.querySelector('.opool .tok:not(.gone)'); if(t) t.focus(); }); }
+  if(it.type==='match'){ const m=L.cur;
+    LS.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{ const l=+b.dataset.l; if(m.map[l]!=null){ delete m.map[l]; m.pick=l; } else m.pick=m.pick===l?null:l; draw(false); LS.querySelector(`[data-l="${l}"]`).focus(); });
+    LS.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{ const r=+b.dataset.r; const had=Object.keys(m.map).find(k=>m.map[k]===r);
+      if(had!=null&&m.pick==null){ delete m.map[had]; m.pick=+had; }
+      else if(m.pick!=null){ if(had!=null) delete m.map[had]; m.map[m.pick]=r; m.pick=null; }
+      draw(false); const nb=LS.querySelector(`[data-r="${r}"]`); if(nb) nb.focus(); }); }
+  if(it.type==='writing'){ const ta=$('gwr'), wc=$('wc');
+    ta.oninput=()=>{ L.cur.val=ta.value; const n=words(ta.value), ok=n>=it.min_words&&n<=it.max_words; wc.textContent=n+' word'+(n===1?'':'s')+(n>it.max_words?' · too long':''); wc.className='wc'+(ok?' ok':n>it.max_words?' over':''); go.disabled=!ok; }; }
+}
+function record(s,it,credit,resp){
+  if(L.mode==='place'){ const P=L.P, r=P.per[it.level]||(P.per[it.level]={n:0,ok:0}); r.n++; r.ok+=credit; L.got+=credit; L.tot++;
+    if(s.passage){ P.cur.n++; P.cur.ok+=credit; }
+    else { P.coreDone++;
+      if(credit===1){ P.streak=P.streak>0?P.streak+1:1; if(P.streak>=2&&P.lv<LEVELS.length-1){ P.lv++; P.streak=0; } }
+      else { P.streak=P.streak<0?P.streak-1:-1; if(P.streak<=-2&&P.lv>0){ P.lv--; P.streak=0; } } }
+    return; }
+  const k=itemKey(it), r=S.items[k]||(S.items[k]={n:0,ok:0});
+  r.n++; if(credit===1) r.ok++; r.last=String(resp).slice(0,200); r.at=Date.now();
+  it.tags.forEach(t=>{ const g=S.tags[t]||(S.tags[t]={n:0,ok:0}); g.n++; g.ok+=credit; const a=L.tagRes[t]||(L.tagRes[t]={n:0,ok:0}); a.n++; a.ok+=credit; });
+  if(s.k!=='review'){ L.got+=credit; L.tot++; }
+  saveLocal();
+}
+function check(){
+  const s=L.steps[L.i], it=s.it; let res, resp='';
+  if(it.type==='mcq'){ const ok=L.cur.sel===it.answer; res={ok,ans:ok?'':'Answer: '+esc(it.options[it.answer])}; resp=it.options[L.cur.sel]; record(s,it,ok?1:0,resp); }
+  else if(it.type==='tfng'){ const ok=L.cur.sel===it.answer, nm=v=>TFNG.find(t=>t[0]===v)[1]; res={ok,ans:ok?'':'Answer: '+nm(it.answer)}; resp=nm(L.cur.sel); record(s,it,ok?1:0,resp); }
+  else if(it.type==='gapfill'||it.type==='transform'){ const v=L.cur.val||'', ok=it.answers.some(a=>norm(a)===norm(v));
+    res={ok,ans:ok?(it.answers.length>1?'Also correct: '+it.answers.filter(a=>norm(a)!==norm(v)).map(esc).join(' · '):''):'Answer: '+esc(it.answers[0])}; resp=v; record(s,it,ok?1:0,v); }
+  else if(it.type==='order'){ const v=L.cur.built.map(i=>L.cur.toks[i]).join(' '), ok=it.answers.some(a=>normO(a)===normO(v));
+    res={ok,ans:ok?'':'Answer: '+esc(it.answers[0])}; resp=v; record(s,it,ok?1:0,v); }
+  else if(it.type==='match'){ const m=L.cur.map, n=it.pairs.length, good=it.pairs.filter((_,l)=>m[l]===l).length;
+    res={ok:good===n,part:good>0&&good<n,ans:good===n?'':`${good} of ${n} pairs right. `+it.pairs.filter((_,l)=>m[l]!==l).map(p=>`<b>${esc(p[0])}</b> = ${esc(p[1])}`).join('; ')};
+    resp=good+' of '+n+' pairs'; record(s,it,good/n,resp); }
+  else if(it.type==='writing'&&L.mode==='place'){ const text=String(L.cur.val||'').trim();
+    S.subs.push({id:'w'+Date.now().toString(36), kind:'placement', prompt:it.prompt, text, words:words(text), at:Date.now(), status:'pending'}); L.P.sent=true; res={type:'sent',ok:true}; }
+  else if(it.type==='writing'){ const text=String(L.cur.val||'').trim();
+    S.subs.push({id:'w'+Date.now().toString(36), unit:L.u.id, level:L.u.level, lesson:L.lesson.id, item:it.id, prompt:it.prompt, text, words:words(text), at:Date.now(), status:'pending'});
+    res={type:'sent',ok:true}; save(); }
+  L.cur.res=res; L.log.push({it,res,resp});
+  if(isTest()){ next(); return; }  // tests: no feedback until the end
+  L.phase='fb'; draw(false);
+}
+function next(){ L.quit=false; if(L.i<L.steps.length-1){ L.i++; enter(); } else if(L.mode==='place') placeNext(); else finish(); }
+function finish(){
+  const score=L.tot?L.got/L.tot:1, sc=Math.round(score*100)/100;
+  if(L.mode==='place'){
+    let res=LEVELS[0].id; LEVELS.forEach(l=>{ const r=L.P.per[l.id]; if(r&&r.n>=L.src.min_items&&r.ok/r.n>=L.src.pass) res=l.id; });
+    const old=S.placement||{};
+    S.placement={level:res, at:Date.now(), per:L.P.per, score:sc, attempts:(old.attempts||0)+1, wrote:!!L.P.sent};
+    S.level=res; S.levelSet={by:'placement',at:Date.now()}; L.result=res;
+  } else if(L.mode==='lesson'){
+    const id=L.lesson.id, r=S.lessons[id]||{best:0,attempts:0,done:false};
+    r.attempts++; r.best=Math.max(r.best,sc); r.last=sc;
+    L.first=!r.done&&score>=0.7; if(score>=0.7){ r.done=true; r.at=r.at||dkey(); }
+    S.lessons[id]=r;
+  } else {
+    const id=L.mode==='exit'?L.lv:L.src.id, bag=L.mode==='exit'?S.levels:S.units, r=bag[id]||{best:0,attempts:0};
+    r.attempts++; r.best=Math.max(r.best||0,sc); r.last=sc;
+    L.passed=score>=L.pass; L.first=L.passed&&!r.passed;
+    if(L.passed){ r.passed=true; r.at=r.at||dkey(); }
+    bag[id]=r;
+    // Passing the level exit test moves the student up a level. (Its writing and speaking parts, marked by the teacher, come later.)
+    if(L.mode==='exit'&&L.first){ const n=LEVELS[levelIdx(L.lv)+1]; if(n){ S.level=n.id; S.levelSet={by:'exit',at:Date.now()}; L.newLevel=n.id; } }
+  }
+  save(); L.done=true; L.score=score; drawDone();
+}
+function drawPlaceDone(){
+  const lv=LV[L.result], P=L.P, src=L.src;
+  const rows=LEVELS.filter(l=>P.per[l.id]).map(l=>{ const r=P.per[l.id], x=r.ok/r.n, ok=r.n>=src.min_items&&x>=src.pass;
+    return `<div class="lvrow" style="${tone(l.id)}"><b>${l.id}</b><div><span style="font-weight:700">${Math.round(r.ok*10)/10} of ${r.n} right · ${pc(x)}</span><small>${ok?'passed':r.n<src.min_items?'too few questions to count':'below '+pc(src.pass)}</small></div>${ok?`<span class="pill good">${small(I.check)}</span>`:''}</div>`; }).join('');
+  LS.innerHTML=`<div class="hd"><button class="x" id="lsX" aria-label="Close">${I.x}</button><div class="prog"><i style="width:100%"></i></div></div>
+  <div class="bd"><div class="in"><div class="done-hero" style="${tone(lv.id)}"><p class="steplbl">Your level</p><h1 style="color:var(--tone);font-size:56px;line-height:1">${lv.id}</h1><p style="margin:0;font-weight:800">${esc(lv.title)} · Stage ${lv.stage}</p></div>
+  <p style="margin:0">Your starting level is the highest level where you got at least ${pc(src.pass)} of the questions right.</p>
+  <div class="lvrows">${rows}</div>
+  ${!lv.units.length?`<div class="card"><p style="margin:0">${lv.id} units are being written. Until they're ready, ${fallbackLevel()?'you can start with '+fallbackLevel()+' and take it slowly.':'the levels below yours are open for practice on your Path.'}</p></div>`:''}
+  ${P.sent?'<p class="muted" style="margin:0">Your writing is with your teacher, who may change your level.</p>':''}
+  <p class="muted" style="margin:0;font-size:14px">You can take the test again on ${fmtDate(S.placement.at+PL.retake_days*DAY)}.</p></div></div>
+  <div class="ft"><div class="in"><button class="btn" id="dBack">Start learning</button></div></div>`;
+  const go=()=>{ TAB='home'; closeLesson(); }; $('lsX').onclick=go; $('dBack').onclick=go; $('dBack').focus();
+}
+function drawDone(){
+  if(L.mode==='place') return drawPlaceDone();
+  if(L.mode!=='lesson') return drawTestDone();
+  const pct=Math.round(100*L.score), passed=L.score>=0.7, nx=nextStep();
+  LS.innerHTML=`<div class="hd"><button class="x" id="lsX" aria-label="Close">${I.x}</button><div class="prog"><i style="width:100%"></i></div></div>
+  <div class="bd"><div class="in"><div class="done-hero"><h1 style="${passed?'':'color:var(--cobalt)'}">${passed?'Lesson complete!':'Nearly there'}</h1><p class="muted" style="margin:0">${esc(L.lesson.title)}</p>
+  <div class="res"><div style="--c:var(--good)"><span>Score</span><b>${pct}%</b></div><div style="--c:var(--cobalt)"><span>Questions</span><b>${L.tot}</b></div><div style="--c:var(--saffron)"><span>Best</span><b>${pc(S.lessons[L.lesson.id].best)}</b></div></div>
+  <p style="margin:8px 0 0">${passed?(L.first&&nx?(nx.t==='test'?'All lessons done: the unit test is open.':'The next lesson is open.'):L.first?'Well done! Your score is saved.':'Your best score is saved.'):'You need 70% to complete a lesson. Have another go: your best score is kept.'}</p></div></div></div>
+  <div class="ft"><div class="in">${passed&&nx?`<button class="btn" id="dNext">${nx.t==='lesson'?'Next lesson':nx.t==='test'?'Take the unit test':'Take the level exit test'}</button>`:''}${passed?'':`<button class="btn" id="dAgain">Try again</button>`}<button class="btn ghost" id="dBack">Back to my path</button></div></div>`;
+  doneWire(nx);
+}
+function doneWire(nx){
+  $('lsX').onclick=()=>closeLesson(); $('dBack').onclick=()=>closeLesson();
+  const a=$('dAgain'); if(a) a.onclick=()=>{ const m=L.mode, meta=L.meta, li=L.li; closeLesson(true); m==='lesson'?openLesson(meta,li):openTest(m,meta); };
+  const n=$('dNext'); if(n) n.onclick=()=>{ closeLesson(true); nx.t==='lesson'?openLesson(nx.u,nx.li):nx.t==='test'?openTest('unit',nx.u):openTest('exit',LV[nx.lv]); };
+  LS.querySelectorAll('[data-wl]').forEach(b=>b.onclick=()=>{ const u=L.meta, li=+b.dataset.wl; closeLesson(true); openLesson(u,li); });
+  ($('dNext')||$('dAgain')||$('dBack')).focus();
+}
+function drawTestDone(){
+  const pct=Math.round(100*L.score), passed=L.passed, nx=nextStep(), src=L.src;
+  // Weak areas: tags below the pass mark in this attempt, each with the lessons that practise it (spec section 7)
+  const weak=Object.entries(L.tagRes).map(([t,r])=>[t,r.ok/r.n]).filter(([,x])=>x<L.pass).sort((a,b)=>a[1]-b[1]);
+  const lessonsFor=t=>L.mode==='unit'?src.lessons.map((ls,li)=>[ls,li]).filter(([ls,li])=>lessonOpen(L.meta,li)&&lessonItems(ls).some(it=>it.tags.includes(t))):[];
+  const wrong=L.log.filter(x=>!x.res.ok);
+  let h=`<div class="done-hero"><h1 style="${passed?'':'color:var(--cobalt)'}">${passed?(L.mode==='exit'?'Level complete!':'Unit test passed!'):'Not yet'}</h1><p class="muted" style="margin:0">${esc(L.mode==='exit'?'Level '+L.lv+' exit test':src.title)}</p>
+  <div class="res"><div style="--c:${passed?'var(--good)':'var(--bad)'}"><span>Score</span><b>${pct}%</b></div><div style="--c:var(--cobalt)"><span>Pass mark</span><b>${pc(L.pass)}</b></div><div style="--c:var(--saffron)"><span>Best</span><b>${pc((L.mode==='exit'?S.levels[L.lv]:S.units[src.id]).best)}</b></div></div>
+  <p style="margin:8px 0 0">${passed?(L.newLevel?`You've moved up to ${L.newLevel}!`:L.first&&L.mode==='unit'?(nx&&nx.t==='exit'?'The level exit test is open.':nx?'The next unit is open.':'This unit is complete.'):'Your best score is saved.'):`You need ${pc(L.pass)} to pass. Practise the areas below, then try again.`}</p></div>`;
+  if(!passed&&weak.length) h+=`<h2 style="font-size:20px">Practise these</h2><div class="weak">${weak.map(([t,x])=>{ const ls=lessonsFor(t);
+    return `<div class="w"><b>${esc(tagName(t,src))} · ${pc(x)}</b>${ls.length?`<div class="row">${ls.map(([lsn,li])=>`<button class="btn ghost sm" data-wl="${li}">Lesson ${li+1}: ${esc(lsn.title)}</button>`).join('')}</div>`:''}</div>`; }).join('')}</div>`;
+  if(wrong.length) h+=`<h2 style="font-size:20px">Your mistakes</h2><ul class="rvl">${wrong.map(x=>`<li><b>${blanks(inl(x.it.prompt||'Match the pairs'))}</b><p>Your answer: ${esc(x.resp||'—')}</p>${x.res.ans?`<p class="ok">${x.res.ans}</p>`:''}${x.it.explanation?`<p class="muted">${esc(x.it.explanation)}</p>`:''}</li>`).join('')}</ul>`;
+  LS.innerHTML=`<div class="hd"><button class="x" id="lsX" aria-label="Close">${I.x}</button><div class="prog"><i style="width:100%"></i></div></div><div class="bd"><div class="in">${h}</div></div>
+  <div class="ft"><div class="in">${passed&&nx?`<button class="btn" id="dNext">${nx.t==='lesson'?'Start the next unit':nx.t==='test'?'Next unit test':'Take the level exit test'}</button>`:''}${passed?'':`<button class="btn" id="dAgain">Try again</button>`}<button class="btn ghost" id="dBack">Back to my path</button></div></div>`;
+  OPENU=null; doneWire(nx);
+}
+// Keyboard: Enter presses the main button; 1–5 picks a multiple-choice or True/False/Not Given answer.
+addEventListener('keydown',e=>{
+  if(!L||LS.hidden||L.done||L.quit) return; const t=e.target, typing=t&&(t.tagName==='TEXTAREA'||t.tagName==='INPUT');
+  const s=L.steps[L.i];
+  if(!typing&&/^[1-5]$/.test(e.key)&&s.it&&(s.it.type==='mcq'||s.it.type==='tfng')&&L.phase==='ask'){ const b=LS.querySelectorAll('[data-o]')[+e.key-1]; if(b){ b.click(); e.preventDefault(); } }
+  if(e.key==='Enter'&&!typing&&!(t&&t.tagName==='BUTTON')){ const g=$('go')||$('skip'); if(g&&!g.disabled){ e.preventDefault(); g.click(); } }
+});
+
+/* ---------- start ---------- */
+render();
+(async()=>{
+  try{ DB=await window.claude.use('db'); USER=await window.claude.use('user'); UID=await USER.id(); }catch(e){ return; }
+  try{ const snap=await DB.doc('students/'+UID).get(), d=snap.exists?snap.data():null;
+    if(d&&d.state&&(d.state.updatedAt||0)>(S.updatedAt||0)){ S=Object.assign(fresh(),d.state); if(!LV[S.level]) S.level='A2'; saveLocal(); SYNC='ok'; }
+    else if(S.updatedAt) push(); else SYNC='ok';
+  }catch(e){ SYNC='err'; }
+  // A level the teacher set in the Class tab (english_reviews/{uid}) wins if it is newer than the student's own.
+  try{ const r=await DB.doc('reviews/'+UID).get(), d=r.exists?r.data():null;
+    if(d&&d.level&&LV[d.level]&&(d.levelAt||0)>((S.levelSet||{}).at||0)){ S.level=d.level; S.levelSet={by:'teacher',at:d.levelAt}; save(); } }catch(e){}
+  try{ OWNER=await USER.isOwner(); }catch(e){}
+  if(OWNER) loadClass();
+  if(LS.hidden) render(); else renderNav();
+})();
+})();
+</script>

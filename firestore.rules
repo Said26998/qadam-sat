@@ -68,5 +68,22 @@ service cloud.firestore {
     match /ielts_logins/{name} {
       allow read, write: if isTeacher();
     }
+    // ---------- Qadam General English: collections start with english_ ----------
+    // One document per student, written only by that student (progress, lesson scores, writing sent for review).
+    match /english_students/{uid} {
+      allow read: if request.auth != null && (request.auth.uid == uid || isTeacher());
+      allow create, update: if request.auth != null && request.auth.uid == uid;
+      allow delete: if isTeacher();
+    }
+    // Teacher's marks and level or unit changes for one student: the teacher writes, that student reads.
+    match /english_reviews/{uid} {
+      allow read: if request.auth != null && (request.auth.uid == uid || isTeacher());
+      allow write: if isTeacher();
+    }
+    // Class settings for General English: every signed-in student reads, only the teacher writes.
+    match /english_class/{id} {
+      allow read: if request.auth != null;
+      allow write: if isTeacher();
+    }
   }
 }

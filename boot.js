@@ -1,10 +1,10 @@
-/* Qadam SAT and Qadam IELTS: sign-in gate and Firebase connection. Runs before the app starts.
-   Both courses share one sign-in. IELTS data lives in collections prefixed with ielts_, so it never touches SAT progress. */
+/* Qadam SAT, IELTS and General English: sign-in gate and Firebase connection. Runs before the app starts.
+   Both courses share one sign-in. IELTS data lives in collections prefixed with ielts_, General English in english_, so neither touches SAT progress. */
 (function () {
   'use strict';
   const cfg = window.QADAM_CONFIG || {};
   const $ = id => document.getElementById(id);
-  const PFX = window.QADAM_EXAM === 'ielts' ? 'ielts_' : '';
+  const PFX = window.QADAM_EXAM === 'ielts' ? 'ielts_' : window.QADAM_EXAM === 'english' ? 'english_' : '';
   const msg = (t, bad) => { const m = $('gMsg'); m.textContent = t || ''; m.className = 'gmsg' + (bad ? ' bad' : ''); };
   const configured = cfg.firebase && cfg.firebase.apiKey && !/^PASTE/.test(cfg.firebase.apiKey);
   if (!configured || !window.firebase) {
