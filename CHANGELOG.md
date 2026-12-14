@@ -22,7 +22,7 @@ Versions before 2.1 were numbered afterwards from the project history.
 
 ## 2.5.0 (2026-12-14)
 
-- New course: Qadam English, General English from A1 to C1 at your own pace. Find it in the course switch (SAT · IELTS · English). Two A2 units are ready: Ability & Personality, and Rules & Responsibilities.
+- New course: Qadam English, General English from A1 to C1 at your own pace. Find it in the course switch (SAT · IELTS · English). Six A2 units are ready: Ability & Personality, Rules & Responsibilities, Advice & Health, Deduction & Appearance, The Passive & Inventions, and Have Something Done.
 - Every lesson mixes grammar, new words and a reading text, then practice: multiple choice, gap-fill, matching, word order, rewriting sentences, and True / False / Not Given.
 - Pass a unit test (80%) to open the next unit. Already know a unit? Skip ahead and take its test straight away. If you don't pass, the app shows which areas to practise and which lessons help.
 - The Path tab shows every level from A1 to C1 and where you are.
@@ -31,6 +31,7 @@ Versions before 2.1 were numbered afterwards from the project history.
 ### Teacher
 
 - General English lives at english/ (source: source/english/app.html and source/english/content/). Units are JSON files, one per unit; build.py checks every file and stops with a clear message if one is broken. This covers milestones M1 and M2 of the spec: lesson player with all v1 activity types, unit tests with weak-area report, unlock rules (including skip ahead), level exit tests (add "exit_test": true for a level in levels.json and an exit-test.json file) and the path map. Writing is saved for your review; the review screen comes in M5.
+- A2 Units 2–6 are built from your Year 11 A2→B1 Lessons 2–6 (texts, words, practice, Support and Challenge tasks, homework sheets). Speaking tasks became writing tasks. Your final exam and the mid-course check are not in the repo: the unit tests use new questions, and no question repeats one from those papers.
 - M3, placement test: questions are in source/english/content/placement/items.json (original, 10 per level plus one reading text per level). The new **Class** tab in Qadam English (only on your account) shows each student's placement result and writing sample, and lets you set their level. The new level reaches the student the next time they open the app.
 - **Paste the new database rules** in Firebase > Firestore > Rules (with your email filled in). They add english_students, english_reviews and english_class. Until then, English progress is saved only on each student's phone.
 
