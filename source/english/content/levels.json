@@ -1,6 +1,6 @@
 [
   {"id": "A1", "stage": 1, "title": "Foundations I", "units": []},
-  {"id": "A2", "stage": 1, "title": "Foundations II", "units": ["unit-01", "unit-02"]},
+  {"id": "A2", "stage": 1, "title": "Foundations II", "units": ["unit-01", "unit-02", "unit-03", "unit-04", "unit-05", "unit-06"]},
   {"id": "B1", "stage": 2, "title": "Independent User", "units": []},
   {"id": "B2", "stage": 3, "title": "Exam Bridge", "units": []},
   {"id": "C1", "stage": 4, "title": "Exam Mastery", "units": []}
