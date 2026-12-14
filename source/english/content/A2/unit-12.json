@@ -1,0 +1,686 @@
+{
+  "id": "A2-unit-12",
+  "level": "A2",
+  "title": "Travel & Relative Clauses",
+  "tag_names": {
+    "relative-clauses": "Relative clauses: who, which, that, whose, where",
+    "vocab-travel": "Words for travel",
+    "reading": "Reading",
+    "writing-paragraph": "Writing"
+  },
+  "grammar": {
+    "tag": "relative-clauses",
+    "title": "Relative clauses: who, which, that, whose, where",
+    "rule_md": "- **who** for people: *The guide **who** showed us the city was very funny.*\n- **which** for things and animals: *The train **which** goes to Samarkand is very fast.*\n- **that** for people or things (not after a comma): *The hotel **that** we booked was near the sea.*\n- **whose** = his / her / their: *I met a girl **whose** father is a pilot.*\n- **where** for places: *This is the café **where** we had breakfast.*\n- You can leave out who / which / that when it is the object: *The souvenir (that) I bought was cheap.*\n- Extra information goes between commas, and *that* is not possible there: *Khiva, **which** is very old, is in the west.*",
+    "common_errors": [
+      {
+        "wrong": "The man which helped us was kind.",
+        "right": "The man who helped us was kind."
+      },
+      {
+        "wrong": "This is the hotel where we stayed there.",
+        "right": "This is the hotel where we stayed."
+      },
+      {
+        "wrong": "Bukhara, that is very old, has many mosques.",
+        "right": "Bukhara, which is very old, has many mosques."
+      }
+    ]
+  },
+  "vocabulary": [
+    {
+      "id": "v1",
+      "term": "destination",
+      "pos": "noun",
+      "meaning": "the place you are travelling to",
+      "example": "Our final destination was Khiva."
+    },
+    {
+      "id": "v2",
+      "term": "journey",
+      "pos": "noun",
+      "meaning": "travelling from one place to another",
+      "example": "The journey by train takes four hours."
+    },
+    {
+      "id": "v3",
+      "term": "trip",
+      "pos": "noun",
+      "meaning": "a short visit to a place",
+      "example": "We went on a school trip to the museum."
+    },
+    {
+      "id": "v4",
+      "term": "sightseeing",
+      "pos": "noun",
+      "meaning": "visiting famous places as a tourist",
+      "example": "We spent the day sightseeing in Samarkand."
+    },
+    {
+      "id": "v5",
+      "term": "tourist",
+      "pos": "noun",
+      "meaning": "a person who visits a place on holiday",
+      "example": "The city is full of tourists in spring."
+    },
+    {
+      "id": "v6",
+      "term": "guide",
+      "pos": "noun",
+      "meaning": "a person who shows tourists around",
+      "example": "Our guide knew everything about the city."
+    },
+    {
+      "id": "v7",
+      "term": "landmark",
+      "pos": "noun",
+      "meaning": "a famous building or place that is easy to see",
+      "example": "The Registan is the most famous landmark in Samarkand."
+    },
+    {
+      "id": "v8",
+      "term": "souvenir",
+      "pos": "noun",
+      "meaning": "something you buy to remember a place",
+      "example": "I bought a small plate as a souvenir."
+    },
+    {
+      "id": "v9",
+      "term": "accommodation",
+      "pos": "noun",
+      "meaning": "a place to stay, like a hotel",
+      "example": "The price includes accommodation and breakfast."
+    },
+    {
+      "id": "v10",
+      "term": "book",
+      "pos": "verb",
+      "meaning": "arrange to have a room, ticket or seat",
+      "example": "We booked our tickets online."
+    },
+    {
+      "id": "v11",
+      "term": "luggage",
+      "pos": "noun",
+      "meaning": "the bags you take on a journey",
+      "example": "Our luggage was too heavy."
+    },
+    {
+      "id": "v12",
+      "term": "abroad",
+      "pos": "adverb",
+      "meaning": "in or to another country",
+      "example": "I've never been abroad."
+    },
+    {
+      "id": "v13",
+      "term": "set off",
+      "pos": "phrasal verb",
+      "meaning": "start a journey",
+      "example": "We set off early in the morning."
+    },
+    {
+      "id": "v14",
+      "term": "check in",
+      "pos": "phrasal verb",
+      "meaning": "arrive and give your name at a hotel or airport",
+      "example": "We checked in at the hotel at three."
+    }
+  ],
+  "lessons": [
+    {
+      "id": "A2-u12-l1",
+      "title": "A class trip",
+      "words": [
+        "v1",
+        "v2",
+        "v3",
+        "v4",
+        "v6",
+        "v7",
+        "v8",
+        "v9",
+        "v13"
+      ],
+      "input": {
+        "type": "reading",
+        "title": "A class trip",
+        "text_md": "Last spring our class went on a three-day **trip** to Samarkand and Bukhara. We **set off** from Tashkent at 7 am on the fast train, which takes only two hours to Samarkand.\n\nOur **guide** was a woman called Zulfiya, whose grandfather was an architect. She showed us the Registan, the **landmark** that is on many postcards of Uzbekistan. \"This is the square where people came to hear important news,\" she told us.\n\nIn the afternoon we went **sightseeing** in the old town. I bought a **souvenir** for my mum: a small blue plate which was painted by hand.\n\nThe **accommodation** in Bukhara was a small family hotel. The owner, who spoke four languages, made us plov on the last night. It was the best **journey** I've ever had, and Bukhara is now my favourite **destination**."
+      },
+      "activities": [
+        {
+          "id": "a1",
+          "type": "mcq",
+          "tags": [
+            "relative-clauses"
+          ],
+          "prompt": "The guide ______ showed us the city was very funny.",
+          "options": [
+            "who",
+            "which",
+            "where"
+          ],
+          "answer": 0,
+          "explanation": "People: who."
+        },
+        {
+          "id": "a2",
+          "type": "mcq",
+          "tags": [
+            "relative-clauses"
+          ],
+          "prompt": "This is the square ______ people heard important news.",
+          "options": [
+            "where",
+            "which",
+            "who"
+          ],
+          "answer": 0,
+          "explanation": "Places: where."
+        },
+        {
+          "id": "a3",
+          "type": "gapfill",
+          "tags": [
+            "relative-clauses"
+          ],
+          "prompt": "Our guide was a woman ______ grandfather was an architect.",
+          "answers": [
+            "whose"
+          ],
+          "explanation": "whose = her."
+        },
+        {
+          "id": "a4",
+          "type": "gapfill",
+          "tags": [
+            "relative-clauses"
+          ],
+          "prompt": "I bought a blue plate ______ was painted by hand.",
+          "answers": [
+            "which",
+            "that"
+          ],
+          "explanation": "Things: which or that."
+        },
+        {
+          "id": "a5",
+          "type": "match",
+          "tags": [
+            "vocab-travel"
+          ],
+          "prompt": "Match each word to its meaning.",
+          "pairs": [
+            [
+              "destination",
+              "the place you travel to"
+            ],
+            [
+              "souvenir",
+              "something to remember a place"
+            ],
+            [
+              "landmark",
+              "a famous building or place"
+            ],
+            [
+              "accommodation",
+              "a place to stay"
+            ],
+            [
+              "set off",
+              "start a journey"
+            ]
+          ]
+        },
+        {
+          "id": "a6",
+          "type": "mcq",
+          "tags": [
+            "reading",
+            "relative-clauses"
+          ],
+          "prompt": "Who made plov for the students?",
+          "options": [
+            "the hotel owner",
+            "Zulfiya",
+            "the teacher"
+          ],
+          "answer": 0,
+          "explanation": "\"The owner, who spoke four languages, made us plov\"."
+        },
+        {
+          "id": "a7",
+          "type": "writing",
+          "tags": [
+            "writing-paragraph",
+            "relative-clauses"
+          ],
+          "prompt": "Write about a trip you remember. Use who, which, where and whose at least once each, and at least four words from this lesson.",
+          "min_words": 50,
+          "max_words": 90
+        }
+      ],
+      "exit_check": [
+        {
+          "id": "x1",
+          "type": "mcq",
+          "tags": [
+            "relative-clauses"
+          ],
+          "prompt": "Which sentence is correct?",
+          "options": [
+            "The man who helped us was kind.",
+            "The man which helped us was kind.",
+            "The man where helped us was kind."
+          ],
+          "answer": 0,
+          "explanation": "People: who."
+        },
+        {
+          "id": "x2",
+          "type": "gapfill",
+          "tags": [
+            "vocab-travel"
+          ],
+          "prompt": "We set ______ early in the morning.",
+          "answers": [
+            "off"
+          ],
+          "explanation": "set off = start a journey."
+        },
+        {
+          "id": "x3",
+          "type": "mcq",
+          "tags": [
+            "relative-clauses"
+          ],
+          "prompt": "Bukhara, ______ is very old, has many mosques.",
+          "options": [
+            "which",
+            "that",
+            "who"
+          ],
+          "answer": 0,
+          "explanation": "After a comma: which, not that."
+        }
+      ]
+    },
+    {
+      "id": "A2-u12-l2",
+      "title": "My first time abroad",
+      "words": [
+        "v5",
+        "v10",
+        "v11",
+        "v12",
+        "v14"
+      ],
+      "input": {
+        "type": "reading",
+        "title": "My first time abroad",
+        "text_md": "Last summer I went **abroad** for the first time. My aunt, who lives in Istanbul, invited me to stay with her family for two weeks.\n\nMy dad **booked** the plane tickets online. The day before the flight, I packed my **luggage**: a big suitcase and a small bag which I could take on the plane. At the airport we **checked in** two hours early, because my dad hates being late.\n\nIstanbul is a city where Europe and Asia meet. There were **tourists** everywhere! My cousin, whose English is perfect, took me to the Grand Bazaar. I bought a lamp that changes colour, and some sweets that I gave to my friends.\n\nThe thing that surprised me most was the sea. I had never seen the sea before, and I swam every day. I can't wait to go back."
+      },
+      "activities": [
+        {
+          "id": "b1",
+          "type": "order",
+          "tags": [
+            "relative-clauses"
+          ],
+          "prompt": "Put the words in the right order.",
+          "answers": [
+            "Istanbul is a city where Europe and Asia meet"
+          ],
+          "explanation": "where for places."
+        },
+        {
+          "id": "b2",
+          "type": "order",
+          "tags": [
+            "relative-clauses"
+          ],
+          "prompt": "Put the words in the right order.",
+          "answers": [
+            "The lamp that I bought changes colour"
+          ],
+          "explanation": "that for things."
+        },
+        {
+          "id": "b3",
+          "type": "transform",
+          "tags": [
+            "relative-clauses"
+          ],
+          "prompt": "Join the two sentences with the word in capitals.\n\n*My aunt lives in Istanbul. She invited me.* (WHO)",
+          "answers": [
+            "My aunt, who lives in Istanbul, invited me",
+            "My aunt who lives in Istanbul invited me"
+          ],
+          "explanation": "who for people; extra information goes between commas."
+        },
+        {
+          "id": "b4",
+          "type": "reading",
+          "tags": [
+            "reading"
+          ],
+          "prompt": "Read the hotel advert, then answer the questions.",
+          "title": "A hotel advert",
+          "text_md": "**Hotel Silk Road, Khiva**\n\nA family hotel which is five minutes from the old city walls. All rooms have air conditioning and free Wi-Fi. Breakfast, which is served on the roof, is included in the price. Book directly with us and get a free airport taxi. Check-in from 2 pm.",
+          "questions": [
+            {
+              "id": "b4a",
+              "type": "tfng",
+              "tags": [
+                "reading"
+              ],
+              "prompt": "The hotel is near the old city walls.",
+              "answer": "true",
+              "explanation": "\"five minutes from the old city walls\"."
+            },
+            {
+              "id": "b4b",
+              "type": "tfng",
+              "tags": [
+                "reading"
+              ],
+              "prompt": "You pay extra for breakfast.",
+              "answer": "false",
+              "explanation": "\"Breakfast… is included in the price\"."
+            },
+            {
+              "id": "b4c",
+              "type": "tfng",
+              "tags": [
+                "reading"
+              ],
+              "prompt": "The hotel has a swimming pool.",
+              "answer": "not given",
+              "explanation": "The advert does not mention a pool."
+            },
+            {
+              "id": "b4d",
+              "type": "mcq",
+              "tags": [
+                "reading"
+              ],
+              "prompt": "How can you get a free airport taxi?",
+              "options": [
+                "Book directly with the hotel.",
+                "Arrive after 2 pm.",
+                "Eat breakfast on the roof."
+              ],
+              "answer": 0,
+              "explanation": "\"Book directly with us and get a free airport taxi\"."
+            }
+          ]
+        },
+        {
+          "id": "b5",
+          "type": "mcq",
+          "tags": [
+            "vocab-travel"
+          ],
+          "prompt": "I've never been ______. I've only travelled in Uzbekistan.",
+          "options": [
+            "abroad",
+            "tourist",
+            "luggage"
+          ],
+          "answer": 0,
+          "explanation": "abroad = in or to another country."
+        },
+        {
+          "id": "b6",
+          "type": "gapfill",
+          "tags": [
+            "vocab-travel"
+          ],
+          "prompt": "We checked ______ at the airport two hours early.",
+          "answers": [
+            "in"
+          ],
+          "explanation": "check in."
+        },
+        {
+          "id": "b7",
+          "type": "writing",
+          "tags": [
+            "writing-paragraph",
+            "relative-clauses"
+          ],
+          "prompt": "Write about a place you would like to visit abroad. Why? What would you see there? Use at least three relative clauses (who, which, where, that, whose).",
+          "min_words": 40,
+          "max_words": 70
+        }
+      ],
+      "exit_check": [
+        {
+          "id": "y1",
+          "type": "mcq",
+          "tags": [
+            "relative-clauses"
+          ],
+          "prompt": "My cousin, ______ English is perfect, took me to the bazaar.",
+          "options": [
+            "whose",
+            "who",
+            "which"
+          ],
+          "answer": 0,
+          "explanation": "whose = his/her."
+        },
+        {
+          "id": "y2",
+          "type": "mcq",
+          "tags": [
+            "relative-clauses"
+          ],
+          "prompt": "This is the hotel ______ we stayed.",
+          "options": [
+            "where",
+            "which",
+            "who"
+          ],
+          "answer": 0,
+          "explanation": "Places: where."
+        },
+        {
+          "id": "y3",
+          "type": "gapfill",
+          "tags": [
+            "vocab-travel"
+          ],
+          "prompt": "Our ______ was very heavy: two suitcases and a big bag.",
+          "answers": [
+            "luggage"
+          ],
+          "explanation": "luggage = the bags you take on a journey."
+        }
+      ]
+    }
+  ],
+  "unit_test": {
+    "pass_mark": 0.8,
+    "items": [
+      {
+        "id": "t1",
+        "type": "mcq",
+        "tags": [
+          "relative-clauses"
+        ],
+        "prompt": "A tourist is a person ______ visits a place on holiday.",
+        "options": [
+          "who",
+          "which",
+          "where"
+        ],
+        "answer": 0,
+        "explanation": "People: who."
+      },
+      {
+        "id": "t2",
+        "type": "mcq",
+        "tags": [
+          "relative-clauses"
+        ],
+        "prompt": "Is this the bus ______ goes to the airport?",
+        "options": [
+          "which",
+          "who",
+          "where"
+        ],
+        "answer": 0,
+        "explanation": "Things: which or that."
+      },
+      {
+        "id": "t3",
+        "type": "mcq",
+        "tags": [
+          "relative-clauses"
+        ],
+        "prompt": "That's the restaurant ______ we had my birthday dinner.",
+        "options": [
+          "where",
+          "which",
+          "whose"
+        ],
+        "answer": 0,
+        "explanation": "Places: where."
+      },
+      {
+        "id": "t4",
+        "type": "gapfill",
+        "tags": [
+          "relative-clauses"
+        ],
+        "prompt": "I have a friend ______ mother is a pilot.",
+        "answers": [
+          "whose"
+        ],
+        "explanation": "whose = his/her."
+      },
+      {
+        "id": "t5",
+        "type": "gapfill",
+        "tags": [
+          "relative-clauses"
+        ],
+        "prompt": "The souvenirs ______ we bought were cheap.",
+        "answers": [
+          "that",
+          "which"
+        ],
+        "explanation": "Things: that or which."
+      },
+      {
+        "id": "t6",
+        "type": "transform",
+        "tags": [
+          "relative-clauses"
+        ],
+        "prompt": "Join the two sentences with the word in capitals.\n\n*I met a guide. He spoke five languages.* (WHO)",
+        "answers": [
+          "I met a guide who spoke five languages"
+        ],
+        "explanation": "who for people."
+      },
+      {
+        "id": "t7",
+        "type": "order",
+        "tags": [
+          "relative-clauses"
+        ],
+        "prompt": "Put the words in the right order.",
+        "answers": [
+          "This is the hotel where we stayed"
+        ],
+        "explanation": "where for places."
+      },
+      {
+        "id": "t8",
+        "type": "match",
+        "tags": [
+          "vocab-travel"
+        ],
+        "prompt": "Match each word to its meaning.",
+        "pairs": [
+          [
+            "journey",
+            "travelling from one place to another"
+          ],
+          [
+            "guide",
+            "shows tourists around"
+          ],
+          [
+            "book",
+            "arrange a room or a ticket"
+          ],
+          [
+            "check in",
+            "give your name at a hotel or airport"
+          ]
+        ]
+      },
+      {
+        "id": "t9",
+        "type": "reading",
+        "tags": [
+          "reading"
+        ],
+        "prompt": "Read the postcard, then answer the questions.",
+        "title": "A postcard from Khiva",
+        "text_md": "Dear Grandma, I'm writing from Khiva, which is like a museum in the open air! Our guide, whose name is Bekzod, took us up a tower where you can see the whole city. Tomorrow we're going to Nukus by bus. The journey takes three hours. Love, Kamila",
+        "questions": [
+          {
+            "id": "t9a",
+            "type": "tfng",
+            "tags": [
+              "reading"
+            ],
+            "prompt": "Kamila went up a tower in Khiva.",
+            "answer": "true",
+            "explanation": "\"took us up a tower\"."
+          },
+          {
+            "id": "t9b",
+            "type": "tfng",
+            "tags": [
+              "reading"
+            ],
+            "prompt": "Kamila is going to Nukus by train.",
+            "answer": "false",
+            "explanation": "By bus."
+          },
+          {
+            "id": "t9c",
+            "type": "tfng",
+            "tags": [
+              "reading"
+            ],
+            "prompt": "Kamila bought a souvenir for her grandma.",
+            "answer": "not given",
+            "explanation": "The postcard does not say."
+          }
+        ]
+      },
+      {
+        "id": "t10",
+        "type": "mcq",
+        "tags": [
+          "vocab-travel"
+        ],
+        "prompt": "We spent the whole day ______ in Samarkand.",
+        "options": [
+          "sightseeing",
+          "checking in",
+          "abroad"
+        ],
+        "answer": 0,
+        "explanation": "sightseeing = visiting famous places."
+      }
+    ]
+  }
+}
