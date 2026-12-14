@@ -20,6 +20,19 @@ A version with no student bullets (for example a quiet fix) does not pop up "Wha
 
 Versions before 2.1 were numbered afterwards from the project history.
 
+## 2.8.0 (2026-12-15)
+
+- Qadam English: B1 is complete! Nine new units: Books & Films, Careers, Rules & Abilities, Town & Country, Tourism, The Internet, Sport & Health, Interests and The Environment.
+- New third lessons in four B1 units: Summers with Grandma (*would*), The Great Laptop Mystery (reporting verbs), Could you tell me…? (polite questions) and If only… (the third conditional).
+- A B1 exit test: pass it to move up to B2.
+- Deduction & Appearance has new stories, words and questions. If you've already finished it, your progress is kept.
+
+### Teacher
+
+- B1 now follows the plan in source/english/SYLLABUS.md (your school A2 list). B2 still has only one unit, so students who pass the B1 exit test will find little there until the B2 units are written.
+- Deduction & Appearance (B1 Unit 4) has been rewritten. It used to follow your Lesson 4 slides very closely (the same story and definitions), so students now see different material in the app. A few sentences in other B1 units that were close to your slides or the mid-course check were also reworded.
+- All new content is original.
+
 ## 2.7.0 (2026-12-14)
 
 - Qadam English: A1 is open! Twelve beginner units, from "Hello! People & Countries" to "Plans & Celebrations", and an A1 exit test that moves you up to A2.

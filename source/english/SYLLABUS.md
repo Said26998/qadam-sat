@@ -92,23 +92,23 @@ This is the plan for every level, A1 to C1. New units follow it, and a unit that
 
 | # | Unit | Grammar | Topic | Status |
 |---|---|---|---|---|
-| 1 | Childhood: used to | used to, would, be / get used to; always + present continuous (*She's always complaining*) | childhood, town and country life | ✅ moved from A2, ➕ lesson on *would* |
-| 2 | Books & Films | past perfect simple and continuous (narrative tenses) | books, films; writing a story | 🆕 |
-| 3 | Careers | present perfect continuous vs simple | careers, education, qualifications | 🆕 |
+| 1 | Childhood: used to | used to, would, be / get used to; always + present continuous (*She's always complaining*) | childhood, town and country life | ✅ moved from A2, lesson on *would* added |
+| 2 | Books & Films | past perfect simple and continuous (narrative tenses) | books, films; writing a story | ✅ |
+| 3 | Careers | present perfect continuous vs simple | careers, education, qualifications | ✅ |
 | 4 | Deduction & Appearance | must / might / could / can't (present) | appearance | ✅ |
-| 5 | Rules at Work and School | have to, need to, be supposed to, be allowed to; could / was able to / managed to | work, school | 🆕 |
-| 6 | News & Reported Speech | say and tell, reported statements | media | ✅ ➕ |
-| 7 | Jobs & Reported Questions | reported questions; indirect questions (*Do you know where…?*, *I wonder if…*) | work | ✅ ➕ |
-| 8 | Money & the Second Conditional | second conditional, wish + past simple, would for imaginary situations | money | ✅ ➕ |
-| 9 | Town & Country | although, even though, however, despite, in spite of, in case | town and country life; advantages and disadvantages | 🆕 |
-| 10 | Tourism | passive: present perfect and future; make, let, do | tourism, buildings | 🆕 |
-| 11 | The Internet | reflexive pronouns; extra-information relative clauses; verbs with two objects | the internet, abbreviations | 🆕 |
-| 12 | Sport & Health | look / feel / sound / taste like; as / like / such as; both … and, either … or, neither … nor | sport, health | 🆕 |
-| 13 | Interests | gerunds and infinitives (review), Would you mind / like…?; so do I / neither do I; echo questions | interests, free time | 🆕 |
-| 14 | The Environment | word formation, prefixes and suffixes, compound words | pollution, the environment | 🆕 |
-| | **B1 exit test** | | | 🆕 |
+| 5 | Rules at Work and School | have to, need to, be supposed to, be allowed to; could / was able to / managed to | work, school | ✅ |
+| 6 | News & Reported Speech | say and tell, reported statements | media | ✅ |
+| 7 | Jobs & Reported Questions | reported questions; indirect questions (*Do you know where…?*, *I wonder if…*) | work | ✅ |
+| 8 | Money & the Second Conditional | second conditional, wish + past simple, would for imaginary situations | money | ✅ |
+| 9 | Town & Country | although, even though, however, despite, in spite of, in case | town and country life; advantages and disadvantages | ✅ |
+| 10 | Tourism | passive: present perfect and future; make, let, do | tourism, buildings | ✅ |
+| 11 | The Internet | reflexive pronouns; extra-information relative clauses; verbs with two objects | the internet, abbreviations | ✅ |
+| 12 | Sport & Health | look / feel / sound / taste like; as / like / such as; both … and, either … or, neither … nor | sport, health | ✅ |
+| 13 | Interests | gerunds and infinitives (review), Would you mind / like…?; so do I / neither do I; echo questions | interests, free time | ✅ |
+| 14 | The Environment | word formation, prefixes and suffixes, compound words | pollution, the environment | ✅ |
+| | **B1 exit test** | | | ✅ |
 
-**Lessons to add to existing B1 units**
+**Lessons added to existing B1 units** ✅
 
 - News & Reported Speech: a lesson on reporting verbs: *agree to*, *remind someone to*, *suggest that*, *accuse of*, *deny + -ing*, *refuse to*.
 - Jobs & Reported Questions: a lesson on indirect questions.
@@ -170,14 +170,14 @@ Each B2 unit has three lessons: two on the topic and grammar, and one on idioms,
 |---|---|---|---|
 | A1 | 12 | 0 | 12 |
 | A2 | 17 | 0 | 17 |
-| B1 | 5 (+4 lessons to add) | 9 | 14 |
+| B1 | 14 | 0 | 14 |
 | B2 | 1 | 11 | 12 |
 | C1 | 0 | 12 | 12 |
 
-That leaves 32 new units and 4 new lessons, for B1, B2 and C1. Each level is one pull request, in this order:
+That leaves 23 new units, for B2 and C1. Each level is one pull request, in this order:
 
 1. A1 and A2 ✅
-2. B1
+2. B1 ✅
 3. B2
 4. C1
 

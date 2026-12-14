@@ -12,11 +12,11 @@
   "grammar": {
     "tag": "reported-speech",
     "title": "Reported speech: say and tell",
-    "rule_md": "- We use reported speech to say what someone said. The verb usually moves one step back into the past:\n  - *am / is* → **was**, *are* → **were**: *\"I'm busy.\"* → *She said she **was** busy.*\n  - present simple → **past simple**: *\"I like it.\"* → *He said he **liked** it.*\n  - *will* → **would**, *can* → **could**: *\"I'll help.\"* → *She said she **would** help.*\n  - past simple / present perfect → **had + past participle**: *\"We've finished.\"* → *They said they **had finished**.*\n- **say** (something): *He said (that) he was tired.* **tell** + person: *He told **me** (that) he was tired.*\n- Pronouns and time words change too: *I → he/she*, *today → that day*, *tomorrow → the next day*, *here → there*.",
+    "rule_md": "- We use reported speech to say what someone said. The verb usually moves one step back into the past:\n  - *am / is* → **was**, *are* → **were**: *\"I'm busy.\"* → *She said she **was** busy.*\n  - present simple → **past simple**: *\"I like it.\"* → *He said he **liked** it.*\n  - *will* → **would**, *can* → **could**: *\"I'll help.\"* → *She said she **would** help.*\n  - past simple / present perfect → **had + past participle**: *\"We've finished.\"* → *They said they **had finished**.*\n- **say** (something): *He said (that) he was tired.* **tell** + person: *He told **me** (that) he was tired.*\n- Pronouns and time words change too: *I → he/she*, *today → that day*, *tomorrow → the next day*, *here → there*.\n- **Reporting verbs** tell us what kind of thing someone said:\n  - **+ to + verb:** *agree, refuse, offer, promise*: *He **refused to answer** the question.*\n  - **+ person + to + verb:** *remind, warn, advise, ask, tell*: *She **reminded me to bring** my passport.*\n  - **+ -ing:** *deny, admit, suggest*: *He **denied taking** the money.* · *She **suggested going** by train.*\n  - **+ preposition + -ing:** *accuse someone of, apologise for*: *They **accused him of lying**.*",
     "common_errors": [
       {
-        "wrong": "She told that she was tired.",
-        "right": "She said that she was tired."
+        "wrong": "He told that he was hungry.",
+        "right": "He said that he was hungry."
       },
       {
         "wrong": "He said me the answer.",
@@ -126,6 +126,27 @@
       "pos": "phrasal verb",
       "meaning": "try to find the facts about something",
       "example": "The police are looking into the accident."
+    },
+    {
+      "id": "v15",
+      "term": "deny",
+      "pos": "verb",
+      "meaning": "say that something is not true",
+      "example": "He denied breaking the window."
+    },
+    {
+      "id": "v16",
+      "term": "admit",
+      "pos": "verb",
+      "meaning": "agree, often unhappily, that something is true",
+      "example": "She admitted that she was wrong."
+    },
+    {
+      "id": "v17",
+      "term": "accuse",
+      "pos": "verb",
+      "meaning": "say that someone has done something wrong",
+      "example": "They accused the company of lying."
     }
   ],
   "lessons": [
@@ -267,9 +288,9 @@
           ],
           "prompt": "Which sentence is correct?",
           "options": [
-            "She said that she was tired.",
-            "She told that she was tired.",
-            "She said me that she was tired."
+            "Bahrom said that the shop was closed.",
+            "Bahrom told that the shop was closed.",
+            "Bahrom said me that the shop was closed."
           ],
           "answer": 0,
           "explanation": "say + that…; tell + person."
@@ -499,6 +520,169 @@
           "explanation": "fake news = false stories."
         }
       ]
+    },
+    {
+      "id": "B1-u03-l3",
+      "title": "The missing cup",
+      "words": [
+        "v15",
+        "v16",
+        "v17"
+      ],
+      "input": {
+        "type": "reading",
+        "title": "The missing cup",
+        "text_md": "**School news: The Case of the Missing Cup**\n\nLast week, the football cup that our team won in May disappeared from the sports hall. The head teacher, Mrs Karimova, held a meeting to find out what had happened to it.\n\nFirst, she **accused** Sardor **of taking** it, because he was the last player in the hall. Sardor **denied taking** the cup. He said he had left at 5:30 and that the cup had still been on the shelf.\n\nThen the cleaner, Mr Usmonov, **admitted leaving** the door open while he was cleaning the corridor. He **apologised for** not locking it.\n\nMrs Karimova **asked** everyone **to check** their bags and lockers. One student **refused to open** his locker at first, but finally he **agreed to do** it. There was no cup inside – just a birthday cake for his friend!\n\nIn the end, the PE teacher, Mr Rakhimov, **admitted that** he had taken the cup to a shop to have the team's name put on it, and had forgotten to tell anyone. He **offered to buy** cakes for the whole team to say sorry. Mrs Karimova **reminded** all the teachers **to write** in the book when they take anything out of the school."
+      },
+      "activities": [
+        {
+          "id": "a1",
+          "type": "mcq",
+          "tags": [
+            "reported-speech"
+          ],
+          "prompt": "Sardor ______ taking the cup.",
+          "options": [
+            "denied",
+            "refused",
+            "reminded"
+          ],
+          "answer": 0,
+          "explanation": "deny + -ing = say it isn't true."
+        },
+        {
+          "id": "a2",
+          "type": "mcq",
+          "tags": [
+            "reported-speech"
+          ],
+          "prompt": "One student refused ______ his locker.",
+          "options": [
+            "to open",
+            "opening",
+            "open"
+          ],
+          "answer": 0,
+          "explanation": "refuse + to."
+        },
+        {
+          "id": "a3",
+          "type": "mcq",
+          "tags": [
+            "reported-speech"
+          ],
+          "prompt": "Mrs Karimova reminded the teachers ______ in the book.",
+          "options": [
+            "to write",
+            "writing",
+            "that write"
+          ],
+          "answer": 0,
+          "explanation": "remind + person + to."
+        },
+        {
+          "id": "a4",
+          "type": "gapfill",
+          "tags": [
+            "reported-speech"
+          ],
+          "prompt": "They accused Sardor ______ taking the cup.",
+          "answers": [
+            "of"
+          ],
+          "explanation": "accuse someone of + -ing."
+        },
+        {
+          "id": "a5",
+          "type": "transform",
+          "tags": [
+            "reported-speech"
+          ],
+          "prompt": "Report the sentence with the word in capitals.\n\n*\"I'll buy cakes for the whole team,\" said Mr Rakhimov.* (OFFERED)",
+          "answers": [
+            "Mr Rakhimov offered to buy cakes for the whole team",
+            "He offered to buy cakes for the whole team"
+          ],
+          "explanation": "offer + to + verb."
+        },
+        {
+          "id": "a6",
+          "type": "match",
+          "tags": [
+            "vocab-media"
+          ],
+          "prompt": "Match each word to its meaning.",
+          "pairs": [
+            [
+              "deny",
+              "say something is not true"
+            ],
+            [
+              "admit",
+              "agree that something is true"
+            ],
+            [
+              "accuse",
+              "say someone did something wrong"
+            ]
+          ]
+        },
+        {
+          "id": "a7",
+          "type": "writing",
+          "tags": [
+            "writing-paragraph",
+            "reported-speech"
+          ],
+          "prompt": "Report a disagreement or an argument you have seen or heard about. Use at least four reporting verbs: agree, refuse, deny, admit, suggest, remind, accuse, apologise.",
+          "min_words": 90,
+          "max_words": 140
+        }
+      ],
+      "exit_check": [
+        {
+          "id": "x1",
+          "type": "mcq",
+          "tags": [
+            "reported-speech"
+          ],
+          "prompt": "She suggested ______ by train.",
+          "options": [
+            "going",
+            "to go",
+            "that go"
+          ],
+          "answer": 0,
+          "explanation": "suggest + -ing."
+        },
+        {
+          "id": "x2",
+          "type": "mcq",
+          "tags": [
+            "reported-speech"
+          ],
+          "prompt": "My dad warned me ______ late.",
+          "options": [
+            "not to be",
+            "not being",
+            "don't be"
+          ],
+          "answer": 0,
+          "explanation": "warn + person + not to."
+        },
+        {
+          "id": "x3",
+          "type": "gapfill",
+          "tags": [
+            "vocab-media"
+          ],
+          "prompt": "He finally ______ that he had made a mistake.",
+          "answers": [
+            "admitted"
+          ],
+          "explanation": "admit = agree it is true."
+        }
+      ]
     }
   ],
   "unit_test": {
@@ -540,7 +724,7 @@
         "tags": [
           "reported-speech"
         ],
-        "prompt": "\"I'll help you tomorrow,\" Lola told me. → Lola told me she would help me ______.",
+        "prompt": "\"We'll fix the roof tomorrow,\" the builders said. → The builders said they would fix the roof ______.",
         "options": [
           "the next day",
           "tomorrow",
@@ -666,6 +850,36 @@
             "explanation": "She only said she needed a holiday first."
           }
         ]
+      },
+      {
+        "id": "t11",
+        "type": "mcq",
+        "tags": [
+          "reported-speech"
+        ],
+        "prompt": "The player denied ______ the referee.",
+        "options": [
+          "hitting",
+          "to hit",
+          "hit"
+        ],
+        "answer": 0,
+        "explanation": "deny + -ing."
+      },
+      {
+        "id": "t12",
+        "type": "transform",
+        "tags": [
+          "reported-speech"
+        ],
+        "prompt": "Report the sentence with the word in capitals.\n\n*\"Don't forget your keys,\" Mum said to me.* (REMINDED)",
+        "answers": [
+          "Mum reminded me to take my keys",
+          "Mum reminded me not to forget my keys",
+          "She reminded me not to forget my keys",
+          "She reminded me to take my keys"
+        ],
+        "explanation": "remind + person + to."
       },
       {
         "id": "t10",

@@ -1,0 +1,687 @@
+{
+  "id": "B1-unit-07",
+  "level": "B1",
+  "title": "Books & Films: Telling Stories",
+  "tag_names": {
+    "reading": "Reading",
+    "writing-paragraph": "Writing",
+    "past-perfect": "Narrative tenses: past perfect simple and continuous",
+    "vocab-books-films": "Words for books and films"
+  },
+  "grammar": {
+    "tag": "past-perfect",
+    "title": "Narrative tenses: the past perfect",
+    "rule_md": "- **Past perfect simple** = **had + past participle**, for something that happened *before* another past event: *When I arrived, the film **had** already **started**.*\n- **Past perfect continuous** = **had been + -ing**, for an activity that continued up to a past moment: *Her eyes were red. She **had been crying**.*\n- In a story: past simple for the main events, past continuous for the background, past perfect for earlier events:\n  *It **was raining** (background). I **opened** the door (event) and saw that someone **had taken** my bike (earlier).*\n- Common words: *already, just, never… before, by the time, after, when, because*",
+    "common_errors": [
+      {
+        "wrong": "When we got to the cinema, the film started.",
+        "right": "When we got to the cinema, the film had started."
+      },
+      {
+        "wrong": "I had been knowing him for years.",
+        "right": "I had known him for years."
+      },
+      {
+        "wrong": "She was tired because she has worked all day.",
+        "right": "She was tired because she had been working all day."
+      }
+    ]
+  },
+  "vocabulary": [
+    {
+      "id": "v1",
+      "term": "novel",
+      "pos": "noun",
+      "meaning": "a long book that tells a story",
+      "example": "She has written three novels."
+    },
+    {
+      "id": "v2",
+      "term": "author",
+      "pos": "noun",
+      "meaning": "the person who wrote a book",
+      "example": "Who is the author of this book?"
+    },
+    {
+      "id": "v3",
+      "term": "character",
+      "pos": "noun",
+      "meaning": "a person in a book, film or play",
+      "example": "The main character is a young doctor."
+    },
+    {
+      "id": "v4",
+      "term": "setting",
+      "pos": "noun",
+      "meaning": "the place and time where a story happens",
+      "example": "The setting is Samarkand in the 1920s."
+    },
+    {
+      "id": "v5",
+      "term": "chapter",
+      "pos": "noun",
+      "meaning": "one of the parts of a book",
+      "example": "I've just finished chapter five."
+    },
+    {
+      "id": "v6",
+      "term": "bestseller",
+      "pos": "noun",
+      "meaning": "a book that many people buy",
+      "example": "Her first novel was a bestseller."
+    },
+    {
+      "id": "v7",
+      "term": "director",
+      "pos": "noun",
+      "meaning": "the person who controls how a film is made",
+      "example": "The director also wrote the script."
+    },
+    {
+      "id": "v8",
+      "term": "script",
+      "pos": "noun",
+      "meaning": "the written words of a film or play",
+      "example": "The actors learned the script in two weeks."
+    },
+    {
+      "id": "v9",
+      "term": "based on",
+      "pos": "phrase",
+      "meaning": "using a book or true story as the start",
+      "example": "The film is based on a true story."
+    },
+    {
+      "id": "v10",
+      "term": "gripping",
+      "pos": "adjective",
+      "meaning": "so exciting that you can't stop reading or watching",
+      "example": "It's a gripping thriller."
+    },
+    {
+      "id": "v11",
+      "term": "twist",
+      "pos": "noun",
+      "meaning": "a surprising change in a story",
+      "example": "The ending has an amazing twist."
+    },
+    {
+      "id": "v12",
+      "term": "flashback",
+      "pos": "noun",
+      "meaning": "a part of a film that shows earlier events",
+      "example": "We learn about his childhood in flashbacks."
+    },
+    {
+      "id": "v13",
+      "term": "spoiler",
+      "pos": "noun",
+      "meaning": "information that tells you what happens before you see it",
+      "example": "No spoilers, please! I haven't seen it yet."
+    },
+    {
+      "id": "v14",
+      "term": "review",
+      "pos": "noun",
+      "meaning": "an article that gives an opinion of a book, film or show",
+      "example": "The film got great reviews."
+    }
+  ],
+  "lessons": [
+    {
+      "id": "B1-u07-l1",
+      "title": "Book of the month",
+      "words": [
+        "v1",
+        "v2",
+        "v3",
+        "v4",
+        "v5",
+        "v6",
+        "v9",
+        "v10",
+        "v11",
+        "v12",
+        "v13"
+      ],
+      "input": {
+        "type": "reading",
+        "title": "Book of the month",
+        "text_md": "**Book of the month: \"The Silent Courtyard\"**\n\n\"The Silent Courtyard\" is the second **novel** by the young Uzbek **author** Shahlo Rahimova, and it quickly became a **bestseller**. The **setting** is an old house in Bukhara in 1995.\n\nThe main **character**, Kamila, is a university student. When the story begins, she has just returned to her grandmother's house after five years in Moscow. Her grandmother had died a month earlier, and nobody had lived in the house since then. Kamila soon notices strange things: someone has been watering the flowers in the courtyard, and a box of old letters has disappeared from the cupboard.\n\nThe story is told partly in **flashbacks**. We learn that Kamila's grandmother had been writing to a mysterious man for fifty years, and that she had kept a secret from her whole family.\n\nThe novel is **gripping** from the first **chapter**, and there's a brilliant **twist** at the end, but I won't give you any **spoilers**! My only criticism is that some of the minor characters are not very well developed. A film **based on** the book is coming out next year."
+      },
+      "activities": [
+        {
+          "id": "a1",
+          "type": "mcq",
+          "tags": [
+            "past-perfect"
+          ],
+          "prompt": "Her grandmother ______ a month earlier.",
+          "options": [
+            "had died",
+            "has died",
+            "was dying"
+          ],
+          "answer": 0,
+          "explanation": "Earlier than the main story: past perfect."
+        },
+        {
+          "id": "a2",
+          "type": "mcq",
+          "tags": [
+            "past-perfect"
+          ],
+          "prompt": "Nobody ______ in the house since then.",
+          "options": [
+            "had lived",
+            "has lived",
+            "lived"
+          ],
+          "answer": 0,
+          "explanation": "Up to a past moment: past perfect."
+        },
+        {
+          "id": "a3",
+          "type": "gapfill",
+          "tags": [
+            "past-perfect"
+          ],
+          "prompt": "Her grandmother ______ (write) to a mysterious man for fifty years.",
+          "answers": [
+            "had been writing"
+          ],
+          "explanation": "An activity continuing up to a past moment: had been + -ing."
+        },
+        {
+          "id": "a4",
+          "type": "mcq",
+          "tags": [
+            "past-perfect"
+          ],
+          "prompt": "When Kamila arrived, she saw that someone ______ the flowers.",
+          "options": [
+            "had been watering",
+            "was watered",
+            "has watered"
+          ],
+          "answer": 0,
+          "explanation": "Repeated activity before the moment she arrived: past perfect continuous."
+        },
+        {
+          "id": "a5",
+          "type": "match",
+          "tags": [
+            "vocab-books-films"
+          ],
+          "prompt": "Match each word to its meaning.",
+          "pairs": [
+            [
+              "setting",
+              "the place and time of a story"
+            ],
+            [
+              "twist",
+              "a surprising change in a story"
+            ],
+            [
+              "flashback",
+              "a part that shows earlier events"
+            ],
+            [
+              "spoiler",
+              "tells you what happens too early"
+            ],
+            [
+              "gripping",
+              "so exciting you can't stop"
+            ]
+          ]
+        },
+        {
+          "id": "a6",
+          "type": "mcq",
+          "tags": [
+            "reading"
+          ],
+          "prompt": "What is the reviewer's only criticism?",
+          "options": [
+            "Some minor characters are not well developed.",
+            "The ending is too sad.",
+            "The first chapter is boring."
+          ],
+          "answer": 0,
+          "explanation": "\"some of the minor characters are not very well developed\"."
+        },
+        {
+          "id": "a7",
+          "type": "writing",
+          "tags": [
+            "writing-paragraph",
+            "past-perfect"
+          ],
+          "prompt": "Write a review of a book or film you know. Describe the setting and the main character, say what had happened before the story starts, and give your opinion. Don't include spoilers!",
+          "min_words": 90,
+          "max_words": 140
+        }
+      ],
+      "exit_check": [
+        {
+          "id": "x1",
+          "type": "mcq",
+          "tags": [
+            "past-perfect"
+          ],
+          "prompt": "By the time we got to the station, the train ______.",
+          "options": [
+            "had left",
+            "left",
+            "has left"
+          ],
+          "answer": 0,
+          "explanation": "Before another past event: past perfect."
+        },
+        {
+          "id": "x2",
+          "type": "mcq",
+          "tags": [
+            "past-perfect"
+          ],
+          "prompt": "He was out of breath because he ______.",
+          "options": [
+            "had been running",
+            "has run",
+            "was run"
+          ],
+          "answer": 0,
+          "explanation": "Activity up to a past moment: past perfect continuous."
+        },
+        {
+          "id": "x3",
+          "type": "gapfill",
+          "tags": [
+            "vocab-books-films"
+          ],
+          "prompt": "The film is ______ on a true story.",
+          "answers": [
+            "based"
+          ],
+          "explanation": "based on = using a true story as the start."
+        }
+      ]
+    },
+    {
+      "id": "B1-u07-l2",
+      "title": "Writing a story",
+      "words": [
+        "v7",
+        "v8",
+        "v14"
+      ],
+      "input": {
+        "type": "reading",
+        "title": "Writing a story",
+        "text_md": "**Short story competition – winning entry**\n\n*\"The Last Bus\"* by Javohir, 15\n\nIt was nearly midnight and it had been snowing for hours. I was standing alone at the bus stop. I had missed the 11 o'clock bus because I had stayed too long at my friend's party, and now I was worried that the last bus had already gone.\n\nSuddenly I heard an engine. An old blue bus appeared out of the snow. I got on and sat down. The driver didn't say a word. There were three other passengers, all in old-fashioned coats, and they were all looking out of the window in silence.\n\nWhen we reached my street, I thanked the driver and got off. I turned round, but the bus had disappeared. There were no lights and no sound of an engine.\n\nThe next morning I told my grandfather. He went pale. \"There was a blue bus on that route,\" he said quietly, \"but it stopped running in 1979. It had crashed in a snowstorm.\"\n\n*Judge's comment: A well-told story with a clear structure and a great twist. The **director** of our school film club wants to turn it into a short film. Javohir has agreed to help write the **script**. The **review** in the school magazine called it \"the best story of the year\".*"
+      },
+      "activities": [
+        {
+          "id": "b1",
+          "type": "order",
+          "tags": [
+            "past-perfect"
+          ],
+          "prompt": "Put the words in the right order.",
+          "answers": [
+            "I had missed the last bus"
+          ],
+          "explanation": "Earlier past event: had + past participle."
+        },
+        {
+          "id": "b2",
+          "type": "order",
+          "tags": [
+            "past-perfect"
+          ],
+          "prompt": "Put the words in the right order.",
+          "answers": [
+            "It had been snowing for hours"
+          ],
+          "explanation": "Continuing up to a past moment: had been + -ing."
+        },
+        {
+          "id": "b3",
+          "type": "transform",
+          "tags": [
+            "past-perfect"
+          ],
+          "prompt": "Join the sentences with the word in capitals.\n\n*The bus disappeared. Then I turned round.* (WHEN)",
+          "answers": [
+            "When I turned round, the bus had disappeared",
+            "The bus had disappeared when I turned round"
+          ],
+          "explanation": "The earlier event takes the past perfect."
+        },
+        {
+          "id": "b4",
+          "type": "reading",
+          "tags": [
+            "reading"
+          ],
+          "prompt": "Read the notice, then answer the questions.",
+          "title": "Competition notice",
+          "text_md": "**Short Story Competition 2027**\n\nWrite a story of 400–600 words that begins with the words *\"I had never seen anything like it.\"* Stories must be your own work and in English. The winner will receive a set of books and their story will be printed in the school magazine. Send your story to the library by 1 March. Late entries will not be accepted.",
+          "questions": [
+            {
+              "id": "b4a",
+              "type": "tfng",
+              "tags": [
+                "reading"
+              ],
+              "prompt": "Stories must start with a given sentence.",
+              "answer": "true",
+              "explanation": "\"begins with the words…\""
+            },
+            {
+              "id": "b4b",
+              "type": "tfng",
+              "tags": [
+                "reading"
+              ],
+              "prompt": "You can send your story after 1 March.",
+              "answer": "false",
+              "explanation": "\"Late entries will not be accepted\"."
+            },
+            {
+              "id": "b4c",
+              "type": "tfng",
+              "tags": [
+                "reading"
+              ],
+              "prompt": "Last year's winner was in Year 10.",
+              "answer": "not given",
+              "explanation": "The notice does not say."
+            },
+            {
+              "id": "b4d",
+              "type": "mcq",
+              "tags": [
+                "reading"
+              ],
+              "prompt": "What will the winner get?",
+              "options": [
+                "a set of books, and the story printed",
+                "a trip to the cinema",
+                "money"
+              ],
+              "answer": 0,
+              "explanation": "\"a set of books… printed in the school magazine\"."
+            }
+          ]
+        },
+        {
+          "id": "b5",
+          "type": "mcq",
+          "tags": [
+            "vocab-books-films"
+          ],
+          "prompt": "The ______ told the actors to say their lines more slowly.",
+          "options": [
+            "director",
+            "author",
+            "character"
+          ],
+          "answer": 0,
+          "explanation": "director = controls how a film is made."
+        },
+        {
+          "id": "b6",
+          "type": "gapfill",
+          "tags": [
+            "vocab-books-films"
+          ],
+          "prompt": "The actors learned the ______ in two weeks.",
+          "answers": [
+            "script"
+          ],
+          "explanation": "script = the written words of a film or play."
+        },
+        {
+          "id": "b7",
+          "type": "writing",
+          "tags": [
+            "writing-paragraph",
+            "past-perfect"
+          ],
+          "prompt": "Write a short story that begins: \"I had never seen anything like it.\" Use the past simple for the main events, the past continuous for the background and the past perfect for earlier events.",
+          "min_words": 100,
+          "max_words": 160
+        }
+      ],
+      "exit_check": [
+        {
+          "id": "y1",
+          "type": "mcq",
+          "tags": [
+            "past-perfect"
+          ],
+          "prompt": "When I got home, I realised I ______ my keys at school.",
+          "options": [
+            "had left",
+            "have left",
+            "was leaving"
+          ],
+          "answer": 0,
+          "explanation": "Earlier past event: past perfect."
+        },
+        {
+          "id": "y2",
+          "type": "mcq",
+          "tags": [
+            "past-perfect"
+          ],
+          "prompt": "The bus ______ running in 1979.",
+          "options": [
+            "stopped",
+            "had been stopping",
+            "has stopped"
+          ],
+          "answer": 0,
+          "explanation": "A finished event with a date: past simple."
+        },
+        {
+          "id": "y3",
+          "type": "gapfill",
+          "tags": [
+            "vocab-books-films"
+          ],
+          "prompt": "The film got excellent ______ in the newspapers.",
+          "answers": [
+            "reviews"
+          ],
+          "explanation": "review = an article giving an opinion."
+        }
+      ]
+    }
+  ],
+  "unit_test": {
+    "pass_mark": 0.8,
+    "items": [
+      {
+        "id": "t1",
+        "type": "mcq",
+        "tags": [
+          "past-perfect"
+        ],
+        "prompt": "I didn't watch the film because I ______ it before.",
+        "options": [
+          "had seen",
+          "have seen",
+          "was seeing"
+        ],
+        "answer": 0,
+        "explanation": "Earlier than the past moment: past perfect."
+      },
+      {
+        "id": "t2",
+        "type": "mcq",
+        "tags": [
+          "past-perfect"
+        ],
+        "prompt": "Their clothes were dirty. They ______ in the garden all day.",
+        "options": [
+          "had been working",
+          "have worked",
+          "were work"
+        ],
+        "answer": 0,
+        "explanation": "Activity up to a past moment, with a visible result."
+      },
+      {
+        "id": "t3",
+        "type": "mcq",
+        "tags": [
+          "past-perfect"
+        ],
+        "prompt": "After she ______ the letter, she started to cry.",
+        "options": [
+          "had read",
+          "has read",
+          "had been read"
+        ],
+        "answer": 0,
+        "explanation": "after + past perfect for the earlier action."
+      },
+      {
+        "id": "t4",
+        "type": "gapfill",
+        "tags": [
+          "past-perfect"
+        ],
+        "prompt": "By the time the police arrived, the thieves ______ (escape).",
+        "answers": [
+          "had escaped"
+        ],
+        "explanation": "Before another past event: had + past participle."
+      },
+      {
+        "id": "t5",
+        "type": "gapfill",
+        "tags": [
+          "past-perfect"
+        ],
+        "prompt": "We ______ (wait) for two hours when the bus finally came.",
+        "answers": [
+          "had been waiting"
+        ],
+        "explanation": "Duration up to a past moment: had been + -ing."
+      },
+      {
+        "id": "t6",
+        "type": "order",
+        "tags": [
+          "past-perfect"
+        ],
+        "prompt": "Put the words in the right order.",
+        "answers": [
+          "She had never flown before that trip"
+        ],
+        "explanation": "never… before + past perfect."
+      },
+      {
+        "id": "t7",
+        "type": "transform",
+        "tags": [
+          "past-perfect"
+        ],
+        "prompt": "Rewrite the sentence with the word in capitals.\n\n*I finished my homework and then I watched TV.* (AFTER)",
+        "answers": [
+          "After I had finished my homework, I watched TV",
+          "I watched TV after I had finished my homework"
+        ],
+        "explanation": "after + past perfect for the first action."
+      },
+      {
+        "id": "t8",
+        "type": "match",
+        "tags": [
+          "vocab-books-films"
+        ],
+        "prompt": "Match each word to its meaning.",
+        "pairs": [
+          [
+            "novel",
+            "a long book that tells a story"
+          ],
+          [
+            "character",
+            "a person in a story"
+          ],
+          [
+            "chapter",
+            "a part of a book"
+          ],
+          [
+            "bestseller",
+            "a book that many people buy"
+          ]
+        ]
+      },
+      {
+        "id": "t9",
+        "type": "reading",
+        "tags": [
+          "reading"
+        ],
+        "prompt": "Read the message, then answer the questions.",
+        "title": "A message from Madina",
+        "text_md": "I finally watched the film you recommended! I'd read the book last year, so I already knew the story, but the director had changed the ending. I was a bit disappointed at first, but actually the new ending works better on screen. Thanks for the tip! Madina",
+        "questions": [
+          {
+            "id": "t9a",
+            "type": "tfng",
+            "tags": [
+              "reading"
+            ],
+            "prompt": "Madina read the book before she saw the film.",
+            "answer": "true",
+            "explanation": "\"I'd read the book last year\"."
+          },
+          {
+            "id": "t9b",
+            "type": "tfng",
+            "tags": [
+              "reading"
+            ],
+            "prompt": "The film has the same ending as the book.",
+            "answer": "false",
+            "explanation": "\"the director had changed the ending\"."
+          },
+          {
+            "id": "t9c",
+            "type": "tfng",
+            "tags": [
+              "reading"
+            ],
+            "prompt": "Madina watched the film at the cinema.",
+            "answer": "not given",
+            "explanation": "The message does not say where."
+          }
+        ]
+      },
+      {
+        "id": "t10",
+        "type": "mcq",
+        "tags": [
+          "vocab-books-films"
+        ],
+        "prompt": "Please don't tell me the ending! No ______!",
+        "options": [
+          "spoilers",
+          "flashbacks",
+          "scripts"
+        ],
+        "answer": 0,
+        "explanation": "spoiler = tells you what happens too early."
+      }
+    ]
+  }
+}

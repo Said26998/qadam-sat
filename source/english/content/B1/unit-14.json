@@ -1,0 +1,686 @@
+{
+  "id": "B1-unit-14",
+  "level": "B1",
+  "title": "Interests: So Do I! Do You?",
+  "tag_names": {
+    "reading": "Reading",
+    "writing-paragraph": "Writing",
+    "gerund-infinitive-so-do-i": "Gerunds and infinitives; Would you mind…?; so do I / neither do I; echo questions",
+    "vocab-interests": "Words for interests and free time"
+  },
+  "grammar": {
+    "tag": "gerund-infinitive-so-do-i",
+    "title": "Gerunds and infinitives; agreeing and reacting",
+    "rule_md": "- **Verb + -ing:** *enjoy, mind, avoid, finish, suggest, can't stand, be interested in, be good at* (and after all prepositions): *I **can't stand waiting**.*\n- **Verb + to:** *want, decide, hope, plan, learn, would like, refuse, offer*: *I've **decided to learn** the guitar.*\n- **Would you mind + -ing?** = a polite request: ***Would you mind turning** the music down?* · **Would you like + to…?** = an offer: ***Would you like to** come?*\n- **Agreeing:** *I love jazz.* → ***So do I.*** · *I don't like rap.* → ***Neither do I.*** · *I can swim.* → ***So can I.*** · *I went.* → ***So did I.***\n- **Echo questions** show interest or surprise, using the same auxiliary: *I've been to Japan.* → ***Have you?*** · *He doesn't eat meat.* → ***Doesn't he?***",
+    "common_errors": [
+      {
+        "wrong": "I enjoy to read.",
+        "right": "I enjoy reading."
+      },
+      {
+        "wrong": "I don't like it. – So do I.",
+        "right": "I don't like it. – Neither do I."
+      },
+      {
+        "wrong": "Would you mind to open the window?",
+        "right": "Would you mind opening the window?"
+      }
+    ]
+  },
+  "vocabulary": [
+    {
+      "id": "v1",
+      "term": "hobby",
+      "pos": "noun",
+      "meaning": "an activity you do for fun in your free time",
+      "example": "My hobby is photography."
+    },
+    {
+      "id": "v2",
+      "term": "be into",
+      "pos": "phrase",
+      "meaning": "be very interested in (informal)",
+      "example": "I'm really into Korean films."
+    },
+    {
+      "id": "v3",
+      "term": "collect",
+      "pos": "verb",
+      "meaning": "keep many things of one kind because you like them",
+      "example": "My grandfather collects old coins."
+    },
+    {
+      "id": "v4",
+      "term": "craft",
+      "pos": "noun",
+      "meaning": "making things by hand",
+      "example": "Pottery is a traditional craft in Rishton."
+    },
+    {
+      "id": "v5",
+      "term": "instrument",
+      "pos": "noun",
+      "meaning": "something you play to make music",
+      "example": "Do you play an instrument?"
+    },
+    {
+      "id": "v6",
+      "term": "board game",
+      "pos": "noun",
+      "meaning": "a game like chess, played on a board",
+      "example": "We play board games on winter evenings."
+    },
+    {
+      "id": "v7",
+      "term": "amateur",
+      "pos": "adjective",
+      "meaning": "doing something for fun, not as a job",
+      "example": "He's an amateur photographer."
+    },
+    {
+      "id": "v8",
+      "term": "talented",
+      "pos": "adjective",
+      "meaning": "very good at something naturally",
+      "example": "She's a talented singer."
+    },
+    {
+      "id": "v9",
+      "term": "can't stand",
+      "pos": "phrase",
+      "meaning": "hate",
+      "example": "I can't stand horror films."
+    },
+    {
+      "id": "v10",
+      "term": "keen on",
+      "pos": "phrase",
+      "meaning": "interested in and enjoying",
+      "example": "He isn't very keen on sport."
+    },
+    {
+      "id": "v11",
+      "term": "spare time",
+      "pos": "noun",
+      "meaning": "time when you aren't working or studying",
+      "example": "What do you do in your spare time?"
+    },
+    {
+      "id": "v12",
+      "term": "join",
+      "pos": "verb",
+      "meaning": "become a member of a club or group",
+      "example": "I joined the chess club last year."
+    },
+    {
+      "id": "v13",
+      "term": "passion",
+      "pos": "noun",
+      "meaning": "a very strong interest",
+      "example": "Music is her passion."
+    },
+    {
+      "id": "v14",
+      "term": "get bored",
+      "pos": "phrase",
+      "meaning": "become bored",
+      "example": "I get bored if I stay at home all day."
+    }
+  ],
+  "lessons": [
+    {
+      "id": "B1-u14-l1",
+      "title": "Club fair",
+      "words": [
+        "v2",
+        "v3",
+        "v4",
+        "v5",
+        "v7",
+        "v9",
+        "v10",
+        "v12"
+      ],
+      "input": {
+        "type": "reading",
+        "title": "Club fair",
+        "text_md": "**Club fair: Find your new hobby!**\n\nEvery September our lyceum holds a club fair. This year we asked students at the fair about their interests.\n\n**Shohruh, 16:** \"I'm really **into** chess. I **joined** the club two years ago, and now I'm the captain. I **can't stand losing**, but I've learned **to stay** calm!\"\n**His friend:** \"So am I!\"\n\n**Ziyoda, 15:** \"I **collect** old postcards of Uzbekistan. I've got about 300.\" – \"Have you? That's a lot!\" – \"Yes, my grandmother started the collection. I've decided **to make** a website about them.\"\n\n**Otabek, 17:** \"I'm **keen on** music. I play the doira – it's a traditional **instrument**. I'm not a professional, just an **amateur**, but I'd like **to play** at the school concert.\" – \"Would you mind **playing** something for us now?\" – \"Sure!\"\n\n**Mohira, 16:** \"I don't really enjoy **playing** team sports.\" – \"Neither do I!\" says her friend. \"We prefer **crafts**. We're learning **to make** ceramic bowls, **like** the ones from Rishton.\"\n\nThe most popular club this year? Robotics! Over 60 students signed up – so many that the school has offered **to open** a second group."
+      },
+      "activities": [
+        {
+          "id": "a1",
+          "type": "mcq",
+          "tags": [
+            "gerund-infinitive-so-do-i"
+          ],
+          "prompt": "Shohruh can't stand ______.",
+          "options": [
+            "losing",
+            "to lose",
+            "lose"
+          ],
+          "answer": 0,
+          "explanation": "can't stand + -ing."
+        },
+        {
+          "id": "a2",
+          "type": "mcq",
+          "tags": [
+            "gerund-infinitive-so-do-i"
+          ],
+          "prompt": "Ziyoda has decided ______ a website.",
+          "options": [
+            "to make",
+            "making",
+            "make"
+          ],
+          "answer": 0,
+          "explanation": "decide + to."
+        },
+        {
+          "id": "a3",
+          "type": "gapfill",
+          "tags": [
+            "gerund-infinitive-so-do-i"
+          ],
+          "prompt": "\"I don't enjoy team sports.\" \"______ do I!\"",
+          "answers": [
+            "Neither"
+          ],
+          "explanation": "Agreeing with a negative: Neither do I."
+        },
+        {
+          "id": "a4",
+          "type": "mcq",
+          "tags": [
+            "gerund-infinitive-so-do-i"
+          ],
+          "prompt": "\"I collect old postcards.\" \"______? That's interesting!\"",
+          "options": [
+            "Do you",
+            "Are you",
+            "Have you"
+          ],
+          "answer": 0,
+          "explanation": "Echo question: present simple → Do you?"
+        },
+        {
+          "id": "a5",
+          "type": "match",
+          "tags": [
+            "vocab-interests"
+          ],
+          "prompt": "Match each word to its meaning.",
+          "pairs": [
+            [
+              "be into",
+              "be very interested in"
+            ],
+            [
+              "amateur",
+              "not a professional"
+            ],
+            [
+              "instrument",
+              "something you play to make music"
+            ],
+            [
+              "craft",
+              "making things by hand"
+            ],
+            [
+              "collect",
+              "keep many things of one kind"
+            ]
+          ]
+        },
+        {
+          "id": "a6",
+          "type": "mcq",
+          "tags": [
+            "reading"
+          ],
+          "prompt": "Why will the school open a second robotics group?",
+          "options": [
+            "Over 60 students signed up.",
+            "The teacher asked for it.",
+            "Robotics won a prize."
+          ],
+          "answer": 0,
+          "explanation": "\"Over 60 students signed up\"."
+        },
+        {
+          "id": "a7",
+          "type": "writing",
+          "tags": [
+            "writing-paragraph",
+            "gerund-infinitive-so-do-i"
+          ],
+          "prompt": "Write about your hobbies and interests. What do you enjoy doing? What have you decided to try? What can't you stand? Use at least four verbs from the rule box.",
+          "min_words": 90,
+          "max_words": 140
+        }
+      ],
+      "exit_check": [
+        {
+          "id": "x1",
+          "type": "mcq",
+          "tags": [
+            "gerund-infinitive-so-do-i"
+          ],
+          "prompt": "Would you mind ______ the door?",
+          "options": [
+            "closing",
+            "to close",
+            "close"
+          ],
+          "answer": 0,
+          "explanation": "Would you mind + -ing?"
+        },
+        {
+          "id": "x2",
+          "type": "mcq",
+          "tags": [
+            "gerund-infinitive-so-do-i"
+          ],
+          "prompt": "\"I can play the piano.\" \"So ______ I.\"",
+          "options": [
+            "can",
+            "do",
+            "am"
+          ],
+          "answer": 0,
+          "explanation": "So + same auxiliary: can."
+        },
+        {
+          "id": "x3",
+          "type": "gapfill",
+          "tags": [
+            "vocab-interests"
+          ],
+          "prompt": "I ______ the chess club last year.",
+          "answers": [
+            "joined"
+          ],
+          "explanation": "join = become a member."
+        }
+      ]
+    },
+    {
+      "id": "B1-u14-l2",
+      "title": "Making plans",
+      "words": [
+        "v1",
+        "v6",
+        "v8",
+        "v11",
+        "v13",
+        "v14"
+      ],
+      "input": {
+        "type": "reading",
+        "title": "Making plans",
+        "text_md": "**Messages: Saturday plans**\n\n**Nilufar:** I'm so bored! Would you like to do something on Saturday?\n**Sarvar:** Sure! I've been wanting to try the new escape room in the city centre.\n**Nilufar:** Have you? I've heard it's really hard!\n**Sarvar:** That's why it's fun. Do you mind spending about 80,000 sum?\n**Nilufar:** Not at all. But I suggest inviting Diyor too. He's really **talented** at puzzles.\n**Sarvar:** Good idea. And afterwards we could go to the new café that has **board games**.\n**Nilufar:** I love board games!\n**Sarvar:** So do I! My **passion** is strategy games. I always win, LOL.\n**Nilufar:** Do you? We'll see about that! 😄\n**Sarvar:** OK, I'll book the escape room for 3 pm. I hate being late, so let's meet at 2:30.\n**Nilufar:** So do I. See you then!"
+      },
+      "activities": [
+        {
+          "id": "b1",
+          "type": "order",
+          "tags": [
+            "gerund-infinitive-so-do-i"
+          ],
+          "prompt": "Put the words in the right order.",
+          "answers": [
+            "Would you like to come with us"
+          ],
+          "explanation": "Would you like + to?"
+        },
+        {
+          "id": "b2",
+          "type": "order",
+          "tags": [
+            "gerund-infinitive-so-do-i"
+          ],
+          "prompt": "Put the words in the right order.",
+          "answers": [
+            "I suggest inviting Diyor too"
+          ],
+          "explanation": "suggest + -ing."
+        },
+        {
+          "id": "b3",
+          "type": "transform",
+          "tags": [
+            "gerund-infinitive-so-do-i"
+          ],
+          "prompt": "Make a polite request. Use the word in capitals.\n\n*Please turn the music down.* (MIND)",
+          "answers": [
+            "Would you mind turning the music down",
+            "Would you mind turning down the music"
+          ],
+          "explanation": "Would you mind + -ing?"
+        },
+        {
+          "id": "b4",
+          "type": "reading",
+          "tags": [
+            "reading"
+          ],
+          "prompt": "Read the advert, then answer the questions.",
+          "title": "Café advert",
+          "text_md": "**Play & Sip Café** – Over 200 board games! Our staff are happy to explain the rules. Would you like to celebrate a birthday here? Groups of 8 or more get a free cake. We recommend booking at weekends. Please avoid bringing food from outside.",
+          "questions": [
+            {
+              "id": "b4a",
+              "type": "tfng",
+              "tags": [
+                "reading"
+              ],
+              "prompt": "The staff can explain how to play.",
+              "answer": "true",
+              "explanation": "\"happy to explain the rules\"."
+            },
+            {
+              "id": "b4b",
+              "type": "tfng",
+              "tags": [
+                "reading"
+              ],
+              "prompt": "You can bring your own food.",
+              "answer": "false",
+              "explanation": "\"Please avoid bringing food from outside\"."
+            },
+            {
+              "id": "b4c",
+              "type": "tfng",
+              "tags": [
+                "reading"
+              ],
+              "prompt": "The café is open until midnight.",
+              "answer": "not given",
+              "explanation": "The advert does not say."
+            },
+            {
+              "id": "b4d",
+              "type": "mcq",
+              "tags": [
+                "reading"
+              ],
+              "prompt": "Who gets a free cake?",
+              "options": [
+                "groups of 8 or more celebrating a birthday",
+                "everyone on Saturdays",
+                "people who book online"
+              ],
+              "answer": 0,
+              "explanation": "\"Groups of 8 or more get a free cake\"."
+            }
+          ]
+        },
+        {
+          "id": "b5",
+          "type": "mcq",
+          "tags": [
+            "vocab-interests"
+          ],
+          "prompt": "What do you do in your ______ time?",
+          "options": [
+            "spare",
+            "passion",
+            "talented"
+          ],
+          "answer": 0,
+          "explanation": "spare time = free time."
+        },
+        {
+          "id": "b6",
+          "type": "gapfill",
+          "tags": [
+            "vocab-interests"
+          ],
+          "prompt": "I always get ______ on long car journeys.",
+          "answers": [
+            "bored"
+          ],
+          "explanation": "get bored = become bored."
+        },
+        {
+          "id": "b7",
+          "type": "writing",
+          "tags": [
+            "writing-paragraph",
+            "gerund-infinitive-so-do-i"
+          ],
+          "prompt": "Write a message to a friend inviting them to do something at the weekend. Suggest a time and place. Use Would you like to…?, I suggest… and at least one verb + -ing.",
+          "min_words": 60,
+          "max_words": 100
+        }
+      ],
+      "exit_check": [
+        {
+          "id": "y1",
+          "type": "mcq",
+          "tags": [
+            "gerund-infinitive-so-do-i"
+          ],
+          "prompt": "\"I didn't go to the party.\" \"Neither ______ I.\"",
+          "options": [
+            "did",
+            "do",
+            "was"
+          ],
+          "answer": 0,
+          "explanation": "Past simple → did."
+        },
+        {
+          "id": "y2",
+          "type": "mcq",
+          "tags": [
+            "gerund-infinitive-so-do-i"
+          ],
+          "prompt": "\"I've never seen snow.\" \"______? Really?\"",
+          "options": [
+            "Haven't you",
+            "Didn't you",
+            "Don't you"
+          ],
+          "answer": 0,
+          "explanation": "Echo question with the same auxiliary: have."
+        },
+        {
+          "id": "y3",
+          "type": "gapfill",
+          "tags": [
+            "vocab-interests"
+          ],
+          "prompt": "She's a very ______ artist. Her paintings are amazing.",
+          "answers": [
+            "talented"
+          ],
+          "explanation": "talented = naturally very good at something."
+        }
+      ]
+    }
+  ],
+  "unit_test": {
+    "pass_mark": 0.8,
+    "items": [
+      {
+        "id": "t1",
+        "type": "mcq",
+        "tags": [
+          "gerund-infinitive-so-do-i"
+        ],
+        "prompt": "I'm not very good at ______.",
+        "options": [
+          "drawing",
+          "to draw",
+          "draw"
+        ],
+        "answer": 0,
+        "explanation": "Preposition + -ing."
+      },
+      {
+        "id": "t2",
+        "type": "mcq",
+        "tags": [
+          "gerund-infinitive-so-do-i"
+        ],
+        "prompt": "My brother refused ______ me his bike.",
+        "options": [
+          "to lend",
+          "lending",
+          "lend"
+        ],
+        "answer": 0,
+        "explanation": "refuse + to."
+      },
+      {
+        "id": "t3",
+        "type": "mcq",
+        "tags": [
+          "gerund-infinitive-so-do-i"
+        ],
+        "prompt": "\"I'm tired.\" \"So ______ I.\"",
+        "options": [
+          "am",
+          "do",
+          "have"
+        ],
+        "answer": 0,
+        "explanation": "Same auxiliary: be → am."
+      },
+      {
+        "id": "t4",
+        "type": "gapfill",
+        "tags": [
+          "gerund-infinitive-so-do-i"
+        ],
+        "prompt": "Would you ______ to join our team?",
+        "answers": [
+          "like"
+        ],
+        "explanation": "Would you like to…? = an offer."
+      },
+      {
+        "id": "t5",
+        "type": "gapfill",
+        "tags": [
+          "gerund-infinitive-so-do-i"
+        ],
+        "prompt": "\"She doesn't eat meat.\" \"______ she? I didn't know that.\"",
+        "answers": [
+          "Doesn't"
+        ],
+        "explanation": "Echo question: same auxiliary."
+      },
+      {
+        "id": "t6",
+        "type": "order",
+        "tags": [
+          "gerund-infinitive-so-do-i"
+        ],
+        "prompt": "Put the words in the right order.",
+        "answers": [
+          "I have decided to learn Japanese"
+        ],
+        "explanation": "decide + to."
+      },
+      {
+        "id": "t7",
+        "type": "transform",
+        "tags": [
+          "gerund-infinitive-so-do-i"
+        ],
+        "prompt": "Agree with the sentence. Use the word in capitals.\n\n*\"I don't like horror films.\"* (NEITHER)",
+        "answers": [
+          "Neither do I"
+        ],
+        "explanation": "Agree with a negative: Neither + auxiliary + I."
+      },
+      {
+        "id": "t8",
+        "type": "match",
+        "tags": [
+          "vocab-interests"
+        ],
+        "prompt": "Match each word to its meaning.",
+        "pairs": [
+          [
+            "hobby",
+            "something you do for fun"
+          ],
+          [
+            "keen on",
+            "interested in"
+          ],
+          [
+            "can't stand",
+            "hate"
+          ],
+          [
+            "passion",
+            "a very strong interest"
+          ]
+        ]
+      },
+      {
+        "id": "t9",
+        "type": "reading",
+        "tags": [
+          "reading"
+        ],
+        "prompt": "Read the message, then answer the questions.",
+        "title": "A message from Rayhona",
+        "text_md": "I've finally joined the photography club! I've wanted to do it for ages. We meet every Wednesday after school. Next month we're planning to take photos at the Chorsu Bazaar. Would you like to come? You don't need an expensive camera: a phone is fine!",
+        "questions": [
+          {
+            "id": "t9a",
+            "type": "tfng",
+            "tags": [
+              "reading"
+            ],
+            "prompt": "The club meets on Wednesdays.",
+            "answer": "true",
+            "explanation": "\"every Wednesday after school\"."
+          },
+          {
+            "id": "t9b",
+            "type": "tfng",
+            "tags": [
+              "reading"
+            ],
+            "prompt": "You need an expensive camera.",
+            "answer": "false",
+            "explanation": "\"a phone is fine\"."
+          },
+          {
+            "id": "t9c",
+            "type": "tfng",
+            "tags": [
+              "reading"
+            ],
+            "prompt": "Rayhona has won a photography prize.",
+            "answer": "not given",
+            "explanation": "The message does not say."
+          }
+        ]
+      },
+      {
+        "id": "t10",
+        "type": "mcq",
+        "tags": [
+          "vocab-interests"
+        ],
+        "prompt": "My uncle ______ old coins. He has over a thousand.",
+        "options": [
+          "collects",
+          "joins",
+          "competes"
+        ],
+        "answer": 0,
+        "explanation": "collect = keep many things of one kind."
+      }
+    ]
+  }
+}

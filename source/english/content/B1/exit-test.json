@@ -1,0 +1,591 @@
+{
+  "id": "B1-exit",
+  "level": "B1",
+  "title": "B1 exit test",
+  "pass_mark": 0.75,
+  "tag_names": {
+    "used-to": "used to, would, be / get used to; always + -ing",
+    "past-perfect": "Narrative tenses: the past perfect",
+    "present-perfect-continuous": "Present perfect continuous and simple",
+    "modal-deduction": "must, might, can't (deduction)",
+    "modals-obligation-ability": "be allowed to, be supposed to; could / managed to",
+    "reported-speech": "Reported speech and reporting verbs",
+    "reported-questions": "Reported and indirect questions",
+    "conditional-2": "Second and third conditionals; wish",
+    "contrast-linkers": "although, despite, however; in case",
+    "passive-perfect-future": "More passives; make and let",
+    "reflexive-relative": "Reflexives, extra-information clauses, two objects",
+    "senses-like-both": "look / sound + adjective; as / like; both, either, neither",
+    "gerund-infinitive-so-do-i": "Gerunds and infinitives; so do I; echo questions",
+    "word-formation": "Word formation",
+    "vocabulary": "Vocabulary",
+    "reading": "Reading"
+  },
+  "items": [
+    {
+      "id": "e1",
+      "type": "mcq",
+      "tags": [
+        "used-to"
+      ],
+      "prompt": "I ______ like vegetables when I was a child, but now I love them.",
+      "options": [
+        "didn't use to",
+        "wasn't used to",
+        "wouldn't use"
+      ],
+      "answer": 0,
+      "explanation": "Past state that has changed: didn't use to."
+    },
+    {
+      "id": "e2",
+      "type": "mcq",
+      "tags": [
+        "used-to"
+      ],
+      "prompt": "After a year in London, she ______ driving on the left.",
+      "options": [
+        "got used to",
+        "used to",
+        "would"
+      ],
+      "answer": 0,
+      "explanation": "get used to + -ing = become familiar with."
+    },
+    {
+      "id": "e3",
+      "type": "mcq",
+      "tags": [
+        "used-to"
+      ],
+      "prompt": "Every evening my grandfather ______ sit outside and read the newspaper.",
+      "options": [
+        "would",
+        "was used to",
+        "is always"
+      ],
+      "answer": 0,
+      "explanation": "Repeated past action: would."
+    },
+    {
+      "id": "e4",
+      "type": "mcq",
+      "tags": [
+        "past-perfect"
+      ],
+      "prompt": "When I got to the cinema, my friends ______ inside.",
+      "options": [
+        "had already gone",
+        "have already gone",
+        "already went"
+      ],
+      "answer": 0,
+      "explanation": "Earlier past event: past perfect."
+    },
+    {
+      "id": "e5",
+      "type": "gapfill",
+      "tags": [
+        "past-perfect"
+      ],
+      "prompt": "Her hands were covered in paint. She ______ (paint) her room all morning.",
+      "answers": [
+        "had been painting"
+      ],
+      "explanation": "Activity up to a past moment: had been + -ing."
+    },
+    {
+      "id": "e6",
+      "type": "mcq",
+      "tags": [
+        "present-perfect-continuous"
+      ],
+      "prompt": "I ______ for this exam for weeks, and I still don't feel ready.",
+      "options": [
+        "'ve been studying",
+        "'m studying",
+        "study"
+      ],
+      "answer": 0,
+      "explanation": "Started in the past, still going on."
+    },
+    {
+      "id": "e7",
+      "type": "mcq",
+      "tags": [
+        "present-perfect-continuous"
+      ],
+      "prompt": "She ______ four novels so far.",
+      "options": [
+        "has written",
+        "has been writing",
+        "is writing"
+      ],
+      "answer": 0,
+      "explanation": "A number of completed things: simple."
+    },
+    {
+      "id": "e8",
+      "type": "mcq",
+      "tags": [
+        "modal-deduction"
+      ],
+      "prompt": "Nobody's answering the phone. They ______ be at home.",
+      "options": [
+        "can't",
+        "mustn't",
+        "needn't"
+      ],
+      "answer": 0,
+      "explanation": "Sure it isn't true: can't."
+    },
+    {
+      "id": "e9",
+      "type": "gapfill",
+      "tags": [
+        "modal-deduction"
+      ],
+      "prompt": "Take an umbrella. It ______ rain later. I'm not sure.",
+      "answers": [
+        "might",
+        "may",
+        "could"
+      ],
+      "explanation": "Possible: might / may / could."
+    },
+    {
+      "id": "e10",
+      "type": "mcq",
+      "tags": [
+        "modals-obligation-ability"
+      ],
+      "prompt": "The road was blocked, but the ambulance ______ reach the village.",
+      "options": [
+        "managed to",
+        "could",
+        "can"
+      ],
+      "answer": 0,
+      "explanation": "One success: managed to."
+    },
+    {
+      "id": "e11",
+      "type": "mcq",
+      "tags": [
+        "modals-obligation-ability"
+      ],
+      "prompt": "We're ______ to wear a tie, but most students don't.",
+      "options": [
+        "supposed",
+        "allowed",
+        "able"
+      ],
+      "answer": 0,
+      "explanation": "be supposed to = the rule."
+    },
+    {
+      "id": "e12",
+      "type": "mcq",
+      "tags": [
+        "reported-speech"
+      ],
+      "prompt": "\"I'm leaving tomorrow,\" he said. → He said he ______ the next day.",
+      "options": [
+        "was leaving",
+        "is leaving",
+        "left tomorrow"
+      ],
+      "answer": 0,
+      "explanation": "Present continuous → past continuous; tomorrow → the next day."
+    },
+    {
+      "id": "e13",
+      "type": "mcq",
+      "tags": [
+        "reported-speech"
+      ],
+      "prompt": "The boy admitted ______ the window.",
+      "options": [
+        "breaking",
+        "to break",
+        "that break"
+      ],
+      "answer": 0,
+      "explanation": "admit + -ing."
+    },
+    {
+      "id": "e14",
+      "type": "transform",
+      "tags": [
+        "reported-speech"
+      ],
+      "prompt": "Report the sentence with the word in capitals.\n\n*\"I won't help you,\" said Ali.* (REFUSED)",
+      "answers": [
+        "Ali refused to help me",
+        "He refused to help me",
+        "Ali refused to help us"
+      ],
+      "explanation": "refuse + to."
+    },
+    {
+      "id": "e15",
+      "type": "mcq",
+      "tags": [
+        "reported-questions"
+      ],
+      "prompt": "She asked me where ______.",
+      "options": [
+        "I lived",
+        "did I live",
+        "do I live"
+      ],
+      "answer": 0,
+      "explanation": "Reported question: normal word order, back one tense."
+    },
+    {
+      "id": "e16",
+      "type": "transform",
+      "tags": [
+        "reported-questions"
+      ],
+      "prompt": "Make the question polite. Use the words in capitals.\n\n*Where is the nearest pharmacy?* (COULD YOU TELL ME)",
+      "answers": [
+        "Could you tell me where the nearest pharmacy is"
+      ],
+      "explanation": "Indirect question: normal word order."
+    },
+    {
+      "id": "e17",
+      "type": "mcq",
+      "tags": [
+        "conditional-2"
+      ],
+      "prompt": "If I ______ you, I would apologise to her.",
+      "options": [
+        "were",
+        "am",
+        "would be"
+      ],
+      "answer": 0,
+      "explanation": "Advice: If I were you…"
+    },
+    {
+      "id": "e18",
+      "type": "mcq",
+      "tags": [
+        "conditional-2"
+      ],
+      "prompt": "If you had told me about the problem, I ______ you.",
+      "options": [
+        "would have helped",
+        "would help",
+        "helped"
+      ],
+      "answer": 0,
+      "explanation": "Third conditional."
+    },
+    {
+      "id": "e19",
+      "type": "gapfill",
+      "tags": [
+        "conditional-2"
+      ],
+      "prompt": "I wish I ______ (have) more free time.",
+      "answers": [
+        "had"
+      ],
+      "explanation": "wish + past simple for the present."
+    },
+    {
+      "id": "e20",
+      "type": "mcq",
+      "tags": [
+        "contrast-linkers"
+      ],
+      "prompt": "______ feeling ill, she went to school.",
+      "options": [
+        "Despite",
+        "Although",
+        "However"
+      ],
+      "answer": 0,
+      "explanation": "despite + -ing."
+    },
+    {
+      "id": "e21",
+      "type": "mcq",
+      "tags": [
+        "contrast-linkers"
+      ],
+      "prompt": "Save the file now in ______ the computer crashes.",
+      "options": [
+        "case",
+        "spite",
+        "order"
+      ],
+      "answer": 0,
+      "explanation": "in case = because it might happen."
+    },
+    {
+      "id": "e22",
+      "type": "mcq",
+      "tags": [
+        "passive-perfect-future"
+      ],
+      "prompt": "The results ______ online next week.",
+      "options": [
+        "will be published",
+        "will publish",
+        "have published"
+      ],
+      "answer": 0,
+      "explanation": "Future passive."
+    },
+    {
+      "id": "e23",
+      "type": "mcq",
+      "tags": [
+        "passive-perfect-future"
+      ],
+      "prompt": "My parents don't let me ______ out after ten.",
+      "options": [
+        "go",
+        "to go",
+        "going"
+      ],
+      "answer": 0,
+      "explanation": "let someone do (no to)."
+    },
+    {
+      "id": "e24",
+      "type": "mcq",
+      "tags": [
+        "reflexive-relative"
+      ],
+      "prompt": "Our new teacher, ______ comes from Samarkand, is very funny.",
+      "options": [
+        "who",
+        "that",
+        "which"
+      ],
+      "answer": 0,
+      "explanation": "Extra information about a person: who (not that)."
+    },
+    {
+      "id": "e25",
+      "type": "mcq",
+      "tags": [
+        "reflexive-relative"
+      ],
+      "prompt": "Can you show ______?",
+      "options": [
+        "me the photos",
+        "to me the photos",
+        "the photos me"
+      ],
+      "answer": 0,
+      "explanation": "show + person + thing."
+    },
+    {
+      "id": "e26",
+      "type": "mcq",
+      "tags": [
+        "senses-like-both"
+      ],
+      "prompt": "That sounds ______ a great idea!",
+      "options": [
+        "like",
+        "as",
+        "such as"
+      ],
+      "answer": 0,
+      "explanation": "sound like + noun."
+    },
+    {
+      "id": "e27",
+      "type": "gapfill",
+      "tags": [
+        "senses-like-both"
+      ],
+      "prompt": "______ my brother nor my sister likes fish.",
+      "answers": [
+        "Neither"
+      ],
+      "explanation": "neither… nor."
+    },
+    {
+      "id": "e28",
+      "type": "mcq",
+      "tags": [
+        "gerund-infinitive-so-do-i"
+      ],
+      "prompt": "Would you mind ______ me with these bags?",
+      "options": [
+        "helping",
+        "to help",
+        "help"
+      ],
+      "answer": 0,
+      "explanation": "Would you mind + -ing?"
+    },
+    {
+      "id": "e29",
+      "type": "mcq",
+      "tags": [
+        "gerund-infinitive-so-do-i"
+      ],
+      "prompt": "\"I haven't finished my project.\" \"Neither ______ I.\"",
+      "options": [
+        "have",
+        "do",
+        "am"
+      ],
+      "answer": 0,
+      "explanation": "Same auxiliary: have."
+    },
+    {
+      "id": "e30",
+      "type": "mcq",
+      "tags": [
+        "word-formation"
+      ],
+      "prompt": "Choose the right word: Leaving the lights on all night is very ______.",
+      "options": [
+        "wasteful",
+        "wasteless",
+        "unwaste"
+      ],
+      "answer": 0,
+      "explanation": "waste + -ful."
+    },
+    {
+      "id": "e31",
+      "type": "gapfill",
+      "tags": [
+        "word-formation"
+      ],
+      "prompt": "It's ______ to finish this in one day. (possible, negative)",
+      "answers": [
+        "impossible"
+      ],
+      "explanation": "im- + possible."
+    },
+    {
+      "id": "e32",
+      "type": "match",
+      "tags": [
+        "vocabulary"
+      ],
+      "prompt": "Match each word to its meaning.",
+      "pairs": [
+        [
+          "commute",
+          "travel between home and work"
+        ],
+        [
+          "drought",
+          "a long time with no rain"
+        ],
+        [
+          "qualification",
+          "a course or exam you have passed"
+        ],
+        [
+          "opponent",
+          "the person you play against"
+        ],
+        [
+          "spoiler",
+          "tells you the ending too early"
+        ]
+      ]
+    },
+    {
+      "id": "e33",
+      "type": "mcq",
+      "tags": [
+        "vocabulary"
+      ],
+      "prompt": "You need to ______ for the job by sending your CV.",
+      "options": [
+        "apply",
+        "deal",
+        "compete"
+      ],
+      "answer": 0,
+      "explanation": "apply for a job."
+    },
+    {
+      "id": "e34",
+      "type": "reading",
+      "tags": [
+        "reading"
+      ],
+      "prompt": "Read the article, then answer the questions.",
+      "title": "The village library",
+      "text_md": "When Feruza Alimova returned to her village near Urgut after university, she was surprised to find that the old library had closed. The building had been empty for five years, and the books had been moved to a storeroom.\n\nAlthough she had no money, Feruza decided to reopen it. She asked local businesses to donate paint and furniture, and she persuaded her friends to help her. Within three months, the library had been cleaned and repainted.\n\nToday it is open every afternoon. Children come to do their homework, and older people come to read newspapers. Feruza also runs a free English club on Saturdays. \"If I hadn't come back, the building would still be empty,\" she says. \"Now it's the busiest place in the village.\"\n\nNot everyone was positive at first. Some people said a library was useless in the age of the internet. However, the village has a slow internet connection, so the library's two computers are always busy.",
+      "questions": [
+        {
+          "id": "e34a",
+          "type": "tfng",
+          "tags": [
+            "reading"
+          ],
+          "prompt": "The library had been closed for five years.",
+          "answer": "true",
+          "explanation": "\"The building had been empty for five years\"."
+        },
+        {
+          "id": "e34b",
+          "type": "tfng",
+          "tags": [
+            "reading"
+          ],
+          "prompt": "Feruza paid for the paint herself.",
+          "answer": "false",
+          "explanation": "Local businesses donated the paint."
+        },
+        {
+          "id": "e34c",
+          "type": "tfng",
+          "tags": [
+            "reading"
+          ],
+          "prompt": "The English club is popular with older people.",
+          "answer": "not given",
+          "explanation": "The text does not say who goes to the club."
+        },
+        {
+          "id": "e34d",
+          "type": "mcq",
+          "tags": [
+            "reading"
+          ],
+          "prompt": "Why are the library's computers always busy?",
+          "options": [
+            "The internet in the village is slow.",
+            "They are new.",
+            "The English club uses them."
+          ],
+          "answer": 0,
+          "explanation": "\"the village has a slow internet connection\"."
+        },
+        {
+          "id": "e34e",
+          "type": "mcq",
+          "tags": [
+            "reading"
+          ],
+          "prompt": "What did some people say at first?",
+          "options": [
+            "A library was not useful any more.",
+            "The building was too old.",
+            "Feruza should go back to the city."
+          ],
+          "answer": 0,
+          "explanation": "\"a library was useless in the age of the internet\"."
+        }
+      ]
+    }
+  ]
+}

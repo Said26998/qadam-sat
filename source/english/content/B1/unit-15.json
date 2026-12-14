@@ -1,0 +1,684 @@
+{
+  "id": "B1-unit-15",
+  "level": "B1",
+  "title": "The Environment: Making New Words",
+  "tag_names": {
+    "reading": "Reading",
+    "writing-paragraph": "Writing",
+    "word-formation": "Word formation: prefixes, suffixes and compound words",
+    "vocab-environment-b1": "Words for pollution and the environment"
+  },
+  "grammar": {
+    "tag": "word-formation",
+    "title": "Word formation",
+    "rule_md": "- **Noun suffixes:** *-tion* (pollute → pollu**tion**), *-ment* (develop → develop**ment**), *-ness* (aware → aware**ness**), *-ity* (able → abil**ity**), *-er / -or* (a person: farm**er**, act**or**)\n- **Adjective suffixes:** *-ful* (use**ful**), *-less* (= without: care**less**, use**less**), *-al* (environment**al**), *-ous* (danger**ous**), *-able* (recycl**able**)\n- **Verb suffixes:** *-ise / -ize* (modern**ise**), *-en* (wid**en**)\n- **Negative prefixes:** ***un**friendly, **im**possible, **in**correct, **ir**responsible, **dis**agree*\n- **Other prefixes:** ***re**use* (again), ***over**fish* (too much), ***under**water* (below)\n- **Compound words:** two words together: *rain + forest = rainforest*, *solar panel*, *climate change*, *eco-friendly*",
+    "common_errors": [
+      {
+        "wrong": "The air pollute is terrible.",
+        "right": "The air pollution is terrible."
+      },
+      {
+        "wrong": "Plastic bags are unuseful.",
+        "right": "Plastic bags are useless."
+      },
+      {
+        "wrong": "It is unpossible to stop.",
+        "right": "It is impossible to stop."
+      }
+    ]
+  },
+  "vocabulary": [
+    {
+      "id": "v1",
+      "term": "environmental",
+      "pos": "adjective",
+      "meaning": "connected with the natural world",
+      "example": "Plastic is a serious environmental problem."
+    },
+    {
+      "id": "v2",
+      "term": "pollute",
+      "pos": "verb",
+      "meaning": "make air, water or land dirty",
+      "example": "Factories pollute the river."
+    },
+    {
+      "id": "v3",
+      "term": "renewable",
+      "pos": "adjective",
+      "meaning": "that will not run out, like sun or wind power",
+      "example": "Solar power is a renewable energy source."
+    },
+    {
+      "id": "v4",
+      "term": "solar panel",
+      "pos": "noun",
+      "meaning": "a flat object that makes electricity from sunlight",
+      "example": "We put solar panels on our roof."
+    },
+    {
+      "id": "v5",
+      "term": "climate change",
+      "pos": "noun",
+      "meaning": "changes in the world's weather, caused mostly by people",
+      "example": "Climate change is making summers hotter."
+    },
+    {
+      "id": "v6",
+      "term": "drought",
+      "pos": "noun",
+      "meaning": "a long time with no rain",
+      "example": "The drought destroyed the crops."
+    },
+    {
+      "id": "v7",
+      "term": "endangered",
+      "pos": "adjective",
+      "meaning": "in danger of disappearing completely",
+      "example": "The snow leopard is an endangered animal."
+    },
+    {
+      "id": "v8",
+      "term": "waste",
+      "pos": "noun",
+      "meaning": "things that are thrown away",
+      "example": "We produce too much plastic waste."
+    },
+    {
+      "id": "v9",
+      "term": "reusable",
+      "pos": "adjective",
+      "meaning": "that can be used again",
+      "example": "Bring a reusable bag."
+    },
+    {
+      "id": "v10",
+      "term": "eco-friendly",
+      "pos": "adjective",
+      "meaning": "not harmful to the environment",
+      "example": "It's an eco-friendly hotel."
+    },
+    {
+      "id": "v11",
+      "term": "irresponsible",
+      "pos": "adjective",
+      "meaning": "not thinking about the results of your actions",
+      "example": "Throwing rubbish in the river is irresponsible."
+    },
+    {
+      "id": "v12",
+      "term": "awareness",
+      "pos": "noun",
+      "meaning": "knowing about a problem",
+      "example": "The campaign raises awareness of water waste."
+    },
+    {
+      "id": "v13",
+      "term": "destruction",
+      "pos": "noun",
+      "meaning": "serious damage that ends something",
+      "example": "the destruction of the forests"
+    },
+    {
+      "id": "v14",
+      "term": "overuse",
+      "pos": "verb",
+      "meaning": "use too much of something",
+      "example": "Farmers overused the water from the rivers."
+    }
+  ],
+  "lessons": [
+    {
+      "id": "B1-u15-l1",
+      "title": "The Aral Sea",
+      "words": [
+        "v1",
+        "v2",
+        "v5",
+        "v6",
+        "v11",
+        "v12",
+        "v13",
+        "v14"
+      ],
+      "input": {
+        "type": "reading",
+        "title": "The Aral Sea",
+        "text_md": "**The Aral Sea: a warning and a hope**\n\nSixty years ago the Aral Sea was the fourth largest lake in the world. Fishermen caught thousands of tonnes of fish every year, and the town of Moynaq was a busy port.\n\nThen came one of the worst **environmental** disasters in history. From the 1960s, farmers **overused** the water from the Amu Darya and Syr Darya rivers to grow cotton. The sea began to shrink. By the 2000s, most of it had become desert. The fishing industry disappeared, and the old ships were left lying in the sand. Salt and dust from the dry seabed **polluted** the air, which caused serious health problems for local people.\n\nThe **destruction** of the sea was not caused only by **drought** or **climate change**. It was the result of **irresponsible** decisions. But today there is hope. Millions of trees, such as saxaul, have been planted on the dry seabed to stop the dust. In Kazakhstan, a dam has helped the northern part of the sea to grow again, and fish have returned. Scientists say the story of the Aral Sea has raised global **awareness** of how important water is.\n\n**Word focus:** *environment* → *environmental*; *destroy* → *destruction*; *responsible* → *irresponsible*; *aware* → *awareness*"
+      },
+      "activities": [
+        {
+          "id": "a1",
+          "type": "mcq",
+          "tags": [
+            "word-formation"
+          ],
+          "prompt": "Choose the noun: The ______ of the sea took fifty years. (destroy)",
+          "options": [
+            "destruction",
+            "destroying",
+            "destroyable"
+          ],
+          "answer": 0,
+          "explanation": "destroy → destruction (-tion)."
+        },
+        {
+          "id": "a2",
+          "type": "mcq",
+          "tags": [
+            "word-formation"
+          ],
+          "prompt": "Choose the adjective: It was an ______ disaster. (environment)",
+          "options": [
+            "environmental",
+            "environmentful",
+            "environmented"
+          ],
+          "answer": 0,
+          "explanation": "environment + -al."
+        },
+        {
+          "id": "a3",
+          "type": "gapfill",
+          "tags": [
+            "word-formation"
+          ],
+          "prompt": "The decisions were ______. (responsible, negative)",
+          "answers": [
+            "irresponsible"
+          ],
+          "explanation": "ir- + responsible."
+        },
+        {
+          "id": "a4",
+          "type": "gapfill",
+          "tags": [
+            "word-formation"
+          ],
+          "prompt": "The story has raised ______ of water problems. (aware)",
+          "answers": [
+            "awareness"
+          ],
+          "explanation": "aware + -ness."
+        },
+        {
+          "id": "a5",
+          "type": "match",
+          "tags": [
+            "vocab-environment-b1"
+          ],
+          "prompt": "Match each word to its meaning.",
+          "pairs": [
+            [
+              "drought",
+              "a long time with no rain"
+            ],
+            [
+              "overuse",
+              "use too much"
+            ],
+            [
+              "pollute",
+              "make air or water dirty"
+            ],
+            [
+              "destruction",
+              "serious damage that ends something"
+            ],
+            [
+              "awareness",
+              "knowing about a problem"
+            ]
+          ]
+        },
+        {
+          "id": "a6",
+          "type": "mcq",
+          "tags": [
+            "reading"
+          ],
+          "prompt": "Why have trees been planted on the dry seabed?",
+          "options": [
+            "to stop the dust",
+            "to grow cotton",
+            "to bring the fish back"
+          ],
+          "answer": 0,
+          "explanation": "\"to stop the dust\"."
+        },
+        {
+          "id": "a7",
+          "type": "writing",
+          "tags": [
+            "writing-paragraph",
+            "word-formation"
+          ],
+          "prompt": "Write about an environmental problem in your country or region. What caused it? What has been done? What should be done? Use at least four words with prefixes or suffixes.",
+          "min_words": 100,
+          "max_words": 150
+        }
+      ],
+      "exit_check": [
+        {
+          "id": "x1",
+          "type": "mcq",
+          "tags": [
+            "word-formation"
+          ],
+          "prompt": "Choose the opposite: possible",
+          "options": [
+            "impossible",
+            "unpossible",
+            "dispossible"
+          ],
+          "answer": 0,
+          "explanation": "im- before p: impossible."
+        },
+        {
+          "id": "x2",
+          "type": "mcq",
+          "tags": [
+            "word-formation"
+          ],
+          "prompt": "A person who farms is a ______.",
+          "options": [
+            "farmer",
+            "farmist",
+            "farmor"
+          ],
+          "answer": 0,
+          "explanation": "-er for a person."
+        },
+        {
+          "id": "x3",
+          "type": "gapfill",
+          "tags": [
+            "vocab-environment-b1"
+          ],
+          "prompt": "Most scientists agree that climate ______ is caused by people.",
+          "answers": [
+            "change"
+          ],
+          "explanation": "climate change."
+        }
+      ]
+    },
+    {
+      "id": "B1-u15-l2",
+      "title": "Eco-school",
+      "words": [
+        "v3",
+        "v4",
+        "v7",
+        "v8",
+        "v9",
+        "v10"
+      ],
+      "input": {
+        "type": "reading",
+        "title": "Eco-school",
+        "text_md": "**Our eco-school project**\n\nLast year our school in Nukus started an **eco-school** project. Here's what we've done so far.\n\n- **Energy:** We installed twelve **solar panels** on the roof. Solar power is **renewable**, and now the panels produce about 30% of the school's electricity. It's also very **useful** in summer, when it's sunny almost every day.\n- **Waste:** We used to throw away 50 bags of rubbish a week. Now we have bins for paper, plastic and glass, and most of our **waste** is **recyclable**. We've cut our rubbish by half!\n- **Water:** We collect rainwater for the school garden. In a dry region like ours, wasting water is **unacceptable**.\n- **Plastic:** Every student has a **reusable** water bottle. Plastic bottles are now **forbidden** in the canteen.\n- **Nature:** We've learned about **endangered** animals of Karakalpakstan, such as the Bukhara deer, and we've made a poster campaign about them.\n\nOur next goal is to make the school completely **eco-friendly** by 2030. It's a big challenge, but not **impossible**!"
+      },
+      "activities": [
+        {
+          "id": "b1",
+          "type": "order",
+          "tags": [
+            "word-formation"
+          ],
+          "prompt": "Put the words in the right order.",
+          "answers": [
+            "Solar power is a renewable energy source"
+          ],
+          "explanation": "renewable = will not run out."
+        },
+        {
+          "id": "b2",
+          "type": "order",
+          "tags": [
+            "word-formation"
+          ],
+          "prompt": "Put the words in the right order.",
+          "answers": [
+            "Most of our waste is recyclable"
+          ],
+          "explanation": "recycle + -able."
+        },
+        {
+          "id": "b3",
+          "type": "transform",
+          "tags": [
+            "word-formation"
+          ],
+          "prompt": "Complete the second sentence with a form of the word in capitals.\n\n*This bottle can be used again. This bottle is ______.* (USE)",
+          "answers": [
+            "reusable",
+            "This bottle is reusable"
+          ],
+          "explanation": "re- (again) + use + -able."
+        },
+        {
+          "id": "b4",
+          "type": "reading",
+          "tags": [
+            "reading"
+          ],
+          "prompt": "Read the notice, then answer the questions.",
+          "title": "Campaign poster",
+          "text_md": "**Clean-up Day – Saturday 10 April**\n\nJoin us to clean the park by the canal! Gloves and bags will be provided. Please bring a reusable water bottle: plastic bottles will not be sold. Volunteers of all ages are welcome, but children under 12 must come with an adult. Let's make our city cleaner together!",
+          "questions": [
+            {
+              "id": "b4a",
+              "type": "tfng",
+              "tags": [
+                "reading"
+              ],
+              "prompt": "You don't need to bring your own gloves.",
+              "answer": "true",
+              "explanation": "\"Gloves and bags will be provided\"."
+            },
+            {
+              "id": "b4b",
+              "type": "tfng",
+              "tags": [
+                "reading"
+              ],
+              "prompt": "You can buy plastic bottles of water there.",
+              "answer": "false",
+              "explanation": "\"plastic bottles will not be sold\"."
+            },
+            {
+              "id": "b4c",
+              "type": "tfng",
+              "tags": [
+                "reading"
+              ],
+              "prompt": "The clean-up starts at 9 am.",
+              "answer": "not given",
+              "explanation": "No time is given."
+            },
+            {
+              "id": "b4d",
+              "type": "mcq",
+              "tags": [
+                "reading"
+              ],
+              "prompt": "Who must come with an adult?",
+              "options": [
+                "children under 12",
+                "all volunteers",
+                "nobody"
+              ],
+              "answer": 0,
+              "explanation": "\"children under 12 must come with an adult\"."
+            }
+          ]
+        },
+        {
+          "id": "b5",
+          "type": "mcq",
+          "tags": [
+            "vocab-environment-b1"
+          ],
+          "prompt": "The snow leopard is ______. There are very few left.",
+          "options": [
+            "endangered",
+            "renewable",
+            "eco-friendly"
+          ],
+          "answer": 0,
+          "explanation": "endangered = in danger of disappearing."
+        },
+        {
+          "id": "b6",
+          "type": "gapfill",
+          "tags": [
+            "vocab-environment-b1"
+          ],
+          "prompt": "We installed ______ panels on the roof to make electricity.",
+          "answers": [
+            "solar"
+          ],
+          "explanation": "solar panel = makes electricity from sunlight."
+        },
+        {
+          "id": "b7",
+          "type": "writing",
+          "tags": [
+            "writing-paragraph",
+            "word-formation"
+          ],
+          "prompt": "Write a proposal for an eco-project at your school. What problem will it solve? What will you do? Use words such as renewable, reusable, waste, eco-friendly.",
+          "min_words": 100,
+          "max_words": 150
+        }
+      ],
+      "exit_check": [
+        {
+          "id": "y1",
+          "type": "mcq",
+          "tags": [
+            "word-formation"
+          ],
+          "prompt": "Choose the adjective: Wasting water is ______. (accept, negative)",
+          "options": [
+            "unacceptable",
+            "inacceptable",
+            "disacceptable"
+          ],
+          "answer": 0,
+          "explanation": "un- + accept + -able."
+        },
+        {
+          "id": "y2",
+          "type": "mcq",
+          "tags": [
+            "word-formation"
+          ],
+          "prompt": "Choose the adjective: Plastic bags are ______ after one use. (use, without)",
+          "options": [
+            "useless",
+            "useful",
+            "unuseful"
+          ],
+          "answer": 0,
+          "explanation": "-less = without."
+        },
+        {
+          "id": "y3",
+          "type": "gapfill",
+          "tags": [
+            "vocab-environment-b1"
+          ],
+          "prompt": "We produce too much plastic ______.",
+          "answers": [
+            "waste"
+          ],
+          "explanation": "waste = things that are thrown away."
+        }
+      ]
+    }
+  ],
+  "unit_test": {
+    "pass_mark": 0.8,
+    "items": [
+      {
+        "id": "t1",
+        "type": "mcq",
+        "tags": [
+          "word-formation"
+        ],
+        "prompt": "Choose the noun: There is too much air ______. (pollute)",
+        "options": [
+          "pollution",
+          "pollutant",
+          "polluting"
+        ],
+        "answer": 0,
+        "explanation": "pollute → pollution."
+      },
+      {
+        "id": "t2",
+        "type": "mcq",
+        "tags": [
+          "word-formation"
+        ],
+        "prompt": "Choose the adjective: Driving too fast is ______. (danger)",
+        "options": [
+          "dangerous",
+          "dangerful",
+          "dangerless"
+        ],
+        "answer": 0,
+        "explanation": "danger + -ous."
+      },
+      {
+        "id": "t3",
+        "type": "mcq",
+        "tags": [
+          "word-formation"
+        ],
+        "prompt": "Choose the opposite: agree",
+        "options": [
+          "disagree",
+          "unagree",
+          "inagree"
+        ],
+        "answer": 0,
+        "explanation": "dis- + agree."
+      },
+      {
+        "id": "t4",
+        "type": "gapfill",
+        "tags": [
+          "word-formation"
+        ],
+        "prompt": "Thank you! Your advice was very ______. (use)",
+        "answers": [
+          "useful"
+        ],
+        "explanation": "use + -ful."
+      },
+      {
+        "id": "t5",
+        "type": "gapfill",
+        "tags": [
+          "word-formation"
+        ],
+        "prompt": "The ______ of the new park took two years. (develop)",
+        "answers": [
+          "development"
+        ],
+        "explanation": "develop + -ment."
+      },
+      {
+        "id": "t6",
+        "type": "order",
+        "tags": [
+          "word-formation"
+        ],
+        "prompt": "Put the words in the right order.",
+        "answers": [
+          "The rainforest is home to many animals"
+        ],
+        "explanation": "Compound noun: rain + forest."
+      },
+      {
+        "id": "t7",
+        "type": "transform",
+        "tags": [
+          "word-formation"
+        ],
+        "prompt": "Complete the second sentence with a form of the word in capitals.\n\n*He isn't careful about the environment. He is ______ about the environment.* (CARE)",
+        "answers": [
+          "careless",
+          "He is careless about the environment"
+        ],
+        "explanation": "care + -less = without care."
+      },
+      {
+        "id": "t8",
+        "type": "match",
+        "tags": [
+          "vocab-environment-b1"
+        ],
+        "prompt": "Match each word to its meaning.",
+        "pairs": [
+          [
+            "renewable",
+            "will not run out"
+          ],
+          [
+            "endangered",
+            "in danger of disappearing"
+          ],
+          [
+            "eco-friendly",
+            "not harmful to nature"
+          ],
+          [
+            "climate change",
+            "changes in the world's weather"
+          ]
+        ]
+      },
+      {
+        "id": "t9",
+        "type": "reading",
+        "tags": [
+          "reading"
+        ],
+        "prompt": "Read the post, then answer the questions.",
+        "title": "A post from Akmal",
+        "text_md": "Our family has started a zero-waste month. We shop at the bazaar with reusable bags, and we buy rice and beans without plastic packaging. It's harder than I expected! The most difficult thing is snacks: almost all of them come in plastic.",
+        "questions": [
+          {
+            "id": "t9a",
+            "type": "tfng",
+            "tags": [
+              "reading"
+            ],
+            "prompt": "Akmal's family uses reusable bags.",
+            "answer": "true",
+            "explanation": "\"with reusable bags\"."
+          },
+          {
+            "id": "t9b",
+            "type": "tfng",
+            "tags": [
+              "reading"
+            ],
+            "prompt": "Akmal says it is easier than expected.",
+            "answer": "false",
+            "explanation": "\"It's harder than I expected\"."
+          },
+          {
+            "id": "t9c",
+            "type": "tfng",
+            "tags": [
+              "reading"
+            ],
+            "prompt": "Akmal's school started the idea.",
+            "answer": "not given",
+            "explanation": "The post does not say."
+          }
+        ]
+      },
+      {
+        "id": "t10",
+        "type": "mcq",
+        "tags": [
+          "vocab-environment-b1"
+        ],
+        "prompt": "The long ______ meant there was no water for the crops.",
+        "options": [
+          "drought",
+          "waste",
+          "awareness"
+        ],
+        "answer": 0,
+        "explanation": "drought = a long time with no rain."
+      }
+    ]
+  }
+}
