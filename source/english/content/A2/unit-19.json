@@ -1,0 +1,686 @@
+{
+  "id": "A2-unit-19",
+  "level": "A2",
+  "title": "Hotels & Restaurants",
+  "tag_names": {
+    "reading": "Reading",
+    "writing-paragraph": "Writing",
+    "requests-offers": "Requests, offers and permission: can, could, may, shall, would you like",
+    "vocab-hotels": "Words for hotels and restaurants"
+  },
+  "grammar": {
+    "tag": "requests-offers",
+    "title": "Requests, offers, suggestions and permission",
+    "rule_md": "- **Asking for permission:** ***Can** I…?* (friendly) · ***Could** I…?* (more polite) · ***May** I…?* (very polite, formal): *May I see your passport?*\n- **Requests:** ***Can / Could** you…, please?* · ***Would you mind** + -ing?*: *Could you bring the bill, please?*\n- **Offers:** ***Shall I** + verb?* · ***Would you like** + noun / to + verb?*: *Shall I carry your bag? Would you like a drink?*\n- **Suggestions:** ***Shall we** + verb?* · ***Let's** + verb*: *Shall we eat outside?*\n- Answers: *Yes, of course. / Sure. / I'm afraid not. / No, thank you.*",
+    "common_errors": [
+      {
+        "wrong": "Shall I to open the window?",
+        "right": "Shall I open the window?"
+      },
+      {
+        "wrong": "Would you like to a coffee?",
+        "right": "Would you like a coffee?"
+      },
+      {
+        "wrong": "May you help me?",
+        "right": "Could you help me?"
+      }
+    ]
+  },
+  "vocabulary": [
+    {
+      "id": "v1",
+      "term": "reception",
+      "pos": "noun",
+      "meaning": "the desk near the entrance of a hotel where you arrive",
+      "example": "Please leave your key at reception."
+    },
+    {
+      "id": "v2",
+      "term": "receptionist",
+      "pos": "noun",
+      "meaning": "the person who works at reception",
+      "example": "The receptionist gave us a map."
+    },
+    {
+      "id": "v3",
+      "term": "single room",
+      "pos": "noun",
+      "meaning": "a hotel room for one person",
+      "example": "I'd like a single room for two nights."
+    },
+    {
+      "id": "v4",
+      "term": "double room",
+      "pos": "noun",
+      "meaning": "a hotel room with a big bed for two people",
+      "example": "We booked a double room."
+    },
+    {
+      "id": "v5",
+      "term": "available",
+      "pos": "adjective",
+      "meaning": "free to use or buy",
+      "example": "Are there any rooms available?"
+    },
+    {
+      "id": "v6",
+      "term": "reservation",
+      "pos": "noun",
+      "meaning": "an arrangement to keep a table or room for you",
+      "example": "I have a reservation for 8 pm."
+    },
+    {
+      "id": "v7",
+      "term": "waiter",
+      "pos": "noun",
+      "meaning": "a person who brings food to your table in a restaurant",
+      "example": "The waiter brought us the menu."
+    },
+    {
+      "id": "v8",
+      "term": "order",
+      "pos": "verb",
+      "meaning": "ask for food or drink in a restaurant or café",
+      "example": "Are you ready to order?"
+    },
+    {
+      "id": "v9",
+      "term": "bill",
+      "pos": "noun",
+      "meaning": "a piece of paper that shows how much you must pay",
+      "example": "Could we have the bill, please?"
+    },
+    {
+      "id": "v10",
+      "term": "tip",
+      "pos": "noun",
+      "meaning": "extra money you give to a waiter for good service",
+      "example": "We left a small tip."
+    },
+    {
+      "id": "v11",
+      "term": "dessert",
+      "pos": "noun",
+      "meaning": "sweet food at the end of a meal",
+      "example": "Would you like a dessert?"
+    },
+    {
+      "id": "v12",
+      "term": "included",
+      "pos": "adjective",
+      "meaning": "part of the price",
+      "example": "Breakfast is included."
+    },
+    {
+      "id": "v13",
+      "term": "view",
+      "pos": "noun",
+      "meaning": "what you can see from a place",
+      "example": "Our room has a view of the mountains."
+    },
+    {
+      "id": "v14",
+      "term": "complain",
+      "pos": "verb",
+      "meaning": "say that something is wrong or not good enough",
+      "example": "He complained about the noise."
+    }
+  ],
+  "lessons": [
+    {
+      "id": "A2-u19-l1",
+      "title": "At the hotel",
+      "words": [
+        "v1",
+        "v2",
+        "v4",
+        "v5",
+        "v6",
+        "v12",
+        "v13"
+      ],
+      "input": {
+        "type": "reading",
+        "title": "At the hotel",
+        "text_md": "**At the hotel reception**\n\n**Receptionist:** Good evening, welcome to the Silk Road Hotel. How can I help you?\n**Mr Usmonov:** Good evening. I have a **reservation** for a **double room**. My name is Usmonov.\n**Receptionist:** Ah yes, two nights. May I see your passport, please?\n**Mr Usmonov:** Of course. Here you are. Could we have a room with a **view** of the old town?\n**Receptionist:** Let me check… Yes, room 305 is **available**. It's on the third floor.\n**Mr Usmonov:** Great. Is breakfast **included**?\n**Receptionist:** Yes, it is. Breakfast is from seven to ten in the garden café. Shall I call someone to carry your bags?\n**Mr Usmonov:** No, thank you, we can carry them. Could you tell us a good place for dinner?\n**Receptionist:** Certainly. Would you like a traditional restaurant? Shall I book a table for you?\n**Mr Usmonov:** Yes, please. For eight o'clock, if possible."
+      },
+      "activities": [
+        {
+          "id": "a1",
+          "type": "mcq",
+          "tags": [
+            "requests-offers"
+          ],
+          "prompt": "______ I see your passport, please? (very polite)",
+          "options": [
+            "May",
+            "Shall",
+            "Would"
+          ],
+          "answer": 0,
+          "explanation": "Very polite permission: May I…?"
+        },
+        {
+          "id": "a2",
+          "type": "mcq",
+          "tags": [
+            "requests-offers"
+          ],
+          "prompt": "______ I call someone to carry your bags?",
+          "options": [
+            "Shall",
+            "Would",
+            "May you"
+          ],
+          "answer": 0,
+          "explanation": "Offer: Shall I + verb?"
+        },
+        {
+          "id": "a3",
+          "type": "gapfill",
+          "tags": [
+            "requests-offers"
+          ],
+          "prompt": "______ you tell us a good place for dinner?",
+          "answers": [
+            "Could",
+            "Can"
+          ],
+          "explanation": "Polite request: Could you…?"
+        },
+        {
+          "id": "a4",
+          "type": "gapfill",
+          "tags": [
+            "requests-offers"
+          ],
+          "prompt": "Would you ______ a traditional restaurant?",
+          "answers": [
+            "like"
+          ],
+          "explanation": "Offer: Would you like + noun?"
+        },
+        {
+          "id": "a5",
+          "type": "match",
+          "tags": [
+            "vocab-hotels"
+          ],
+          "prompt": "Match each word to its meaning.",
+          "pairs": [
+            [
+              "reception",
+              "the desk where you arrive at a hotel"
+            ],
+            [
+              "reservation",
+              "an arrangement to keep a room or table"
+            ],
+            [
+              "available",
+              "free to use"
+            ],
+            [
+              "included",
+              "part of the price"
+            ],
+            [
+              "view",
+              "what you can see from a place"
+            ]
+          ]
+        },
+        {
+          "id": "a6",
+          "type": "mcq",
+          "tags": [
+            "reading"
+          ],
+          "prompt": "Where is breakfast?",
+          "options": [
+            "in the garden café",
+            "in the room",
+            "at reception"
+          ],
+          "answer": 0,
+          "explanation": "\"in the garden café\"."
+        },
+        {
+          "id": "a7",
+          "type": "writing",
+          "tags": [
+            "writing-paragraph",
+            "requests-offers"
+          ],
+          "prompt": "Write a conversation at a hotel reception. The guest asks for permission and makes requests. The receptionist makes offers. Use May I, Could you, Shall I and Would you like.",
+          "min_words": 60,
+          "max_words": 100
+        }
+      ],
+      "exit_check": [
+        {
+          "id": "x1",
+          "type": "mcq",
+          "tags": [
+            "requests-offers"
+          ],
+          "prompt": "Which is an offer?",
+          "options": [
+            "Shall I open the window?",
+            "Could you open the window?",
+            "May I open the window?"
+          ],
+          "answer": 0,
+          "explanation": "Shall I…? offers to do something."
+        },
+        {
+          "id": "x2",
+          "type": "mcq",
+          "tags": [
+            "requests-offers"
+          ],
+          "prompt": "Would you like ______ coffee?",
+          "options": [
+            "a",
+            "to a",
+            "drink"
+          ],
+          "answer": 0,
+          "explanation": "Would you like + noun."
+        },
+        {
+          "id": "x3",
+          "type": "gapfill",
+          "tags": [
+            "vocab-hotels"
+          ],
+          "prompt": "Is breakfast ______ in the price? Yes, it is.",
+          "answers": [
+            "included"
+          ],
+          "explanation": "included = part of the price."
+        }
+      ]
+    },
+    {
+      "id": "A2-u19-l2",
+      "title": "At the restaurant",
+      "words": [
+        "v7",
+        "v8",
+        "v9",
+        "v10",
+        "v11",
+        "v14",
+        "v3"
+      ],
+      "input": {
+        "type": "reading",
+        "title": "At the restaurant",
+        "text_md": "**At the Lyabi-Hauz restaurant**\n\n**Waiter:** Good evening. Would you like to sit inside or outside?\n**Mrs Usmonova:** Outside, please. Shall we sit near the water?\n**Mr Usmonov:** Good idea.\n**Waiter:** Here's the menu. Would you like something to drink?\n**Mrs Usmonova:** Could we have some green tea, please?\n*(Ten minutes later)*\n**Waiter:** Are you ready to **order**?\n**Mr Usmonov:** Yes. I'd like the shashlik, and my wife would like the plov.\n*(Later)*\n**Mrs Usmonova:** Excuse me, I'm sorry to **complain**, but this plov is cold.\n**Waiter:** Oh, I'm very sorry. Shall I bring you another one?\n**Mrs Usmonova:** Yes, please.\n*(At the end)*\n**Waiter:** Would you like a **dessert**?\n**Mr Usmonov:** No, thank you. Could we have the **bill**, please?\n**Waiter:** Of course. The service is not included.\n**Mr Usmonov:** OK. *(to his wife)* Let's leave a **tip**. The waiter was very kind."
+      },
+      "activities": [
+        {
+          "id": "b1",
+          "type": "order",
+          "tags": [
+            "requests-offers"
+          ],
+          "prompt": "Put the words in the right order.",
+          "answers": [
+            "Could we have the bill please"
+          ],
+          "explanation": "Polite request: Could we…?"
+        },
+        {
+          "id": "b2",
+          "type": "order",
+          "tags": [
+            "requests-offers"
+          ],
+          "prompt": "Put the words in the right order.",
+          "answers": [
+            "Shall we sit near the water"
+          ],
+          "explanation": "Suggestion: Shall we + verb?"
+        },
+        {
+          "id": "b3",
+          "type": "transform",
+          "tags": [
+            "requests-offers"
+          ],
+          "prompt": "Make a polite request. Use the word in capitals.\n\n*Bring me some water.* (COULD)",
+          "answers": [
+            "Could you bring me some water",
+            "Could you bring me some water please",
+            "Could you please bring me some water"
+          ],
+          "explanation": "Polite request: Could you + verb?"
+        },
+        {
+          "id": "b4",
+          "type": "reading",
+          "tags": [
+            "reading"
+          ],
+          "prompt": "Read the review, then answer the questions.",
+          "title": "A hotel review",
+          "text_md": "We stayed at the Oasis Hotel in Khiva for three nights. The single rooms are small, but very clean. The view from the roof is amazing at sunset. Breakfast is included, but it finishes at nine, which is early. The receptionist booked a taxi for us to the airport. We'd like to come back next year!",
+          "questions": [
+            {
+              "id": "b4a",
+              "type": "tfng",
+              "tags": [
+                "reading"
+              ],
+              "prompt": "The rooms are clean.",
+              "answer": "true",
+              "explanation": "\"very clean\"."
+            },
+            {
+              "id": "b4b",
+              "type": "tfng",
+              "tags": [
+                "reading"
+              ],
+              "prompt": "Breakfast finishes late.",
+              "answer": "false",
+              "explanation": "\"it finishes at nine, which is early\"."
+            },
+            {
+              "id": "b4c",
+              "type": "tfng",
+              "tags": [
+                "reading"
+              ],
+              "prompt": "The hotel has a swimming pool.",
+              "answer": "not given",
+              "explanation": "The review does not say."
+            },
+            {
+              "id": "b4d",
+              "type": "mcq",
+              "tags": [
+                "reading"
+              ],
+              "prompt": "How did the guests get to the airport?",
+              "options": [
+                "by taxi",
+                "by bus",
+                "on foot"
+              ],
+              "answer": 0,
+              "explanation": "\"booked a taxi for us to the airport\"."
+            }
+          ]
+        },
+        {
+          "id": "b5",
+          "type": "mcq",
+          "tags": [
+            "vocab-hotels"
+          ],
+          "prompt": "The ______ brought us the menu and some bread.",
+          "options": [
+            "waiter",
+            "receptionist",
+            "guest"
+          ],
+          "answer": 0,
+          "explanation": "waiter = brings food to your table."
+        },
+        {
+          "id": "b6",
+          "type": "gapfill",
+          "tags": [
+            "vocab-hotels"
+          ],
+          "prompt": "The food was great, so we left the waiter a big ______.",
+          "answers": [
+            "tip"
+          ],
+          "explanation": "tip = extra money for good service."
+        },
+        {
+          "id": "b7",
+          "type": "writing",
+          "tags": [
+            "writing-paragraph",
+            "requests-offers"
+          ],
+          "prompt": "Write a short review of a café or restaurant you know. What did you order? What was the service like? Would you go again?",
+          "min_words": 60,
+          "max_words": 100
+        }
+      ],
+      "exit_check": [
+        {
+          "id": "y1",
+          "type": "mcq",
+          "tags": [
+            "requests-offers"
+          ],
+          "prompt": "\"Would you like a dessert?\" \"______\"",
+          "options": [
+            "No, thank you.",
+            "Yes, I would like.",
+            "No, I wouldn't like."
+          ],
+          "answer": 0,
+          "explanation": "Polite answer: No, thank you. / Yes, please."
+        },
+        {
+          "id": "y2",
+          "type": "mcq",
+          "tags": [
+            "requests-offers"
+          ],
+          "prompt": "Would you mind ______ the window?",
+          "options": [
+            "closing",
+            "to close",
+            "close"
+          ],
+          "answer": 0,
+          "explanation": "Would you mind + -ing?"
+        },
+        {
+          "id": "y3",
+          "type": "gapfill",
+          "tags": [
+            "vocab-hotels"
+          ],
+          "prompt": "I'd like a ______ room. I'm travelling alone.",
+          "answers": [
+            "single"
+          ],
+          "explanation": "single room = for one person."
+        }
+      ]
+    }
+  ],
+  "unit_test": {
+    "pass_mark": 0.8,
+    "items": [
+      {
+        "id": "t1",
+        "type": "mcq",
+        "tags": [
+          "requests-offers"
+        ],
+        "prompt": "______ I help you with your bags?",
+        "options": [
+          "Shall",
+          "Would",
+          "May you"
+        ],
+        "answer": 0,
+        "explanation": "Offer: Shall I…?"
+      },
+      {
+        "id": "t2",
+        "type": "mcq",
+        "tags": [
+          "requests-offers"
+        ],
+        "prompt": "Would you like ______ the museum tomorrow?",
+        "options": [
+          "to visit",
+          "visit",
+          "visiting"
+        ],
+        "answer": 0,
+        "explanation": "Would you like + to + verb."
+      },
+      {
+        "id": "t3",
+        "type": "mcq",
+        "tags": [
+          "requests-offers"
+        ],
+        "prompt": "\"Could I use your phone?\" \"______\"",
+        "options": [
+          "Sure, here you are.",
+          "Yes, you could.",
+          "No, I couldn't."
+        ],
+        "answer": 0,
+        "explanation": "Polite answer: Sure / Of course."
+      },
+      {
+        "id": "t4",
+        "type": "gapfill",
+        "tags": [
+          "requests-offers"
+        ],
+        "prompt": "______ we go to the cinema tonight? (a suggestion)",
+        "answers": [
+          "Shall"
+        ],
+        "explanation": "Suggestion: Shall we…?"
+      },
+      {
+        "id": "t5",
+        "type": "gapfill",
+        "tags": [
+          "requests-offers"
+        ],
+        "prompt": "______ I come in? (very polite)",
+        "answers": [
+          "May"
+        ],
+        "explanation": "Very polite permission: May I…?"
+      },
+      {
+        "id": "t6",
+        "type": "order",
+        "tags": [
+          "requests-offers"
+        ],
+        "prompt": "Put the words in the right order.",
+        "answers": [
+          "Would you like something to drink"
+        ],
+        "explanation": "Offer: Would you like + noun?"
+      },
+      {
+        "id": "t7",
+        "type": "transform",
+        "tags": [
+          "requests-offers"
+        ],
+        "prompt": "Make an offer. Use the word in capitals.\n\n*Do you want me to call a taxi?* (SHALL)",
+        "answers": [
+          "Shall I call a taxi",
+          "Shall I call a taxi for you"
+        ],
+        "explanation": "Offer: Shall I + verb?"
+      },
+      {
+        "id": "t8",
+        "type": "match",
+        "tags": [
+          "vocab-hotels"
+        ],
+        "prompt": "Match each word to its meaning.",
+        "pairs": [
+          [
+            "bill",
+            "shows how much you must pay"
+          ],
+          [
+            "order",
+            "ask for food in a restaurant"
+          ],
+          [
+            "dessert",
+            "sweet food at the end of a meal"
+          ],
+          [
+            "complain",
+            "say something is wrong"
+          ]
+        ]
+      },
+      {
+        "id": "t9",
+        "type": "reading",
+        "tags": [
+          "reading"
+        ],
+        "prompt": "Read the message, then answer the questions.",
+        "title": "A message to a hotel",
+        "text_md": "Dear Sir or Madam, I'd like to book a double room for 14–16 May. Could you tell me if breakfast is included? Also, may I bring my small dog? We are arriving late, around 11 pm. Is someone at reception at that time? Best wishes, Kamola Tursunova",
+        "questions": [
+          {
+            "id": "t9a",
+            "type": "tfng",
+            "tags": [
+              "reading"
+            ],
+            "prompt": "Kamola wants to stay for two nights.",
+            "answer": "true",
+            "explanation": "14–16 May = two nights."
+          },
+          {
+            "id": "t9b",
+            "type": "tfng",
+            "tags": [
+              "reading"
+            ],
+            "prompt": "Kamola knows that breakfast is included.",
+            "answer": "false",
+            "explanation": "She asks if it is included."
+          },
+          {
+            "id": "t9c",
+            "type": "tfng",
+            "tags": [
+              "reading"
+            ],
+            "prompt": "The hotel allows dogs.",
+            "answer": "not given",
+            "explanation": "She asks, but we don't know the answer."
+          }
+        ]
+      },
+      {
+        "id": "t10",
+        "type": "mcq",
+        "tags": [
+          "vocab-hotels"
+        ],
+        "prompt": "I have a ______ for a table for four at 7 pm.",
+        "options": [
+          "reservation",
+          "receptionist",
+          "view"
+        ],
+        "answer": 0,
+        "explanation": "reservation = keeps a table for you."
+      }
+    ]
+  }
+}

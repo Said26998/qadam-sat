@@ -1,0 +1,684 @@
+{
+  "id": "A2-unit-15",
+  "level": "A2",
+  "title": "Stories: Past Simple & Past Continuous",
+  "tag_names": {
+    "reading": "Reading",
+    "writing-paragraph": "Writing",
+    "past-continuous": "Past simple and past continuous",
+    "vocab-stories": "Words for telling stories"
+  },
+  "grammar": {
+    "tag": "past-continuous",
+    "title": "Past simple and past continuous",
+    "rule_md": "- **Past continuous** = **was / were + verb-ing**, for an action in progress at a time in the past: *At 8 pm I **was doing** my homework.*\n- **Past simple** for finished, complete actions: *I **finished** it at nine.*\n- Together: the long action (past continuous) is interrupted by a short one (past simple): *I **was walking** home when it **started** to rain.*\n- **while** + past continuous, **when** + past simple (usually): ***While** we **were having** dinner, the lights **went** out.*\n- Two actions at the same time: *She **was reading** while I **was cooking**.*",
+    "common_errors": [
+      {
+        "wrong": "I was walk home when I saw her.",
+        "right": "I was walking home when I saw her."
+      },
+      {
+        "wrong": "While I cooked, the phone was ringing.",
+        "right": "While I was cooking, the phone rang."
+      },
+      {
+        "wrong": "They was playing football.",
+        "right": "They were playing football."
+      }
+    ]
+  },
+  "vocabulary": [
+    {
+      "id": "v1",
+      "term": "suddenly",
+      "pos": "adverb",
+      "meaning": "quickly and when you do not expect it",
+      "example": "Suddenly the lights went out."
+    },
+    {
+      "id": "v2",
+      "term": "accident",
+      "pos": "noun",
+      "meaning": "something bad that happens by chance, often hurting someone",
+      "example": "He had an accident on his bike."
+    },
+    {
+      "id": "v3",
+      "term": "fall over",
+      "pos": "phrasal verb",
+      "meaning": "fall to the ground",
+      "example": "I fell over while I was running."
+    },
+    {
+      "id": "v4",
+      "term": "hurt",
+      "pos": "verb",
+      "meaning": "cause pain; feel pain",
+      "example": "She hurt her knee playing football."
+    },
+    {
+      "id": "v5",
+      "term": "notice",
+      "pos": "verb",
+      "meaning": "see something and realise it is there",
+      "example": "I didn't notice the hole in the road."
+    },
+    {
+      "id": "v6",
+      "term": "happen",
+      "pos": "verb",
+      "meaning": "take place, especially by chance",
+      "example": "What happened? Are you OK?"
+    },
+    {
+      "id": "v7",
+      "term": "lose",
+      "pos": "verb",
+      "meaning": "not be able to find something",
+      "example": "I lost my keys on the bus."
+    },
+    {
+      "id": "v8",
+      "term": "find",
+      "pos": "verb",
+      "meaning": "see something you were looking for",
+      "example": "Luckily, a woman found my bag."
+    },
+    {
+      "id": "v9",
+      "term": "luckily",
+      "pos": "adverb",
+      "meaning": "in a good way, by good chance",
+      "example": "Luckily, nobody was hurt."
+    },
+    {
+      "id": "v10",
+      "term": "in the end",
+      "pos": "phrase",
+      "meaning": "finally, after a long time",
+      "example": "In the end we found the right street."
+    },
+    {
+      "id": "v11",
+      "term": "shout",
+      "pos": "verb",
+      "meaning": "say something very loudly",
+      "example": "\"Stop!\" he shouted."
+    },
+    {
+      "id": "v12",
+      "term": "frightened",
+      "pos": "adjective",
+      "meaning": "afraid",
+      "example": "The little boy was frightened of the dog."
+    },
+    {
+      "id": "v13",
+      "term": "storm",
+      "pos": "noun",
+      "meaning": "very bad weather with strong wind and rain",
+      "example": "The storm broke a lot of trees."
+    },
+    {
+      "id": "v14",
+      "term": "break down",
+      "pos": "phrasal verb",
+      "meaning": "stop working because something is wrong (for cars and machines)",
+      "example": "The lift broke down, so we took the stairs."
+    }
+  ],
+  "lessons": [
+    {
+      "id": "A2-u15-l1",
+      "title": "On the mountain road",
+      "words": [
+        "v1",
+        "v4",
+        "v5",
+        "v6",
+        "v9",
+        "v10",
+        "v11",
+        "v12",
+        "v14"
+      ],
+      "input": {
+        "type": "reading",
+        "title": "On the mountain road",
+        "text_md": "**The day I met a hero**\n\nLast winter I was travelling home from Chimgan with my dad. It was snowing hard and it was getting dark. We were driving slowly because the road was icy.\n\n**Suddenly** we **noticed** a car in the snow at the side of the road. Its lights were on, and a woman was standing next to it and waving. \"What **happened**?\" my dad **shouted**. \"Our car **broke down**,\" she said. \"My son is inside. He's **frightened**.\"\n\nWhile my dad was trying to fix the car, I was talking to the little boy. He was holding a toy bear and crying. A few minutes later a big truck stopped behind us. The driver got out and helped my dad. **In the end** they pulled the car back onto the road with a rope.\n\n**Luckily**, nobody was **hurt**. The woman gave us a box of sweets. \"You're my heroes,\" the boy said."
+      },
+      "activities": [
+        {
+          "id": "a1",
+          "type": "mcq",
+          "tags": [
+            "past-continuous"
+          ],
+          "prompt": "It ______ hard when we left Chimgan.",
+          "options": [
+            "was snowing",
+            "snowed",
+            "were snowing"
+          ],
+          "answer": 0,
+          "explanation": "Background action in progress: was + -ing."
+        },
+        {
+          "id": "a2",
+          "type": "mcq",
+          "tags": [
+            "past-continuous"
+          ],
+          "prompt": "We were driving slowly when we ______ a car in the snow.",
+          "options": [
+            "noticed",
+            "were noticing",
+            "notice"
+          ],
+          "answer": 0,
+          "explanation": "Short action that interrupts: past simple."
+        },
+        {
+          "id": "a3",
+          "type": "gapfill",
+          "tags": [
+            "past-continuous"
+          ],
+          "prompt": "While my dad ______ (try) to fix the car, I was talking to the boy.",
+          "answers": [
+            "was trying"
+          ],
+          "explanation": "while + past continuous."
+        },
+        {
+          "id": "a4",
+          "type": "gapfill",
+          "tags": [
+            "past-continuous"
+          ],
+          "prompt": "The boy ______ (hold) a toy bear and crying.",
+          "answers": [
+            "was holding"
+          ],
+          "explanation": "He + was + -ing."
+        },
+        {
+          "id": "a5",
+          "type": "match",
+          "tags": [
+            "vocab-stories"
+          ],
+          "prompt": "Match each word to its meaning.",
+          "pairs": [
+            [
+              "suddenly",
+              "quickly, when you do not expect it"
+            ],
+            [
+              "break down",
+              "stop working, for a car or machine"
+            ],
+            [
+              "frightened",
+              "afraid"
+            ],
+            [
+              "in the end",
+              "finally"
+            ],
+            [
+              "notice",
+              "see and realise something is there"
+            ]
+          ]
+        },
+        {
+          "id": "a6",
+          "type": "mcq",
+          "tags": [
+            "reading"
+          ],
+          "prompt": "How did they move the car back onto the road?",
+          "options": [
+            "They pulled it with a rope.",
+            "They pushed it by hand.",
+            "The truck carried it."
+          ],
+          "answer": 0,
+          "explanation": "\"they pulled the car back onto the road with a rope\"."
+        },
+        {
+          "id": "a7",
+          "type": "writing",
+          "tags": [
+            "writing-paragraph",
+            "past-continuous"
+          ],
+          "prompt": "Write about a time when something unexpected happened on a journey. Use the past continuous for the background and the past simple for the events. Use when and while.",
+          "min_words": 60,
+          "max_words": 100
+        }
+      ],
+      "exit_check": [
+        {
+          "id": "x1",
+          "type": "mcq",
+          "tags": [
+            "past-continuous"
+          ],
+          "prompt": "I ______ TV when my friend called.",
+          "options": [
+            "was watching",
+            "watched",
+            "were watching"
+          ],
+          "answer": 0,
+          "explanation": "Long action interrupted: past continuous."
+        },
+        {
+          "id": "x2",
+          "type": "mcq",
+          "tags": [
+            "past-continuous"
+          ],
+          "prompt": "What ______ you doing at 9 pm last night?",
+          "options": [
+            "were",
+            "was",
+            "did"
+          ],
+          "answer": 0,
+          "explanation": "You + were + -ing."
+        },
+        {
+          "id": "x3",
+          "type": "gapfill",
+          "tags": [
+            "vocab-stories"
+          ],
+          "prompt": "______, nobody was hurt in the accident.",
+          "answers": [
+            "Luckily"
+          ],
+          "explanation": "luckily = by good chance."
+        }
+      ]
+    },
+    {
+      "id": "A2-u15-l2",
+      "title": "Lost and found",
+      "words": [
+        "v2",
+        "v3",
+        "v7",
+        "v8",
+        "v13"
+      ],
+      "input": {
+        "type": "reading",
+        "title": "Lost and found",
+        "text_md": "**Readers' stories: Lost and found**\n\n*Shahnoza, 15:* \"I was getting off the metro when I **lost** my phone. I didn't notice at first. When I got home, I called it from my mum's phone. A man answered! He **found** it on the seat. The next day he brought it to my school.\"\n\n*Bakhtiyor, 16:* \"I was cycling to football practice when a dog ran into the road. I **fell over** and **hurt** my arm. It wasn't a serious **accident**, but my bike was broken. While I was sitting on the ground, an old woman came out of her house with some water and a plaster.\"\n\n*Gulnoza, 14:* \"During a big **storm** last spring, our cat disappeared. We were looking for her for three days. In the end, we found her in our neighbour's garage. She was sleeping on an old coat!\" "
+      },
+      "activities": [
+        {
+          "id": "b1",
+          "type": "order",
+          "tags": [
+            "past-continuous"
+          ],
+          "prompt": "Put the words in the right order.",
+          "answers": [
+            "I was cycling to football practice when a dog ran into the road"
+          ],
+          "explanation": "Long action (was + -ing) + when + short action."
+        },
+        {
+          "id": "b2",
+          "type": "order",
+          "tags": [
+            "past-continuous"
+          ],
+          "prompt": "Put the words in the right order.",
+          "answers": [
+            "What were you doing when the storm started"
+          ],
+          "explanation": "Question: What + were + you + -ing?"
+        },
+        {
+          "id": "b3",
+          "type": "transform",
+          "tags": [
+            "past-continuous"
+          ],
+          "prompt": "Join the sentences with the word in capitals.\n\n*I was sitting on the ground. An old woman came out. (WHILE)* (WHILE)",
+          "answers": [
+            "While I was sitting on the ground, an old woman came out",
+            "An old woman came out while I was sitting on the ground"
+          ],
+          "explanation": "while + past continuous."
+        },
+        {
+          "id": "b4",
+          "type": "reading",
+          "tags": [
+            "reading"
+          ],
+          "prompt": "Read the notice, then answer the questions.",
+          "title": "Notice in a school corridor",
+          "text_md": "**FOUND:** a blue school bag with maths books inside. It was in the sports hall on Tuesday afternoon. The students were playing basketball and nobody noticed it until the end of the lesson. Please come to the school office to get it. Ask for Mrs Yusupova.",
+          "questions": [
+            {
+              "id": "b4a",
+              "type": "tfng",
+              "tags": [
+                "reading"
+              ],
+              "prompt": "The bag was found in the sports hall.",
+              "answer": "true",
+              "explanation": "\"It was in the sports hall\"."
+            },
+            {
+              "id": "b4b",
+              "type": "tfng",
+              "tags": [
+                "reading"
+              ],
+              "prompt": "Students noticed the bag at the start of the lesson.",
+              "answer": "false",
+              "explanation": "\"nobody noticed it until the end\"."
+            },
+            {
+              "id": "b4c",
+              "type": "tfng",
+              "tags": [
+                "reading"
+              ],
+              "prompt": "The bag belongs to a Year 9 student.",
+              "answer": "not given",
+              "explanation": "The notice does not say whose it is."
+            },
+            {
+              "id": "b4d",
+              "type": "mcq",
+              "tags": [
+                "reading"
+              ],
+              "prompt": "Where can the owner get the bag?",
+              "options": [
+                "the school office",
+                "the sports hall",
+                "Mrs Yusupova's classroom"
+              ],
+              "answer": 0,
+              "explanation": "\"come to the school office\"."
+            }
+          ]
+        },
+        {
+          "id": "b5",
+          "type": "mcq",
+          "tags": [
+            "vocab-stories"
+          ],
+          "prompt": "I ______ my keys yesterday. I can't get into the house!",
+          "options": [
+            "lost",
+            "found",
+            "noticed"
+          ],
+          "answer": 0,
+          "explanation": "lose → lost: not be able to find."
+        },
+        {
+          "id": "b6",
+          "type": "gapfill",
+          "tags": [
+            "vocab-stories"
+          ],
+          "prompt": "Be careful! The floor is wet. Don't fall ______.",
+          "answers": [
+            "over"
+          ],
+          "explanation": "fall over = fall to the ground."
+        },
+        {
+          "id": "b7",
+          "type": "writing",
+          "tags": [
+            "writing-paragraph",
+            "past-continuous"
+          ],
+          "prompt": "Write a short story for the \"Lost and found\" page. What were you doing when you lost something? How did you find it?",
+          "min_words": 60,
+          "max_words": 100
+        }
+      ],
+      "exit_check": [
+        {
+          "id": "y1",
+          "type": "mcq",
+          "tags": [
+            "past-continuous"
+          ],
+          "prompt": "While we ______ for the cat, it was sleeping in the garage.",
+          "options": [
+            "were looking",
+            "looked",
+            "was looking"
+          ],
+          "answer": 0,
+          "explanation": "while + past continuous."
+        },
+        {
+          "id": "y2",
+          "type": "mcq",
+          "tags": [
+            "past-continuous"
+          ],
+          "prompt": "He fell over and ______ his arm.",
+          "options": [
+            "hurt",
+            "was hurting",
+            "hurts"
+          ],
+          "answer": 0,
+          "explanation": "Short finished action: past simple (hurt-hurt-hurt)."
+        },
+        {
+          "id": "y3",
+          "type": "gapfill",
+          "tags": [
+            "vocab-stories"
+          ],
+          "prompt": "There was a big ______ last night with strong wind and rain.",
+          "answers": [
+            "storm"
+          ],
+          "explanation": "storm = very bad weather."
+        }
+      ]
+    }
+  ],
+  "unit_test": {
+    "pass_mark": 0.8,
+    "items": [
+      {
+        "id": "t1",
+        "type": "mcq",
+        "tags": [
+          "past-continuous"
+        ],
+        "prompt": "At 7 o'clock this morning I ______ breakfast.",
+        "options": [
+          "was having",
+          "had",
+          "have"
+        ],
+        "answer": 0,
+        "explanation": "In progress at a time: past continuous."
+      },
+      {
+        "id": "t2",
+        "type": "mcq",
+        "tags": [
+          "past-continuous"
+        ],
+        "prompt": "The children were playing outside when it ______ to rain.",
+        "options": [
+          "started",
+          "was starting",
+          "starts"
+        ],
+        "answer": 0,
+        "explanation": "Interrupting action: past simple."
+      },
+      {
+        "id": "t3",
+        "type": "mcq",
+        "tags": [
+          "past-continuous"
+        ],
+        "prompt": "They ______ to music while I was studying.",
+        "options": [
+          "were listening",
+          "was listening",
+          "listened to"
+        ],
+        "answer": 0,
+        "explanation": "Two actions in progress: past continuous."
+      },
+      {
+        "id": "t4",
+        "type": "gapfill",
+        "tags": [
+          "past-continuous"
+        ],
+        "prompt": "I ______ (not / sleep) when you called. I was reading.",
+        "answers": [
+          "wasn't sleeping",
+          "was not sleeping"
+        ],
+        "explanation": "Negative: wasn't + -ing."
+      },
+      {
+        "id": "t5",
+        "type": "gapfill",
+        "tags": [
+          "past-continuous"
+        ],
+        "prompt": "While she was walking to school, she ______ (see) an accident.",
+        "answers": [
+          "saw"
+        ],
+        "explanation": "Short action: past simple."
+      },
+      {
+        "id": "t6",
+        "type": "order",
+        "tags": [
+          "past-continuous"
+        ],
+        "prompt": "Put the words in the right order.",
+        "answers": [
+          "Were you waiting for the bus when it happened"
+        ],
+        "explanation": "Question: Were + you + -ing?"
+      },
+      {
+        "id": "t7",
+        "type": "transform",
+        "tags": [
+          "past-continuous"
+        ],
+        "prompt": "Join the sentences with the word in capitals.\n\n*I was doing my homework. The lights went out.* (WHEN)",
+        "answers": [
+          "I was doing my homework when the lights went out"
+        ],
+        "explanation": "Long action + when + short action."
+      },
+      {
+        "id": "t8",
+        "type": "match",
+        "tags": [
+          "vocab-stories"
+        ],
+        "prompt": "Match each word to its meaning.",
+        "pairs": [
+          [
+            "accident",
+            "something bad that happens by chance"
+          ],
+          [
+            "shout",
+            "say very loudly"
+          ],
+          [
+            "find",
+            "see what you were looking for"
+          ],
+          [
+            "happen",
+            "take place"
+          ]
+        ]
+      },
+      {
+        "id": "t9",
+        "type": "reading",
+        "tags": [
+          "reading"
+        ],
+        "prompt": "Read the message, then answer the questions.",
+        "title": "A message from Islom",
+        "text_md": "Sorry I didn't answer your call! I was helping my uncle in his shop when you rang, and my phone was in my bag. Then on the way home our bus broke down, so we waited for an hour. I'll call you tomorrow. Islom",
+        "questions": [
+          {
+            "id": "t9a",
+            "type": "tfng",
+            "tags": [
+              "reading"
+            ],
+            "prompt": "Islom was working in the shop when his friend called.",
+            "answer": "true",
+            "explanation": "\"I was helping my uncle in his shop when you rang\"."
+          },
+          {
+            "id": "t9b",
+            "type": "tfng",
+            "tags": [
+              "reading"
+            ],
+            "prompt": "Islom walked home.",
+            "answer": "false",
+            "explanation": "He was on the bus; they waited for an hour."
+          },
+          {
+            "id": "t9c",
+            "type": "tfng",
+            "tags": [
+              "reading"
+            ],
+            "prompt": "Islom's uncle sells clothes.",
+            "answer": "not given",
+            "explanation": "The message does not say what the shop sells."
+          }
+        ]
+      },
+      {
+        "id": "t10",
+        "type": "mcq",
+        "tags": [
+          "vocab-stories"
+        ],
+        "prompt": "I didn't ______ the sign, so I went the wrong way.",
+        "options": [
+          "notice",
+          "happen",
+          "shout"
+        ],
+        "answer": 0,
+        "explanation": "notice = see and realise."
+      }
+    ]
+  }
+}

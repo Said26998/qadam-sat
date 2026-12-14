@@ -1,0 +1,657 @@
+{
+  "id": "A1-unit-08",
+  "level": "A1",
+  "title": "Last Weekend: the Past",
+  "tag_names": {
+    "reading": "Reading",
+    "writing-paragraph": "Writing",
+    "past-simple-a1": "was / were and the past simple",
+    "vocab-weekend": "Weekend and time words"
+  },
+  "grammar": {
+    "tag": "past-simple-a1",
+    "title": "was / were and the past simple",
+    "rule_md": "- **was** (I / he / she / it) · **were** (you / we / they): *I **was** at home. They **were** tired.*\n- Regular verbs + **-ed**: *play → play**ed**, visit → visit**ed**, live → liv**ed**, stop → stop**ped**, study → stud**ied**.*\n- Some common irregular verbs: *go → **went**, have → **had**, see → **saw**, eat → **ate**, buy → **bought**, get → **got**, make → **made**, come → **came***\n- Negative: **didn't** + verb: *I **didn't go** out.* Questions: **Did** + subject + verb: ***Did** you **see** it? Yes, I **did**.*\n- Time words: *yesterday, last night, last week, two days ago, in 2020*",
+    "common_errors": [
+      {
+        "wrong": "I goed to the park.",
+        "right": "I went to the park."
+      },
+      {
+        "wrong": "She didn't went to school.",
+        "right": "She didn't go to school."
+      },
+      {
+        "wrong": "We was at the cinema.",
+        "right": "We were at the cinema."
+      }
+    ]
+  },
+  "vocabulary": [
+    {
+      "id": "v1",
+      "term": "yesterday",
+      "pos": "adverb",
+      "meaning": "the day before today",
+      "example": "I was at school yesterday."
+    },
+    {
+      "id": "v2",
+      "term": "last",
+      "pos": "adjective",
+      "meaning": "the one before this one",
+      "example": "We visited Bukhara last summer."
+    },
+    {
+      "id": "v3",
+      "term": "ago",
+      "pos": "adverb",
+      "meaning": "before now (two days ago = two days before today)",
+      "example": "I started school seven years ago."
+    },
+    {
+      "id": "v4",
+      "term": "visit",
+      "pos": "verb",
+      "meaning": "go to see a person or a place",
+      "example": "We visited my aunt on Sunday."
+    },
+    {
+      "id": "v5",
+      "term": "stay",
+      "pos": "verb",
+      "meaning": "not leave a place; live somewhere for a short time",
+      "example": "I stayed at home because it was cold."
+    },
+    {
+      "id": "v6",
+      "term": "tired",
+      "pos": "adjective",
+      "meaning": "needing rest or sleep",
+      "example": "I was very tired after the match."
+    },
+    {
+      "id": "v7",
+      "term": "picnic",
+      "pos": "noun",
+      "meaning": "a meal you eat outside",
+      "example": "We had a picnic by the river."
+    },
+    {
+      "id": "v8",
+      "term": "birthday party",
+      "pos": "noun",
+      "meaning": "a party on the day you were born",
+      "example": "Dilshod's birthday party was great."
+    },
+    {
+      "id": "v9",
+      "term": "present",
+      "pos": "noun",
+      "meaning": "something you give to someone, a gift",
+      "example": "I bought a present for my sister."
+    },
+    {
+      "id": "v10",
+      "term": "village",
+      "pos": "noun",
+      "meaning": "a very small town in the country",
+      "example": "My grandparents live in a village."
+    },
+    {
+      "id": "v11",
+      "term": "clean",
+      "pos": "verb",
+      "meaning": "make something not dirty",
+      "example": "On Saturday I cleaned my room."
+    },
+    {
+      "id": "v12",
+      "term": "great",
+      "pos": "adjective",
+      "meaning": "very good",
+      "example": "The film was great!"
+    }
+  ],
+  "lessons": [
+    {
+      "id": "A1-u08-l1",
+      "title": "Laziz's weekend",
+      "words": [
+        "v2",
+        "v4",
+        "v6",
+        "v7",
+        "v8",
+        "v9",
+        "v10",
+        "v11",
+        "v12"
+      ],
+      "input": {
+        "type": "reading",
+        "title": "Laziz's weekend",
+        "text_md": "**My weekend** by Laziz, Year 6\n\n**Last** weekend was **great**! On Saturday morning I **cleaned** my room and helped my mum. Then in the afternoon I went to my friend Dilshod's **birthday party**. I gave him a **present**: a new football. We played football in the garden and ate a big cake.\n\nOn Sunday we **visited** my grandparents in their **village**. It's two hours from Samarkand. We had a **picnic** by the river and my grandfather made shashlik. My little sister didn't eat any meat, she only ate bread and grapes!\n\nWe didn't go home until nine o'clock. I was very **tired**, but I was happy. Today I'm at school again!"
+      },
+      "activities": [
+        {
+          "id": "a1",
+          "type": "mcq",
+          "tags": [
+            "past-simple-a1"
+          ],
+          "prompt": "Last weekend ______ great.",
+          "options": [
+            "was",
+            "were",
+            "is"
+          ],
+          "answer": 0,
+          "explanation": "It + was."
+        },
+        {
+          "id": "a2",
+          "type": "mcq",
+          "tags": [
+            "past-simple-a1"
+          ],
+          "prompt": "On Saturday Laziz ______ to a birthday party.",
+          "options": [
+            "went",
+            "goed",
+            "go"
+          ],
+          "answer": 0,
+          "explanation": "go → went (irregular)."
+        },
+        {
+          "id": "a3",
+          "type": "gapfill",
+          "tags": [
+            "past-simple-a1"
+          ],
+          "prompt": "We ______ (visit) my grandparents on Sunday.",
+          "answers": [
+            "visited"
+          ],
+          "explanation": "Regular: + -ed."
+        },
+        {
+          "id": "a4",
+          "type": "gapfill",
+          "tags": [
+            "past-simple-a1"
+          ],
+          "prompt": "My sister ______ eat any meat.",
+          "answers": [
+            "didn't",
+            "did not"
+          ],
+          "explanation": "Negative: didn't + verb."
+        },
+        {
+          "id": "a5",
+          "type": "match",
+          "tags": [
+            "vocab-weekend"
+          ],
+          "prompt": "Match each word to its meaning.",
+          "pairs": [
+            [
+              "picnic",
+              "a meal you eat outside"
+            ],
+            [
+              "present",
+              "a gift"
+            ],
+            [
+              "village",
+              "a very small town"
+            ],
+            [
+              "tired",
+              "needing rest"
+            ],
+            [
+              "great",
+              "very good"
+            ]
+          ]
+        },
+        {
+          "id": "a6",
+          "type": "mcq",
+          "tags": [
+            "reading"
+          ],
+          "prompt": "Who made the shashlik?",
+          "options": [
+            "Laziz's grandfather",
+            "Laziz",
+            "Dilshod's mum"
+          ],
+          "answer": 0,
+          "explanation": "\"my grandfather made shashlik\"."
+        },
+        {
+          "id": "a7",
+          "type": "writing",
+          "tags": [
+            "writing-paragraph",
+            "past-simple-a1"
+          ],
+          "prompt": "Write about your last weekend. Where did you go? What did you do? Use was / were, three regular verbs and three irregular verbs.",
+          "min_words": 40,
+          "max_words": 80
+        }
+      ],
+      "exit_check": [
+        {
+          "id": "x1",
+          "type": "mcq",
+          "tags": [
+            "past-simple-a1"
+          ],
+          "prompt": "We ______ at home last night.",
+          "options": [
+            "were",
+            "was",
+            "are"
+          ],
+          "answer": 0,
+          "explanation": "We + were."
+        },
+        {
+          "id": "x2",
+          "type": "mcq",
+          "tags": [
+            "past-simple-a1"
+          ],
+          "prompt": "______ you see the match yesterday?",
+          "options": [
+            "Did",
+            "Do",
+            "Were"
+          ],
+          "answer": 0,
+          "explanation": "Past question: Did + subject + verb?"
+        },
+        {
+          "id": "x3",
+          "type": "gapfill",
+          "tags": [
+            "vocab-weekend"
+          ],
+          "prompt": "I saw that film two weeks ______.",
+          "answers": [
+            "ago"
+          ],
+          "explanation": "ago = before now."
+        }
+      ]
+    },
+    {
+      "id": "A1-u08-l2",
+      "title": "A famous traveller",
+      "words": [
+        "v1",
+        "v3",
+        "v4",
+        "v5"
+      ],
+      "input": {
+        "type": "reading",
+        "title": "A famous traveller",
+        "text_md": "**Ibn Battuta: a great traveller**\n\nIbn Battuta was born in Tangier, in Morocco, in 1304. When he was twenty-one, he left home and went to Mecca. He planned to travel for one or two years, but he **stayed** away for almost thirty years!\n\nHe travelled to more than forty countries. He **visited** Egypt, Persia, India and China, and he came to Bukhara and Samarkand too. He walked, rode horses and camels, and travelled by ship. Sometimes he worked as a judge.\n\nHe didn't have a camera or a phone, of course. He came home in 1354, about 670 years **ago**. A writer helped him write a book about his travels, and people still read it today."
+      },
+      "activities": [
+        {
+          "id": "b1",
+          "type": "order",
+          "tags": [
+            "past-simple-a1"
+          ],
+          "prompt": "Put the words in the right order.",
+          "answers": [
+            "When did Ibn Battuta leave home"
+          ],
+          "explanation": "Question word + did + subject + verb?"
+        },
+        {
+          "id": "b2",
+          "type": "order",
+          "tags": [
+            "past-simple-a1"
+          ],
+          "prompt": "Put the words in the right order.",
+          "answers": [
+            "He didn't have a camera"
+          ],
+          "explanation": "Negative: didn't + verb."
+        },
+        {
+          "id": "b3",
+          "type": "transform",
+          "tags": [
+            "past-simple-a1"
+          ],
+          "prompt": "Make a question. Use the word in capitals.\n\n*He visited Samarkand.* (DID)",
+          "answers": [
+            "Did he visit Samarkand"
+          ],
+          "explanation": "Did + subject + verb (no -ed)?"
+        },
+        {
+          "id": "b4a",
+          "type": "tfng",
+          "tags": [
+            "reading"
+          ],
+          "prompt": "Ibn Battuta came from Morocco.",
+          "answer": "true",
+          "explanation": "\"born in Tangier, in Morocco\"."
+        },
+        {
+          "id": "b4b",
+          "type": "tfng",
+          "tags": [
+            "reading"
+          ],
+          "prompt": "He travelled for two years.",
+          "answer": "false",
+          "explanation": "\"almost thirty years\"."
+        },
+        {
+          "id": "b4c",
+          "type": "tfng",
+          "tags": [
+            "reading"
+          ],
+          "prompt": "He spoke six languages.",
+          "answer": "not given",
+          "explanation": "The text does not say."
+        },
+        {
+          "id": "b4d",
+          "type": "mcq",
+          "tags": [
+            "reading"
+          ],
+          "prompt": "How did he write his book?",
+          "options": [
+            "A writer helped him.",
+            "He wrote it in Bukhara.",
+            "He wrote it on a ship."
+          ],
+          "answer": 0,
+          "explanation": "\"a writer helped him write a book\"."
+        },
+        {
+          "id": "b5",
+          "type": "mcq",
+          "tags": [
+            "vocab-weekend"
+          ],
+          "prompt": "I was at the dentist ______. Today I feel better.",
+          "options": [
+            "yesterday",
+            "tomorrow",
+            "next week"
+          ],
+          "answer": 0,
+          "explanation": "yesterday = the day before today."
+        },
+        {
+          "id": "b6",
+          "type": "gapfill",
+          "tags": [
+            "vocab-weekend"
+          ],
+          "prompt": "We ______ at a hotel for three nights.",
+          "answers": [
+            "stayed"
+          ],
+          "explanation": "stay = live somewhere for a short time."
+        },
+        {
+          "id": "b7",
+          "type": "writing",
+          "tags": [
+            "writing-paragraph",
+            "past-simple-a1"
+          ],
+          "prompt": "Write about a famous person from the past. Where were they born? What did they do? Use six past simple verbs.",
+          "min_words": 40,
+          "max_words": 80
+        }
+      ],
+      "exit_check": [
+        {
+          "id": "y1",
+          "type": "mcq",
+          "tags": [
+            "past-simple-a1"
+          ],
+          "prompt": "He ______ to Bukhara and Samarkand.",
+          "options": [
+            "came",
+            "comed",
+            "come"
+          ],
+          "answer": 0,
+          "explanation": "come → came (irregular)."
+        },
+        {
+          "id": "y2",
+          "type": "mcq",
+          "tags": [
+            "past-simple-a1"
+          ],
+          "prompt": "\"Did he have a phone?\" \"No, he ______.\"",
+          "options": [
+            "didn't",
+            "wasn't",
+            "doesn't"
+          ],
+          "answer": 0,
+          "explanation": "Short answer: No, he didn't."
+        },
+        {
+          "id": "y3",
+          "type": "gapfill",
+          "tags": [
+            "vocab-weekend"
+          ],
+          "prompt": "We went to Khiva ______ summer.",
+          "answers": [
+            "last"
+          ],
+          "explanation": "last summer = the summer before this one."
+        }
+      ]
+    }
+  ],
+  "unit_test": {
+    "pass_mark": 0.8,
+    "items": [
+      {
+        "id": "t1",
+        "type": "mcq",
+        "tags": [
+          "past-simple-a1"
+        ],
+        "prompt": "The film ______ boring.",
+        "options": [
+          "was",
+          "were",
+          "did"
+        ],
+        "answer": 0,
+        "explanation": "It + was."
+      },
+      {
+        "id": "t2",
+        "type": "mcq",
+        "tags": [
+          "past-simple-a1"
+        ],
+        "prompt": "I ______ a new phone last week.",
+        "options": [
+          "bought",
+          "buyed",
+          "buy"
+        ],
+        "answer": 0,
+        "explanation": "buy → bought (irregular)."
+      },
+      {
+        "id": "t3",
+        "type": "mcq",
+        "tags": [
+          "past-simple-a1"
+        ],
+        "prompt": "She ______ do her homework yesterday.",
+        "options": [
+          "didn't",
+          "doesn't",
+          "wasn't"
+        ],
+        "answer": 0,
+        "explanation": "Past negative: didn't + verb."
+      },
+      {
+        "id": "t4",
+        "type": "gapfill",
+        "tags": [
+          "past-simple-a1"
+        ],
+        "prompt": "We ______ (stop) at a café on the way.",
+        "answers": [
+          "stopped"
+        ],
+        "explanation": "stop → stopped (double p)."
+      },
+      {
+        "id": "t5",
+        "type": "gapfill",
+        "tags": [
+          "past-simple-a1"
+        ],
+        "prompt": "Where ______ you go last summer?",
+        "answers": [
+          "did"
+        ],
+        "explanation": "Past question: did."
+      },
+      {
+        "id": "t6",
+        "type": "order",
+        "tags": [
+          "past-simple-a1"
+        ],
+        "prompt": "Put the words in the right order.",
+        "answers": [
+          "My parents were in Tashkent last week"
+        ],
+        "explanation": "They + were."
+      },
+      {
+        "id": "t7",
+        "type": "transform",
+        "tags": [
+          "past-simple-a1"
+        ],
+        "prompt": "Rewrite the sentence in the past. Use the word in capitals.\n\n*I play football every day.* (YESTERDAY)",
+        "answers": [
+          "I played football yesterday",
+          "Yesterday I played football"
+        ],
+        "explanation": "play → played."
+      },
+      {
+        "id": "t8",
+        "type": "match",
+        "tags": [
+          "vocab-weekend"
+        ],
+        "prompt": "Match each word to its meaning.",
+        "pairs": [
+          [
+            "visit",
+            "go to see a person or place"
+          ],
+          [
+            "clean",
+            "make something not dirty"
+          ],
+          [
+            "birthday party",
+            "a party on the day you were born"
+          ],
+          [
+            "ago",
+            "before now"
+          ]
+        ]
+      },
+      {
+        "id": "t9",
+        "type": "reading",
+        "tags": [
+          "reading"
+        ],
+        "prompt": "Read the diary, then answer the questions.",
+        "title": "Sevinch's diary",
+        "text_md": "Friday, 12 May. Today was a bad day! I didn't hear my alarm and I was late for school. In the maths test I forgot my calculator. But after school my aunt came and we made a chocolate cake. So the evening was nice.",
+        "questions": [
+          {
+            "id": "t9a",
+            "type": "tfng",
+            "tags": [
+              "reading"
+            ],
+            "prompt": "Sevinch was late for school.",
+            "answer": "true",
+            "explanation": "\"I was late for school\"."
+          },
+          {
+            "id": "t9b",
+            "type": "tfng",
+            "tags": [
+              "reading"
+            ],
+            "prompt": "Sevinch had her calculator in the test.",
+            "answer": "false",
+            "explanation": "\"I forgot my calculator\"."
+          },
+          {
+            "id": "t9c",
+            "type": "tfng",
+            "tags": [
+              "reading"
+            ],
+            "prompt": "Sevinch got a good mark in the test.",
+            "answer": "not given",
+            "explanation": "The diary does not say her mark."
+          }
+        ]
+      },
+      {
+        "id": "t10",
+        "type": "mcq",
+        "tags": [
+          "vocab-weekend"
+        ],
+        "prompt": "I was very ______ after the long walk, so I went to bed early.",
+        "options": [
+          "tired",
+          "great",
+          "cheap"
+        ],
+        "answer": 0,
+        "explanation": "tired = needing rest or sleep."
+      }
+    ]
+  }
+}

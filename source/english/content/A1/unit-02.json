@@ -1,0 +1,671 @@
+{
+  "id": "A1-unit-02",
+  "level": "A1",
+  "title": "My Family",
+  "tag_names": {
+    "reading": "Reading",
+    "writing-paragraph": "Writing",
+    "have-possessives": "have got, my / your / his / her, and 's",
+    "vocab-family": "Family words"
+  },
+  "grammar": {
+    "tag": "have-possessives",
+    "title": "have got, possessives and 's",
+    "rule_md": "- **I / you / we / they have got** (I've got) · **he / she / it has got** (she's got): *I've got two sisters.*\n- Negative and questions: *He **hasn't got** a car. **Have** you **got** a pet? Yes, I **have**.*\n- Possessive adjectives: **my, your, his, her, its, our, their**: *This is **my** brother. **His** name is Timur.*\n- **'s** for people: *Timur**'s** bike* (the bike of Timur). Plural: *my parents**'** house*.",
+    "common_errors": [
+      {
+        "wrong": "She have got a cat.",
+        "right": "She has got a cat."
+      },
+      {
+        "wrong": "This is my sister. His name is Zarina.",
+        "right": "This is my sister. Her name is Zarina."
+      },
+      {
+        "wrong": "the car of my father",
+        "right": "my father's car"
+      }
+    ]
+  },
+  "vocabulary": [
+    {
+      "id": "v1",
+      "term": "parents",
+      "pos": "noun",
+      "meaning": "your mother and father",
+      "example": "My parents are teachers."
+    },
+    {
+      "id": "v2",
+      "term": "brother",
+      "pos": "noun",
+      "meaning": "a boy or man with the same parents as you",
+      "example": "My brother is ten."
+    },
+    {
+      "id": "v3",
+      "term": "sister",
+      "pos": "noun",
+      "meaning": "a girl or woman with the same parents as you",
+      "example": "I've got one sister."
+    },
+    {
+      "id": "v4",
+      "term": "grandparents",
+      "pos": "noun",
+      "meaning": "the parents of your mother or father",
+      "example": "My grandparents live in a village."
+    },
+    {
+      "id": "v5",
+      "term": "uncle",
+      "pos": "noun",
+      "meaning": "the brother of your mother or father",
+      "example": "My uncle is a driver."
+    },
+    {
+      "id": "v6",
+      "term": "aunt",
+      "pos": "noun",
+      "meaning": "the sister of your mother or father",
+      "example": "My aunt makes great samsa."
+    },
+    {
+      "id": "v7",
+      "term": "cousin",
+      "pos": "noun",
+      "meaning": "the child of your uncle or aunt",
+      "example": "My cousin is in my class."
+    },
+    {
+      "id": "v8",
+      "term": "son",
+      "pos": "noun",
+      "meaning": "a male child",
+      "example": "They have got a son and a daughter."
+    },
+    {
+      "id": "v9",
+      "term": "daughter",
+      "pos": "noun",
+      "meaning": "a female child",
+      "example": "Their daughter is a nurse."
+    },
+    {
+      "id": "v10",
+      "term": "twins",
+      "pos": "noun",
+      "meaning": "two children born at the same time to the same mother",
+      "example": "Ali and Vali are twins."
+    },
+    {
+      "id": "v11",
+      "term": "only child",
+      "pos": "noun",
+      "meaning": "a child with no brothers or sisters",
+      "example": "I'm an only child."
+    },
+    {
+      "id": "v12",
+      "term": "pet",
+      "pos": "noun",
+      "meaning": "an animal that lives with you",
+      "example": "Have you got a pet?"
+    }
+  ],
+  "lessons": [
+    {
+      "id": "A1-u02-l1",
+      "title": "Timur's family",
+      "words": [
+        "v1",
+        "v2",
+        "v3",
+        "v4",
+        "v10",
+        "v12"
+      ],
+      "input": {
+        "type": "reading",
+        "title": "Timur's family",
+        "text_md": "My name is Timur and this is my family. We live in a flat in Samarkand.\n\nMy **parents** are Rustam and Nodira. My dad is a bus driver and my mum is a nurse. I've got one **sister** and two **brothers**. My sister's name is Zarina. She's seventeen and she's got long black hair. My brothers, Ali and Vali, are **twins**. They're six.\n\nMy **grandparents** live with us too. My grandmother has got a small garden on the balcony. Her tomatoes are the best in the city!\n\nWe haven't got a car, but we've got a **pet**: a cat. Its name is Mosh. Mosh is my grandfather's favourite."
+      },
+      "activities": [
+        {
+          "id": "a1",
+          "type": "mcq",
+          "tags": [
+            "have-possessives"
+          ],
+          "prompt": "I ______ one sister and two brothers.",
+          "options": [
+            "'ve got",
+            "'s got",
+            "has got"
+          ],
+          "answer": 0,
+          "explanation": "I + have got ('ve got)."
+        },
+        {
+          "id": "a2",
+          "type": "mcq",
+          "tags": [
+            "have-possessives"
+          ],
+          "prompt": "Zarina ______ long black hair.",
+          "options": [
+            "has got",
+            "have got",
+            "is got"
+          ],
+          "answer": 0,
+          "explanation": "She + has got."
+        },
+        {
+          "id": "a3",
+          "type": "mcq",
+          "tags": [
+            "have-possessives"
+          ],
+          "prompt": "This is my sister. ______ name is Zarina.",
+          "options": [
+            "Her",
+            "His",
+            "Its"
+          ],
+          "answer": 0,
+          "explanation": "For a girl or woman: her."
+        },
+        {
+          "id": "a4",
+          "type": "gapfill",
+          "tags": [
+            "have-possessives"
+          ],
+          "prompt": "We ______ got a car.",
+          "answers": [
+            "haven't",
+            "have not"
+          ],
+          "explanation": "We + have not got."
+        },
+        {
+          "id": "a5",
+          "type": "match",
+          "tags": [
+            "vocab-family"
+          ],
+          "prompt": "Match each word to its meaning.",
+          "pairs": [
+            [
+              "parents",
+              "your mother and father"
+            ],
+            [
+              "grandparents",
+              "the parents of your parents"
+            ],
+            [
+              "twins",
+              "two children born at the same time"
+            ],
+            [
+              "pet",
+              "an animal that lives with you"
+            ]
+          ]
+        },
+        {
+          "id": "a6",
+          "type": "mcq",
+          "tags": [
+            "reading"
+          ],
+          "prompt": "Who is Mosh?",
+          "options": [
+            "the family cat",
+            "Timur's brother",
+            "the bus driver"
+          ],
+          "answer": 0,
+          "explanation": "\"a cat. Its name is Mosh.\""
+        },
+        {
+          "id": "a7",
+          "type": "writing",
+          "tags": [
+            "writing-paragraph",
+            "have-possessives"
+          ],
+          "prompt": "Write about your family. Who is in your family? What are their names and jobs? Use have got, has got, my, his and her.",
+          "min_words": 30,
+          "max_words": 60
+        }
+      ],
+      "exit_check": [
+        {
+          "id": "x1",
+          "type": "mcq",
+          "tags": [
+            "have-possessives"
+          ],
+          "prompt": "My dad ______ a big car.",
+          "options": [
+            "has got",
+            "have got",
+            "got has"
+          ],
+          "answer": 0,
+          "explanation": "He + has got."
+        },
+        {
+          "id": "x2",
+          "type": "mcq",
+          "tags": [
+            "have-possessives"
+          ],
+          "prompt": "Ali and Vali are twins. ______ birthday is in May.",
+          "options": [
+            "Their",
+            "His",
+            "Our"
+          ],
+          "answer": 0,
+          "explanation": "For two or more people: their."
+        },
+        {
+          "id": "x3",
+          "type": "gapfill",
+          "tags": [
+            "vocab-family"
+          ],
+          "prompt": "Ali and Vali were born on the same day. They are ______.",
+          "answers": [
+            "twins"
+          ],
+          "explanation": "twins = two children born at the same time."
+        }
+      ]
+    },
+    {
+      "id": "A1-u02-l2",
+      "title": "A family photo",
+      "words": [
+        "v5",
+        "v6",
+        "v7",
+        "v8",
+        "v9",
+        "v11"
+      ],
+      "input": {
+        "type": "reading",
+        "title": "A family photo",
+        "text_md": "**Look at this photo from my cousin's wedding!**\n\nThe woman in the blue dress is my **aunt** Feruza. She's my mum's sister. The tall man next to her is her husband, my **uncle** Jasur. They've got a **son** and a **daughter**.\n\nTheir son is Sardor. He's the groom. His wife is Madina, the bride. She's a doctor. Sardor is my favourite **cousin**. He's very funny.\n\nTheir daughter, Lola, is next to me. She's ten. Next to Lola is her best friend, Aziz. He hasn't got any brothers or sisters. He's an **only child**.\n\nAnd the old man at the front? That's my grandparents' neighbour, Bobo Hamid. Everyone knows him."
+      },
+      "activities": [
+        {
+          "id": "b1",
+          "type": "order",
+          "tags": [
+            "have-possessives"
+          ],
+          "prompt": "Put the words in the right order.",
+          "answers": [
+            "Have you got any cousins"
+          ],
+          "explanation": "Question: Have + you + got…?"
+        },
+        {
+          "id": "b2",
+          "type": "order",
+          "tags": [
+            "have-possessives"
+          ],
+          "prompt": "Put the words in the right order.",
+          "answers": [
+            "My uncle has got a son and a daughter"
+          ],
+          "explanation": "He + has got."
+        },
+        {
+          "id": "b3",
+          "type": "mcq",
+          "tags": [
+            "have-possessives"
+          ],
+          "prompt": "This is ______ house. (the house of my grandparents)",
+          "options": [
+            "my grandparents' house",
+            "my grandparent's house",
+            "my grandparents house"
+          ],
+          "answer": 0,
+          "explanation": "Plural noun ending in -s: add only ' ."
+        },
+        {
+          "id": "b4",
+          "type": "reading",
+          "tags": [
+            "reading"
+          ],
+          "prompt": "Read the text, then answer the questions.",
+          "title": "My family tree",
+          "text_md": "My name is Anvar. My mother has got two brothers, Bahodir and Sanjar. Bahodir is a farmer and he has got three daughters. Sanjar is a pilot. He hasn't got any children. My father is an only child.",
+          "questions": [
+            {
+              "id": "b4a",
+              "type": "tfng",
+              "tags": [
+                "reading"
+              ],
+              "prompt": "Anvar has got two uncles on his mother's side.",
+              "answer": "true",
+              "explanation": "\"My mother has got two brothers\"."
+            },
+            {
+              "id": "b4b",
+              "type": "tfng",
+              "tags": [
+                "reading"
+              ],
+              "prompt": "Sanjar has got a son.",
+              "answer": "false",
+              "explanation": "\"He hasn't got any children\"."
+            },
+            {
+              "id": "b4c",
+              "type": "tfng",
+              "tags": [
+                "reading"
+              ],
+              "prompt": "Anvar's father is a pilot.",
+              "answer": "not given",
+              "explanation": "The text says Sanjar is a pilot, not his father."
+            },
+            {
+              "id": "b4d",
+              "type": "mcq",
+              "tags": [
+                "reading"
+              ],
+              "prompt": "How many cousins has Anvar got from Bahodir?",
+              "options": [
+                "three",
+                "two",
+                "none"
+              ],
+              "answer": 0,
+              "explanation": "\"he has got three daughters\"."
+            }
+          ]
+        },
+        {
+          "id": "b5",
+          "type": "mcq",
+          "tags": [
+            "vocab-family"
+          ],
+          "prompt": "My mum's sister is my ______.",
+          "options": [
+            "aunt",
+            "uncle",
+            "cousin"
+          ],
+          "answer": 0,
+          "explanation": "aunt = the sister of your mother or father."
+        },
+        {
+          "id": "b6",
+          "type": "gapfill",
+          "tags": [
+            "vocab-family"
+          ],
+          "prompt": "My aunt's son is my ______.",
+          "answers": [
+            "cousin"
+          ],
+          "explanation": "cousin = the child of your uncle or aunt."
+        },
+        {
+          "id": "b7",
+          "type": "writing",
+          "tags": [
+            "writing-paragraph",
+            "have-possessives"
+          ],
+          "prompt": "Describe a photo of your family or relatives. Who is in it? Use at least five family words.",
+          "min_words": 30,
+          "max_words": 60
+        }
+      ],
+      "exit_check": [
+        {
+          "id": "y1",
+          "type": "mcq",
+          "tags": [
+            "have-possessives"
+          ],
+          "prompt": "This is ______ bike. (the bike of Sardor)",
+          "options": [
+            "Sardor's",
+            "Sardors",
+            "Sardors'"
+          ],
+          "answer": 0,
+          "explanation": "One person: name + 's."
+        },
+        {
+          "id": "y2",
+          "type": "mcq",
+          "tags": [
+            "have-possessives"
+          ],
+          "prompt": "\"Has Lola got a sister?\" \"No, she ______.\"",
+          "options": [
+            "hasn't",
+            "haven't",
+            "isn't"
+          ],
+          "answer": 0,
+          "explanation": "Short answer: No, she hasn't."
+        },
+        {
+          "id": "y3",
+          "type": "gapfill",
+          "tags": [
+            "vocab-family"
+          ],
+          "prompt": "I haven't got any brothers or sisters. I'm an ______ child.",
+          "answers": [
+            "only"
+          ],
+          "explanation": "only child = no brothers or sisters."
+        }
+      ]
+    }
+  ],
+  "unit_test": {
+    "pass_mark": 0.8,
+    "items": [
+      {
+        "id": "t1",
+        "type": "mcq",
+        "tags": [
+          "have-possessives"
+        ],
+        "prompt": "They ______ a big garden.",
+        "options": [
+          "'ve got",
+          "'s got",
+          "has got"
+        ],
+        "answer": 0,
+        "explanation": "They + have got."
+      },
+      {
+        "id": "t2",
+        "type": "mcq",
+        "tags": [
+          "have-possessives"
+        ],
+        "prompt": "______ your sister got a phone?",
+        "options": [
+          "Has",
+          "Have",
+          "Is"
+        ],
+        "answer": 0,
+        "explanation": "Question with she: Has … got?"
+      },
+      {
+        "id": "t3",
+        "type": "mcq",
+        "tags": [
+          "have-possessives"
+        ],
+        "prompt": "We love our dog. ______ name is Bars.",
+        "options": [
+          "Its",
+          "It's",
+          "Their"
+        ],
+        "answer": 0,
+        "explanation": "For an animal or thing: its (no apostrophe)."
+      },
+      {
+        "id": "t4",
+        "type": "gapfill",
+        "tags": [
+          "have-possessives"
+        ],
+        "prompt": "My cousin ______ got a pet. (negative)",
+        "answers": [
+          "hasn't",
+          "has not"
+        ],
+        "explanation": "He + has not got."
+      },
+      {
+        "id": "t5",
+        "type": "gapfill",
+        "tags": [
+          "have-possessives"
+        ],
+        "prompt": "Is this ______ bag? (the bag of my mother)",
+        "answers": [
+          "my mother's",
+          "my mum's"
+        ],
+        "explanation": "One person: + 's."
+      },
+      {
+        "id": "t6",
+        "type": "order",
+        "tags": [
+          "have-possessives"
+        ],
+        "prompt": "Put the words in the right order.",
+        "answers": [
+          "Our parents have got a small car"
+        ],
+        "explanation": "They + have got."
+      },
+      {
+        "id": "t7",
+        "type": "transform",
+        "tags": [
+          "have-possessives"
+        ],
+        "prompt": "Rewrite the sentence with the word in capitals.\n\n*This is the room of my brother.* (BROTHER'S)",
+        "answers": [
+          "This is my brother's room"
+        ],
+        "explanation": "my brother's room = the room of my brother."
+      },
+      {
+        "id": "t8",
+        "type": "match",
+        "tags": [
+          "vocab-family"
+        ],
+        "prompt": "Match each word to its meaning.",
+        "pairs": [
+          [
+            "uncle",
+            "your mother's brother"
+          ],
+          [
+            "daughter",
+            "a female child"
+          ],
+          [
+            "son",
+            "a male child"
+          ],
+          [
+            "cousin",
+            "your aunt's child"
+          ]
+        ]
+      },
+      {
+        "id": "t9",
+        "type": "reading",
+        "tags": [
+          "reading"
+        ],
+        "prompt": "Read the post, then answer the questions.",
+        "title": "A post from Gulnora",
+        "text_md": "This is my baby brother, Yusuf! He's two months old. He has got big brown eyes and no hair. My parents are very tired, but very happy. Now I've got two brothers and I'm the only girl.",
+        "questions": [
+          {
+            "id": "t9a",
+            "type": "tfng",
+            "tags": [
+              "reading"
+            ],
+            "prompt": "Yusuf is a baby.",
+            "answer": "true",
+            "explanation": "\"He's two months old\"."
+          },
+          {
+            "id": "t9b",
+            "type": "tfng",
+            "tags": [
+              "reading"
+            ],
+            "prompt": "Gulnora has got a sister.",
+            "answer": "false",
+            "explanation": "\"I'm the only girl\"."
+          },
+          {
+            "id": "t9c",
+            "type": "tfng",
+            "tags": [
+              "reading"
+            ],
+            "prompt": "Gulnora's grandparents live with them.",
+            "answer": "not given",
+            "explanation": "The post does not say."
+          }
+        ]
+      },
+      {
+        "id": "t10",
+        "type": "mcq",
+        "tags": [
+          "vocab-family"
+        ],
+        "prompt": "My mother and father are my ______.",
+        "options": [
+          "parents",
+          "grandparents",
+          "cousins"
+        ],
+        "answer": 0,
+        "explanation": "parents = your mother and father."
+      }
+    ]
+  }
+}

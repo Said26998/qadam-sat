@@ -1,6 +1,7 @@
 {
-  "id": "A2-unit-04",
-  "level": "A2",
+  "id": "B1-unit-01",
+  "was": "A2-unit-04",
+  "level": "B1",
   "title": "Deduction & Appearance",
   "tag_names": {
     "modal-deduction": "must, might and can't for deduction",

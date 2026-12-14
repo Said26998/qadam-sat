@@ -11,7 +11,7 @@
   "grammar": {
     "tag": "future-forms",
     "title": "will, going to and the present continuous for the future",
-    "rule_md": "- **going to + verb** = a plan or intention: *I'm **going to study** medicine.*\n- **going to** also = a prediction from what we can see now: *Look at those clouds! It's **going to rain**.*\n- **present continuous** = a fixed arrangement, with a time and place: *I'm **meeting** Ali at 5 tomorrow.*\n- **will + verb** = an opinion about the future (often with *I think, probably*): *I think robots **will do** many jobs.*\n- **will** also = a decision at the moment of speaking, an offer or a promise: *I'**ll** carry that for you. I **won't** tell anyone.*\n- **might** = maybe: *I **might** take a gap year.*",
+    "rule_md": "- **going to + verb** = a plan or intention: *I'm **going to study** medicine.*\n- **going to** also = a prediction from what we can see now: *Look at those clouds! It's **going to rain**.*\n- **present continuous** = a fixed arrangement, with a time and place: *I'm **meeting** Ali at 5 tomorrow.*\n- **will + verb** = an opinion about the future (often with *I think, probably*): *I think robots **will do** many jobs.*\n- **will** also = a decision at the moment of speaking, an offer or a promise: *I'**ll** carry that for you. I **won't** tell anyone.*\n- **might** = maybe: *I **might** take a gap year.*\n- **Present simple** for timetables and fixed schedules: *The train **leaves** at 7:15. The film **starts** at eight. Term **ends** on 25 May.*",
     "common_errors": [
       {
         "wrong": "I'm going to help you! (offer, decided now)",
@@ -125,6 +125,34 @@
       "pos": "phrasal verb",
       "meaning": "deal with a problem or organise something",
       "example": "I need to sort out my university application."
+    },
+    {
+      "id": "v15",
+      "term": "depart",
+      "pos": "verb",
+      "meaning": "leave, especially for trains, buses and planes",
+      "example": "The bus departs at 6:30."
+    },
+    {
+      "id": "v16",
+      "term": "arrive",
+      "pos": "verb",
+      "meaning": "get to a place",
+      "example": "We arrive in Bukhara at noon."
+    },
+    {
+      "id": "v17",
+      "term": "platform",
+      "pos": "noun",
+      "meaning": "the place in a station where you get on a train",
+      "example": "The train leaves from platform 2."
+    },
+    {
+      "id": "v18",
+      "term": "return ticket",
+      "pos": "noun",
+      "meaning": "a ticket to go somewhere and come back",
+      "example": "A return ticket costs 300,000 som."
     }
   ],
   "lessons": [
@@ -501,6 +529,170 @@
           "explanation": "degree = what you get when you finish university."
         }
       ]
+    },
+    {
+      "id": "A2-u14-l3",
+      "title": "The trip timetable",
+      "words": [
+        "v15",
+        "v16",
+        "v17",
+        "v18"
+      ],
+      "input": {
+        "type": "reading",
+        "title": "The trip timetable",
+        "text_md": "**Year 8 trip to Bukhara – timetable**\n\n**Friday**\n- 06:45 – Meet at Tashkent Central Station. Don't be late! The train **departs** at 07:15 from **platform** 3.\n- 11:05 – The train **arrives** in Bukhara.\n- 12:30 – Lunch at the hotel.\n- 14:00 – Walking tour of the old town. It finishes at 17:30.\n\n**Saturday**\n- 09:00 – The Ark fortress. The museum opens at 9 and closes at 18:00.\n- 15:00 – Free time for souvenirs.\n\n**Sunday**\n- 16:20 – The train back leaves Bukhara.\n- 20:50 – We arrive in Tashkent.\n\n*Your parents need to buy a **return ticket** by Monday. If you have questions, ask Ms Nazarova.*\n\n**Message from Ms Nazarova:** \"I'm meeting the hotel manager next week, and I'm going to ask about vegetarian food. The timetable won't change, I promise!\" "
+      },
+      "activities": [
+        {
+          "id": "c1",
+          "type": "mcq",
+          "tags": [
+            "future-forms"
+          ],
+          "prompt": "The train ______ at 07:15.",
+          "options": [
+            "departs",
+            "'s departing tomorrow",
+            "will departing"
+          ],
+          "answer": 0,
+          "explanation": "Timetable: present simple."
+        },
+        {
+          "id": "c2",
+          "type": "mcq",
+          "tags": [
+            "future-forms"
+          ],
+          "prompt": "The museum ______ at 9 o'clock on Saturday.",
+          "options": [
+            "opens",
+            "is opening",
+            "is going to open"
+          ],
+          "answer": 0,
+          "explanation": "Fixed schedule: present simple."
+        },
+        {
+          "id": "c3",
+          "type": "gapfill",
+          "tags": [
+            "future-forms"
+          ],
+          "prompt": "What time ______ the train arrive in Bukhara?",
+          "answers": [
+            "does"
+          ],
+          "explanation": "Timetable question: does + verb."
+        },
+        {
+          "id": "c4",
+          "type": "mcq",
+          "tags": [
+            "future-forms"
+          ],
+          "prompt": "Ms Nazarova ______ the hotel manager next week. (an arrangement)",
+          "options": [
+            "'s meeting",
+            "meets every",
+            "will to meet"
+          ],
+          "answer": 0,
+          "explanation": "A personal arrangement: present continuous."
+        },
+        {
+          "id": "c5",
+          "type": "order",
+          "tags": [
+            "future-forms"
+          ],
+          "prompt": "Put the words in the right order.",
+          "answers": [
+            "The walking tour finishes at half past five"
+          ],
+          "explanation": "Timetable: present simple."
+        },
+        {
+          "id": "c6",
+          "type": "match",
+          "tags": [
+            "vocab-future"
+          ],
+          "prompt": "Match each word to its meaning.",
+          "pairs": [
+            [
+              "depart",
+              "leave"
+            ],
+            [
+              "arrive",
+              "get to a place"
+            ],
+            [
+              "platform",
+              "where you get on a train"
+            ],
+            [
+              "return ticket",
+              "go and come back"
+            ]
+          ]
+        },
+        {
+          "id": "c7",
+          "type": "writing",
+          "tags": [
+            "writing-paragraph",
+            "future-forms"
+          ],
+          "prompt": "Write a timetable and a short message for a school trip or a family day out. Use the present simple for times, and going to or the present continuous for plans and arrangements.",
+          "min_words": 50,
+          "max_words": 90
+        }
+      ],
+      "exit_check": [
+        {
+          "id": "z1",
+          "type": "mcq",
+          "tags": [
+            "future-forms"
+          ],
+          "prompt": "Hurry up! The bus ______ in five minutes.",
+          "options": [
+            "leaves",
+            "is going to leaving",
+            "leave"
+          ],
+          "answer": 0,
+          "explanation": "Timetable: present simple."
+        },
+        {
+          "id": "z2",
+          "type": "gapfill",
+          "tags": [
+            "future-forms"
+          ],
+          "prompt": "The summer term ______ (end) on 25 May.",
+          "answers": [
+            "ends"
+          ],
+          "explanation": "Fixed schedule: present simple."
+        },
+        {
+          "id": "z3",
+          "type": "gapfill",
+          "tags": [
+            "vocab-future"
+          ],
+          "prompt": "The train to Samarkand leaves from ______ 2.",
+          "answers": [
+            "platform"
+          ],
+          "explanation": "platform = where you get on a train."
+        }
+      ]
     }
   ],
   "unit_test": {
@@ -668,6 +860,33 @@
             "explanation": "Nilufar only asks."
           }
         ]
+      },
+      {
+        "id": "t11",
+        "type": "mcq",
+        "tags": [
+          "future-forms"
+        ],
+        "prompt": "The concert ______ at 7 pm, so let's meet at 6:30.",
+        "options": [
+          "starts",
+          "is starting to",
+          "will be start"
+        ],
+        "answer": 0,
+        "explanation": "Fixed schedule: present simple."
+      },
+      {
+        "id": "t12",
+        "type": "gapfill",
+        "tags": [
+          "future-forms"
+        ],
+        "prompt": "What time ______ the plane land?",
+        "answers": [
+          "does"
+        ],
+        "explanation": "Timetable question: does + verb."
       },
       {
         "id": "t10",

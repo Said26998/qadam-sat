@@ -11,7 +11,7 @@
   "grammar": {
     "tag": "conditional-1",
     "title": "The first conditional: if, unless, when",
-    "rule_md": "- **if + present simple, will + verb** for a real possibility in the future: *If we recycle more, there **will** be less rubbish.*\n- The *if* part can come second, with no comma: *There will be less rubbish if we recycle more.*\n- **unless** = if not: *We'll be late **unless** we leave now.* (= if we don't leave now)\n- Use **might** when you are less sure: *If it rains, we **might** stay at home.*\n- After **when, as soon as, before, after, until** we also use the present for the future: *I'll call you **when** I **get** home.* (not *when I will get*)",
+    "rule_md": "- **if + present simple, will + verb** for a real possibility in the future: *If we recycle more, there **will** be less rubbish.*\n- The *if* part can come second, with no comma: *There will be less rubbish if we recycle more.*\n- **unless** = if not: *We'll be late **unless** we leave now.* (= if we don't leave now)\n- Use **might** when you are less sure: *If it rains, we **might** stay at home.*\n- After **when, as soon as, before, after, until** we also use the present for the future: *I'll call you **when** I **get** home.* (not *when I will get*)\n- **Zero conditional** for things that are always true (science, facts, habits): **if / when + present simple, present simple**: *If you **heat** ice, it **melts**. When it **rains**, the river **gets** dirty.* Here *if* and *when* mean almost the same.",
     "common_errors": [
       {
         "wrong": "If it will rain, we will stay at home.",
@@ -125,6 +125,27 @@
       "pos": "phrasal verb",
       "meaning": "have no more of something",
       "example": "If we waste water, we will run out of it."
+    },
+    {
+      "id": "v15",
+      "term": "melt",
+      "pos": "verb",
+      "meaning": "change from solid to liquid because of heat",
+      "example": "Ice melts when the sun comes out."
+    },
+    {
+      "id": "v16",
+      "term": "freeze",
+      "pos": "verb",
+      "meaning": "become ice because it is very cold",
+      "example": "Water freezes at 0°C."
+    },
+    {
+      "id": "v17",
+      "term": "rot",
+      "pos": "verb",
+      "meaning": "(food or plants) go bad and break down slowly",
+      "example": "Fruit rots if you leave it in the sun."
     }
   ],
   "lessons": [
@@ -502,6 +523,170 @@
           "explanation": "climate = the usual weather."
         }
       ]
+    },
+    {
+      "id": "A2-u09-l3",
+      "title": "Nature facts",
+      "words": [
+        "v15",
+        "v16",
+        "v17"
+      ],
+      "input": {
+        "type": "reading",
+        "title": "Nature facts",
+        "text_md": "**Science Club: Did you know?**\n\n- If you heat water to 100°C, it boils. If you cool it to 0°C, it **freezes**.\n- When snow on the mountains **melts** in spring, the rivers get bigger. This water goes to the fields of the Fergana Valley.\n- If plants don't get enough light, they turn yellow.\n- When fruit and vegetables **rot**, they make good compost for the garden. If you put plastic in compost, it doesn't break down for hundreds of years.\n- If you leave a bottle of water in a hot car, the water gets warm and the plastic can get soft.\n- When bees visit flowers, they carry pollen from one flower to another. If there are no bees, many fruits don't grow.\n\n**Remember:** if it's a fact that is always true, use the present simple in both parts!"
+      },
+      "activities": [
+        {
+          "id": "c1",
+          "type": "mcq",
+          "tags": [
+            "conditional-1"
+          ],
+          "prompt": "If you heat water to 100°C, it ______.",
+          "options": [
+            "boils",
+            "will boil",
+            "boiled"
+          ],
+          "answer": 0,
+          "explanation": "Always true: present simple in both parts."
+        },
+        {
+          "id": "c2",
+          "type": "mcq",
+          "tags": [
+            "conditional-1"
+          ],
+          "prompt": "When plants ______ enough light, they turn yellow.",
+          "options": [
+            "don't get",
+            "won't get",
+            "didn't get"
+          ],
+          "answer": 0,
+          "explanation": "Zero conditional: present simple."
+        },
+        {
+          "id": "c3",
+          "type": "gapfill",
+          "tags": [
+            "conditional-1"
+          ],
+          "prompt": "If there are no bees, many fruits ______ (not / grow).",
+          "answers": [
+            "don't grow",
+            "do not grow"
+          ],
+          "explanation": "Zero conditional: present simple."
+        },
+        {
+          "id": "c4",
+          "type": "order",
+          "tags": [
+            "conditional-1"
+          ],
+          "prompt": "Put the words in the right order.",
+          "answers": [
+            "Ice melts if you heat it"
+          ],
+          "explanation": "Fact: present simple + if + present simple."
+        },
+        {
+          "id": "c5",
+          "type": "mcq",
+          "tags": [
+            "conditional-1"
+          ],
+          "prompt": "Which sentence is a zero conditional (always true)?",
+          "options": [
+            "If you mix red and white, you get pink.",
+            "If you mix red and white, you'll get pink tomorrow.",
+            "If you mixed red and white, you would get pink."
+          ],
+          "answer": 0,
+          "explanation": "A fact: present + present."
+        },
+        {
+          "id": "c6",
+          "type": "match",
+          "tags": [
+            "vocab-environment"
+          ],
+          "prompt": "Match each word to its meaning.",
+          "pairs": [
+            [
+              "melt",
+              "change from solid to liquid"
+            ],
+            [
+              "freeze",
+              "become ice"
+            ],
+            [
+              "rot",
+              "go bad slowly"
+            ],
+            [
+              "compost",
+              "old plants used to help a garden grow"
+            ]
+          ]
+        },
+        {
+          "id": "c7",
+          "type": "writing",
+          "tags": [
+            "writing-paragraph",
+            "conditional-1"
+          ],
+          "prompt": "Write five facts about nature, your body or the weather where you live. Use the zero conditional with if or when.",
+          "min_words": 40,
+          "max_words": 80
+        }
+      ],
+      "exit_check": [
+        {
+          "id": "z1",
+          "type": "mcq",
+          "tags": [
+            "conditional-1"
+          ],
+          "prompt": "If you ______ ice in the sun, it melts.",
+          "options": [
+            "leave",
+            "will leave",
+            "left"
+          ],
+          "answer": 0,
+          "explanation": "Zero conditional: present simple."
+        },
+        {
+          "id": "z2",
+          "type": "gapfill",
+          "tags": [
+            "conditional-1"
+          ],
+          "prompt": "When it rains a lot, the river ______ (get) dirty.",
+          "answers": [
+            "gets"
+          ],
+          "explanation": "Zero conditional: present simple."
+        },
+        {
+          "id": "z3",
+          "type": "gapfill",
+          "tags": [
+            "vocab-environment"
+          ],
+          "prompt": "Water ______ at 0°C.",
+          "answers": [
+            "freezes"
+          ],
+          "explanation": "freeze = become ice."
+        }
+      ]
     }
   ],
   "unit_test": {
@@ -669,6 +854,33 @@
             "explanation": "The message does not say how many."
           }
         ]
+      },
+      {
+        "id": "t11",
+        "type": "mcq",
+        "tags": [
+          "conditional-1"
+        ],
+        "prompt": "If you mix blue and yellow, you ______ green.",
+        "options": [
+          "get",
+          "'ll get",
+          "got"
+        ],
+        "answer": 0,
+        "explanation": "Always true: zero conditional."
+      },
+      {
+        "id": "t12",
+        "type": "gapfill",
+        "tags": [
+          "conditional-1"
+        ],
+        "prompt": "When the snow ______ (melt), the rivers get bigger.",
+        "answers": [
+          "melts"
+        ],
+        "explanation": "Zero conditional: present simple."
       },
       {
         "id": "t10",

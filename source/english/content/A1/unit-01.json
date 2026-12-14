@@ -1,0 +1,674 @@
+{
+  "id": "A1-unit-01",
+  "level": "A1",
+  "title": "Hello! People & Countries",
+  "tag_names": {
+    "reading": "Reading",
+    "writing-paragraph": "Writing",
+    "be": "The verb be: am, is, are",
+    "vocab-countries": "Countries, nationalities and introductions"
+  },
+  "grammar": {
+    "tag": "be",
+    "title": "The verb be: am, is, are",
+    "rule_md": "- **I am** (I'm) · **you / we / they are** (you're) · **he / she / it is** (he's)\n- Negative: add **not**: *I'm **not** tired. She **isn't** (is not) at home. They **aren't** students.*\n- Questions: put the verb first: ***Are** you from Bukhara? **Is** he a teacher?*\n- Short answers: *Yes, I **am**. No, she **isn't**.* (not *Yes, I'm.*)\n- Use **a / an** with jobs: *She's **a** doctor. He's **an** engineer.*",
+    "common_errors": [
+      {
+        "wrong": "She from Samarkand.",
+        "right": "She's from Samarkand."
+      },
+      {
+        "wrong": "Are you student?",
+        "right": "Are you a student?"
+      },
+      {
+        "wrong": "Yes, I'm.",
+        "right": "Yes, I am."
+      }
+    ]
+  },
+  "vocabulary": [
+    {
+      "id": "v1",
+      "term": "country",
+      "pos": "noun",
+      "meaning": "a land with its own government, like Uzbekistan or Japan",
+      "example": "Japan is a big country."
+    },
+    {
+      "id": "v2",
+      "term": "city",
+      "pos": "noun",
+      "meaning": "a big town",
+      "example": "Tashkent is a big city."
+    },
+    {
+      "id": "v3",
+      "term": "Uzbek",
+      "pos": "adjective",
+      "meaning": "from Uzbekistan",
+      "example": "Plov is an Uzbek dish."
+    },
+    {
+      "id": "v4",
+      "term": "Turkish",
+      "pos": "adjective",
+      "meaning": "from Turkey",
+      "example": "My friend Emre is Turkish."
+    },
+    {
+      "id": "v5",
+      "term": "Korean",
+      "pos": "adjective",
+      "meaning": "from Korea",
+      "example": "She likes Korean music."
+    },
+    {
+      "id": "v6",
+      "term": "British",
+      "pos": "adjective",
+      "meaning": "from the UK",
+      "example": "Our new teacher is British."
+    },
+    {
+      "id": "v7",
+      "term": "name",
+      "pos": "noun",
+      "meaning": "what people call you",
+      "example": "My name is Laylo."
+    },
+    {
+      "id": "v8",
+      "term": "age",
+      "pos": "noun",
+      "meaning": "how old you are",
+      "example": "What is your age? I am twelve."
+    },
+    {
+      "id": "v9",
+      "term": "student",
+      "pos": "noun",
+      "meaning": "a person who studies at a school or university",
+      "example": "I am a student at School 5."
+    },
+    {
+      "id": "v10",
+      "term": "teacher",
+      "pos": "noun",
+      "meaning": "a person who teaches",
+      "example": "Mr Karimov is our maths teacher."
+    },
+    {
+      "id": "v11",
+      "term": "friend",
+      "pos": "noun",
+      "meaning": "a person you like and know well",
+      "example": "Aziz is my best friend."
+    },
+    {
+      "id": "v12",
+      "term": "nice to meet you",
+      "pos": "phrase",
+      "meaning": "what you say when you meet someone for the first time",
+      "example": "Hi, I'm Sam. Nice to meet you!"
+    }
+  ],
+  "lessons": [
+    {
+      "id": "A1-u01-l1",
+      "title": "Meet Malika",
+      "words": [
+        "v1",
+        "v2",
+        "v3",
+        "v5",
+        "v6",
+        "v7",
+        "v9",
+        "v10",
+        "v11"
+      ],
+      "input": {
+        "type": "reading",
+        "title": "Meet Malika",
+        "text_md": "Hi! My **name** is Malika. I'm thirteen years old and I'm a **student** at School 21 in Namangan. Namangan is a **city** in the east of Uzbekistan.\n\nThis is my **friend** Hana. She isn't **Uzbek**. She's **Korean**, from Busan. Her dad is a **teacher** at the university here. Hana is very funny and she's good at maths.\n\nOur English teacher is Mr Jones. He's **British**, from Leeds. He isn't old. He's twenty-eight.\n\n\"Are you happy in Namangan?\" I ask Hana. \"Yes, I am!\" she says. \"The people are very friendly.\" "
+      },
+      "activities": [
+        {
+          "id": "a1",
+          "type": "mcq",
+          "tags": [
+            "be"
+          ],
+          "prompt": "I ______ thirteen years old.",
+          "options": [
+            "am",
+            "is",
+            "are"
+          ],
+          "answer": 0,
+          "explanation": "I + am."
+        },
+        {
+          "id": "a2",
+          "type": "mcq",
+          "tags": [
+            "be"
+          ],
+          "prompt": "Hana ______ Uzbek. She's Korean.",
+          "options": [
+            "isn't",
+            "aren't",
+            "am not"
+          ],
+          "answer": 0,
+          "explanation": "She + is not (isn't)."
+        },
+        {
+          "id": "a3",
+          "type": "gapfill",
+          "tags": [
+            "be"
+          ],
+          "prompt": "Mr Jones ______ British.",
+          "answers": [
+            "is",
+            "'s"
+          ],
+          "explanation": "He / she / it + is."
+        },
+        {
+          "id": "a4",
+          "type": "gapfill",
+          "tags": [
+            "be"
+          ],
+          "prompt": "The people ______ very friendly.",
+          "answers": [
+            "are"
+          ],
+          "explanation": "They (the people) + are."
+        },
+        {
+          "id": "a5",
+          "type": "match",
+          "tags": [
+            "vocab-countries"
+          ],
+          "prompt": "Match each word to its meaning.",
+          "pairs": [
+            [
+              "city",
+              "a big town"
+            ],
+            [
+              "student",
+              "a person who studies"
+            ],
+            [
+              "teacher",
+              "a person who teaches"
+            ],
+            [
+              "friend",
+              "a person you like and know well"
+            ],
+            [
+              "name",
+              "what people call you"
+            ]
+          ]
+        },
+        {
+          "id": "a6",
+          "type": "mcq",
+          "tags": [
+            "reading"
+          ],
+          "prompt": "Where is Hana from?",
+          "options": [
+            "Busan",
+            "Namangan",
+            "Leeds"
+          ],
+          "answer": 0,
+          "explanation": "\"She's Korean, from Busan.\""
+        },
+        {
+          "id": "a7",
+          "type": "writing",
+          "tags": [
+            "writing-paragraph",
+            "be"
+          ],
+          "prompt": "Write about you and a friend. What are your names? How old are you? Where are you from? Use am, is and are.",
+          "min_words": 25,
+          "max_words": 50
+        }
+      ],
+      "exit_check": [
+        {
+          "id": "x1",
+          "type": "mcq",
+          "tags": [
+            "be"
+          ],
+          "prompt": "______ you a student?",
+          "options": [
+            "Are",
+            "Is",
+            "Am"
+          ],
+          "answer": 0,
+          "explanation": "Questions with you: Are you…?"
+        },
+        {
+          "id": "x2",
+          "type": "mcq",
+          "tags": [
+            "be"
+          ],
+          "prompt": "Which answer is correct? \"Are you from Namangan?\"",
+          "options": [
+            "Yes, I am.",
+            "Yes, I'm.",
+            "Yes, I is."
+          ],
+          "answer": 0,
+          "explanation": "Short answers use the full form: Yes, I am."
+        },
+        {
+          "id": "x3",
+          "type": "gapfill",
+          "tags": [
+            "vocab-countries"
+          ],
+          "prompt": "Mr Jones is from the UK. He is ______.",
+          "answers": [
+            "British"
+          ],
+          "explanation": "From the UK = British."
+        }
+      ]
+    },
+    {
+      "id": "A1-u01-l2",
+      "title": "At the language club",
+      "words": [
+        "v4",
+        "v8",
+        "v12"
+      ],
+      "input": {
+        "type": "reading",
+        "title": "At the language club",
+        "text_md": "**At the Saturday language club**\n\n**Teacher:** Hello, everyone. Please say your name, your **age** and where you're from.\n**Emre:** Hi, I'm Emre. I'm fourteen. I'm **Turkish**, from Istanbul, but my family and I are in Tashkent now.\n**Dilshod:** Hello! My name's Dilshod. I'm thirteen and I'm from Andijan.\n**Emre:** Hi, Dilshod. **Nice to meet you.**\n**Dilshod:** Nice to meet you too. Are you in Year 8?\n**Emre:** No, I'm not. I'm in Year 9. What about you?\n**Dilshod:** I'm in Year 8. Is your sister in the club too?\n**Emre:** Yes, she is. She's over there, next to the window. Her name is Elif."
+      },
+      "activities": [
+        {
+          "id": "b1",
+          "type": "order",
+          "tags": [
+            "be"
+          ],
+          "prompt": "Put the words in the right order.",
+          "answers": [
+            "Is your sister in the club"
+          ],
+          "explanation": "Question: Is + subject + …?"
+        },
+        {
+          "id": "b2",
+          "type": "order",
+          "tags": [
+            "be"
+          ],
+          "prompt": "Put the words in the right order.",
+          "answers": [
+            "We are not in Year 8"
+          ],
+          "explanation": "Negative: are + not."
+        },
+        {
+          "id": "b3",
+          "type": "gapfill",
+          "tags": [
+            "be"
+          ],
+          "prompt": "\"Are you in Year 8?\" \"No, I'm ______.\"",
+          "answers": [
+            "not"
+          ],
+          "explanation": "Short negative answer: No, I'm not."
+        },
+        {
+          "id": "b4",
+          "type": "reading",
+          "tags": [
+            "reading"
+          ],
+          "prompt": "Read the card, then answer the questions.",
+          "title": "A student card",
+          "text_md": "**Name:** Bekzod Rakhimov\n\n**Age:** 12\n\n**City:** Fergana\n\n**School:** School 3, Year 7\n\n**Languages:** Uzbek, Russian, a little English",
+          "questions": [
+            {
+              "id": "b4a",
+              "type": "tfng",
+              "tags": [
+                "reading"
+              ],
+              "prompt": "Bekzod is twelve.",
+              "answer": "true",
+              "explanation": "\"Age: 12\"."
+            },
+            {
+              "id": "b4b",
+              "type": "tfng",
+              "tags": [
+                "reading"
+              ],
+              "prompt": "He is from Andijan.",
+              "answer": "false",
+              "explanation": "\"City: Fergana\"."
+            },
+            {
+              "id": "b4c",
+              "type": "tfng",
+              "tags": [
+                "reading"
+              ],
+              "prompt": "His English teacher is British.",
+              "answer": "not given",
+              "explanation": "The card does not say."
+            },
+            {
+              "id": "b4d",
+              "type": "mcq",
+              "tags": [
+                "reading"
+              ],
+              "prompt": "Which year is Bekzod in?",
+              "options": [
+                "Year 7",
+                "Year 3",
+                "Year 12"
+              ],
+              "answer": 0,
+              "explanation": "\"Year 7\"."
+            }
+          ]
+        },
+        {
+          "id": "b5",
+          "type": "mcq",
+          "tags": [
+            "vocab-countries"
+          ],
+          "prompt": "Emre is from Istanbul. He is ______.",
+          "options": [
+            "Turkish",
+            "Korean",
+            "British"
+          ],
+          "answer": 0,
+          "explanation": "From Turkey = Turkish."
+        },
+        {
+          "id": "b6",
+          "type": "mcq",
+          "tags": [
+            "vocab-countries"
+          ],
+          "prompt": "What do you say when you meet someone new?",
+          "options": [
+            "Nice to meet you.",
+            "See you tomorrow.",
+            "Good night."
+          ],
+          "answer": 0,
+          "explanation": "Nice to meet you = for the first meeting."
+        },
+        {
+          "id": "b7",
+          "type": "writing",
+          "tags": [
+            "writing-paragraph",
+            "be"
+          ],
+          "prompt": "You are at a new club. Write a short conversation between you and a new student. Say your names, ages and where you are from.",
+          "min_words": 30,
+          "max_words": 60
+        }
+      ],
+      "exit_check": [
+        {
+          "id": "y1",
+          "type": "mcq",
+          "tags": [
+            "be"
+          ],
+          "prompt": "My parents ______ at work today.",
+          "options": [
+            "are",
+            "is",
+            "am"
+          ],
+          "answer": 0,
+          "explanation": "They (my parents) + are."
+        },
+        {
+          "id": "y2",
+          "type": "gapfill",
+          "tags": [
+            "be"
+          ],
+          "prompt": "Elif ______ next to the window.",
+          "answers": [
+            "is",
+            "'s"
+          ],
+          "explanation": "She + is."
+        },
+        {
+          "id": "y3",
+          "type": "mcq",
+          "tags": [
+            "vocab-countries"
+          ],
+          "prompt": "\"What is your ______?\" \"I'm thirteen.\"",
+          "options": [
+            "age",
+            "name",
+            "city"
+          ],
+          "answer": 0,
+          "explanation": "age = how old you are."
+        }
+      ]
+    }
+  ],
+  "unit_test": {
+    "pass_mark": 0.8,
+    "items": [
+      {
+        "id": "t1",
+        "type": "mcq",
+        "tags": [
+          "be"
+        ],
+        "prompt": "We ______ from Khiva.",
+        "options": [
+          "are",
+          "is",
+          "am"
+        ],
+        "answer": 0,
+        "explanation": "We + are."
+      },
+      {
+        "id": "t2",
+        "type": "mcq",
+        "tags": [
+          "be"
+        ],
+        "prompt": "My brother ______ a doctor. He's a pilot.",
+        "options": [
+          "isn't",
+          "aren't",
+          "not"
+        ],
+        "answer": 0,
+        "explanation": "He + is not."
+      },
+      {
+        "id": "t3",
+        "type": "mcq",
+        "tags": [
+          "be"
+        ],
+        "prompt": "\"Is your teacher British?\" \"Yes, she ______.\"",
+        "options": [
+          "is",
+          "'s",
+          "are"
+        ],
+        "answer": 0,
+        "explanation": "Short answer: Yes, she is."
+      },
+      {
+        "id": "t4",
+        "type": "gapfill",
+        "tags": [
+          "be"
+        ],
+        "prompt": "I ______ (not) tired.",
+        "answers": [
+          "'m not",
+          "am not"
+        ],
+        "explanation": "I + am not."
+      },
+      {
+        "id": "t5",
+        "type": "gapfill",
+        "tags": [
+          "be"
+        ],
+        "prompt": "She is ______ engineer.",
+        "answers": [
+          "an"
+        ],
+        "explanation": "an before a vowel sound: an engineer."
+      },
+      {
+        "id": "t6",
+        "type": "order",
+        "tags": [
+          "be"
+        ],
+        "prompt": "Put the words in the right order.",
+        "answers": [
+          "Are your friends from Tashkent"
+        ],
+        "explanation": "Question: Are + subject + …?"
+      },
+      {
+        "id": "t7",
+        "type": "transform",
+        "tags": [
+          "be"
+        ],
+        "prompt": "Make the sentence negative. Use the word in capitals.\n\n*They are at school.* (NOT)",
+        "answers": [
+          "They aren't at school",
+          "They are not at school",
+          "They're not at school"
+        ],
+        "explanation": "are + not."
+      },
+      {
+        "id": "t8",
+        "type": "match",
+        "tags": [
+          "vocab-countries"
+        ],
+        "prompt": "Match each word to its meaning.",
+        "pairs": [
+          [
+            "Uzbek",
+            "from Uzbekistan"
+          ],
+          [
+            "Korean",
+            "from Korea"
+          ],
+          [
+            "Turkish",
+            "from Turkey"
+          ],
+          [
+            "British",
+            "from the UK"
+          ]
+        ]
+      },
+      {
+        "id": "t9",
+        "type": "reading",
+        "tags": [
+          "reading"
+        ],
+        "prompt": "Read the message, then answer the questions.",
+        "title": "A message from Sevara",
+        "text_md": "Hi! I'm Sevara. I'm eleven and I'm from Termez. It's a city in the south. My best friend is Nilufar. She isn't from Termez, she's from Nukus. We are in the same class.",
+        "questions": [
+          {
+            "id": "t9a",
+            "type": "tfng",
+            "tags": [
+              "reading"
+            ],
+            "prompt": "Sevara is eleven.",
+            "answer": "true",
+            "explanation": "\"I'm eleven\"."
+          },
+          {
+            "id": "t9b",
+            "type": "tfng",
+            "tags": [
+              "reading"
+            ],
+            "prompt": "Nilufar is from Termez.",
+            "answer": "false",
+            "explanation": "\"she's from Nukus\"."
+          },
+          {
+            "id": "t9c",
+            "type": "tfng",
+            "tags": [
+              "reading"
+            ],
+            "prompt": "Their teacher is from Nukus.",
+            "answer": "not given",
+            "explanation": "The message does not say."
+          }
+        ]
+      },
+      {
+        "id": "t10",
+        "type": "mcq",
+        "tags": [
+          "vocab-countries"
+        ],
+        "prompt": "Tashkent is a big ______.",
+        "options": [
+          "city",
+          "country",
+          "name"
+        ],
+        "answer": 0,
+        "explanation": "city = a big town."
+      }
+    ]
+  }
+}

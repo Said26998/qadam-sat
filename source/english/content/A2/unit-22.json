@@ -1,0 +1,687 @@
+{
+  "id": "A2-unit-22",
+  "level": "A2",
+  "title": "Money & Shopping",
+  "tag_names": {
+    "reading": "Reading",
+    "writing-paragraph": "Writing",
+    "indefinite-compound": "something, anyone, everywhere…; one / ones; compound nouns",
+    "vocab-shopping": "Words for money and shopping"
+  },
+  "grammar": {
+    "tag": "indefinite-compound",
+    "title": "something / anyone / nowhere; one / ones; compound nouns",
+    "rule_md": "- **some-** in positive sentences and offers: *I bought **something** for you. **Someone** is at the door.*\n- **any-** in negatives and questions: *I didn't buy **anything**. Is **anybody** here?*\n- **no-** = not any (with a positive verb): ***Nobody** came. There's **nothing** in the fridge.*\n- **every-** = all: ***Everyone** likes it. I looked **everywhere**.* They take a singular verb: *Everybody **is** here.*\n- **one / ones** instead of repeating a noun: *I don't like the red shirt. I prefer the blue **one**. Those shoes are nice, but the black **ones** are cheaper.*\n- Compound nouns: two nouns together; the first works like an adjective: *a **shoe shop**, a **shopping centre**, a **credit card**, a **price tag***",
+    "common_errors": [
+      {
+        "wrong": "I didn't buy nothing.",
+        "right": "I didn't buy anything."
+      },
+      {
+        "wrong": "Everybody are happy.",
+        "right": "Everybody is happy."
+      },
+      {
+        "wrong": "a shop of shoes",
+        "right": "a shoe shop"
+      }
+    ]
+  },
+  "vocabulary": [
+    {
+      "id": "v1",
+      "term": "shopping centre",
+      "pos": "noun",
+      "meaning": "a big building with many shops",
+      "example": "We met at the shopping centre."
+    },
+    {
+      "id": "v2",
+      "term": "cash",
+      "pos": "noun",
+      "meaning": "money in coins and notes",
+      "example": "Do you want to pay by card or in cash?"
+    },
+    {
+      "id": "v3",
+      "term": "credit card",
+      "pos": "noun",
+      "meaning": "a plastic card you use to pay",
+      "example": "Can I pay by credit card?"
+    },
+    {
+      "id": "v4",
+      "term": "change",
+      "pos": "noun",
+      "meaning": "money you get back when you pay too much",
+      "example": "Here's your change: 5,000 som."
+    },
+    {
+      "id": "v5",
+      "term": "receipt",
+      "pos": "noun",
+      "meaning": "a paper that shows what you paid",
+      "example": "Keep the receipt in case you want to return it."
+    },
+    {
+      "id": "v6",
+      "term": "discount",
+      "pos": "noun",
+      "meaning": "a lower price than usual",
+      "example": "Students get a 10% discount."
+    },
+    {
+      "id": "v7",
+      "term": "sale",
+      "pos": "noun",
+      "meaning": "a time when shops sell things at lower prices",
+      "example": "I bought these trainers in the sale."
+    },
+    {
+      "id": "v8",
+      "term": "afford",
+      "pos": "verb",
+      "meaning": "have enough money to buy something",
+      "example": "I can't afford a new laptop."
+    },
+    {
+      "id": "v9",
+      "term": "save",
+      "pos": "verb",
+      "meaning": "keep money so you can use it later",
+      "example": "I'm saving for a bike."
+    },
+    {
+      "id": "v10",
+      "term": "spend",
+      "pos": "verb",
+      "meaning": "use money to buy things",
+      "example": "How much did you spend?"
+    },
+    {
+      "id": "v11",
+      "term": "return",
+      "pos": "verb",
+      "meaning": "take something back to a shop",
+      "example": "I returned the jacket because it was too small."
+    },
+    {
+      "id": "v12",
+      "term": "try on",
+      "pos": "phrasal verb",
+      "meaning": "put on clothes to see if they fit",
+      "example": "Can I try on these jeans?"
+    },
+    {
+      "id": "v13",
+      "term": "size",
+      "pos": "noun",
+      "meaning": "how big something is",
+      "example": "Have you got this in a bigger size?"
+    },
+    {
+      "id": "v14",
+      "term": "price tag",
+      "pos": "noun",
+      "meaning": "a small label that shows the price",
+      "example": "There's no price tag on this bag."
+    }
+  ],
+  "lessons": [
+    {
+      "id": "A2-u22-l1",
+      "title": "Birthday shopping",
+      "words": [
+        "v1",
+        "v2",
+        "v4",
+        "v5",
+        "v6",
+        "v7",
+        "v8",
+        "v9",
+        "v13"
+      ],
+      "input": {
+        "type": "reading",
+        "title": "Birthday shopping",
+        "text_md": "**Birthday shopping**\n\nLast weekend Lola went to the new **shopping centre** to buy **something** for her brother's birthday. She had 300,000 som. She **saved** it for three months.\n\nFirst she went to a clothes shop. **Everything** was very expensive, and she couldn't **afford** anything. Then she found a **sale** in a sports shop. \"These football shirts have a 30% **discount**,\" said the shop assistant. Lola liked a blue one, but it was the wrong **size**. \"Have you got a bigger one?\" she asked. \"Sorry, there are no big ones left,\" said the assistant. \"Try the red ones. **Everybody** buys them.\"\n\nIn the end she bought a red shirt and a pair of football socks. She paid in **cash**, got her **change** and asked for a **receipt**, just in case.\n\nAt home, **nobody** saw the bag. She hid it under her bed. On her brother's birthday, he opened the present and shouted, \"Red? Red is my team's colour! It's perfect!\" "
+      },
+      "activities": [
+        {
+          "id": "a1",
+          "type": "mcq",
+          "tags": [
+            "indefinite-compound"
+          ],
+          "prompt": "She went to buy ______ for her brother.",
+          "options": [
+            "something",
+            "anything",
+            "nothing"
+          ],
+          "answer": 0,
+          "explanation": "Positive sentence: something."
+        },
+        {
+          "id": "a2",
+          "type": "mcq",
+          "tags": [
+            "indefinite-compound"
+          ],
+          "prompt": "She liked a blue shirt, but she bought a red ______.",
+          "options": [
+            "one",
+            "ones",
+            "it"
+          ],
+          "answer": 0,
+          "explanation": "One thing: one."
+        },
+        {
+          "id": "a3",
+          "type": "mcq",
+          "tags": [
+            "indefinite-compound"
+          ],
+          "prompt": "At home, ______ saw the bag.",
+          "options": [
+            "nobody",
+            "anybody",
+            "somebody not"
+          ],
+          "answer": 0,
+          "explanation": "no- = not any (positive verb)."
+        },
+        {
+          "id": "a4",
+          "type": "gapfill",
+          "tags": [
+            "indefinite-compound"
+          ],
+          "prompt": "Everybody ______ the red shirts. (buy)",
+          "answers": [
+            "buys"
+          ],
+          "explanation": "everybody + singular verb."
+        },
+        {
+          "id": "a5",
+          "type": "match",
+          "tags": [
+            "vocab-shopping"
+          ],
+          "prompt": "Match each word to its meaning.",
+          "pairs": [
+            [
+              "discount",
+              "a lower price than usual"
+            ],
+            [
+              "afford",
+              "have enough money for something"
+            ],
+            [
+              "change",
+              "money you get back"
+            ],
+            [
+              "receipt",
+              "a paper that shows what you paid"
+            ],
+            [
+              "save",
+              "keep money to use later"
+            ]
+          ]
+        },
+        {
+          "id": "a6",
+          "type": "mcq",
+          "tags": [
+            "reading"
+          ],
+          "prompt": "Why did her brother like the shirt?",
+          "options": [
+            "Red is his team's colour.",
+            "It was very expensive.",
+            "It was the right size."
+          ],
+          "answer": 0,
+          "explanation": "\"Red is my team's colour!\""
+        },
+        {
+          "id": "a7",
+          "type": "writing",
+          "tags": [
+            "writing-paragraph",
+            "indefinite-compound"
+          ],
+          "prompt": "Write about a time you bought a present for someone. Where did you go? What did you choose? Use something / anything / nothing, one / ones and two compound nouns.",
+          "min_words": 60,
+          "max_words": 100
+        }
+      ],
+      "exit_check": [
+        {
+          "id": "x1",
+          "type": "mcq",
+          "tags": [
+            "indefinite-compound"
+          ],
+          "prompt": "I looked ______, but I couldn't find my keys.",
+          "options": [
+            "everywhere",
+            "anywhere",
+            "somewhere"
+          ],
+          "answer": 0,
+          "explanation": "every- = all places."
+        },
+        {
+          "id": "x2",
+          "type": "mcq",
+          "tags": [
+            "indefinite-compound"
+          ],
+          "prompt": "Is there ______ in the changing room?",
+          "options": [
+            "anybody",
+            "somebody not",
+            "nobody"
+          ],
+          "answer": 0,
+          "explanation": "Question: any-."
+        },
+        {
+          "id": "x3",
+          "type": "gapfill",
+          "tags": [
+            "vocab-shopping"
+          ],
+          "prompt": "I can't ______ a new phone. It's too expensive.",
+          "answers": [
+            "afford"
+          ],
+          "explanation": "afford = have enough money."
+        }
+      ]
+    },
+    {
+      "id": "A2-u22-l2",
+      "title": "Can I return this?",
+      "words": [
+        "v3",
+        "v10",
+        "v11",
+        "v12",
+        "v14"
+      ],
+      "input": {
+        "type": "reading",
+        "title": "Can I return this?",
+        "text_md": "**At the customer service desk**\n\n**Assistant:** Hello, can I help you?\n**Customer:** Yes, I'd like to **return** this jacket. I bought it on Saturday, but it's too small.\n**Assistant:** Did you **try** it **on** in the shop?\n**Customer:** No, I didn't. There was nobody in the changing rooms, but the queue was very long.\n**Assistant:** I see. Have you got the receipt?\n**Customer:** Yes, here it is. And the **price tag** is still on the jacket.\n**Assistant:** OK. Would you like a bigger one, or do you want your money back?\n**Customer:** Have you got anything in a size 48?\n**Assistant:** Let me look… Sorry, there aren't any 48s in black. We've got a grey one.\n**Customer:** Hmm, I don't really like grey. Can I have my money back, please? I paid by **credit card**.\n**Assistant:** No problem. Can I have your card, please? … That's done. Is there anything else?\n**Customer:** No, that's everything. Thanks. I **spent** too much this month anyway!"
+      },
+      "activities": [
+        {
+          "id": "b1",
+          "type": "order",
+          "tags": [
+            "indefinite-compound"
+          ],
+          "prompt": "Put the words in the right order.",
+          "answers": [
+            "Have you got anything in a bigger size"
+          ],
+          "explanation": "Question: any-."
+        },
+        {
+          "id": "b2",
+          "type": "order",
+          "tags": [
+            "indefinite-compound"
+          ],
+          "prompt": "Put the words in the right order.",
+          "answers": [
+            "There was nobody in the changing rooms"
+          ],
+          "explanation": "no- with a positive verb."
+        },
+        {
+          "id": "b3",
+          "type": "transform",
+          "tags": [
+            "indefinite-compound"
+          ],
+          "prompt": "Rewrite the sentence with the word in capitals.\n\n*There isn't anybody at the desk.* (NOBODY)",
+          "answers": [
+            "There's nobody at the desk",
+            "There is nobody at the desk",
+            "Nobody is at the desk"
+          ],
+          "explanation": "no- = not any."
+        },
+        {
+          "id": "b4",
+          "type": "reading",
+          "tags": [
+            "reading"
+          ],
+          "prompt": "Read the notice, then answer the questions.",
+          "title": "Shop notice",
+          "text_md": "**Returns and exchanges**\n\nYou can return anything you buy within 14 days. Please bring the receipt and keep the price tag on. We give your money back in the same way you paid: cash for cash, card for card. Sorry, we can't return underwear or earrings. Items from the sale can be exchanged but not returned.",
+          "questions": [
+            {
+              "id": "b4a",
+              "type": "tfng",
+              "tags": [
+                "reading"
+              ],
+              "prompt": "You have two weeks to return things.",
+              "answer": "true",
+              "explanation": "\"within 14 days\"."
+            },
+            {
+              "id": "b4b",
+              "type": "tfng",
+              "tags": [
+                "reading"
+              ],
+              "prompt": "You can get cash back if you paid by card.",
+              "answer": "false",
+              "explanation": "\"card for card\"."
+            },
+            {
+              "id": "b4c",
+              "type": "tfng",
+              "tags": [
+                "reading"
+              ],
+              "prompt": "The shop sells shoes.",
+              "answer": "not given",
+              "explanation": "The notice does not say."
+            },
+            {
+              "id": "b4d",
+              "type": "mcq",
+              "tags": [
+                "reading"
+              ],
+              "prompt": "What can you do with something from the sale?",
+              "options": [
+                "exchange it",
+                "return it for money",
+                "nothing"
+              ],
+              "answer": 0,
+              "explanation": "\"can be exchanged but not returned\"."
+            }
+          ]
+        },
+        {
+          "id": "b5",
+          "type": "mcq",
+          "tags": [
+            "vocab-shopping"
+          ],
+          "prompt": "Can I ______ these jeans before I buy them?",
+          "options": [
+            "try on",
+            "return",
+            "spend"
+          ],
+          "answer": 0,
+          "explanation": "try on = put on to see if they fit."
+        },
+        {
+          "id": "b6",
+          "type": "gapfill",
+          "tags": [
+            "vocab-shopping"
+          ],
+          "prompt": "How much money did you ______ at the bazaar?",
+          "answers": [
+            "spend"
+          ],
+          "explanation": "spend = use money to buy things."
+        },
+        {
+          "id": "b7",
+          "type": "writing",
+          "tags": [
+            "writing-paragraph",
+            "indefinite-compound"
+          ],
+          "prompt": "You bought something online and it is wrong (size, colour or broken). Write an email to the shop. Say what you bought, what the problem is and what you want. Use something / anything and one / ones.",
+          "min_words": 60,
+          "max_words": 100
+        }
+      ],
+      "exit_check": [
+        {
+          "id": "y1",
+          "type": "mcq",
+          "tags": [
+            "indefinite-compound"
+          ],
+          "prompt": "These shoes are too small. Have you got bigger ______?",
+          "options": [
+            "ones",
+            "one",
+            "them"
+          ],
+          "answer": 0,
+          "explanation": "Plural: ones."
+        },
+        {
+          "id": "y2",
+          "type": "mcq",
+          "tags": [
+            "indefinite-compound"
+          ],
+          "prompt": "Which is a compound noun?",
+          "options": [
+            "a shoe shop",
+            "a shop of shoes",
+            "a shoes' shop"
+          ],
+          "answer": 0,
+          "explanation": "noun + noun: a shoe shop."
+        },
+        {
+          "id": "y3",
+          "type": "gapfill",
+          "tags": [
+            "vocab-shopping"
+          ],
+          "prompt": "Keep the ______ in case you want to return it.",
+          "answers": [
+            "receipt"
+          ],
+          "explanation": "receipt = paper that shows what you paid."
+        }
+      ]
+    }
+  ],
+  "unit_test": {
+    "pass_mark": 0.8,
+    "items": [
+      {
+        "id": "t1",
+        "type": "mcq",
+        "tags": [
+          "indefinite-compound"
+        ],
+        "prompt": "I'm hungry. Is there ______ to eat?",
+        "options": [
+          "anything",
+          "something not",
+          "nothing"
+        ],
+        "answer": 0,
+        "explanation": "Question: any-."
+      },
+      {
+        "id": "t2",
+        "type": "mcq",
+        "tags": [
+          "indefinite-compound"
+        ],
+        "prompt": "Listen! ______ is knocking at the door.",
+        "options": [
+          "Someone",
+          "Anyone",
+          "No one"
+        ],
+        "answer": 0,
+        "explanation": "Positive: some-."
+      },
+      {
+        "id": "t3",
+        "type": "mcq",
+        "tags": [
+          "indefinite-compound"
+        ],
+        "prompt": "______ in my class has a phone.",
+        "options": [
+          "Everybody",
+          "Everybodies",
+          "All everybody"
+        ],
+        "answer": 0,
+        "explanation": "everybody + singular verb."
+      },
+      {
+        "id": "t4",
+        "type": "gapfill",
+        "tags": [
+          "indefinite-compound"
+        ],
+        "prompt": "I don't like this cake. I prefer the chocolate ______.",
+        "answers": [
+          "one"
+        ],
+        "explanation": "One thing: one."
+      },
+      {
+        "id": "t5",
+        "type": "gapfill",
+        "tags": [
+          "indefinite-compound"
+        ],
+        "prompt": "We didn't go ______ at the weekend. We stayed at home.",
+        "answers": [
+          "anywhere"
+        ],
+        "explanation": "Negative: any-."
+      },
+      {
+        "id": "t6",
+        "type": "order",
+        "tags": [
+          "indefinite-compound"
+        ],
+        "prompt": "Put the words in the right order.",
+        "answers": [
+          "I bought something nice for you"
+        ],
+        "explanation": "Positive: some-."
+      },
+      {
+        "id": "t7",
+        "type": "transform",
+        "tags": [
+          "indefinite-compound"
+        ],
+        "prompt": "Rewrite the sentence with a compound noun. Use the word in capitals.\n\n*I need a ticket for the bus.* (BUS)",
+        "answers": [
+          "I need a bus ticket"
+        ],
+        "explanation": "noun + noun: a bus ticket."
+      },
+      {
+        "id": "t8",
+        "type": "match",
+        "tags": [
+          "vocab-shopping"
+        ],
+        "prompt": "Match each word to its meaning.",
+        "pairs": [
+          [
+            "cash",
+            "money in coins and notes"
+          ],
+          [
+            "sale",
+            "lower prices in a shop"
+          ],
+          [
+            "return",
+            "take something back to a shop"
+          ],
+          [
+            "size",
+            "how big something is"
+          ]
+        ]
+      },
+      {
+        "id": "t9",
+        "type": "reading",
+        "tags": [
+          "reading"
+        ],
+        "prompt": "Read the message, then answer the questions.",
+        "title": "A message from Shahlo",
+        "text_md": "Mum, I'm at the shopping centre. The trainers I wanted are in the sale! They're 40% cheaper. But they haven't got size 38, only 37 and 39. Shall I buy the bigger ones? I can wear thick socks. I've got enough money. Shahlo",
+        "questions": [
+          {
+            "id": "t9a",
+            "type": "tfng",
+            "tags": [
+              "reading"
+            ],
+            "prompt": "The trainers are cheaper than before.",
+            "answer": "true",
+            "explanation": "\"40% cheaper\"."
+          },
+          {
+            "id": "t9b",
+            "type": "tfng",
+            "tags": [
+              "reading"
+            ],
+            "prompt": "The shop has size 38.",
+            "answer": "false",
+            "explanation": "\"they haven't got size 38\"."
+          },
+          {
+            "id": "t9c",
+            "type": "tfng",
+            "tags": [
+              "reading"
+            ],
+            "prompt": "Her mum says yes.",
+            "answer": "not given",
+            "explanation": "We don't know her answer."
+          }
+        ]
+      },
+      {
+        "id": "t10",
+        "type": "mcq",
+        "tags": [
+          "vocab-shopping"
+        ],
+        "prompt": "Students get a 10% ______ at this shop.",
+        "options": [
+          "discount",
+          "receipt",
+          "change"
+        ],
+        "answer": 0,
+        "explanation": "discount = a lower price."
+      }
+    ]
+  }
+}

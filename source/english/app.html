@@ -234,6 +234,11 @@ function fresh(){ return {v:1, level:'A2', placement:null, started:dkey(), lastD
 let S=fresh();
 try{ const raw=localStorage.getItem(KEY); if(raw) S=Object.assign(fresh(),JSON.parse(raw)); }catch(e){}
 if(!LV[S.level]) S.level='A2';
+// A unit that moved to another level keeps its old id in "was": carry over the student's unit record and test answers.
+function carryOver(){ LEVELS.forEach(l=>l.units.forEach(u=>{ if(!u.was) return;
+  if(S.units[u.was]&&!S.units[u.id]) S.units[u.id]=S.units[u.was];
+  const p=u.was+'/test/'; Object.keys(S.items).forEach(k=>{ if(k.startsWith(p)){ const n=u.id+'/test/'+k.slice(p.length); if(!S.items[n]) S.items[n]=S.items[k]; } }); })); }
+carryOver();
 let DB=null, USER=null, UID=null, OWNER=false, SYNC='local', writing=false, again=false, retryT=0;
 function saveLocal(){ try{ localStorage.setItem(KEY,JSON.stringify(S)); }catch(e){} }
 function save(){ S.updatedAt=Date.now(); S.lastDay=dkey(); saveLocal(); push(); }
@@ -263,7 +268,8 @@ const lessonsDone=u=>u.lessons.every(l=>lessonDone(l[0]));
 // A unit is complete when its test is passed (also by skipping ahead). A unit whose test isn't written yet is complete when its lessons are.
 const unitDone=u=>!!urec(u.id).passed||(!u.test&&lessonsDone(u));
 // Units open in order inside the student's level. Levels below it stay open for practice. The teacher can open any unit (M5).
-function unitOpen(lv,ui){ const us=LV[lv].units, u=us[ui]; if(!u) return false; if(urec(u.id).unlocked) return true;
+// A unit the student has already started or finished stays open, even if a new unit is later added before it.
+function unitOpen(lv,ui){ const us=LV[lv].units, u=us[ui]; if(!u) return false; if(urec(u.id).unlocked||unitDone(u)||u.lessons.some(l=>lessonDone(l[0]))) return true;
   const a=levelIdx(lv), b=levelIdx(S.level); if(a<b) return true; if(a>b) return false;
   return ui===0||unitDone(us[ui-1]); }
 const lessonOpen=(u,li)=>li===0||lessonDone(u.lessons[li-1][0])||unitDone(u);
@@ -289,7 +295,7 @@ function renderNav(){ $('nav').innerHTML=[['home','Learn',I.learn],['path','Path
   $('nav').querySelectorAll('button').forEach(b=>b.onclick=()=>goTab(b.dataset.tab)); }
 function goTab(t){ TAB=t; render(); scrollTo(0,0); }
 function render(){ renderTop(); renderNav(); if(TAB==='me') vMe(); else if(TAB==='path') vPath(); else if(TAB==='class'&&OWNER) vClass(); else vHome(); }
-// A level with no units yet and nothing below to practise (A1 today): offer the first level above that has units.
+// A level with no units yet and nothing below to practise: offer the first level above that has units.
 const fallbackLevel=()=>{ const i=levelIdx(S.level); if(LEVELS.slice(0,i+1).some(l=>l.units.length)) return null; const n=LEVELS.slice(i+1).find(l=>l.units.length); return n?n.id:null; };
 const levelFrom=()=>{ const l=S.levelSet||{}; return l.by==='self'?'You chose to start here': l.by==='placement'&&S.placement?'From your placement test on '+fmtDate(S.placement.at):l.by==='teacher'?'Set by your teacher':l.by==='exit'?'You moved up by passing the level exit test':''; };
 function wirePlace(){ const g=$('plGo'); if(g) g.onclick=openPlacement; const k=$('plSkip'); if(k) k.onclick=()=>{ S.levelSet={by:'default',at:Date.now()}; save(); render(); }; }
@@ -713,7 +719,7 @@ render();
 (async()=>{
   try{ DB=await window.claude.use('db'); USER=await window.claude.use('user'); UID=await USER.id(); }catch(e){ return; }
   try{ const snap=await DB.doc('students/'+UID).get(), d=snap.exists?snap.data():null;
-    if(d&&d.state&&(d.state.updatedAt||0)>(S.updatedAt||0)){ S=Object.assign(fresh(),d.state); if(!LV[S.level]) S.level='A2'; saveLocal(); SYNC='ok'; }
+    if(d&&d.state&&(d.state.updatedAt||0)>(S.updatedAt||0)){ S=Object.assign(fresh(),d.state); if(!LV[S.level]) S.level='A2'; carryOver(); saveLocal(); SYNC='ok'; }
     else if(S.updatedAt) push(); else SYNC='ok';
   }catch(e){ SYNC='err'; }
   // A level the teacher set in the Class tab (english_reviews/{uid}) wins if it is newer than the student's own.

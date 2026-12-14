@@ -1,0 +1,657 @@
+{
+  "id": "A1-unit-12",
+  "level": "A1",
+  "title": "Plans & Celebrations",
+  "tag_names": {
+    "reading": "Reading",
+    "writing-paragraph": "Writing",
+    "going-to-a1": "going to; present continuous for arrangements",
+    "vocab-celebrations": "Celebrations and plans"
+  },
+  "grammar": {
+    "tag": "going-to-a1",
+    "title": "going to and the present continuous for the future",
+    "rule_md": "- **am / is / are going to + verb** for plans: *I**'m going to visit** my grandma. We**'re going to make** a cake.*\n- Negative and questions: *She **isn't going to come**. **Are** you **going to watch** the match?*\n- **Present continuous** for arrangements with a time or place: *I**'m meeting** Aziz at six. We**'re flying** to Istanbul on Monday.*\n- Future time words: *tomorrow, tonight, next week, this weekend, on Friday, in July*",
+    "common_errors": [
+      {
+        "wrong": "I going to visit my aunt.",
+        "right": "I'm going to visit my aunt."
+      },
+      {
+        "wrong": "She is going to visits us.",
+        "right": "She is going to visit us."
+      },
+      {
+        "wrong": "Are you going buy a present?",
+        "right": "Are you going to buy a present?"
+      }
+    ]
+  },
+  "vocabulary": [
+    {
+      "id": "v1",
+      "term": "celebrate",
+      "pos": "verb",
+      "meaning": "do something special for an important day",
+      "example": "We celebrate Navruz in March."
+    },
+    {
+      "id": "v2",
+      "term": "holiday",
+      "pos": "noun",
+      "meaning": "a day when people do not work or go to school",
+      "example": "Independence Day is a national holiday."
+    },
+    {
+      "id": "v3",
+      "term": "guest",
+      "pos": "noun",
+      "meaning": "a person you invite to your home or a party",
+      "example": "We have ten guests for dinner."
+    },
+    {
+      "id": "v4",
+      "term": "invite",
+      "pos": "verb",
+      "meaning": "ask someone to come to a party or event",
+      "example": "I want to invite all my class."
+    },
+    {
+      "id": "v5",
+      "term": "decorate",
+      "pos": "verb",
+      "meaning": "make a place beautiful with flowers, lights and other things",
+      "example": "Let's decorate the room with balloons."
+    },
+    {
+      "id": "v6",
+      "term": "wedding",
+      "pos": "noun",
+      "meaning": "the day when two people get married",
+      "example": "My cousin's wedding is in June."
+    },
+    {
+      "id": "v7",
+      "term": "fireworks",
+      "pos": "noun",
+      "meaning": "coloured lights that explode in the sky",
+      "example": "There are fireworks in the city centre tonight."
+    },
+    {
+      "id": "v8",
+      "term": "tomorrow",
+      "pos": "adverb",
+      "meaning": "the day after today",
+      "example": "See you tomorrow!"
+    },
+    {
+      "id": "v9",
+      "term": "next",
+      "pos": "adjective",
+      "meaning": "the one after this one",
+      "example": "We're going to Bukhara next week."
+    },
+    {
+      "id": "v10",
+      "term": "tonight",
+      "pos": "adverb",
+      "meaning": "this evening or night",
+      "example": "What are you doing tonight?"
+    },
+    {
+      "id": "v11",
+      "term": "sumalak",
+      "pos": "noun",
+      "meaning": "a sweet Navruz dish made from wheat, cooked all night",
+      "example": "My grandmother is going to cook sumalak."
+    },
+    {
+      "id": "v12",
+      "term": "special",
+      "pos": "adjective",
+      "meaning": "different and more important than usual",
+      "example": "Today is a special day."
+    }
+  ],
+  "lessons": [
+    {
+      "id": "A1-u12-l1",
+      "title": "Getting ready for Navruz",
+      "words": [
+        "v1",
+        "v2",
+        "v3",
+        "v4",
+        "v5",
+        "v7",
+        "v9",
+        "v11",
+        "v12"
+      ],
+      "input": {
+        "type": "reading",
+        "title": "Getting ready for Navruz",
+        "text_md": "**Navruz is coming!**\n\nNavruz is next week, and my family is very busy. We **celebrate** it every year on 21 March.\n\nMy grandmother is going to cook **sumalak**. She cooks it all night in a big pot, and the neighbours are going to help her. My mum and my aunt are going to make samsa with green herbs.\n\nMy sister and I are going to **decorate** the yard with flowers and coloured paper. My dad isn't going to work that day, because it's a national **holiday**.\n\nOn the 21st we're having a big lunch at our house. We're going to **invite** twenty **guests**! In the evening we're meeting our cousins in the city centre. There are going to be concerts and **fireworks**.\n\n\"Are you going to wear your new dress?\" my mum asks. \"Yes, I am!\" I say. It's a very **special** day."
+      },
+      "activities": [
+        {
+          "id": "a1",
+          "type": "mcq",
+          "tags": [
+            "going-to-a1"
+          ],
+          "prompt": "My grandmother ______ cook sumalak.",
+          "options": [
+            "is going to",
+            "going to",
+            "is go to"
+          ],
+          "answer": 0,
+          "explanation": "is + going to + verb."
+        },
+        {
+          "id": "a2",
+          "type": "mcq",
+          "tags": [
+            "going-to-a1"
+          ],
+          "prompt": "My dad ______ work that day.",
+          "options": [
+            "isn't going to",
+            "doesn't going to",
+            "not going to"
+          ],
+          "answer": 0,
+          "explanation": "Negative: isn't going to + verb."
+        },
+        {
+          "id": "a3",
+          "type": "gapfill",
+          "tags": [
+            "going-to-a1"
+          ],
+          "prompt": "We're going to ______ (invite) twenty guests.",
+          "answers": [
+            "invite"
+          ],
+          "explanation": "going to + verb (no -s, no -ing)."
+        },
+        {
+          "id": "a4",
+          "type": "gapfill",
+          "tags": [
+            "going-to-a1"
+          ],
+          "prompt": "\"Are you going to wear your new dress?\" \"Yes, I ______.\"",
+          "answers": [
+            "am"
+          ],
+          "explanation": "Short answer: Yes, I am."
+        },
+        {
+          "id": "a5",
+          "type": "match",
+          "tags": [
+            "vocab-celebrations"
+          ],
+          "prompt": "Match each word to its meaning.",
+          "pairs": [
+            [
+              "celebrate",
+              "do something special for an important day"
+            ],
+            [
+              "guest",
+              "a person you invite"
+            ],
+            [
+              "decorate",
+              "make a place beautiful"
+            ],
+            [
+              "fireworks",
+              "coloured lights in the sky"
+            ],
+            [
+              "holiday",
+              "a day with no work or school"
+            ]
+          ]
+        },
+        {
+          "id": "a6",
+          "type": "mcq",
+          "tags": [
+            "reading"
+          ],
+          "prompt": "What are they doing in the evening?",
+          "options": [
+            "meeting their cousins in the city centre",
+            "cooking sumalak",
+            "decorating the yard"
+          ],
+          "answer": 0,
+          "explanation": "\"In the evening we're meeting our cousins\"."
+        },
+        {
+          "id": "a7",
+          "type": "writing",
+          "tags": [
+            "writing-paragraph",
+            "going-to-a1"
+          ],
+          "prompt": "Write about your plans for a holiday or celebration. What are you going to do? Who are you going to see? Use going to at least four times.",
+          "min_words": 35,
+          "max_words": 70
+        }
+      ],
+      "exit_check": [
+        {
+          "id": "x1",
+          "type": "mcq",
+          "tags": [
+            "going-to-a1"
+          ],
+          "prompt": "What ______ you going to do tomorrow?",
+          "options": [
+            "are",
+            "do",
+            "is"
+          ],
+          "answer": 0,
+          "explanation": "Question: What + are + you + going to…?"
+        },
+        {
+          "id": "x2",
+          "type": "mcq",
+          "tags": [
+            "going-to-a1"
+          ],
+          "prompt": "We ______ our cousins at six. (an arrangement)",
+          "options": [
+            "'re meeting",
+            "meet",
+            "'re meet"
+          ],
+          "answer": 0,
+          "explanation": "Arrangement: present continuous."
+        },
+        {
+          "id": "x3",
+          "type": "gapfill",
+          "tags": [
+            "vocab-celebrations"
+          ],
+          "prompt": "We ______ Navruz on 21 March.",
+          "answers": [
+            "celebrate"
+          ],
+          "explanation": "celebrate = do something special for an important day."
+        }
+      ]
+    },
+    {
+      "id": "A1-u12-l2",
+      "title": "An invitation",
+      "words": [
+        "v6",
+        "v8",
+        "v10"
+      ],
+      "input": {
+        "type": "reading",
+        "title": "An invitation",
+        "text_md": "**From:** Laylo\n**To:** Sitora\n**Subject:** Saturday!\n\nHi Sitora,\n\nMy brother Akbar is getting married next Saturday! The **wedding** is at the Bahor restaurant at 6 pm. My parents are inviting you and your family. Can you come?\n\nI'm very excited. **Tomorrow** I'm going to buy a new dress, and on Thursday my aunts are coming from Andijan to help us. My mum isn't going to sleep much this week, I think!\n\nWhat are you doing **tonight**? I'm going to the shop at five. Do you want to come with me and help me choose a dress?\n\nLove,\nLaylo"
+      },
+      "activities": [
+        {
+          "id": "b1",
+          "type": "order",
+          "tags": [
+            "going-to-a1"
+          ],
+          "prompt": "Put the words in the right order.",
+          "answers": [
+            "Are you going to come to the wedding"
+          ],
+          "explanation": "Question: Are + you + going to + verb?"
+        },
+        {
+          "id": "b2",
+          "type": "order",
+          "tags": [
+            "going-to-a1"
+          ],
+          "prompt": "Put the words in the right order.",
+          "answers": [
+            "I'm going to buy a new dress"
+          ],
+          "explanation": "Plan: going to."
+        },
+        {
+          "id": "b3",
+          "type": "transform",
+          "tags": [
+            "going-to-a1"
+          ],
+          "prompt": "Rewrite the sentence with going to. Use the word in capitals.\n\n*I plan to visit my aunt on Sunday.* (GOING)",
+          "answers": [
+            "I'm going to visit my aunt on Sunday",
+            "I am going to visit my aunt on Sunday"
+          ],
+          "explanation": "Plan: am going to + verb."
+        },
+        {
+          "id": "b4a",
+          "type": "tfng",
+          "tags": [
+            "reading"
+          ],
+          "prompt": "The wedding is at a restaurant.",
+          "answer": "true",
+          "explanation": "\"at the Bahor restaurant\"."
+        },
+        {
+          "id": "b4b",
+          "type": "tfng",
+          "tags": [
+            "reading"
+          ],
+          "prompt": "Laylo's aunts are coming on Saturday.",
+          "answer": "false",
+          "explanation": "\"on Thursday my aunts are coming\"."
+        },
+        {
+          "id": "b4c",
+          "type": "tfng",
+          "tags": [
+            "reading"
+          ],
+          "prompt": "Sitora is going to the wedding.",
+          "answer": "not given",
+          "explanation": "Laylo asks, but we don't know the answer."
+        },
+        {
+          "id": "b4d",
+          "type": "mcq",
+          "tags": [
+            "reading"
+          ],
+          "prompt": "What is Laylo doing tonight?",
+          "options": [
+            "going to the shop",
+            "going to a wedding",
+            "cooking with her aunts"
+          ],
+          "answer": 0,
+          "explanation": "\"I'm going to the shop at five\"."
+        },
+        {
+          "id": "b5",
+          "type": "mcq",
+          "tags": [
+            "vocab-celebrations"
+          ],
+          "prompt": "My brother is getting married. His ______ is in June.",
+          "options": [
+            "wedding",
+            "holiday",
+            "guest"
+          ],
+          "answer": 0,
+          "explanation": "wedding = the day two people get married."
+        },
+        {
+          "id": "b6",
+          "type": "gapfill",
+          "tags": [
+            "vocab-celebrations"
+          ],
+          "prompt": "Today is Monday, so ______ is Tuesday.",
+          "answers": [
+            "tomorrow"
+          ],
+          "explanation": "tomorrow = the day after today."
+        },
+        {
+          "id": "b7",
+          "type": "writing",
+          "tags": [
+            "writing-paragraph",
+            "going-to-a1"
+          ],
+          "prompt": "Write a short email inviting a friend to a party or celebration. Say when and where it is, and what you are going to do.",
+          "min_words": 35,
+          "max_words": 70
+        }
+      ],
+      "exit_check": [
+        {
+          "id": "y1",
+          "type": "mcq",
+          "tags": [
+            "going-to-a1"
+          ],
+          "prompt": "My aunts ______ from Andijan on Thursday.",
+          "options": [
+            "'re coming",
+            "come going",
+            "coming"
+          ],
+          "answer": 0,
+          "explanation": "Arrangement: are + -ing."
+        },
+        {
+          "id": "y2",
+          "type": "mcq",
+          "tags": [
+            "going-to-a1"
+          ],
+          "prompt": "She ______ to sleep much this week.",
+          "options": [
+            "isn't going",
+            "doesn't going",
+            "aren't going"
+          ],
+          "answer": 0,
+          "explanation": "She + isn't going to."
+        },
+        {
+          "id": "y3",
+          "type": "gapfill",
+          "tags": [
+            "vocab-celebrations"
+          ],
+          "prompt": "We're going to Bukhara ______ week.",
+          "answers": [
+            "next"
+          ],
+          "explanation": "next week = the week after this one."
+        }
+      ]
+    }
+  ],
+  "unit_test": {
+    "pass_mark": 0.8,
+    "items": [
+      {
+        "id": "t1",
+        "type": "mcq",
+        "tags": [
+          "going-to-a1"
+        ],
+        "prompt": "Look at the sky! It ______ rain.",
+        "options": [
+          "'s going to",
+          "going to",
+          "'s go to"
+        ],
+        "answer": 0,
+        "explanation": "is + going to + verb."
+      },
+      {
+        "id": "t2",
+        "type": "mcq",
+        "tags": [
+          "going-to-a1"
+        ],
+        "prompt": "They ______ going to play football tomorrow.",
+        "options": [
+          "are",
+          "is",
+          "do"
+        ],
+        "answer": 0,
+        "explanation": "They + are going to."
+      },
+      {
+        "id": "t3",
+        "type": "mcq",
+        "tags": [
+          "going-to-a1"
+        ],
+        "prompt": "I'm going to ______ my grandparents this weekend.",
+        "options": [
+          "visit",
+          "visits",
+          "visiting"
+        ],
+        "answer": 0,
+        "explanation": "going to + verb."
+      },
+      {
+        "id": "t4",
+        "type": "gapfill",
+        "tags": [
+          "going-to-a1"
+        ],
+        "prompt": "______ your sister going to come to the party?",
+        "answers": [
+          "Is"
+        ],
+        "explanation": "Question: Is + she + going to…?"
+      },
+      {
+        "id": "t5",
+        "type": "gapfill",
+        "tags": [
+          "going-to-a1"
+        ],
+        "prompt": "We're ______ (have) dinner with our cousins on Friday.",
+        "answers": [
+          "having"
+        ],
+        "explanation": "Arrangement: are + -ing."
+      },
+      {
+        "id": "t6",
+        "type": "order",
+        "tags": [
+          "going-to-a1"
+        ],
+        "prompt": "Put the words in the right order.",
+        "answers": [
+          "What are you going to do tonight"
+        ],
+        "explanation": "What + are + you + going to + verb?"
+      },
+      {
+        "id": "t7",
+        "type": "transform",
+        "tags": [
+          "going-to-a1"
+        ],
+        "prompt": "Make the sentence negative. Use the word in capitals.\n\n*He is going to work on Sunday.* (NOT)",
+        "answers": [
+          "He isn't going to work on Sunday",
+          "He is not going to work on Sunday",
+          "He's not going to work on Sunday"
+        ],
+        "explanation": "is + not + going to."
+      },
+      {
+        "id": "t8",
+        "type": "match",
+        "tags": [
+          "vocab-celebrations"
+        ],
+        "prompt": "Match each word to its meaning.",
+        "pairs": [
+          [
+            "invite",
+            "ask someone to come"
+          ],
+          [
+            "special",
+            "more important than usual"
+          ],
+          [
+            "tonight",
+            "this evening"
+          ],
+          [
+            "sumalak",
+            "a sweet Navruz dish"
+          ]
+        ]
+      },
+      {
+        "id": "t9",
+        "type": "reading",
+        "tags": [
+          "reading"
+        ],
+        "prompt": "Read the note, then answer the questions.",
+        "title": "A note on the fridge",
+        "text_md": "Sardor, it's Grandpa's birthday on Sunday! We're going to have a surprise party at our house. Don't tell him! Your uncle is bringing a cake, and I'm going to cook plov. Can you decorate the living room on Saturday? Love, Mum",
+        "questions": [
+          {
+            "id": "t9a",
+            "type": "tfng",
+            "tags": [
+              "reading"
+            ],
+            "prompt": "The party is a surprise.",
+            "answer": "true",
+            "explanation": "\"a surprise party\"."
+          },
+          {
+            "id": "t9b",
+            "type": "tfng",
+            "tags": [
+              "reading"
+            ],
+            "prompt": "Mum is going to bring a cake.",
+            "answer": "false",
+            "explanation": "The uncle is bringing a cake; Mum is cooking plov."
+          },
+          {
+            "id": "t9c",
+            "type": "tfng",
+            "tags": [
+              "reading"
+            ],
+            "prompt": "Grandpa is going to be seventy.",
+            "answer": "not given",
+            "explanation": "The note does not say his age."
+          }
+        ]
+      },
+      {
+        "id": "t10",
+        "type": "mcq",
+        "tags": [
+          "vocab-celebrations"
+        ],
+        "prompt": "We're going to ______ the room with balloons.",
+        "options": [
+          "decorate",
+          "celebrate",
+          "invite"
+        ],
+        "answer": 0,
+        "explanation": "decorate = make a place beautiful."
+      }
+    ]
+  }
+}
