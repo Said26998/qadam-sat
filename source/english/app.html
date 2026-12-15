@@ -908,6 +908,7 @@ render();
   // A level the teacher set in the Class tab (english_reviews/{uid}) wins if it is newer than the student's own.
   try{ const r=await DB.doc('reviews/'+UID).get(), d=r.exists?r.data():null;
     if(d&&d.level&&LV[d.level]&&(d.levelAt||0)>((S.levelSet||{}).at||0)){ S.level=d.level; S.levelSet={by:'teacher',at:d.levelAt}; save(); } }catch(e){}
+  window.QADAM_TEACHER_FOUND=()=>{ if(OWNER) return; OWNER=true; loadClass(); if(LS.hidden) render(); else renderNav(); };
   try{ OWNER=await USER.isOwner(); }catch(e){}
   if(OWNER) loadClass();
   if(LS.hidden) render(); else renderNav();
