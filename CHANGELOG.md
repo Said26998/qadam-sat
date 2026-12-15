@@ -20,6 +20,13 @@ A version with no student bullets (for example a quiet fix) does not pop up "Wha
 
 Versions before 2.1 were numbered afterwards from the project history.
 
+## 2.11.2 (2026-12-15)
+
+### Teacher
+
+- If the Class tab is missing, Me › Settings now says why. "Teacher access: no (permission-denied)" means the Firestore rules in Firebase don't list your email, usually because the rules were pasted with the placeholder teacher-email@gmail.com still in them. Paste the rules again with your email filled in and reload.
+- The Class tab itself was not changed: it still appears as the sixth tab (after Me) for the teacher account in SAT, IELTS and English.
+
 ## 2.11.1 (2026-12-15)
 
 - Qadam English: the SAT · IELTS · English switcher is now at the top of the Learn page, just like in SAT and IELTS, so you can change course in one tap.
