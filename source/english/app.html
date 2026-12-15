@@ -159,6 +159,8 @@ const TONE={A1:['--turq','--turq-d'],A2:['--cobalt','--cobalt-d'],B1:['--jade','
 const tone=lv=>`--tone:var(${TONE[lv][0]});--toned:var(${TONE[lv][1]})`;
 const LEVELS=GE_INDEX, LV=Object.fromEntries(LEVELS.map(l=>[l.id,l]));
 const levelIdx=lv=>LEVELS.findIndex(l=>l.id===lv);
+// The exit test of the top level has nowhere to move up to: it is the course's final test.
+const lastLv=lv=>levelIdx(lv)===LEVELS.length-1, exitName=lv=>lastLv(lv)?'Final test':'Level exit test', exitGoal=lv=>lastLv(lv)?'complete the course':'move up a level';
 const PL=GE_PLACE, DAY=864e5;
 const fmtDate=t=>new Date(t).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
 const AUTO=new Set(['mcq','gapfill','transform','match','order','tfng']); // marked automatically in this version
@@ -279,7 +281,7 @@ function nextStep(){
   const us=LV[S.level].units;
   for(let ui=0;ui<us.length;ui++){ if(!unitOpen(S.level,ui)) break; const u=us[ui]; if(unitDone(u)) continue;
     const li=u.lessons.findIndex(l=>!lessonDone(l[0])); if(li>=0) return {t:'lesson',u,ui,li}; if(u.test) return {t:'test',u,ui}; }
-  if(exitOpen(S.level)) return {t:'exit',lv:S.level};
+  if(exitOpen(S.level)&&!(lastLv(S.level)&&(S.levels[S.level]||{}).passed)) return {t:'exit',lv:S.level};
   return null;
 }
 function stageStats(st){ let n=0,d=0; LEVELS.filter(l=>l.stage===st).forEach(l=>l.units.forEach(u=>u.lessons.forEach(x=>{ n++; if(lessonDone(x[0])) d++; }))); return {n,d}; }
@@ -328,7 +330,8 @@ function vHome(){
     ${st.n?`<div><span class="cbar" role="progressbar" aria-label="Stage progress" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100"><i style="width:${pct}%"></i></span><p>${st.d} of ${st.n} lesson${st.n===1?'':'s'} in this stage done</p></div>`:''}</section>`;
   if(nx&&nx.t==='lesson') h+=`<button class="cont" id="goNext" style="${tone(S.level)}"><span class="ci">${I.book}</span><span class="ct"><small>${lrec(nx.u.lessons[nx.li][0])||nx.li||nx.ui?'Continue':'Start'} · Unit ${nx.ui+1}</small><b>${esc(nx.u.lessons[nx.li][1])}</b><span>Lesson ${nx.li+1} of ${nx.u.lessons.length} · ${esc(nx.u.title)}</span></span><span class="cgo">${I.play}</span></button>`;
   else if(nx&&nx.t==='test') h+=`<button class="cont" id="goNext" style="--tone:var(--saffron);--toned:var(--saffron-d)"><span class="ci">${I.flag}</span><span class="ct"><small>Unit ${nx.ui+1} test</small><b>${esc(nx.u.title)}</b><span>${nx.u.test} questions · pass with ${pc(nx.u.pass||0.8)} to open the next unit</span></span><span class="cgo">${I.play}</span></button>`;
-  else if(nx&&nx.t==='exit') h+=`<button class="cont" id="goNext" style="--tone:var(--saffron);--toned:var(--saffron-d)"><span class="ci">${I.flag}</span><span class="ct"><small>Level exit test</small><b>Finish ${lv.id}</b><span>Pass it to move up a level</span></span><span class="cgo">${I.play}</span></button>`;
+  else if(nx&&nx.t==='exit') h+=`<button class="cont" id="goNext" style="--tone:var(--saffron);--toned:var(--saffron-d)"><span class="ci">${I.flag}</span><span class="ct"><small>${exitName(lv.id)}</small><b>Finish ${lv.id}</b><span>Pass it to ${exitGoal(lv.id)}</span></span><span class="cgo">${I.play}</span></button>`;
+  else if(lastLv(lv.id)&&(S.levels[lv.id]||{}).passed) h+=`<div class="card"><h2>You've completed Qadam English</h2><p class="muted" style="margin:6px 0 0">You passed the ${lv.id} final test. To keep your English sharp, go back to any unit on your Path, or retake a test to beat your best score.</p></div>`;
   else if(!lv.units.length){ const up=fallbackLevel();
     h+=`<div class="card stack" style="gap:10px"><h2>${lv.id} units are on the way</h2><p class="muted" style="margin:0">Lessons for ${lv.id} are being written.${up?` Until they are ready, you can start with ${up}. Take it slowly.`:' Until they are ready, the levels below yours are open for practice on your Path.'}</p>${up?`<button class="btn" id="useUp">Start with ${up} for now</button>`:''}</div>`; }
   else h+=`<div class="card"><h2>You're up to date</h2><p class="muted" style="margin:6px 0 0">You've finished everything that is ready at ${S.level}. New units are on the way.</p></div>`;
@@ -359,7 +362,7 @@ function vPath(){
         <button class="phead" data-open="${u.id}"${open?` aria-expanded="${exp}"`:' disabled'}><b>${esc(u.title)}</b><small>Unit ${ui+1} · ${esc(u.grammar)}<br>${nd} of ${u.lessons.length} lesson${u.lessons.length===1?'':'s'}${u.test?(r.passed?' · test passed ('+pc(r.best)+')':r.attempts?' · test best '+pc(r.best):''):''}${open?'':' · finish the unit before'}</small></button>
         ${exp?`<div class="stack" style="gap:10px">${unitActs(lv.id,ui)}</div>`:''}</div></div>`; });
     if(lv.exit){ const ok=exitOpen(lv.id)||lr.passed;
-      h+=`<div class="pnode${lr.passed?' done':ok?' open':' locked'}" style="${tone(lv.id)}"><span class="pdot">${lr.passed?I.check:ok?I.flag:I.lock}</span><div class="pbody"><button class="phead" data-exit="${lv.id}"${ok?'':' disabled'}><b>Level exit test</b><small>${lr.passed?'Passed · '+pc(lr.best):ok?'Pass with '+pc(lv.exit.pass||0.75)+' to move up a level':'Pass every unit in '+lv.id+' first'}</small></button></div></div>`; }
+      h+=`<div class="pnode${lr.passed?' done':ok?' open':' locked'}" style="${tone(lv.id)}"><span class="pdot">${lr.passed?I.check:ok?I.flag:I.lock}</span><div class="pbody"><button class="phead" data-exit="${lv.id}"${ok?'':' disabled'}><b>${exitName(lv.id)}</b><small>${lr.passed?'Passed · '+pc(lr.best):ok?'Pass with '+pc(lv.exit.pass||0.75)+' to '+exitGoal(lv.id):'Pass every unit in '+lv.id+' first'}</small></button></div></div>`; }
     h+=`</div>`;
   });
   view.innerHTML=h+`</div>`;
@@ -417,7 +420,7 @@ async function setLevel(uid,lv,msg){
 /* ---------- player: lessons and tests ---------- */
 // Lessons: Review → Input → Language focus → Practice → Output → Check, one screen per activity, feedback after each answer.
 // Tests (unit and level exit): the same screens with no feedback until the end.
-const KIND={review:'Review · from an earlier lesson',input:'Read',focus:'Language focus',practice:'Practice',output:'Your turn: write',check:'Check',test:'Unit test',exit:'Level exit test',pintro:'Placement test',place:'Placement test',pwrite:'Optional: writing sample'};
+const KIND={review:'Review · from an earlier lesson',input:'Read',focus:'Language focus',practice:'Practice',output:'Your turn: write',check:'Check',test:'Unit test',exit:'Level exit test',final:'Final test',pintro:'Placement test',place:'Placement test',pwrite:'Optional: writing sample'};
 let L=null;
 // One step per question; a reading item becomes one step per question, each showing the text.
 const expand=(items,k)=>items.flatMap(it=>it.type==='reading'?it.questions.map(q=>({k,it:q,passage:it})):[{k,it}]);
@@ -453,11 +456,11 @@ async function openLesson(meta,li){
   enter();
 }
 async function openTest(kind,meta){
-  sheet(kind==='exit'?'Level exit test':meta.title);
+  sheet(kind==='exit'?exitName(meta.id):meta.title);
   let src; try{ src=await loadFile(meta.exit||meta, kind==='exit'?checkExit:checkUnit); }catch(e){ loadFail(e,()=>openTest(kind,meta)); return; }
   if(LS.hidden) return;
   const items=kind==='exit'?src.items:src.unit_test.items, pass=(kind==='exit'?src.pass_mark:src.unit_test.pass_mark)||(kind==='exit'?0.75:0.8);
-  L={mode:kind,meta,src,u:kind==='unit'?src:null,lv:kind==='exit'?meta.id:src.level,pass,steps:expand(items,kind==='exit'?'exit':'test'),
+  L={mode:kind,meta,src,u:kind==='unit'?src:null,lv:kind==='exit'?meta.id:src.level,pass,steps:expand(items,kind==='exit'?(lastLv(meta.id)?'final':'exit'):'test'),
      key:kind==='exit'?meta.id+'/exit':src.id+'/test',i:0,got:0,tot:0,tagRes:{},log:[],phase:'ask',quit:false,done:false};
   enter();
 }
@@ -680,7 +683,7 @@ function drawDone(){
   <div class="bd"><div class="in"><div class="done-hero"><h1 style="${passed?'':'color:var(--cobalt)'}">${passed?'Lesson complete!':'Nearly there'}</h1><p class="muted" style="margin:0">${esc(L.lesson.title)}</p>
   <div class="res"><div style="--c:var(--good)"><span>Score</span><b>${pct}%</b></div><div style="--c:var(--cobalt)"><span>Questions</span><b>${L.tot}</b></div><div style="--c:var(--saffron)"><span>Best</span><b>${pc(S.lessons[L.lesson.id].best)}</b></div></div>
   <p style="margin:8px 0 0">${passed?(L.first&&nx?(nx.t==='test'?'All lessons done: the unit test is open.':'The next lesson is open.'):L.first?'Well done! Your score is saved.':'Your best score is saved.'):'You need 70% to complete a lesson. Have another go: your best score is kept.'}</p></div></div></div>
-  <div class="ft"><div class="in">${passed&&nx?`<button class="btn" id="dNext">${nx.t==='lesson'?'Next lesson':nx.t==='test'?'Take the unit test':'Take the level exit test'}</button>`:''}${passed?'':`<button class="btn" id="dAgain">Try again</button>`}<button class="btn ghost" id="dBack">Back to my path</button></div></div>`;
+  <div class="ft"><div class="in">${passed&&nx?`<button class="btn" id="dNext">${nx.t==='lesson'?'Next lesson':nx.t==='test'?'Take the unit test':'Take the '+exitName(nx.lv).toLowerCase()}</button>`:''}${passed?'':`<button class="btn" id="dAgain">Try again</button>`}<button class="btn ghost" id="dBack">Back to my path</button></div></div>`;
   doneWire(nx);
 }
 function doneWire(nx){
@@ -696,14 +699,14 @@ function drawTestDone(){
   const weak=Object.entries(L.tagRes).map(([t,r])=>[t,r.ok/r.n]).filter(([,x])=>x<L.pass).sort((a,b)=>a[1]-b[1]);
   const lessonsFor=t=>L.mode==='unit'?src.lessons.map((ls,li)=>[ls,li]).filter(([ls,li])=>lessonOpen(L.meta,li)&&lessonItems(ls).some(it=>it.tags.includes(t))):[];
   const wrong=L.log.filter(x=>!x.res.ok);
-  let h=`<div class="done-hero"><h1 style="${passed?'':'color:var(--cobalt)'}">${passed?(L.mode==='exit'?'Level complete!':'Unit test passed!'):'Not yet'}</h1><p class="muted" style="margin:0">${esc(L.mode==='exit'?'Level '+L.lv+' exit test':src.title)}</p>
+  let h=`<div class="done-hero"><h1 style="${passed?'':'color:var(--cobalt)'}">${passed?(L.mode==='exit'?(lastLv(L.lv)?'Course complete!':'Level complete!'):'Unit test passed!'):'Not yet'}</h1><p class="muted" style="margin:0">${esc(L.mode==='exit'?(lastLv(L.lv)?L.lv+' final test':'Level '+L.lv+' exit test'):src.title)}</p>
   <div class="res"><div style="--c:${passed?'var(--good)':'var(--bad)'}"><span>Score</span><b>${pct}%</b></div><div style="--c:var(--cobalt)"><span>Pass mark</span><b>${pc(L.pass)}</b></div><div style="--c:var(--saffron)"><span>Best</span><b>${pc((L.mode==='exit'?S.levels[L.lv]:S.units[src.id]).best)}</b></div></div>
-  <p style="margin:8px 0 0">${passed?(L.newLevel?`You've moved up to ${L.newLevel}!`:L.first&&L.mode==='unit'?(nx&&nx.t==='exit'?'The level exit test is open.':nx?'The next unit is open.':'This unit is complete.'):'Your best score is saved.'):`You need ${pc(L.pass)} to pass. Practise the areas below, then try again.`}</p></div>`;
+  <p style="margin:8px 0 0">${passed?(L.newLevel?`You've moved up to ${L.newLevel}!`:L.first&&L.mode==='exit'&&lastLv(L.lv)?"Congratulations! You've completed Qadam English.":L.first&&L.mode==='unit'?(nx&&nx.t==='exit'?(lastLv(nx.lv)?'The final test is open.':'The level exit test is open.'):nx?'The next unit is open.':'This unit is complete.'):'Your best score is saved.'):`You need ${pc(L.pass)} to pass. Practise the areas below, then try again.`}</p></div>`;
   if(!passed&&weak.length) h+=`<h2 style="font-size:20px">Practise these</h2><div class="weak">${weak.map(([t,x])=>{ const ls=lessonsFor(t);
     return `<div class="w"><b>${esc(tagName(t,src))} · ${pc(x)}</b>${ls.length?`<div class="row">${ls.map(([lsn,li])=>`<button class="btn ghost sm" data-wl="${li}">Lesson ${li+1}: ${esc(lsn.title)}</button>`).join('')}</div>`:''}</div>`; }).join('')}</div>`;
   if(wrong.length) h+=`<h2 style="font-size:20px">Your mistakes</h2><ul class="rvl">${wrong.map(x=>`<li><b>${blanks(inl(x.it.prompt||'Match the pairs'))}</b><p>Your answer: ${esc(x.resp||'—')}</p>${x.res.ans?`<p class="ok">${x.res.ans}</p>`:''}${x.it.explanation?`<p class="muted">${esc(x.it.explanation)}</p>`:''}</li>`).join('')}</ul>`;
   LS.innerHTML=`<div class="hd"><button class="x" id="lsX" aria-label="Close">${I.x}</button><div class="prog"><i style="width:100%"></i></div></div><div class="bd"><div class="in">${h}</div></div>
-  <div class="ft"><div class="in">${passed&&nx?`<button class="btn" id="dNext">${nx.t==='lesson'?'Start the next unit':nx.t==='test'?'Next unit test':'Take the level exit test'}</button>`:''}${passed?'':`<button class="btn" id="dAgain">Try again</button>`}<button class="btn ghost" id="dBack">Back to my path</button></div></div>`;
+  <div class="ft"><div class="in">${passed&&nx?`<button class="btn" id="dNext">${nx.t==='lesson'?'Start the next unit':nx.t==='test'?'Next unit test':'Take the '+exitName(nx.lv).toLowerCase()}</button>`:''}${passed?'':`<button class="btn" id="dAgain">Try again</button>`}<button class="btn ghost" id="dBack">Back to my path</button></div></div>`;
   OPENU=null; doneWire(nx);
 }
 // Keyboard: Enter presses the main button; 1–5 picks a multiple-choice or True/False/Not Given answer.

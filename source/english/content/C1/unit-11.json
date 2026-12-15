@@ -1,0 +1,879 @@
+{
+  "id": "C1-unit-11",
+  "level": "C1",
+  "title": "Careers: Savings, Earnings and Grounds",
+  "tag_names": {
+    "reading": "Reading",
+    "writing-paragraph": "Writing",
+    "exam-task": "Exam task",
+    "special-plurals": "Nouns with a special plural meaning",
+    "vocab-careers": "Applying for jobs and building a career",
+    "idioms-work": "Idioms: work and careers"
+  },
+  "grammar": {
+    "tag": "special-plurals",
+    "title": "Nouns with a special plural meaning",
+    "rule_md": "Some nouns change their meaning in the plural, and some are always plural.\n- **A different meaning in the plural**: *damage* (harm) / **damages** (money a court orders someone to pay) · *ground* (the earth) / **grounds** (reasons; also the land around a building) · *custom* (a tradition) / **customs** (the checks at a border) · *good* (benefit) / **goods** (things for sale) · *manner* (a way) / **manners** (polite behaviour) · *saving* (an amount saved) / **savings** (money kept for later) · **premises** (a building and its land) · *spirit* / **spirits** (mood: *in high spirits*)\n- **Always plural, with a plural verb**: *belongings, clothes, earnings, surroundings, congratulations, thanks, outskirts*: *My belongings **are** in the car.* (*headquarters* and *means* can be singular or plural.)\n- **Look plural but are singular**: *news, economics, politics* (as subjects), *maths*: *The news **is** good.*\n- Useful phrase: **on the grounds that** = because (formal): *He was refused a visa **on the grounds that** his passport had expired.*",
+    "common_errors": [
+      {
+        "wrong": "The company paid him a damage of $5,000.",
+        "right": "The company paid him $5,000 in damages."
+      },
+      {
+        "wrong": "Her clothes is new.",
+        "right": "Her clothes are new."
+      },
+      {
+        "wrong": "The news are good.",
+        "right": "The news is good."
+      }
+    ]
+  },
+  "vocabulary": [
+    {
+      "id": "v1",
+      "term": "CV",
+      "pos": "noun",
+      "meaning": "a document that lists your education, skills and work experience",
+      "example": "Keep your CV to two pages."
+    },
+    {
+      "id": "v2",
+      "term": "cover letter",
+      "pos": "noun",
+      "meaning": "a letter you send with your CV to explain why you want a job",
+      "example": "A good cover letter is short and specific."
+    },
+    {
+      "id": "v3",
+      "term": "vacancy",
+      "pos": "noun",
+      "meaning": "a job that is available for someone to do",
+      "example": "There is a vacancy for a receptionist."
+    },
+    {
+      "id": "v4",
+      "term": "shortlist",
+      "pos": "verb",
+      "meaning": "choose the best people from all those who applied, to interview them",
+      "example": "Five candidates were shortlisted for the job."
+    },
+    {
+      "id": "v5",
+      "term": "candidate",
+      "pos": "noun",
+      "meaning": "a person who is applying for a job",
+      "example": "The best candidate had ten years of experience."
+    },
+    {
+      "id": "v6",
+      "term": "transferable skills",
+      "pos": "noun",
+      "meaning": "skills that are useful in many different jobs",
+      "example": "Teamwork and organisation are transferable skills."
+    },
+    {
+      "id": "v7",
+      "term": "internship",
+      "pos": "noun",
+      "meaning": "a period of work, often short and low-paid, to get experience",
+      "example": "She did a summer internship at a bank."
+    },
+    {
+      "id": "v8",
+      "term": "referee",
+      "pos": "noun",
+      "meaning": "a person who writes or speaks about you to a possible employer",
+      "example": "Please give the names of two referees."
+    },
+    {
+      "id": "v9",
+      "term": "probation",
+      "pos": "noun",
+      "meaning": "a trial period at the start of a new job",
+      "example": "New staff are on probation for three months."
+    },
+    {
+      "id": "v10",
+      "term": "promotion",
+      "pos": "noun",
+      "meaning": "a move to a more senior job",
+      "example": "He got a promotion after two years."
+    },
+    {
+      "id": "v11",
+      "term": "headhunt",
+      "pos": "verb",
+      "meaning": "persuade someone to leave their job and work for another company",
+      "example": "She was headhunted by a rival firm."
+    },
+    {
+      "id": "v12",
+      "term": "track record",
+      "pos": "noun",
+      "meaning": "the things a person or organisation has achieved in the past",
+      "example": "The company has an excellent track record."
+    },
+    {
+      "id": "v13",
+      "term": "a foot in the door",
+      "pos": "phrase",
+      "meaning": "a first chance to enter an organisation or profession",
+      "example": "An internship can get you a foot in the door."
+    },
+    {
+      "id": "v14",
+      "term": "learn the ropes",
+      "pos": "phrase",
+      "meaning": "learn how to do a job",
+      "example": "It took me a month to learn the ropes."
+    },
+    {
+      "id": "v15",
+      "term": "burn the midnight oil",
+      "pos": "phrase",
+      "meaning": "work or study until late at night",
+      "example": "She burned the midnight oil before the deadline."
+    },
+    {
+      "id": "v16",
+      "term": "a dead-end job",
+      "pos": "phrase",
+      "meaning": "a job with no chance of progress",
+      "example": "He left his dead-end job and went back to college."
+    },
+    {
+      "id": "v17",
+      "term": "climb the career ladder",
+      "pos": "phrase",
+      "meaning": "move to better and better jobs over time",
+      "example": "She climbed the career ladder quickly."
+    },
+    {
+      "id": "v18",
+      "term": "step into someone's shoes",
+      "pos": "phrase",
+      "meaning": "do someone's job, especially when they leave or are away",
+      "example": "When the manager left, Laylo stepped into her shoes."
+    }
+  ],
+  "lessons": [
+    {
+      "id": "C1-u11-l1",
+      "title": "From intern to manager",
+      "words": [
+        "v1",
+        "v6",
+        "v7",
+        "v8",
+        "v9",
+        "v10",
+        "v11",
+        "v12"
+      ],
+      "input": {
+        "type": "reading",
+        "title": "From intern to manager",
+        "text_md": "**From intern to manager**\n\nWhen Sanjar Qodirov applied for a summer **internship** at a hotel in Bukhara, he had no experience and almost no **savings**. His only **belongings** were a suitcase of **clothes** and a second-hand laptop. \"I didn't even know how to tie a tie,\" he laughs.\n\nWhat he did have was good **manners** and a lot of energy. The hotel offered him a place **on the grounds that** his English was excellent, even though he had never worked in tourism.\n\nHe spent his first month at reception, where he learned how to calm guests whose luggage had been held at **customs** and how to deal politely with complaints. When a pipe burst and flooded part of the **premises**, it was Sanjar who organised the guests' move to another hotel. The owner noticed.\n\nAt the end of the summer, he was offered a full-time job – after a three-month **probation**, which he passed easily. Two **promotions** later, he became the hotel's assistant manager at 26. Last year, a large international chain tried to **headhunt** him, but he turned them down. \"My **earnings** would have doubled,\" he admits. \"But here I have a **track record**, and people trust me.\"\n\nHis advice to young people? \"Don't worry if your **CV** is empty. Every job teaches you **transferable skills** – organisation, patience, communication. And always ask your manager to be a **referee**: one good reference opens more doors than a perfect cover letter.\""
+      },
+      "activities": [
+        {
+          "id": "a1",
+          "type": "mcq",
+          "tags": [
+            "special-plurals"
+          ],
+          "prompt": "His only ______ were a suitcase and a laptop.",
+          "options": [
+            "belongings",
+            "belonging",
+            "belongs"
+          ],
+          "answer": 0,
+          "explanation": "belongings: always plural."
+        },
+        {
+          "id": "a2",
+          "type": "mcq",
+          "tags": [
+            "special-plurals"
+          ],
+          "prompt": "They offered him a place on the ______ that his English was excellent.",
+          "options": [
+            "grounds",
+            "ground",
+            "grounding"
+          ],
+          "answer": 0,
+          "explanation": "on the grounds that = because."
+        },
+        {
+          "id": "a3",
+          "type": "mcq",
+          "tags": [
+            "special-plurals"
+          ],
+          "prompt": "Some guests' luggage had been held at ______.",
+          "options": [
+            "customs",
+            "custom",
+            "costumes"
+          ],
+          "answer": 0,
+          "explanation": "customs = the checks at a border."
+        },
+        {
+          "id": "a4",
+          "type": "gapfill",
+          "tags": [
+            "special-plurals"
+          ],
+          "prompt": "\"My ______ (earn) would have doubled,\" he admits.",
+          "answers": [
+            "earnings"
+          ],
+          "explanation": "earnings = money you earn."
+        },
+        {
+          "id": "a5",
+          "type": "match",
+          "tags": [
+            "vocab-careers"
+          ],
+          "prompt": "Match each word to its meaning.",
+          "pairs": [
+            [
+              "internship",
+              "a period of work to get experience"
+            ],
+            [
+              "probation",
+              "a trial period at the start of a job"
+            ],
+            [
+              "promotion",
+              "a move to a more senior job"
+            ],
+            [
+              "headhunt",
+              "persuade someone to leave their job for yours"
+            ],
+            [
+              "track record",
+              "your past achievements"
+            ]
+          ]
+        },
+        {
+          "id": "a6",
+          "type": "mcq",
+          "tags": [
+            "reading"
+          ],
+          "prompt": "Why did Sanjar refuse the international chain's offer?",
+          "options": [
+            "He is trusted where he works now.",
+            "The pay was lower.",
+            "He wanted to study abroad."
+          ],
+          "answer": 0,
+          "explanation": "\"here I have a track record, and people trust me\"."
+        },
+        {
+          "id": "a7",
+          "type": "writing",
+          "tags": [
+            "writing-paragraph",
+            "special-plurals"
+          ],
+          "prompt": "Write about the career of someone you know, or your own plans. Use at least five nouns with a special plural meaning (savings, belongings, grounds, earnings, premises…).",
+          "min_words": 150,
+          "max_words": 220
+        }
+      ],
+      "exit_check": [
+        {
+          "id": "x1",
+          "type": "mcq",
+          "tags": [
+            "special-plurals"
+          ],
+          "prompt": "The news ______ better than we expected.",
+          "options": [
+            "is",
+            "are",
+            "were"
+          ],
+          "answer": 0,
+          "explanation": "news is singular."
+        },
+        {
+          "id": "x2",
+          "type": "gapfill",
+          "tags": [
+            "special-plurals"
+          ],
+          "prompt": "Children should learn good table ______.",
+          "answers": [
+            "manners"
+          ],
+          "explanation": "manners = polite behaviour."
+        },
+        {
+          "id": "x3",
+          "type": "mcq",
+          "tags": [
+            "vocab-careers"
+          ],
+          "prompt": "Organisation and teamwork are ______ skills: useful in any job.",
+          "options": [
+            "transferable",
+            "obsolete",
+            "shortlisted"
+          ],
+          "answer": 0,
+          "explanation": "transferable skills."
+        }
+      ]
+    },
+    {
+      "id": "C1-u11-l2",
+      "title": "Exam task: a cover letter",
+      "words": [
+        "v2",
+        "v3",
+        "v4",
+        "v5"
+      ],
+      "input": {
+        "type": "reading",
+        "title": "Exam task: a cover letter",
+        "text_md": "**A cover letter**\n\nDear Ms Abdullaeva,\n\n**Re: Junior Marketing Assistant (ref. MK-214)**\n\nI am writing to apply for the **vacancy** for a Junior Marketing Assistant, advertised on your website on 2 May. I enclose my CV.\n\nI recently graduated in Economics from a university in Tashkent, and during my final year I completed a three-month internship at a travel agency. There I managed the company's social media accounts and increased its followers by 40%. I also helped organise a stand at a tourism fair, which gave me valuable experience of working under pressure.\n\nI am particularly interested in your company because of its focus on Uzbek-made **goods**. I believe that my experience of writing in Uzbek, Russian and English, together with my transferable skills in organisation and communication, would make me a strong **candidate** for this role.\n\nI would welcome the opportunity to discuss my application at an interview. If I am **shortlisted**, I am available from 1 June. The details of two referees are on my CV.\n\nThank you for considering my application.\n\nYours sincerely,\nShahzoda Rahimova"
+      },
+      "activities": [
+        {
+          "id": "b1",
+          "type": "order",
+          "tags": [
+            "special-plurals"
+          ],
+          "prompt": "Put the words in the right order.",
+          "answers": [
+            "My belongings are still at the hotel"
+          ],
+          "explanation": "belongings + plural verb."
+        },
+        {
+          "id": "b2",
+          "type": "order",
+          "tags": [
+            "special-plurals"
+          ],
+          "prompt": "Put the words in the right order.",
+          "answers": [
+            "The company sells goods made in Uzbekistan"
+          ],
+          "explanation": "goods = things for sale."
+        },
+        {
+          "id": "b3",
+          "type": "transform",
+          "tags": [
+            "special-plurals"
+          ],
+          "prompt": "Rewrite the sentence with the word in capitals.\n\n*The court ordered the company to pay her money for the harm it had caused.* (DAMAGES)",
+          "answers": [
+            "The court ordered the company to pay her damages",
+            "The court ordered the company to pay damages"
+          ],
+          "explanation": "damages = money a court orders someone to pay."
+        },
+        {
+          "id": "b4",
+          "type": "mcq",
+          "tags": [
+            "reading"
+          ],
+          "prompt": "What is the main purpose of the second paragraph of the letter?",
+          "options": [
+            "to show relevant experience",
+            "to explain why she likes the company",
+            "to ask for an interview"
+          ],
+          "answer": 0,
+          "explanation": "It describes her internship and what she achieved."
+        },
+        {
+          "id": "b4b",
+          "type": "mcq",
+          "tags": [
+            "reading"
+          ],
+          "prompt": "Which is the most formal way to say 'I've sent my CV with this letter'?",
+          "options": [
+            "I enclose my CV.",
+            "Here's my CV.",
+            "My CV is attached, OK?"
+          ],
+          "answer": 0,
+          "explanation": "I enclose…"
+        },
+        {
+          "id": "b5",
+          "type": "mcq",
+          "tags": [
+            "vocab-careers"
+          ],
+          "prompt": "The company has a ______ for a sales manager.",
+          "options": [
+            "vacancy",
+            "referee",
+            "probation"
+          ],
+          "answer": 0,
+          "explanation": "vacancy."
+        },
+        {
+          "id": "b6",
+          "type": "gapfill",
+          "tags": [
+            "vocab-careers"
+          ],
+          "prompt": "Five of the 200 applicants were ______ for an interview.",
+          "answers": [
+            "shortlisted"
+          ],
+          "explanation": "shortlist."
+        },
+        {
+          "id": "b7",
+          "type": "writing",
+          "tags": [
+            "exam-task",
+            "special-plurals"
+          ],
+          "prompt": "Exam task (cover letter): find a real or imaginary advert for a summer job or internship. Write a cover letter: say which job you are applying for and where you saw it, describe your relevant experience and skills, explain why you want this job, and close politely. Use formal language.",
+          "min_words": 200,
+          "max_words": 280
+        }
+      ],
+      "exit_check": [
+        {
+          "id": "y1",
+          "type": "mcq",
+          "tags": [
+            "vocab-careers"
+          ],
+          "prompt": "There were 300 ______ for only two jobs.",
+          "options": [
+            "candidates",
+            "vacancies",
+            "referees"
+          ],
+          "answer": 0,
+          "explanation": "candidate."
+        },
+        {
+          "id": "y2",
+          "type": "mcq",
+          "tags": [
+            "special-plurals"
+          ],
+          "prompt": "Her ______ are always very elegant.",
+          "options": [
+            "clothes",
+            "cloth",
+            "clothing"
+          ],
+          "answer": 0,
+          "explanation": "clothes: always plural."
+        },
+        {
+          "id": "y3",
+          "type": "mcq",
+          "tags": [
+            "special-plurals"
+          ],
+          "prompt": "The company's ______ is in Tashkent, but it has offices in five cities.",
+          "options": [
+            "headquarters",
+            "headquarter",
+            "head quarter"
+          ],
+          "answer": 0,
+          "explanation": "headquarters always ends in -s."
+        }
+      ]
+    },
+    {
+      "id": "C1-u11-l3",
+      "title": "Advice for your first job",
+      "words": [
+        "v13",
+        "v14",
+        "v15",
+        "v16",
+        "v17",
+        "v18"
+      ],
+      "input": {
+        "type": "reading",
+        "title": "Advice for your first job",
+        "text_md": "**Advice for your first job**\n\nEveryone starts somewhere. Getting **a foot in the door** is often the hardest part, so don't refuse a junior job just because the pay is low.\n\nIn your first weeks, ask questions and **learn the ropes** – nobody expects you to know everything. Some nights you may have to **burn the midnight oil** to finish a project, but don't make it a habit.\n\nIf you find yourself in **a dead-end job** with no chance of progress, start looking elsewhere. And remember: to **climb the career ladder**, you need to be ready to **step into your manager's shoes** when she is away."
+      },
+      "activities": [
+        {
+          "id": "c1",
+          "type": "match",
+          "tags": [
+            "idioms-work"
+          ],
+          "prompt": "Match each word to its meaning.",
+          "pairs": [
+            [
+              "a foot in the door",
+              "a first chance to enter a profession"
+            ],
+            [
+              "learn the ropes",
+              "learn how to do a job"
+            ],
+            [
+              "burn the midnight oil",
+              "work late into the night"
+            ],
+            [
+              "a dead-end job",
+              "a job with no chance of progress"
+            ],
+            [
+              "climb the career ladder",
+              "get better jobs over time"
+            ]
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "mcq",
+          "tags": [
+            "idioms-work"
+          ],
+          "prompt": "When my boss went on holiday, I had to ______.",
+          "options": [
+            "step into her shoes",
+            "learn the ropes",
+            "burn the midnight oil"
+          ],
+          "answer": 0,
+          "explanation": "step into someone's shoes."
+        },
+        {
+          "id": "c3",
+          "type": "mcq",
+          "tags": [
+            "idioms-work"
+          ],
+          "prompt": "An internship can get you ______.",
+          "options": [
+            "a foot in the door",
+            "a dead-end job",
+            "the midnight oil"
+          ],
+          "answer": 0,
+          "explanation": "a foot in the door."
+        },
+        {
+          "id": "c4",
+          "type": "gapfill",
+          "tags": [
+            "idioms-work"
+          ],
+          "prompt": "It took me a month to learn the ______.",
+          "answers": [
+            "ropes"
+          ],
+          "explanation": "learn the ropes."
+        },
+        {
+          "id": "c5",
+          "type": "gapfill",
+          "tags": [
+            "idioms-work"
+          ],
+          "prompt": "Before the exam I burned the midnight ______.",
+          "answers": [
+            "oil"
+          ],
+          "explanation": "burn the midnight oil."
+        },
+        {
+          "id": "c6",
+          "type": "writing",
+          "tags": [
+            "writing-paragraph",
+            "idioms-work"
+          ],
+          "prompt": "Write advice for a friend who is starting their first job. Use at least four expressions from this lesson.",
+          "min_words": 100,
+          "max_words": 160
+        }
+      ],
+      "exit_check": [
+        {
+          "id": "z1",
+          "type": "mcq",
+          "tags": [
+            "idioms-work"
+          ],
+          "prompt": "He's been in the same ______ for ten years, with no promotion.",
+          "options": [
+            "dead-end job",
+            "career ladder",
+            "foot in the door"
+          ],
+          "answer": 0,
+          "explanation": "a dead-end job."
+        },
+        {
+          "id": "z2",
+          "type": "gapfill",
+          "tags": [
+            "idioms-work"
+          ],
+          "prompt": "She climbed the career ______ quickly.",
+          "answers": [
+            "ladder"
+          ],
+          "explanation": "climb the career ladder."
+        },
+        {
+          "id": "z3",
+          "type": "mcq",
+          "tags": [
+            "idioms-work"
+          ],
+          "prompt": "Which means 'work late into the night'?",
+          "options": [
+            "burn the midnight oil",
+            "learn the ropes",
+            "step into someone's shoes"
+          ],
+          "answer": 0,
+          "explanation": "burn the midnight oil."
+        }
+      ]
+    }
+  ],
+  "unit_test": {
+    "pass_mark": 0.8,
+    "items": [
+      {
+        "id": "t1",
+        "type": "mcq",
+        "tags": [
+          "special-plurals"
+        ],
+        "prompt": "The court awarded her $10,000 in ______.",
+        "options": [
+          "damages",
+          "damage",
+          "damaging"
+        ],
+        "answer": 0,
+        "explanation": "damages = money a court orders."
+      },
+      {
+        "id": "t2",
+        "type": "mcq",
+        "tags": [
+          "special-plurals"
+        ],
+        "prompt": "All our ______ are made by hand.",
+        "options": [
+          "goods",
+          "good",
+          "goodies"
+        ],
+        "answer": 0,
+        "explanation": "goods = things for sale."
+      },
+      {
+        "id": "t3",
+        "type": "mcq",
+        "tags": [
+          "special-plurals"
+        ],
+        "prompt": "The children were in high ______ on the last day of school.",
+        "options": [
+          "spirits",
+          "spirit",
+          "spirited"
+        ],
+        "answer": 0,
+        "explanation": "in high spirits = happy."
+      },
+      {
+        "id": "t4",
+        "type": "mcq",
+        "tags": [
+          "special-plurals"
+        ],
+        "prompt": "Economics ______ my favourite subject.",
+        "options": [
+          "is",
+          "are",
+          "were"
+        ],
+        "answer": 0,
+        "explanation": "Economics (a subject) is singular."
+      },
+      {
+        "id": "t5",
+        "type": "gapfill",
+        "tags": [
+          "special-plurals"
+        ],
+        "prompt": "She used all her ______ (save) to buy a car.",
+        "answers": [
+          "savings"
+        ],
+        "explanation": "savings = money kept for later."
+      },
+      {
+        "id": "t6",
+        "type": "gapfill",
+        "tags": [
+          "special-plurals"
+        ],
+        "prompt": "Visitors must sign in when they enter the school ______.",
+        "answers": [
+          "premises",
+          "grounds"
+        ],
+        "explanation": "premises / grounds = the buildings and land."
+      },
+      {
+        "id": "t7",
+        "type": "order",
+        "tags": [
+          "special-plurals"
+        ],
+        "prompt": "Put the words in the right order.",
+        "answers": [
+          "My clothes are in the washing machine"
+        ],
+        "explanation": "clothes + plural verb."
+      },
+      {
+        "id": "t8",
+        "type": "transform",
+        "tags": [
+          "special-plurals"
+        ],
+        "prompt": "Rewrite the sentence with the word in capitals.\n\n*He was refused entry because he had no visa.* (GROUNDS)",
+        "answers": [
+          "He was refused entry on the grounds that he had no visa"
+        ],
+        "explanation": "on the grounds that = because."
+      },
+      {
+        "id": "t9",
+        "type": "match",
+        "tags": [
+          "vocab-careers"
+        ],
+        "prompt": "Match each word to its meaning.",
+        "pairs": [
+          [
+            "CV",
+            "a document listing your education and experience"
+          ],
+          [
+            "referee",
+            "describes you to an employer"
+          ],
+          [
+            "candidate",
+            "a person applying for a job"
+          ],
+          [
+            "vacancy",
+            "an available job"
+          ]
+        ]
+      },
+      {
+        "id": "t10",
+        "type": "reading",
+        "tags": [
+          "reading"
+        ],
+        "prompt": "Read the advert, then answer the questions.",
+        "title": "A job advert",
+        "text_md": "Assistant chef wanted for a busy restaurant in Samarkand. No experience needed: full training given. Three-month probation period. Excellent chances of promotion. Send your CV and the details of two referees by 30 April.",
+        "questions": [
+          {
+            "id": "t10a",
+            "type": "tfng",
+            "tags": [
+              "reading"
+            ],
+            "prompt": "You need experience to apply.",
+            "answer": "false",
+            "explanation": "\"No experience needed\"."
+          },
+          {
+            "id": "t10b",
+            "type": "tfng",
+            "tags": [
+              "reading"
+            ],
+            "prompt": "The job starts with a trial period.",
+            "answer": "true",
+            "explanation": "\"Three-month probation period\"."
+          },
+          {
+            "id": "t10c",
+            "type": "tfng",
+            "tags": [
+              "reading"
+            ],
+            "prompt": "The restaurant serves only Uzbek food.",
+            "answer": "not given",
+            "explanation": "The advert does not say what food it serves."
+          }
+        ]
+      },
+      {
+        "id": "t11",
+        "type": "mcq",
+        "tags": [
+          "idioms-work"
+        ],
+        "prompt": "My first job was making tea, but it got me ______.",
+        "options": [
+          "a foot in the door",
+          "the midnight oil",
+          "the ropes"
+        ],
+        "answer": 0,
+        "explanation": "a foot in the door."
+      },
+      {
+        "id": "t12",
+        "type": "mcq",
+        "tags": [
+          "vocab-careers"
+        ],
+        "prompt": "She has an excellent ______: every project she has led has been a success.",
+        "options": [
+          "track record",
+          "probation",
+          "vacancy"
+        ],
+        "answer": 0,
+        "explanation": "track record."
+      }
+    ]
+  }
+}

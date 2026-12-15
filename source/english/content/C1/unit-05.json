@@ -1,0 +1,878 @@
+{
+  "id": "C1-unit-05",
+  "level": "C1",
+  "title": "Formal Letters: Never Have I…",
+  "tag_names": {
+    "reading": "Reading",
+    "writing-paragraph": "Writing",
+    "exam-task": "Exam task",
+    "inversion": "Inversion for emphasis",
+    "vocab-complaints": "Complaints and formal letters",
+    "idioms-formal": "Fixed phrases for formal letters"
+  },
+  "grammar": {
+    "tag": "inversion",
+    "title": "Inversion for emphasis",
+    "rule_md": "In formal writing and speeches, some negative or limiting expressions can go at the start of a sentence. Then the subject and the auxiliary change places, as in a question.\n- **Never (before) / Rarely / Seldom**: ***Never have I** received such poor service.* · ***Rarely do** we see such dedication.*\n- **Not only … but (also)**: ***Not only was** the train late, **but** it was **also** dirty.*\n- **No sooner … than / Hardly … when**: ***No sooner had** we arrived **than** the lights went out.* · ***Hardly had** I sat down **when** the phone rang.*\n- **Not until / Only after / Only when / Only then**: the inversion comes in the main clause: ***Not until** I complained **did they apologise**.*\n- **Under no circumstances / On no account / At no point**: ***Under no circumstances should** you sign the contract.*\n- **Little**: ***Little did** they know what was coming.* · **So / Such**: ***Such was** the noise **that** nobody could sleep.*\n- With no auxiliary, add **do / does / did**: *Rarely **does** he complain.*\n- Conditionals without *if*: ***Should** you need help, call us.* · ***Had** I known, I would have come.* · ***Were** they to refuse, we would go to court.*",
+    "common_errors": [
+      {
+        "wrong": "Never I have seen such a mess.",
+        "right": "Never have I seen such a mess."
+      },
+      {
+        "wrong": "Not only the train was late, but it was also dirty.",
+        "right": "Not only was the train late, but it was also dirty."
+      },
+      {
+        "wrong": "Not until I complained they apologised.",
+        "right": "Not until I complained did they apologise."
+      }
+    ]
+  },
+  "vocabulary": [
+    {
+      "id": "v1",
+      "term": "grievance",
+      "pos": "noun",
+      "meaning": "a complaint about something you think is unfair",
+      "example": "Staff were invited to discuss their grievances with the manager."
+    },
+    {
+      "id": "v2",
+      "term": "compensation",
+      "pos": "noun",
+      "meaning": "money paid to someone because of loss, damage or injury",
+      "example": "The airline offered compensation for the cancelled flight."
+    },
+    {
+      "id": "v3",
+      "term": "refund",
+      "pos": "noun",
+      "meaning": "money that is paid back to you, for example when a product is faulty",
+      "example": "I took the shoes back and asked for a refund."
+    },
+    {
+      "id": "v4",
+      "term": "inadequate",
+      "pos": "adjective",
+      "meaning": "not good enough or not enough for a purpose",
+      "example": "The instructions were completely inadequate."
+    },
+    {
+      "id": "v5",
+      "term": "negligence",
+      "pos": "noun",
+      "meaning": "failure to take proper care in doing something",
+      "example": "The accident was caused by negligence."
+    },
+    {
+      "id": "v6",
+      "term": "rectify",
+      "pos": "verb",
+      "meaning": "put right something that is wrong",
+      "example": "We will rectify the mistake immediately."
+    },
+    {
+      "id": "v7",
+      "term": "substandard",
+      "pos": "adjective",
+      "meaning": "below the usual or expected level of quality",
+      "example": "The building work was substandard."
+    },
+    {
+      "id": "v8",
+      "term": "redress",
+      "pos": "noun",
+      "meaning": "(formal) action or payment that puts right a wrong",
+      "example": "Customers have no means of redress."
+    },
+    {
+      "id": "v9",
+      "term": "escalate",
+      "pos": "verb",
+      "meaning": "take a complaint or problem to a higher level",
+      "example": "If you are not satisfied, you can escalate your complaint."
+    },
+    {
+      "id": "v10",
+      "term": "dissatisfaction",
+      "pos": "noun",
+      "meaning": "the feeling of not being pleased with something",
+      "example": "Many readers expressed dissatisfaction with the new design."
+    },
+    {
+      "id": "v11",
+      "term": "resident",
+      "pos": "noun",
+      "meaning": "a person who lives in a particular place",
+      "example": "Local residents were not consulted."
+    },
+    {
+      "id": "v12",
+      "term": "petition",
+      "pos": "noun",
+      "meaning": "a document signed by many people asking someone in authority to do something",
+      "example": "Over 2,000 people signed the petition."
+    },
+    {
+      "id": "v13",
+      "term": "bring something to someone's attention",
+      "pos": "phrase",
+      "meaning": "(formal) tell someone about a problem",
+      "example": "I would like to bring a problem to your attention."
+    },
+    {
+      "id": "v14",
+      "term": "to no avail",
+      "pos": "phrase",
+      "meaning": "without success",
+      "example": "I called them five times, to no avail."
+    },
+    {
+      "id": "v15",
+      "term": "as a matter of urgency",
+      "pos": "phrase",
+      "meaning": "very quickly, because it is very important",
+      "example": "Please deal with this as a matter of urgency."
+    },
+    {
+      "id": "v16",
+      "term": "at your earliest convenience",
+      "pos": "phrase",
+      "meaning": "(formal) as soon as you can",
+      "example": "Please reply at your earliest convenience."
+    },
+    {
+      "id": "v17",
+      "term": "fall short of expectations",
+      "pos": "phrase",
+      "meaning": "not be as good as people hoped",
+      "example": "The hotel fell short of our expectations."
+    },
+    {
+      "id": "v18",
+      "term": "take the matter further",
+      "pos": "phrase",
+      "meaning": "take more serious action, for example by complaining to a higher authority",
+      "example": "If I do not hear from you, I will take the matter further."
+    }
+  ],
+  "lessons": [
+    {
+      "id": "C1-u05-l1",
+      "title": "A letter of complaint",
+      "words": [
+        "v2",
+        "v3",
+        "v4",
+        "v5",
+        "v6",
+        "v7",
+        "v9",
+        "v10"
+      ],
+      "input": {
+        "type": "reading",
+        "title": "A letter of complaint",
+        "text_md": "**A letter of complaint**\n\nDear Sir or Madam,\n\nI am writing to express my **dissatisfaction** with the service I received from your company in connection with order no. 48213, a dining table and six chairs.\n\n**Not only was** the delivery three weeks late, **but** the table **also** arrived with a deep scratch across its surface. **Never have I** seen furniture treated so carelessly: the delivery men carried it up four flights of stairs without any protective cover. **Such was** their hurry **that** they left before I had signed for it. The chairs, too, are of **substandard** quality: two of them wobble.\n\nI telephoned your customer service line on 4 and 11 May. **On neither occasion was** I given a clear answer. **Only after** I had said I would post photographs online **did** anyone agree to visit. The member of staff who eventually came described the scratch as \"normal\", which suggests that your quality checks are **inadequate**.\n\nI believe the damage was caused by the **negligence** of your delivery team, and I would ask you to **rectify** the situation in one of two ways: either replace the table or provide a full **refund**. I also expect some **compensation** for the two days I have taken off work.\n\n**Should** I not receive a satisfactory reply within fourteen days, I shall have no choice but to **escalate** my complaint to the consumer protection agency.\n\nYours faithfully,\nAziz Rahimov"
+      },
+      "activities": [
+        {
+          "id": "a1",
+          "type": "mcq",
+          "tags": [
+            "inversion"
+          ],
+          "prompt": "______ was the delivery late, but the table was also damaged.",
+          "options": [
+            "Not only",
+            "Not only that",
+            "Only not"
+          ],
+          "answer": 0,
+          "explanation": "Not only + auxiliary + subject."
+        },
+        {
+          "id": "a2",
+          "type": "mcq",
+          "tags": [
+            "inversion"
+          ],
+          "prompt": "Never ______ furniture treated so carelessly.",
+          "options": [
+            "have I seen",
+            "I have seen",
+            "I saw"
+          ],
+          "answer": 0,
+          "explanation": "Never + auxiliary + subject."
+        },
+        {
+          "id": "a3",
+          "type": "mcq",
+          "tags": [
+            "inversion"
+          ],
+          "prompt": "Only after I had complained ______ to visit.",
+          "options": [
+            "did anyone agree",
+            "anyone agreed",
+            "agreed anyone"
+          ],
+          "answer": 0,
+          "explanation": "Only after…: the inversion is in the main clause."
+        },
+        {
+          "id": "a4",
+          "type": "transform",
+          "tags": [
+            "inversion"
+          ],
+          "prompt": "Rewrite the sentence with the word in capitals.\n\n*If I do not receive a reply within fourteen days, I shall contact the agency.* (SHOULD)",
+          "answers": [
+            "Should I not receive a reply within fourteen days, I shall contact the agency",
+            "Should I not receive a reply within fourteen days, I will contact the agency"
+          ],
+          "explanation": "Should + subject = if."
+        },
+        {
+          "id": "a5",
+          "type": "match",
+          "tags": [
+            "vocab-complaints"
+          ],
+          "prompt": "Match each word to its meaning.",
+          "pairs": [
+            [
+              "dissatisfaction",
+              "the feeling of not being pleased"
+            ],
+            [
+              "negligence",
+              "failure to take proper care"
+            ],
+            [
+              "rectify",
+              "put right"
+            ],
+            [
+              "compensation",
+              "money for a loss or damage"
+            ],
+            [
+              "substandard",
+              "below the expected quality"
+            ]
+          ]
+        },
+        {
+          "id": "a6",
+          "type": "mcq",
+          "tags": [
+            "reading"
+          ],
+          "prompt": "What does Mr Rahimov want the company to do?",
+          "options": [
+            "replace the table or give him his money back",
+            "apologise in a newspaper",
+            "send different delivery men"
+          ],
+          "answer": 0,
+          "explanation": "\"either replace the table or provide a full refund\"."
+        },
+        {
+          "id": "a7",
+          "type": "writing",
+          "tags": [
+            "writing-paragraph",
+            "inversion"
+          ],
+          "prompt": "Write a formal letter of complaint about a product or service. Explain the problem, say what you want the company to do, and use at least four examples of inversion (Not only…, Never have I…, Only after…, Should…).",
+          "min_words": 180,
+          "max_words": 250
+        }
+      ],
+      "exit_check": [
+        {
+          "id": "x1",
+          "type": "mcq",
+          "tags": [
+            "inversion"
+          ],
+          "prompt": "Hardly ______ down when the phone rang.",
+          "options": [
+            "had I sat",
+            "I had sat",
+            "did I sat"
+          ],
+          "answer": 0,
+          "explanation": "Hardly + had + subject + past participle."
+        },
+        {
+          "id": "x2",
+          "type": "gapfill",
+          "tags": [
+            "inversion"
+          ],
+          "prompt": "Under no circumstances ______ you open this door.",
+          "answers": [
+            "should"
+          ],
+          "explanation": "Under no circumstances + should + subject."
+        },
+        {
+          "id": "x3",
+          "type": "gapfill",
+          "tags": [
+            "vocab-complaints"
+          ],
+          "prompt": "If the product is faulty, you are entitled to a full ______.",
+          "answers": [
+            "refund"
+          ],
+          "explanation": "refund."
+        }
+      ]
+    },
+    {
+      "id": "C1-u05-l2",
+      "title": "Exam task: a letter to the editor",
+      "words": [
+        "v1",
+        "v8",
+        "v11",
+        "v12"
+      ],
+      "input": {
+        "type": "reading",
+        "title": "Exam task: a letter to the editor",
+        "text_md": "**Letter to the editor**\n\nSir,\n\nI read with dismay your report (14 June) that the city council plans to build a car park on the Bobur Garden playground. As a **resident** of the district for over thirty years, I feel I must respond.\n\n**Rarely has** a decision been taken with so little consultation. **At no point were** local families asked for their views, and **only when** the bulldozers arrived **did** most of us learn of the plan. This is not merely a local **grievance**: it raises the question of who our city is for.\n\nThe council argues that parking is a serious problem in the area. I do not dispute this. **Little do** they seem to realise, however, that the playground is the only green space within walking distance for over 2,000 children. **Were** the car park **to be** built, those children would be left with the street.\n\nThere are alternatives. The empty land behind the bus station could provide twice as many spaces at a fraction of the cost. More than 1,500 people have now signed a **petition** asking the council to consider it.\n\nI would urge your readers to add their names, and the council to offer local families some **redress** before it is too late. **Not until** our voices are heard **will** we stop campaigning.\n\nYours faithfully,\nGulnora Yusupova"
+      },
+      "activities": [
+        {
+          "id": "b1",
+          "type": "order",
+          "tags": [
+            "inversion"
+          ],
+          "prompt": "Put the words in the right order.",
+          "answers": [
+            "Rarely has a decision been taken so quickly"
+          ],
+          "explanation": "Rarely + auxiliary + subject."
+        },
+        {
+          "id": "b2",
+          "type": "order",
+          "tags": [
+            "inversion"
+          ],
+          "prompt": "Put the words in the right order.",
+          "answers": [
+            "Not until our voices are heard will we stop"
+          ],
+          "explanation": "Not until…: the inversion is in the main clause."
+        },
+        {
+          "id": "b3",
+          "type": "transform",
+          "tags": [
+            "inversion"
+          ],
+          "prompt": "Rewrite the sentence with the word in capitals.\n\n*If the car park were built, children would have nowhere to play.* (WERE)",
+          "answers": [
+            "Were the car park to be built, children would have nowhere to play",
+            "Were the car park built, children would have nowhere to play"
+          ],
+          "explanation": "Were + subject (+ to be) = if."
+        },
+        {
+          "id": "b4",
+          "type": "mcq",
+          "tags": [
+            "reading"
+          ],
+          "prompt": "What is the main purpose of the letter?",
+          "options": [
+            "to oppose a council plan and suggest an alternative",
+            "to complain about parking",
+            "to thank the newspaper"
+          ],
+          "answer": 0,
+          "explanation": "She opposes the plan and proposes the land behind the bus station."
+        },
+        {
+          "id": "b4b",
+          "type": "mcq",
+          "tags": [
+            "reading"
+          ],
+          "prompt": "Why does the writer mention the bus station?",
+          "options": [
+            "to offer a better place for the car park",
+            "because the playground is near it",
+            "to criticise public transport"
+          ],
+          "answer": 0,
+          "explanation": "\"could provide twice as many spaces at a fraction of the cost\"."
+        },
+        {
+          "id": "b5",
+          "type": "mcq",
+          "tags": [
+            "vocab-complaints"
+          ],
+          "prompt": "More than a thousand people signed a ______ against the plan.",
+          "options": [
+            "petition",
+            "grievance",
+            "resident"
+          ],
+          "answer": 0,
+          "explanation": "petition."
+        },
+        {
+          "id": "b6",
+          "type": "gapfill",
+          "tags": [
+            "vocab-complaints"
+          ],
+          "prompt": "Local ______ were not consulted about the new road.",
+          "answers": [
+            "residents"
+          ],
+          "explanation": "resident."
+        },
+        {
+          "id": "b7",
+          "type": "writing",
+          "tags": [
+            "exam-task",
+            "inversion"
+          ],
+          "prompt": "Exam task (letter to the editor): your local newspaper has reported that a library, park or sports ground in your town may close. Write a letter to the editor giving your opinion, explaining why the place matters, and proposing a solution. Use formal language and at least three examples of inversion.",
+          "min_words": 220,
+          "max_words": 300
+        }
+      ],
+      "exit_check": [
+        {
+          "id": "y1",
+          "type": "mcq",
+          "tags": [
+            "inversion"
+          ],
+          "prompt": "Little ______ that the plan had already been approved.",
+          "options": [
+            "did we know",
+            "we knew",
+            "knew we"
+          ],
+          "answer": 0,
+          "explanation": "Little + did + subject + verb."
+        },
+        {
+          "id": "y2",
+          "type": "mcq",
+          "tags": [
+            "inversion"
+          ],
+          "prompt": "At no point ______ asked for our opinion.",
+          "options": [
+            "were we",
+            "we were",
+            "did we"
+          ],
+          "answer": 0,
+          "explanation": "At no point + auxiliary + subject."
+        },
+        {
+          "id": "y3",
+          "type": "mcq",
+          "tags": [
+            "vocab-complaints"
+          ],
+          "prompt": "The workers took their ______ to the director.",
+          "options": [
+            "grievance",
+            "refund",
+            "resident"
+          ],
+          "answer": 0,
+          "explanation": "grievance = a complaint about unfair treatment."
+        }
+      ]
+    },
+    {
+      "id": "C1-u05-l3",
+      "title": "The heating in Flat 12",
+      "words": [
+        "v13",
+        "v14",
+        "v15",
+        "v16",
+        "v17",
+        "v18"
+      ],
+      "input": {
+        "type": "reading",
+        "title": "The heating in Flat 12",
+        "text_md": "**Three emails about the heating**\n\n*Dear Mr Tursunov,*\n*I would like to **bring to your attention** a problem with the heating in Flat 12. I first reported it in November, **to no avail**. The temperature in the flat is now below 15°C, and I would be grateful if you could treat this **as a matter of urgency**. Please contact me **at your earliest convenience**.*\n*Yours sincerely, Kamola Ismoilova*\n\n*Dear Ms Ismoilova,*\n*Thank you for your email. I apologise that our service has **fallen short of** your **expectations**. An engineer will visit tomorrow morning.*\n*Kind regards, Akmal Tursunov, Building Manager*\n\n*Dear Mr Tursunov,*\n*The engineer did not arrive. If the heating is not repaired by Friday, I will have no choice but to **take the matter further**.*\n*Yours sincerely, Kamola Ismoilova*"
+      },
+      "activities": [
+        {
+          "id": "c1",
+          "type": "match",
+          "tags": [
+            "idioms-formal"
+          ],
+          "prompt": "Match each word to its meaning.",
+          "pairs": [
+            [
+              "bring something to someone's attention",
+              "tell someone about a problem"
+            ],
+            [
+              "to no avail",
+              "without success"
+            ],
+            [
+              "as a matter of urgency",
+              "very quickly, because it is important"
+            ],
+            [
+              "at your earliest convenience",
+              "as soon as you can"
+            ],
+            [
+              "take the matter further",
+              "take more serious action"
+            ]
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "mcq",
+          "tags": [
+            "idioms-formal"
+          ],
+          "prompt": "We tried to repair it ourselves, but ______.",
+          "options": [
+            "to no avail",
+            "at your earliest convenience",
+            "as a matter of urgency"
+          ],
+          "answer": 0,
+          "explanation": "to no avail = without success."
+        },
+        {
+          "id": "c3",
+          "type": "mcq",
+          "tags": [
+            "idioms-formal"
+          ],
+          "prompt": "Please reply ______.",
+          "options": [
+            "at your earliest convenience",
+            "to no avail",
+            "further"
+          ],
+          "answer": 0,
+          "explanation": "at your earliest convenience."
+        },
+        {
+          "id": "c4",
+          "type": "gapfill",
+          "tags": [
+            "idioms-formal"
+          ],
+          "prompt": "The hotel fell short of our ______.",
+          "answers": [
+            "expectations"
+          ],
+          "explanation": "fall short of expectations."
+        },
+        {
+          "id": "c5",
+          "type": "gapfill",
+          "tags": [
+            "idioms-formal"
+          ],
+          "prompt": "If you do not reply, I will take the matter ______.",
+          "answers": [
+            "further"
+          ],
+          "explanation": "take the matter further."
+        },
+        {
+          "id": "c6",
+          "type": "writing",
+          "tags": [
+            "writing-paragraph",
+            "idioms-formal"
+          ],
+          "prompt": "Write a short formal email to a landlord, a school or a company about a problem. Use at least four expressions from this lesson.",
+          "min_words": 100,
+          "max_words": 160
+        }
+      ],
+      "exit_check": [
+        {
+          "id": "z1",
+          "type": "mcq",
+          "tags": [
+            "idioms-formal"
+          ],
+          "prompt": "This must be treated as a matter of ______.",
+          "options": [
+            "urgency",
+            "avail",
+            "attention"
+          ],
+          "answer": 0,
+          "explanation": "as a matter of urgency."
+        },
+        {
+          "id": "z2",
+          "type": "gapfill",
+          "tags": [
+            "idioms-formal"
+          ],
+          "prompt": "I would like to bring this problem to your ______.",
+          "answers": [
+            "attention"
+          ],
+          "explanation": "bring something to someone's attention."
+        },
+        {
+          "id": "z3",
+          "type": "mcq",
+          "tags": [
+            "idioms-formal"
+          ],
+          "prompt": "Which means 'without success'?",
+          "options": [
+            "to no avail",
+            "at your convenience",
+            "take further"
+          ],
+          "answer": 0,
+          "explanation": "to no avail."
+        }
+      ]
+    }
+  ],
+  "unit_test": {
+    "pass_mark": 0.8,
+    "items": [
+      {
+        "id": "t1",
+        "type": "mcq",
+        "tags": [
+          "inversion"
+        ],
+        "prompt": "Not only ______ late, but he also forgot the tickets.",
+        "options": [
+          "was he",
+          "he was",
+          "did he be"
+        ],
+        "answer": 0,
+        "explanation": "Not only + auxiliary + subject."
+      },
+      {
+        "id": "t2",
+        "type": "mcq",
+        "tags": [
+          "inversion"
+        ],
+        "prompt": "No sooner had we left ______ it started to rain.",
+        "options": [
+          "than",
+          "when",
+          "that"
+        ],
+        "answer": 0,
+        "explanation": "No sooner … than."
+      },
+      {
+        "id": "t3",
+        "type": "mcq",
+        "tags": [
+          "inversion"
+        ],
+        "prompt": "Rarely ______ such a beautiful sunset.",
+        "options": [
+          "have I seen",
+          "I have seen",
+          "I saw"
+        ],
+        "answer": 0,
+        "explanation": "Rarely + auxiliary + subject."
+      },
+      {
+        "id": "t4",
+        "type": "mcq",
+        "tags": [
+          "inversion"
+        ],
+        "prompt": "______ you need any further information, please contact us.",
+        "options": [
+          "Should",
+          "Would",
+          "If should"
+        ],
+        "answer": 0,
+        "explanation": "Should + subject = if."
+      },
+      {
+        "id": "t5",
+        "type": "gapfill",
+        "tags": [
+          "inversion"
+        ],
+        "prompt": "Not until the end of the film ______ (we / realise) who the thief was.",
+        "answers": [
+          "did we realise",
+          "did we realize"
+        ],
+        "explanation": "Not until…: did + subject + verb."
+      },
+      {
+        "id": "t6",
+        "type": "gapfill",
+        "tags": [
+          "inversion"
+        ],
+        "prompt": "Had I ______ (know) about the delay, I would have taken the train.",
+        "answers": [
+          "known"
+        ],
+        "explanation": "Had + subject + past participle = if I had…"
+      },
+      {
+        "id": "t7",
+        "type": "order",
+        "tags": [
+          "inversion"
+        ],
+        "prompt": "Put the words in the right order.",
+        "answers": [
+          "Under no circumstances should you leave the building"
+        ],
+        "explanation": "Under no circumstances + should + subject."
+      },
+      {
+        "id": "t8",
+        "type": "transform",
+        "tags": [
+          "inversion"
+        ],
+        "prompt": "Rewrite the sentence with the word in capitals.\n\n*I had never been so embarrassed.* (NEVER)",
+        "answers": [
+          "Never had I been so embarrassed",
+          "Never before had I been so embarrassed"
+        ],
+        "explanation": "Never + had + subject."
+      },
+      {
+        "id": "t9",
+        "type": "match",
+        "tags": [
+          "vocab-complaints"
+        ],
+        "prompt": "Match each word to its meaning.",
+        "pairs": [
+          [
+            "grievance",
+            "a complaint about unfair treatment"
+          ],
+          [
+            "redress",
+            "action or payment that puts a wrong right"
+          ],
+          [
+            "escalate",
+            "take a complaint higher"
+          ],
+          [
+            "inadequate",
+            "not good enough"
+          ]
+        ]
+      },
+      {
+        "id": "t10",
+        "type": "reading",
+        "tags": [
+          "reading"
+        ],
+        "prompt": "Read the letter, then answer the questions.",
+        "title": "A letter to a newspaper",
+        "text_md": "Sir, Not only has the number 34 bus become less frequent, but it no longer stops at the hospital. Seldom have I seen a change that affects so many elderly people. I urge the transport department to reconsider. A. Karimov, Chilonzor",
+        "questions": [
+          {
+            "id": "t10a",
+            "type": "tfng",
+            "tags": [
+              "reading"
+            ],
+            "prompt": "The bus now stops at the hospital.",
+            "answer": "false",
+            "explanation": "\"it no longer stops at the hospital\"."
+          },
+          {
+            "id": "t10b",
+            "type": "tfng",
+            "tags": [
+              "reading"
+            ],
+            "prompt": "The writer thinks the change affects older people.",
+            "answer": "true",
+            "explanation": "\"a change that affects so many elderly people\"."
+          },
+          {
+            "id": "t10c",
+            "type": "tfng",
+            "tags": [
+              "reading"
+            ],
+            "prompt": "The writer is a doctor.",
+            "answer": "not given",
+            "explanation": "The letter does not say what he does."
+          }
+        ]
+      },
+      {
+        "id": "t11",
+        "type": "mcq",
+        "tags": [
+          "idioms-formal"
+        ],
+        "prompt": "I complained to the manager three times, but ______.",
+        "options": [
+          "to no avail",
+          "at my earliest convenience",
+          "as a matter of urgency"
+        ],
+        "answer": 0,
+        "explanation": "to no avail = without success."
+      },
+      {
+        "id": "t12",
+        "type": "mcq",
+        "tags": [
+          "vocab-complaints"
+        ],
+        "prompt": "We are asking for ______ for the damage to our car.",
+        "options": [
+          "compensation",
+          "negligence",
+          "dissatisfaction"
+        ],
+        "answer": 0,
+        "explanation": "compensation."
+      }
+    ]
+  }
+}
