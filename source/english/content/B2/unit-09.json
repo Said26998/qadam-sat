@@ -1,0 +1,879 @@
+{
+  "id": "B2-unit-09",
+  "level": "B2",
+  "title": "Work: I Wish I'd Known",
+  "tag_names": {
+    "reading": "Reading",
+    "writing-paragraph": "Writing",
+    "exam-task": "Exam task",
+    "wish-if-only": "wish, if only, it's time",
+    "vocab-employment": "Words for employment and work",
+    "idioms-work": "Idioms and phrasal verbs about work"
+  },
+  "grammar": {
+    "tag": "wish-if-only",
+    "title": "wish, if only, it's time, would rather",
+    "rule_md": "- **wish / if only + past simple** = I'd like the present to be different: *I **wish** I **had** a better job.* *If only I **didn't have to** work on Saturdays!* (Use **were** for all persons: *I wish I **were** older.*)\n- **wish / if only + past perfect** = regret about the past: *I **wish** I **had studied** harder.* *If only I **hadn't sent** that email!*\n- **wish + would** = annoyance; you want someone else to change: *I **wish** my boss **would** stop calling me at night.* (not about yourself: *I wish I would…* ✗)\n- **It's (high) time + past simple** = something should happen now: ***It's time** we **asked** for a pay rise.*\n- **would rather + past simple** (another person): *I**'d rather** you **didn't** tell anyone.*",
+    "common_errors": [
+      {
+        "wrong": "I wish I have more free time.",
+        "right": "I wish I had more free time."
+      },
+      {
+        "wrong": "I wish I didn't say that yesterday.",
+        "right": "I wish I hadn't said that yesterday."
+      },
+      {
+        "wrong": "It's time we go home.",
+        "right": "It's time we went home."
+      }
+    ]
+  },
+  "vocabulary": [
+    {
+      "id": "v1",
+      "term": "wages",
+      "pos": "noun",
+      "meaning": "money paid every week or for each hour of work",
+      "example": "Wages are paid every Friday."
+    },
+    {
+      "id": "v2",
+      "term": "temporary",
+      "pos": "adjective",
+      "meaning": "for a short time only",
+      "example": "I have a temporary job for the summer."
+    },
+    {
+      "id": "v3",
+      "term": "shift work",
+      "pos": "noun",
+      "meaning": "work at different times of the day or night",
+      "example": "Nurses often do shift work."
+    },
+    {
+      "id": "v4",
+      "term": "flexitime",
+      "pos": "noun",
+      "meaning": "a system where you choose your own start and finish times",
+      "example": "Our office has flexitime, so I start at ten."
+    },
+    {
+      "id": "v5",
+      "term": "overtime",
+      "pos": "noun",
+      "meaning": "extra hours worked after the normal time",
+      "example": "He's been doing a lot of overtime lately."
+    },
+    {
+      "id": "v6",
+      "term": "be laid off",
+      "pos": "phrase",
+      "meaning": "lose your job because there is not enough work",
+      "example": "Fifty workers were laid off when the factory closed."
+    },
+    {
+      "id": "v7",
+      "term": "redundancy",
+      "pos": "noun",
+      "meaning": "losing your job because it is no longer needed",
+      "example": "The company announced 200 redundancies."
+    },
+    {
+      "id": "v8",
+      "term": "go on strike",
+      "pos": "phrase",
+      "meaning": "stop working to protest",
+      "example": "The drivers went on strike for higher pay."
+    },
+    {
+      "id": "v9",
+      "term": "workaholic",
+      "pos": "noun",
+      "meaning": "a person who works too much and can't stop",
+      "example": "My dad is a workaholic – he even works on holiday."
+    },
+    {
+      "id": "v10",
+      "term": "be promoted",
+      "pos": "phrase",
+      "meaning": "be given a more important job",
+      "example": "She was promoted to manager after a year."
+    },
+    {
+      "id": "v11",
+      "term": "in charge of",
+      "pos": "phrase",
+      "meaning": "responsible for",
+      "example": "Who's in charge of the new project?"
+    },
+    {
+      "id": "v12",
+      "term": "referee",
+      "pos": "noun",
+      "meaning": "a person who writes about you to support a job application",
+      "example": "Please give the names of two referees."
+    },
+    {
+      "id": "v13",
+      "term": "meet a deadline",
+      "pos": "phrase",
+      "meaning": "finish work by the time it must be done",
+      "example": "We worked all night to meet the deadline."
+    },
+    {
+      "id": "v14",
+      "term": "be up to my eyes in",
+      "pos": "idiom",
+      "meaning": "have far too much of something to do",
+      "example": "I'm up to my eyes in work this week."
+    },
+    {
+      "id": "v15",
+      "term": "get behind",
+      "pos": "phrasal verb",
+      "meaning": "not do as much as you should by a certain time",
+      "example": "I got behind with my reports when I was ill."
+    },
+    {
+      "id": "v16",
+      "term": "count on",
+      "pos": "phrasal verb",
+      "meaning": "trust someone to help you",
+      "example": "You can always count on Aziza."
+    },
+    {
+      "id": "v17",
+      "term": "take for granted",
+      "pos": "idiom",
+      "meaning": "not value something because it is always there",
+      "example": "Don't take your colleagues for granted."
+    },
+    {
+      "id": "v18",
+      "term": "no rest for the wicked",
+      "pos": "idiom",
+      "meaning": "a joke when you have to keep working",
+      "example": "Another meeting? No rest for the wicked!"
+    }
+  ],
+  "lessons": [
+    {
+      "id": "B2-u09-l1",
+      "title": "Wishes at work",
+      "words": [
+        "v1",
+        "v2",
+        "v3",
+        "v5",
+        "v6",
+        "v8",
+        "v9"
+      ],
+      "input": {
+        "type": "reading",
+        "title": "Wishes at work",
+        "text_md": "**\"If only…\": four workers talk about their jobs**\n\n**Saida, 29, nurse:** \"I love my job, but the **shift work** is hard. This month I'm on nights. **I wish** I **could** see my children before they go to school. And **I wish** the hospital **would** employ more nurses – we do so much **overtime**.\"\n\n**Bekzod, 45, factory worker:** \"Last year, half of us **were laid off**. I was lucky – I kept my job – but my **wages** haven't gone up for three years. **If only** I **had learned** a second skill when I was younger! Some of my colleagues want to **go on strike**. **It's time** the managers **listened** to us.\"\n\n**Malika, 19, café worker:** \"It's only a **temporary** job, until I start university. My boss is a **workaholic**: he's here from six in the morning until midnight. **I wish** he **would** go home sometimes – he gets so tired and grumpy!\"\n\n**Ulugbek, 33, accountant:** \"**I wish** I **hadn't chosen** accounting. I wanted to be a musician. My parents said it wasn't a 'real job'. Now I play guitar every weekend in a café. **If only** I **were** brave enough to do it full-time!\" "
+      },
+      "activities": [
+        {
+          "id": "a1",
+          "type": "mcq",
+          "tags": [
+            "wish-if-only"
+          ],
+          "prompt": "Saida wishes she ______ see her children in the morning.",
+          "options": [
+            "could",
+            "can",
+            "will"
+          ],
+          "answer": 0,
+          "explanation": "wish + past form (could) for the present."
+        },
+        {
+          "id": "a2",
+          "type": "mcq",
+          "tags": [
+            "wish-if-only"
+          ],
+          "prompt": "Bekzod: \"If only I ______ a second skill!\" (in the past)",
+          "options": [
+            "had learned",
+            "learned",
+            "would learn"
+          ],
+          "answer": 0,
+          "explanation": "Regret about the past: past perfect."
+        },
+        {
+          "id": "a3",
+          "type": "mcq",
+          "tags": [
+            "wish-if-only"
+          ],
+          "prompt": "Malika wishes her boss ______ go home sometimes.",
+          "options": [
+            "would",
+            "will",
+            "had"
+          ],
+          "answer": 0,
+          "explanation": "Annoyance about another person: wish + would."
+        },
+        {
+          "id": "a4",
+          "type": "gapfill",
+          "tags": [
+            "wish-if-only"
+          ],
+          "prompt": "It's time the managers ______ (listen) to us.",
+          "answers": [
+            "listened"
+          ],
+          "explanation": "It's time + past simple."
+        },
+        {
+          "id": "a5",
+          "type": "match",
+          "tags": [
+            "vocab-employment"
+          ],
+          "prompt": "Match each word to its meaning.",
+          "pairs": [
+            [
+              "shift work",
+              "work at different times of day or night"
+            ],
+            [
+              "overtime",
+              "extra hours after normal time"
+            ],
+            [
+              "be laid off",
+              "lose your job: not enough work"
+            ],
+            [
+              "temporary",
+              "for a short time only"
+            ],
+            [
+              "workaholic",
+              "someone who works too much"
+            ]
+          ]
+        },
+        {
+          "id": "a6",
+          "type": "mcq",
+          "tags": [
+            "reading"
+          ],
+          "prompt": "What does Ulugbek do at the weekends?",
+          "options": [
+            "He plays guitar in a café.",
+            "He does overtime.",
+            "He studies music."
+          ],
+          "answer": 0,
+          "explanation": "\"I play guitar every weekend in a café\"."
+        },
+        {
+          "id": "a7",
+          "type": "writing",
+          "tags": [
+            "writing-paragraph",
+            "wish-if-only"
+          ],
+          "prompt": "Write about your school life or a job you know. What do you wish were different now? What do you wish had been different in the past? Use wish, if only and it's time.",
+          "min_words": 120,
+          "max_words": 170
+        }
+      ],
+      "exit_check": [
+        {
+          "id": "x1",
+          "type": "mcq",
+          "tags": [
+            "wish-if-only"
+          ],
+          "prompt": "I wish I ______ taller. I'd be better at basketball.",
+          "options": [
+            "were",
+            "am",
+            "would be"
+          ],
+          "answer": 0,
+          "explanation": "wish + were."
+        },
+        {
+          "id": "x2",
+          "type": "mcq",
+          "tags": [
+            "wish-if-only"
+          ],
+          "prompt": "I'd rather you ______ smoke in here.",
+          "options": [
+            "didn't",
+            "don't",
+            "won't"
+          ],
+          "answer": 0,
+          "explanation": "would rather + past simple."
+        },
+        {
+          "id": "x3",
+          "type": "gapfill",
+          "tags": [
+            "vocab-employment"
+          ],
+          "prompt": "The drivers went on ______ for better pay.",
+          "answers": [
+            "strike"
+          ],
+          "explanation": "go on strike."
+        }
+      ]
+    },
+    {
+      "id": "B2-u09-l2",
+      "title": "Exam task: a job application",
+      "words": [
+        "v4",
+        "v7",
+        "v10",
+        "v11",
+        "v12"
+      ],
+      "input": {
+        "type": "reading",
+        "title": "Exam task: a job application",
+        "text_md": "**Advert**\n\n*Green Valley Hotel, Samarkand, is looking for a **Junior Receptionist** (full-time, permanent). You will be **in charge of** welcoming guests and taking bookings. English and Russian essential. **Flexitime** possible. Training given. Send a CV, a covering email and the names of two **referees** to jobs@greenvalley.example by 30 April.*\n\n---\n\n**Model email**\n\nSubject: Application for the post of Junior Receptionist\n\nDear Sir or Madam,\n\nI am writing to apply for the position of Junior Receptionist, which was advertised on your website on 10 April.\n\nI am 21 years old and I graduated from the Samarkand Institute of Foreign Languages in June, where I studied English and tourism. For the last six months I have been working as a part-time guide for a travel agency, where I am responsible for groups of up to twenty tourists. I speak Uzbek, Russian and English fluently, and I have a basic knowledge of French.\n\nI am particularly interested in this position because I would like to build a career in the hotel industry. I am hard-working and reliable, and I enjoy solving problems. My manager at the agency has agreed to be one of my **referees**.\n\nI would be happy to work shifts or at weekends. I am available for an interview at any time and could start work from 1 June.\n\nI have attached my CV. I look forward to hearing from you.\n\nYours faithfully,\nGulshan Rakhimova\n\n*Teacher's note: Notice the formal style – no contractions, \"Dear Sir or Madam\" with \"Yours faithfully\", and a clear reason for each paragraph.*"
+      },
+      "activities": [
+        {
+          "id": "b1",
+          "type": "order",
+          "tags": [
+            "wish-if-only"
+          ],
+          "prompt": "Put the words in the right order.",
+          "answers": [
+            "I wish I had applied earlier"
+          ],
+          "explanation": "Regret: wish + past perfect."
+        },
+        {
+          "id": "b2",
+          "type": "order",
+          "tags": [
+            "wish-if-only"
+          ],
+          "prompt": "Put the words in the right order.",
+          "answers": [
+            "It's time I found a new job"
+          ],
+          "explanation": "It's time + past simple."
+        },
+        {
+          "id": "b3",
+          "type": "transform",
+          "tags": [
+            "wish-if-only"
+          ],
+          "prompt": "Rewrite the sentence with the word in capitals.\n\n*I'm sorry I didn't learn French at school.* (WISH)",
+          "answers": [
+            "I wish I had learned French at school",
+            "I wish I had learnt French at school",
+            "I wish I'd learned French at school",
+            "I wish I'd learnt French at school"
+          ],
+          "explanation": "Regret about the past: wish + past perfect."
+        },
+        {
+          "id": "b4",
+          "type": "mcq",
+          "tags": [
+            "reading"
+          ],
+          "prompt": "Why does Gulshan want this job?",
+          "options": [
+            "She wants a career in the hotel industry.",
+            "She wants to use her French.",
+            "She wants to stop being a guide."
+          ],
+          "answer": 0,
+          "explanation": "\"I would like to build a career in the hotel industry\"."
+        },
+        {
+          "id": "b4b",
+          "type": "mcq",
+          "tags": [
+            "reading"
+          ],
+          "prompt": "Which ending matches \"Dear Sir or Madam\"?",
+          "options": [
+            "Yours faithfully",
+            "Yours sincerely",
+            "Best wishes"
+          ],
+          "answer": 0,
+          "explanation": "Dear Sir or Madam → Yours faithfully."
+        },
+        {
+          "id": "b5",
+          "type": "mcq",
+          "tags": [
+            "vocab-employment"
+          ],
+          "prompt": "Our office has ______, so I can start any time between 8 and 10.",
+          "options": [
+            "flexitime",
+            "overtime",
+            "shift work"
+          ],
+          "answer": 0,
+          "explanation": "flexitime."
+        },
+        {
+          "id": "b6",
+          "type": "gapfill",
+          "tags": [
+            "vocab-employment"
+          ],
+          "prompt": "The receptionist is in ______ of welcoming guests.",
+          "answers": [
+            "charge"
+          ],
+          "explanation": "in charge of = responsible for."
+        },
+        {
+          "id": "b7",
+          "type": "writing",
+          "tags": [
+            "exam-task",
+            "wish-if-only"
+          ],
+          "prompt": "Exam task (formal email): You see an advert for a summer job as an assistant at a children's camp. Write a formal email applying for the job. Say why you are interested, what experience and skills you have, and when you are available.",
+          "min_words": 150,
+          "max_words": 220
+        }
+      ],
+      "exit_check": [
+        {
+          "id": "y1",
+          "type": "mcq",
+          "tags": [
+            "wish-if-only"
+          ],
+          "prompt": "If only I ______ that email to the whole company!",
+          "options": [
+            "hadn't sent",
+            "didn't send",
+            "wouldn't send"
+          ],
+          "answer": 0,
+          "explanation": "Regret about the past: past perfect."
+        },
+        {
+          "id": "y2",
+          "type": "mcq",
+          "tags": [
+            "wish-if-only"
+          ],
+          "prompt": "She was ______ to head of department last month.",
+          "options": [
+            "promoted",
+            "laid off",
+            "redundant"
+          ],
+          "answer": 0,
+          "explanation": "be promoted."
+        },
+        {
+          "id": "y3",
+          "type": "gapfill",
+          "tags": [
+            "vocab-employment"
+          ],
+          "prompt": "Please give the names of two ______ who know your work.",
+          "answers": [
+            "referees"
+          ],
+          "explanation": "referee = a person who writes about you."
+        }
+      ]
+    },
+    {
+      "id": "B2-u09-l3",
+      "title": "Work idioms",
+      "words": [
+        "v13",
+        "v14",
+        "v15",
+        "v16",
+        "v17",
+        "v18"
+      ],
+      "input": {
+        "type": "reading",
+        "title": "Work idioms",
+        "text_md": "**Message to the team**\n\nHi everyone,\n\nI know we're all **up to our eyes in** work this month. Two people are ill, and we've **got behind** with the Navruz orders. But I'm sure we'll **meet the deadline** on Friday.\n\nI just want to say thank you. I sometimes **take** you all **for granted**, and I shouldn't. I know I can always **count on** this team.\n\nPizza in the meeting room at 1 pm – and then back to work. **No rest for the wicked**!\n\nDilnoza (manager)"
+      },
+      "activities": [
+        {
+          "id": "c1",
+          "type": "match",
+          "tags": [
+            "idioms-work"
+          ],
+          "prompt": "Match each word to its meaning.",
+          "pairs": [
+            [
+              "be up to my eyes in",
+              "have far too much to do"
+            ],
+            [
+              "get behind",
+              "not do enough by a certain time"
+            ],
+            [
+              "meet a deadline",
+              "finish on time"
+            ],
+            [
+              "count on",
+              "trust someone to help"
+            ],
+            [
+              "take for granted",
+              "not value something"
+            ]
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "mcq",
+          "tags": [
+            "idioms-work"
+          ],
+          "prompt": "Another weekend of work? Oh well, ______!",
+          "options": [
+            "no rest for the wicked",
+            "count on me",
+            "meet the deadline"
+          ],
+          "answer": 0,
+          "explanation": "no rest for the wicked (a joke)."
+        },
+        {
+          "id": "c3",
+          "type": "mcq",
+          "tags": [
+            "idioms-work"
+          ],
+          "prompt": "I missed three days of school, so I ______ with my project.",
+          "options": [
+            "got behind",
+            "counted on",
+            "took for granted"
+          ],
+          "answer": 0,
+          "explanation": "get behind."
+        },
+        {
+          "id": "c4",
+          "type": "gapfill",
+          "tags": [
+            "idioms-work"
+          ],
+          "prompt": "You can always count ______ me.",
+          "answers": [
+            "on"
+          ],
+          "explanation": "count on."
+        },
+        {
+          "id": "c5",
+          "type": "gapfill",
+          "tags": [
+            "idioms-work"
+          ],
+          "prompt": "We worked all weekend to meet the ______.",
+          "answers": [
+            "deadline"
+          ],
+          "explanation": "meet a deadline."
+        },
+        {
+          "id": "c6",
+          "type": "writing",
+          "tags": [
+            "writing-paragraph",
+            "idioms-work"
+          ],
+          "prompt": "Write a short message to classmates or colleagues about a busy week. Use at least four expressions from this lesson.",
+          "min_words": 70,
+          "max_words": 120
+        }
+      ],
+      "exit_check": [
+        {
+          "id": "z1",
+          "type": "mcq",
+          "tags": [
+            "idioms-work"
+          ],
+          "prompt": "Don't take your parents for ______.",
+          "options": [
+            "granted",
+            "given",
+            "grant"
+          ],
+          "answer": 0,
+          "explanation": "take for granted."
+        },
+        {
+          "id": "z2",
+          "type": "gapfill",
+          "tags": [
+            "idioms-work"
+          ],
+          "prompt": "I'm up to my ______ in exam revision.",
+          "answers": [
+            "eyes"
+          ],
+          "explanation": "be up to my eyes in."
+        },
+        {
+          "id": "z3",
+          "type": "mcq",
+          "tags": [
+            "idioms-work"
+          ],
+          "prompt": "Which means \"trust someone to help you\"?",
+          "options": [
+            "count on",
+            "get behind",
+            "take for granted"
+          ],
+          "answer": 0,
+          "explanation": "count on."
+        }
+      ]
+    }
+  ],
+  "unit_test": {
+    "pass_mark": 0.8,
+    "items": [
+      {
+        "id": "t1",
+        "type": "mcq",
+        "tags": [
+          "wish-if-only"
+        ],
+        "prompt": "I wish I ______ a car. I'm tired of the bus.",
+        "options": [
+          "had",
+          "have",
+          "would have"
+        ],
+        "answer": 0,
+        "explanation": "wish + past simple."
+      },
+      {
+        "id": "t2",
+        "type": "mcq",
+        "tags": [
+          "wish-if-only"
+        ],
+        "prompt": "I wish I ______ to the party last night. It sounds great.",
+        "options": [
+          "had gone",
+          "went",
+          "would go"
+        ],
+        "answer": 0,
+        "explanation": "Regret about the past."
+      },
+      {
+        "id": "t3",
+        "type": "mcq",
+        "tags": [
+          "wish-if-only"
+        ],
+        "prompt": "I wish my neighbours ______ so much noise.",
+        "options": [
+          "wouldn't make",
+          "don't make",
+          "hadn't make"
+        ],
+        "answer": 0,
+        "explanation": "Annoyance: wish + would."
+      },
+      {
+        "id": "t4",
+        "type": "mcq",
+        "tags": [
+          "wish-if-only"
+        ],
+        "prompt": "It's high time you ______ a job.",
+        "options": [
+          "got",
+          "get",
+          "will get"
+        ],
+        "answer": 0,
+        "explanation": "It's time + past simple."
+      },
+      {
+        "id": "t5",
+        "type": "gapfill",
+        "tags": [
+          "wish-if-only"
+        ],
+        "prompt": "If only I ______ (be) better at maths!",
+        "answers": [
+          "were",
+          "was"
+        ],
+        "explanation": "If only + were / was."
+      },
+      {
+        "id": "t6",
+        "type": "gapfill",
+        "tags": [
+          "wish-if-only"
+        ],
+        "prompt": "I'd rather you ______ (not / tell) my parents.",
+        "answers": [
+          "didn't tell",
+          "did not tell"
+        ],
+        "explanation": "would rather + past simple."
+      },
+      {
+        "id": "t7",
+        "type": "order",
+        "tags": [
+          "wish-if-only"
+        ],
+        "prompt": "Put the words in the right order.",
+        "answers": [
+          "I wish I had listened to you"
+        ],
+        "explanation": "wish + past perfect."
+      },
+      {
+        "id": "t8",
+        "type": "transform",
+        "tags": [
+          "wish-if-only"
+        ],
+        "prompt": "Rewrite the sentence with the words in capitals.\n\n*It's a pity I can't speak Chinese.* (IF ONLY)",
+        "answers": [
+          "If only I could speak Chinese"
+        ],
+        "explanation": "If only + past form (could)."
+      },
+      {
+        "id": "t9",
+        "type": "match",
+        "tags": [
+          "vocab-employment"
+        ],
+        "prompt": "Match each word to its meaning.",
+        "pairs": [
+          [
+            "wages",
+            "money for each hour or week"
+          ],
+          [
+            "redundancy",
+            "losing a job that is no longer needed"
+          ],
+          [
+            "be promoted",
+            "get a more important job"
+          ],
+          [
+            "referee",
+            "someone who writes about you"
+          ]
+        ]
+      },
+      {
+        "id": "t10",
+        "type": "reading",
+        "tags": [
+          "reading"
+        ],
+        "prompt": "Read the text, then answer the questions.",
+        "title": "A news item",
+        "text_md": "Bus drivers in the city went on strike yesterday, asking for higher wages and less overtime. Many schools started late. The drivers say they work 60 hours a week. The city council says it will meet the drivers next week, but warns that there is no money for pay rises this year.",
+        "questions": [
+          {
+            "id": "t10a",
+            "type": "tfng",
+            "tags": [
+              "reading"
+            ],
+            "prompt": "The drivers want to work fewer extra hours.",
+            "answer": "true",
+            "explanation": "\"less overtime\"."
+          },
+          {
+            "id": "t10b",
+            "type": "tfng",
+            "tags": [
+              "reading"
+            ],
+            "prompt": "The council has agreed to give the drivers more money.",
+            "answer": "false",
+            "explanation": "\"there is no money for pay rises this year\"."
+          },
+          {
+            "id": "t10c",
+            "type": "tfng",
+            "tags": [
+              "reading"
+            ],
+            "prompt": "The strike will continue next week.",
+            "answer": "not given",
+            "explanation": "The text does not say."
+          }
+        ]
+      },
+      {
+        "id": "t11",
+        "type": "mcq",
+        "tags": [
+          "idioms-work"
+        ],
+        "prompt": "We have to ______ the deadline, or we'll lose the customer.",
+        "options": [
+          "meet",
+          "make",
+          "do"
+        ],
+        "answer": 0,
+        "explanation": "meet a deadline."
+      },
+      {
+        "id": "t12",
+        "type": "mcq",
+        "tags": [
+          "vocab-employment"
+        ],
+        "prompt": "Two hundred workers were ______ when the mine closed.",
+        "options": [
+          "laid off",
+          "promoted",
+          "in charge"
+        ],
+        "answer": 0,
+        "explanation": "be laid off."
+      }
+    ]
+  }
+}

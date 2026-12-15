@@ -1,0 +1,937 @@
+{
+  "id": "B2-unit-11",
+  "level": "B2",
+  "title": "In the News: It Is Said That…",
+  "tag_names": {
+    "reading": "Reading",
+    "writing-paragraph": "Writing",
+    "exam-task": "Exam task",
+    "reporting-passive": "it is said that…, he is believed to…",
+    "vocab-news-language": "Newspaper language and headlines",
+    "idioms-news": "Phrasal verbs and collocations in the news"
+  },
+  "grammar": {
+    "tag": "reporting-passive",
+    "title": "Reporting with the passive",
+    "rule_md": "News writers use the passive with **say, believe, think, report, expect, know, claim** when they don't want to say exactly who said something:\n- **It is said / believed / reported + that + clause**: ***It is believed that** the fire started in the kitchen.*\n- **Subject + is said / believed + to + verb** (present): *The minister **is expected to resign**.*\n- **Subject + is said / believed + to have + past participle** (past): *The thieves **are thought to have escaped** by car.*\n- Continuous: **to be + -ing**: *The President **is reported to be visiting** Samarkand next week.*\n- Past reporting verb: ***It was thought that** the Earth was flat.* · *He **was believed to be** dead.*",
+    "common_errors": [
+      {
+        "wrong": "It is said the actor is ill.",
+        "right": "It is said that the actor is ill."
+      },
+      {
+        "wrong": "The prisoner is believed to escape last night.",
+        "right": "The prisoner is believed to have escaped last night."
+      },
+      {
+        "wrong": "She is say to be very rich.",
+        "right": "She is said to be very rich."
+      }
+    ]
+  },
+  "vocabulary": [
+    {
+      "id": "v1",
+      "term": "axe",
+      "pos": "verb",
+      "meaning": "(news) cut or end suddenly",
+      "example": "Council axes 200 jobs."
+    },
+    {
+      "id": "v2",
+      "term": "blaze",
+      "pos": "noun",
+      "meaning": "(news) a large, dangerous fire",
+      "example": "Blaze destroys warehouse."
+    },
+    {
+      "id": "v3",
+      "term": "bid",
+      "pos": "noun",
+      "meaning": "(news) an attempt to do something",
+      "example": "City makes bid to host Asian Games."
+    },
+    {
+      "id": "v4",
+      "term": "clash",
+      "pos": "noun / verb",
+      "meaning": "(news) a fight or serious disagreement",
+      "example": "Fans clash after match."
+    },
+    {
+      "id": "v5",
+      "term": "quit",
+      "pos": "verb",
+      "meaning": "(news) leave a job or position",
+      "example": "Coach quits after defeat."
+    },
+    {
+      "id": "v6",
+      "term": "probe",
+      "pos": "noun",
+      "meaning": "(news) an official investigation",
+      "example": "Probe into bridge collapse."
+    },
+    {
+      "id": "v7",
+      "term": "vow",
+      "pos": "verb",
+      "meaning": "(news) promise seriously",
+      "example": "Mayor vows to clean up river."
+    },
+    {
+      "id": "v8",
+      "term": "row",
+      "pos": "noun",
+      "meaning": "(news) a serious argument",
+      "example": "Row over new parking fees."
+    },
+    {
+      "id": "v9",
+      "term": "curb",
+      "pos": "verb",
+      "meaning": "(news) control or limit something bad",
+      "example": "New law to curb plastic waste."
+    },
+    {
+      "id": "v10",
+      "term": "boost",
+      "pos": "noun / verb",
+      "meaning": "(news) an increase or improvement",
+      "example": "Tourism boost for Khiva."
+    },
+    {
+      "id": "v11",
+      "term": "hit",
+      "pos": "verb",
+      "meaning": "(news) affect badly",
+      "example": "Farmers hit by drought."
+    },
+    {
+      "id": "v12",
+      "term": "headline",
+      "pos": "noun",
+      "meaning": "the title of a news story, in large letters",
+      "example": "The headline was on every front page."
+    },
+    {
+      "id": "v13",
+      "term": "call for",
+      "pos": "phrasal verb",
+      "meaning": "publicly ask for something to happen",
+      "example": "Parents call for safer roads near schools."
+    },
+    {
+      "id": "v14",
+      "term": "back up",
+      "pos": "phrasal verb",
+      "meaning": "support a claim with facts",
+      "example": "Can you back up that claim with evidence?"
+    },
+    {
+      "id": "v15",
+      "term": "come to a conclusion",
+      "pos": "phrase",
+      "meaning": "decide after thinking",
+      "example": "The committee came to the conclusion that the plan was too expensive."
+    },
+    {
+      "id": "v16",
+      "term": "a foregone conclusion",
+      "pos": "idiom",
+      "meaning": "a result that is certain before it happens",
+      "example": "Their victory was a foregone conclusion."
+    },
+    {
+      "id": "v17",
+      "term": "crystal clear",
+      "pos": "idiom",
+      "meaning": "very easy to understand",
+      "example": "The instructions were crystal clear."
+    },
+    {
+      "id": "v18",
+      "term": "widely available",
+      "pos": "phrase",
+      "meaning": "easy to find or buy in many places",
+      "example": "The vaccine is now widely available."
+    }
+  ],
+  "lessons": [
+    {
+      "id": "B2-u11-l1",
+      "title": "Reading the headlines",
+      "words": [
+        "v1",
+        "v2",
+        "v3",
+        "v4",
+        "v5",
+        "v6",
+        "v12"
+      ],
+      "input": {
+        "type": "reading",
+        "title": "Reading the headlines",
+        "text_md": "**How to read English headlines**\n\n**Headlines** use a special kind of English. They leave out small words like *the* and *is*, use the present simple for past events, and love short dramatic words. Here are five headlines from one day's news, with what they mean.\n\n**1. BLAZE HITS OLD TOWN MARKET**\n*A large fire damaged a market in the old town.* It **is believed that** the fire started in a café kitchen. No one **is reported to have been** hurt.\n\n**2. CITY LAUNCHES OLYMPIC BID**\n*The city has started an attempt to host the Olympic Games.* The final decision **is expected to be** made in 2029.\n\n**3. COUNCIL AXES BUS ROUTES**\n*The council has stopped twelve bus routes.* About 5,000 people **are thought to use** these routes every day.\n\n**4. FANS CLASH AFTER DERBY**\n*Fans of two local teams fought after a match.* Police **are said to have arrested** fifteen people.\n\n**5. HEAD TEACHER QUITS IN PROBE ROW**\n*A head teacher has left her job after an argument about an official investigation.* She **is understood to be planning** legal action."
+      },
+      "activities": [
+        {
+          "id": "a1",
+          "type": "mcq",
+          "tags": [
+            "reporting-passive"
+          ],
+          "prompt": "It ______ that the fire started in a café kitchen.",
+          "options": [
+            "is believed",
+            "believes",
+            "is believing"
+          ],
+          "answer": 0,
+          "explanation": "It is believed that + clause."
+        },
+        {
+          "id": "a2",
+          "type": "mcq",
+          "tags": [
+            "reporting-passive"
+          ],
+          "prompt": "Police are said ______ fifteen people.",
+          "options": [
+            "to have arrested",
+            "to arrest yesterday",
+            "arresting"
+          ],
+          "answer": 0,
+          "explanation": "Past action: to have + past participle."
+        },
+        {
+          "id": "a3",
+          "type": "mcq",
+          "tags": [
+            "reporting-passive"
+          ],
+          "prompt": "She is understood ______ legal action.",
+          "options": [
+            "to be planning",
+            "planning",
+            "to have plan"
+          ],
+          "answer": 0,
+          "explanation": "In progress now: to be + -ing."
+        },
+        {
+          "id": "a4",
+          "type": "gapfill",
+          "tags": [
+            "reporting-passive"
+          ],
+          "prompt": "The decision is ______ to be made in 2029.",
+          "answers": [
+            "expected"
+          ],
+          "explanation": "be expected to."
+        },
+        {
+          "id": "a5",
+          "type": "match",
+          "tags": [
+            "vocab-news-language"
+          ],
+          "prompt": "Match each word to its meaning.",
+          "pairs": [
+            [
+              "blaze",
+              "a large fire"
+            ],
+            [
+              "bid",
+              "an attempt"
+            ],
+            [
+              "axe",
+              "cut or end suddenly"
+            ],
+            [
+              "clash",
+              "a fight or disagreement"
+            ],
+            [
+              "probe",
+              "an official investigation"
+            ]
+          ]
+        },
+        {
+          "id": "a6",
+          "type": "mcq",
+          "tags": [
+            "reading"
+          ],
+          "prompt": "How many people use the bus routes that have been stopped?",
+          "options": [
+            "about 5,000 a day",
+            "12",
+            "15"
+          ],
+          "answer": 0,
+          "explanation": "\"About 5,000 people are thought to use these routes every day.\""
+        },
+        {
+          "id": "a7",
+          "type": "writing",
+          "tags": [
+            "writing-paragraph",
+            "reporting-passive"
+          ],
+          "prompt": "Write three headlines about events at your school or in your town, then write two sentences explaining each one. Use it is said / believed that or be said / thought to.",
+          "min_words": 120,
+          "max_words": 170
+        }
+      ],
+      "exit_check": [
+        {
+          "id": "x1",
+          "type": "mcq",
+          "tags": [
+            "reporting-passive"
+          ],
+          "prompt": "The singer ______ to be very shy.",
+          "options": [
+            "is said",
+            "says",
+            "is saying"
+          ],
+          "answer": 0,
+          "explanation": "be said to."
+        },
+        {
+          "id": "x2",
+          "type": "mcq",
+          "tags": [
+            "reporting-passive"
+          ],
+          "prompt": "In the past, it ______ that the sun went round the Earth.",
+          "options": [
+            "was thought",
+            "is thought",
+            "thought"
+          ],
+          "answer": 0,
+          "explanation": "Past belief: It was thought that."
+        },
+        {
+          "id": "x3",
+          "type": "gapfill",
+          "tags": [
+            "vocab-news-language"
+          ],
+          "prompt": "COACH ______ AFTER DEFEAT. (leaves his job)",
+          "answers": [
+            "QUITS",
+            "quits"
+          ],
+          "explanation": "quit = leave a job."
+        }
+      ]
+    },
+    {
+      "id": "B2-u11-l2",
+      "title": "Exam task: words in context",
+      "words": [
+        "v7",
+        "v8",
+        "v9",
+        "v10",
+        "v11"
+      ],
+      "input": {
+        "type": "reading",
+        "title": "Exam task: words in context",
+        "text_md": "**Mayor vows to curb traffic as city row grows**\n\nThe mayor of Tashkent has **vowed** to reduce traffic in the city centre by 30 per cent within five years, after months of complaints about air quality.\n\nThe plan, which is expected to be announced in full next month, includes new cycle lanes, more buses and higher parking fees. It is said to have been inspired by similar schemes in Seoul and Almaty.\n\nNot everyone is happy. Shop owners on Amir Temur Street are reported to be planning a protest, claiming that the parking fees will **hit** their businesses hard. \"People will simply go to the big malls outside the city,\" said one owner. A **row** has also broken out between two city departments over who will pay for the cycle lanes.\n\nSupporters say the changes would be a **boost** for public health. Air pollution in the city is believed to cause thousands of hospital visits every year, and doctors have been calling for action for some time. \"The evidence is clear,\" said Dr Nodira Karimova. \"We cannot wait any longer.\"\n\nThe plan's critics, however, point out that a similar scheme was abandoned in 2019. They say that without better buses, the plan is unlikely to **curb** traffic at all."
+      },
+      "activities": [
+        {
+          "id": "b4",
+          "type": "reading",
+          "tags": [
+            "reading"
+          ],
+          "prompt": "Exam task (SAT Reading, words in context): read the article, then choose the meaning of each word as it is used in the text.",
+          "title": "Words in context",
+          "text_md": "In the SAT, you choose the meaning that fits **this** text, which is not always the most common meaning of the word.",
+          "questions": [
+            {
+              "id": "b4a",
+              "type": "mcq",
+              "tags": [
+                "reading"
+              ],
+              "prompt": "As used in the first paragraph, \"vowed\" most nearly means:",
+              "options": [
+                "promised",
+                "refused",
+                "pretended"
+              ],
+              "answer": 0,
+              "explanation": "The mayor has promised seriously to reduce traffic."
+            },
+            {
+              "id": "b4b",
+              "type": "mcq",
+              "tags": [
+                "reading"
+              ],
+              "prompt": "As used in the third paragraph, \"hit\" most nearly means:",
+              "options": [
+                "damage",
+                "strike with a hand",
+                "become popular"
+              ],
+              "answer": 0,
+              "explanation": "The fees will damage businesses – not \"strike\"."
+            },
+            {
+              "id": "b4c",
+              "type": "mcq",
+              "tags": [
+                "reading"
+              ],
+              "prompt": "As used in the third paragraph, \"row\" most nearly means:",
+              "options": [
+                "argument",
+                "line of seats",
+                "trip in a boat"
+              ],
+              "answer": 0,
+              "explanation": "A disagreement between two departments."
+            },
+            {
+              "id": "b4d",
+              "type": "mcq",
+              "tags": [
+                "reading"
+              ],
+              "prompt": "As used in the fourth paragraph, \"boost\" most nearly means:",
+              "options": [
+                "improvement",
+                "push upwards",
+                "advertisement"
+              ],
+              "answer": 0,
+              "explanation": "A benefit for public health."
+            },
+            {
+              "id": "b4e",
+              "type": "mcq",
+              "tags": [
+                "reading"
+              ],
+              "prompt": "As used in the last paragraph, \"curb\" most nearly means:",
+              "options": [
+                "limit",
+                "edge of a road",
+                "park"
+              ],
+              "answer": 0,
+              "explanation": "Limit traffic."
+            }
+          ]
+        },
+        {
+          "id": "b1",
+          "type": "order",
+          "tags": [
+            "reporting-passive"
+          ],
+          "prompt": "Put the words in the right order.",
+          "answers": [
+            "The plan is expected to be announced next month"
+          ],
+          "explanation": "be expected to + passive."
+        },
+        {
+          "id": "b2",
+          "type": "order",
+          "tags": [
+            "reporting-passive"
+          ],
+          "prompt": "Put the words in the right order.",
+          "answers": [
+            "Shop owners are reported to be planning a protest"
+          ],
+          "explanation": "be reported to be + -ing."
+        },
+        {
+          "id": "b3",
+          "type": "transform",
+          "tags": [
+            "reporting-passive"
+          ],
+          "prompt": "Rewrite the sentence with the word in capitals.\n\n*People say that the scheme was inspired by Seoul.* (SAID)",
+          "answers": [
+            "The scheme is said to have been inspired by Seoul",
+            "It is said that the scheme was inspired by Seoul"
+          ],
+          "explanation": "be said to have been + past participle."
+        },
+        {
+          "id": "b5",
+          "type": "mcq",
+          "tags": [
+            "vocab-news-language"
+          ],
+          "prompt": "FARMERS ______ BY DROUGHT",
+          "options": [
+            "HIT",
+            "BOOST",
+            "VOW"
+          ],
+          "answer": 0,
+          "explanation": "hit = affect badly."
+        },
+        {
+          "id": "b6",
+          "type": "gapfill",
+          "tags": [
+            "vocab-news-language"
+          ],
+          "prompt": "NEW LAW TO ______ PLASTIC WASTE (= limit)",
+          "answers": [
+            "CURB",
+            "curb"
+          ],
+          "explanation": "curb = control or limit."
+        },
+        {
+          "id": "b7",
+          "type": "writing",
+          "tags": [
+            "writing-paragraph",
+            "reporting-passive"
+          ],
+          "prompt": "Write a short news article (with a headline) about a change in your town or school. Report what people say using it is said / believed that and be expected / thought to.",
+          "min_words": 140,
+          "max_words": 200
+        }
+      ],
+      "exit_check": [
+        {
+          "id": "y1",
+          "type": "mcq",
+          "tags": [
+            "reporting-passive"
+          ],
+          "prompt": "The thieves are thought ______ the country.",
+          "options": [
+            "to have left",
+            "to leave yesterday",
+            "leaving"
+          ],
+          "answer": 0,
+          "explanation": "Past: to have + past participle."
+        },
+        {
+          "id": "y2",
+          "type": "mcq",
+          "tags": [
+            "reporting-passive"
+          ],
+          "prompt": "It ______ that the new stadium will cost $50 million.",
+          "options": [
+            "is estimated",
+            "estimates",
+            "is estimating"
+          ],
+          "answer": 0,
+          "explanation": "It is estimated that."
+        },
+        {
+          "id": "y3",
+          "type": "gapfill",
+          "tags": [
+            "vocab-news-language"
+          ],
+          "prompt": "TOURISM ______ FOR KHIVA (= increase)",
+          "answers": [
+            "BOOST",
+            "boost"
+          ],
+          "explanation": "boost."
+        }
+      ]
+    },
+    {
+      "id": "B2-u11-l3",
+      "title": "News collocations",
+      "words": [
+        "v13",
+        "v14",
+        "v15",
+        "v16",
+        "v17",
+        "v18"
+      ],
+      "input": {
+        "type": "reading",
+        "title": "News collocations",
+        "text_md": "**Student newspaper: the canteen debate**\n\nStudents have been **calling for** healthier food in the canteen for months. Last week, the student council carried out a survey, and the results were **crystal clear**: 82% of students want more fruit and vegetables.\n\n\"We can **back up** our request with facts,\" said council president Jamshid. \"Fresh fruit is **widely available** and cheap in autumn. There's no reason not to sell it.\"\n\nAfter a long meeting, the school management **came to the conclusion** that a change was needed. From next month, the canteen will sell fruit salads and fewer fizzy drinks.\n\nSome students thought the result was **a foregone conclusion**. \"The head teacher always listens to the council,\" said one. \"But it's still good news!\" "
+      },
+      "activities": [
+        {
+          "id": "c1",
+          "type": "match",
+          "tags": [
+            "idioms-news"
+          ],
+          "prompt": "Match each word to its meaning.",
+          "pairs": [
+            [
+              "call for",
+              "publicly ask for"
+            ],
+            [
+              "crystal clear",
+              "very easy to understand"
+            ],
+            [
+              "back up",
+              "support with facts"
+            ],
+            [
+              "widely available",
+              "easy to find in many places"
+            ],
+            [
+              "a foregone conclusion",
+              "a result that is certain"
+            ]
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "mcq",
+          "tags": [
+            "idioms-news"
+          ],
+          "prompt": "After hours of discussion, they came to the ______ that the plan was too expensive.",
+          "options": [
+            "conclusion",
+            "decision",
+            "end"
+          ],
+          "answer": 0,
+          "explanation": "come to a conclusion."
+        },
+        {
+          "id": "c3",
+          "type": "mcq",
+          "tags": [
+            "idioms-news"
+          ],
+          "prompt": "Parents are ______ a new crossing near the school.",
+          "options": [
+            "calling for",
+            "backing up",
+            "coming to"
+          ],
+          "answer": 0,
+          "explanation": "call for."
+        },
+        {
+          "id": "c4",
+          "type": "gapfill",
+          "tags": [
+            "idioms-news"
+          ],
+          "prompt": "Can you back ______ your opinion with evidence?",
+          "answers": [
+            "up"
+          ],
+          "explanation": "back up."
+        },
+        {
+          "id": "c5",
+          "type": "gapfill",
+          "tags": [
+            "idioms-news"
+          ],
+          "prompt": "The teacher's explanation was crystal ______.",
+          "answers": [
+            "clear"
+          ],
+          "explanation": "crystal clear."
+        },
+        {
+          "id": "c6",
+          "type": "writing",
+          "tags": [
+            "writing-paragraph",
+            "idioms-news"
+          ],
+          "prompt": "Write a short article for a student newspaper about something students want to change. Use at least four expressions from this lesson.",
+          "min_words": 80,
+          "max_words": 130
+        }
+      ],
+      "exit_check": [
+        {
+          "id": "z1",
+          "type": "mcq",
+          "tags": [
+            "idioms-news"
+          ],
+          "prompt": "Fresh bread is ______ in every neighbourhood.",
+          "options": [
+            "widely available",
+            "crystal clear",
+            "a foregone conclusion"
+          ],
+          "answer": 0,
+          "explanation": "widely available."
+        },
+        {
+          "id": "z2",
+          "type": "gapfill",
+          "tags": [
+            "idioms-news"
+          ],
+          "prompt": "With the best team in the country, their win was a foregone ______.",
+          "answers": [
+            "conclusion"
+          ],
+          "explanation": "a foregone conclusion."
+        },
+        {
+          "id": "z3",
+          "type": "mcq",
+          "tags": [
+            "idioms-news"
+          ],
+          "prompt": "Which means \"support with facts\"?",
+          "options": [
+            "back up",
+            "call for",
+            "come to"
+          ],
+          "answer": 0,
+          "explanation": "back up."
+        }
+      ]
+    }
+  ],
+  "unit_test": {
+    "pass_mark": 0.8,
+    "items": [
+      {
+        "id": "t1",
+        "type": "mcq",
+        "tags": [
+          "reporting-passive"
+        ],
+        "prompt": "It ______ that the bridge will open in May.",
+        "options": [
+          "is expected",
+          "expects",
+          "is expecting"
+        ],
+        "answer": 0,
+        "explanation": "It is expected that."
+      },
+      {
+        "id": "t2",
+        "type": "mcq",
+        "tags": [
+          "reporting-passive"
+        ],
+        "prompt": "The painting is believed ______ in the 15th century.",
+        "options": [
+          "to have been painted",
+          "to paint",
+          "to be painting"
+        ],
+        "answer": 0,
+        "explanation": "Past passive: to have been + past participle."
+      },
+      {
+        "id": "t3",
+        "type": "mcq",
+        "tags": [
+          "reporting-passive"
+        ],
+        "prompt": "The minister is reported ______ on holiday at the moment.",
+        "options": [
+          "to be",
+          "to have",
+          "being"
+        ],
+        "answer": 0,
+        "explanation": "Present: to be."
+      },
+      {
+        "id": "t4",
+        "type": "mcq",
+        "tags": [
+          "reporting-passive"
+        ],
+        "prompt": "The company is said ______ 500 workers last year.",
+        "options": [
+          "to have employed",
+          "to employ",
+          "employing"
+        ],
+        "answer": 0,
+        "explanation": "Past: to have + past participle."
+      },
+      {
+        "id": "t5",
+        "type": "gapfill",
+        "tags": [
+          "reporting-passive"
+        ],
+        "prompt": "It is ______ that over 1,000 people attended. (people think)",
+        "answers": [
+          "thought",
+          "believed"
+        ],
+        "explanation": "It is thought / believed that."
+      },
+      {
+        "id": "t6",
+        "type": "gapfill",
+        "tags": [
+          "reporting-passive"
+        ],
+        "prompt": "The actor is said to ______ working on a new film now.",
+        "answers": [
+          "be"
+        ],
+        "explanation": "to be + -ing."
+      },
+      {
+        "id": "t7",
+        "type": "order",
+        "tags": [
+          "reporting-passive"
+        ],
+        "prompt": "Put the words in the right order.",
+        "answers": [
+          "The fire is thought to have started at night"
+        ],
+        "explanation": "to have + past participle."
+      },
+      {
+        "id": "t8",
+        "type": "transform",
+        "tags": [
+          "reporting-passive"
+        ],
+        "prompt": "Rewrite the sentence with the word in capitals.\n\n*People believe that the castle is 800 years old.* (BELIEVED)",
+        "answers": [
+          "The castle is believed to be 800 years old",
+          "It is believed that the castle is 800 years old"
+        ],
+        "explanation": "be believed to + verb."
+      },
+      {
+        "id": "t9",
+        "type": "match",
+        "tags": [
+          "vocab-news-language"
+        ],
+        "prompt": "Match each word to its meaning.",
+        "pairs": [
+          [
+            "quit",
+            "leave a job"
+          ],
+          [
+            "vow",
+            "promise seriously"
+          ],
+          [
+            "row",
+            "a serious argument"
+          ],
+          [
+            "hit",
+            "affect badly"
+          ]
+        ]
+      },
+      {
+        "id": "t10",
+        "type": "reading",
+        "tags": [
+          "reading"
+        ],
+        "prompt": "Read the article, then answer the questions.",
+        "title": "News in brief",
+        "text_md": "COUNCIL AXES NIGHT BUSES. The city council has stopped all night bus services from 1 May. Around 3,000 passengers are thought to use them every week. The council says the buses lose money. Students and night workers are expected to be most affected, and a petition has been started.",
+        "questions": [
+          {
+            "id": "t10a",
+            "type": "tfng",
+            "tags": [
+              "reading"
+            ],
+            "prompt": "The night buses will stop in May.",
+            "answer": "true",
+            "explanation": "\"from 1 May\"."
+          },
+          {
+            "id": "t10b",
+            "type": "tfng",
+            "tags": [
+              "reading"
+            ],
+            "prompt": "The council says the buses make a profit.",
+            "answer": "false",
+            "explanation": "\"the buses lose money\"."
+          },
+          {
+            "id": "t10c",
+            "type": "tfng",
+            "tags": [
+              "reading"
+            ],
+            "prompt": "The petition has 10,000 signatures.",
+            "answer": "not given",
+            "explanation": "The text does not say."
+          }
+        ]
+      },
+      {
+        "id": "t11",
+        "type": "mcq",
+        "tags": [
+          "idioms-news"
+        ],
+        "prompt": "Doctors are ______ a ban on sugary drinks in schools.",
+        "options": [
+          "calling for",
+          "backing up",
+          "coming to"
+        ],
+        "answer": 0,
+        "explanation": "call for."
+      },
+      {
+        "id": "t12",
+        "type": "mcq",
+        "tags": [
+          "vocab-news-language"
+        ],
+        "prompt": "______ DESTROYS FACTORY (= a large fire)",
+        "options": [
+          "BLAZE",
+          "BID",
+          "PROBE"
+        ],
+        "answer": 0,
+        "explanation": "blaze."
+      }
+    ]
+  }
+}

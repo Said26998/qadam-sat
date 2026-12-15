@@ -1,0 +1,936 @@
+{
+  "id": "B2-unit-08",
+  "level": "B2",
+  "title": "In the Kitchen: Slowly, Carefully, Worth Trying",
+  "tag_names": {
+    "reading": "Reading",
+    "writing-paragraph": "Writing",
+    "exam-task": "Exam task",
+    "adverbs-verb-patterns": "Adjectives and adverbs; verbs + -ing or to",
+    "vocab-cookery": "Cookery verbs",
+    "idioms-kitchen": "Idioms and phrasal verbs about food"
+  },
+  "grammar": {
+    "tag": "adverbs-verb-patterns",
+    "title": "Adjectives and adverbs; verb patterns",
+    "rule_md": "**Adjectives and adverbs**\n- Adjectives describe nouns: *a **careful** cook*. Adverbs describe verbs: *Cut it **carefully**.*\n- After **be, look, smell, taste, feel, seem, sound** use an adjective: *This soup tastes **delicious**.* (not *deliciously*)\n- Same form for both: **fast, hard, early, late, straight**: *She works **hard**.* · **good → well**\n- Different meaning: **hardly** = almost not (*I could **hardly** breathe*), **lately** = recently\n\n**Verbs + -ing:** *avoid, can't help, can't stand, consider, enjoy, fancy, feel like, give up, keep on, look forward to, mind, practise, recommend, be worth, it's no use*\n**Verbs + to:** *afford, agree, appear, decide, expect, manage, offer, pretend, refuse, seem, threaten*",
+    "common_errors": [
+      {
+        "wrong": "This plov smells wonderfully.",
+        "right": "This plov smells wonderful."
+      },
+      {
+        "wrong": "She cooks very good.",
+        "right": "She cooks very well."
+      },
+      {
+        "wrong": "I am looking forward to see you.",
+        "right": "I am looking forward to seeing you."
+      }
+    ]
+  },
+  "vocabulary": [
+    {
+      "id": "v1",
+      "term": "chop",
+      "pos": "verb",
+      "meaning": "cut into pieces with a knife",
+      "example": "Chop the onions finely."
+    },
+    {
+      "id": "v2",
+      "term": "slice",
+      "pos": "verb",
+      "meaning": "cut into thin flat pieces",
+      "example": "Slice the tomatoes."
+    },
+    {
+      "id": "v3",
+      "term": "grate",
+      "pos": "verb",
+      "meaning": "rub food on a metal tool to make tiny pieces",
+      "example": "Grate the carrots for the salad."
+    },
+    {
+      "id": "v4",
+      "term": "peel",
+      "pos": "verb",
+      "meaning": "take the skin off fruit or vegetables",
+      "example": "Peel the potatoes."
+    },
+    {
+      "id": "v5",
+      "term": "whisk",
+      "pos": "verb",
+      "meaning": "mix eggs or cream very quickly",
+      "example": "Whisk the eggs with a fork."
+    },
+    {
+      "id": "v6",
+      "term": "simmer",
+      "pos": "verb",
+      "meaning": "cook gently, just below boiling",
+      "example": "Let the soup simmer for an hour."
+    },
+    {
+      "id": "v7",
+      "term": "drain",
+      "pos": "verb",
+      "meaning": "pour away the water from food",
+      "example": "Drain the pasta."
+    },
+    {
+      "id": "v8",
+      "term": "sprinkle",
+      "pos": "verb",
+      "meaning": "drop small pieces over something",
+      "example": "Sprinkle sesame seeds on the bread."
+    },
+    {
+      "id": "v9",
+      "term": "mash",
+      "pos": "verb",
+      "meaning": "crush cooked food until it is soft",
+      "example": "Mash the potatoes with butter."
+    },
+    {
+      "id": "v10",
+      "term": "stuff",
+      "pos": "verb",
+      "meaning": "fill something with food",
+      "example": "Stuff the peppers with rice and meat."
+    },
+    {
+      "id": "v11",
+      "term": "steam",
+      "pos": "verb",
+      "meaning": "cook using the hot air from boiling water",
+      "example": "Manti are steamed, not boiled."
+    },
+    {
+      "id": "v12",
+      "term": "leftovers",
+      "pos": "noun",
+      "meaning": "food that is not eaten and is kept for later",
+      "example": "We had yesterday's leftovers for lunch."
+    },
+    {
+      "id": "v13",
+      "term": "it's a piece of cake",
+      "pos": "idiom",
+      "meaning": "it's very easy",
+      "example": "Making tea? It's a piece of cake!"
+    },
+    {
+      "id": "v14",
+      "term": "go off",
+      "pos": "phrasal verb",
+      "meaning": "(food) become bad",
+      "example": "The milk has gone off."
+    },
+    {
+      "id": "v15",
+      "term": "go with",
+      "pos": "phrasal verb",
+      "meaning": "taste good together",
+      "example": "Green tea goes well with sweets."
+    },
+    {
+      "id": "v16",
+      "term": "cut down on",
+      "pos": "phrasal verb",
+      "meaning": "eat or use less of",
+      "example": "My dad is cutting down on bread."
+    },
+    {
+      "id": "v17",
+      "term": "it's no use",
+      "pos": "phrase",
+      "meaning": "there is no point; it won't help",
+      "example": "It's no use crying over burnt rice."
+    },
+    {
+      "id": "v18",
+      "term": "can't help",
+      "pos": "phrase",
+      "meaning": "can't stop yourself doing something",
+      "example": "I can't help eating when I'm bored."
+    }
+  ],
+  "lessons": [
+    {
+      "id": "B2-u08-l1",
+      "title": "Grandma's manti",
+      "words": [
+        "v1",
+        "v4",
+        "v8",
+        "v10",
+        "v11",
+        "v12"
+      ],
+      "input": {
+        "type": "reading",
+        "title": "Grandma's manti",
+        "text_md": "**Grandma's manti** – recipe and memories\n\nMy grandmother makes the best manti in Andijan, and she cooks them **quickly** and **perfectly** without ever looking at a recipe. Last summer I **decided to learn**. Here's what I wrote down.\n\n**Ingredients:** flour, water, salt, 1 kg lamb or beef, 4 large onions, a piece of fat from the tail of the sheep (optional), black pepper, cumin.\n\n**Method:**\n1. Mix the flour, water and salt and knead the dough **hard** for ten minutes. Leave it to rest.\n2. **Peel** the onions and **chop** them very **finely**. **Chop** the meat into tiny pieces – Grandma never uses a mincer.\n3. Mix the meat and onions, and **sprinkle** pepper and cumin over them.\n4. Roll the dough out **thinly** and cut it into squares.\n5. Put a spoonful of filling on each square and close it **carefully**. It's **worth practising** this a few times – my first ones looked terrible!\n6. **Steam** the manti for 40 minutes.\n\nGrandma **refuses to use** a timer. \"You can smell when they're ready,\" she says. And she's right: when they're done, the kitchen smells **wonderful**.\n\nWe never have **leftovers**. Even when I **try to avoid eating** too many, I **can't help** having \"just one more\"."
+      },
+      "activities": [
+        {
+          "id": "a1",
+          "type": "mcq",
+          "tags": [
+            "adverbs-verb-patterns"
+          ],
+          "prompt": "Grandma cooks the manti ______.",
+          "options": [
+            "perfectly",
+            "perfect",
+            "perfection"
+          ],
+          "answer": 0,
+          "explanation": "Describes the verb: adverb."
+        },
+        {
+          "id": "a2",
+          "type": "mcq",
+          "tags": [
+            "adverbs-verb-patterns"
+          ],
+          "prompt": "When they're done, the kitchen smells ______.",
+          "options": [
+            "wonderful",
+            "wonderfully",
+            "wonder"
+          ],
+          "answer": 0,
+          "explanation": "After smell: adjective."
+        },
+        {
+          "id": "a3",
+          "type": "mcq",
+          "tags": [
+            "adverbs-verb-patterns"
+          ],
+          "prompt": "Grandma refuses ______ a timer.",
+          "options": [
+            "to use",
+            "using",
+            "use"
+          ],
+          "answer": 0,
+          "explanation": "refuse + to."
+        },
+        {
+          "id": "a4",
+          "type": "gapfill",
+          "tags": [
+            "adverbs-verb-patterns"
+          ],
+          "prompt": "It's worth ______ (practise) closing them a few times.",
+          "answers": [
+            "practising",
+            "practicing"
+          ],
+          "explanation": "be worth + -ing."
+        },
+        {
+          "id": "a5",
+          "type": "match",
+          "tags": [
+            "vocab-cookery"
+          ],
+          "prompt": "Match each word to its meaning.",
+          "pairs": [
+            [
+              "peel",
+              "take the skin off"
+            ],
+            [
+              "chop",
+              "cut into pieces"
+            ],
+            [
+              "sprinkle",
+              "drop small pieces over"
+            ],
+            [
+              "steam",
+              "cook with hot air from water"
+            ],
+            [
+              "leftovers",
+              "food kept for later"
+            ]
+          ]
+        },
+        {
+          "id": "a6",
+          "type": "mcq",
+          "tags": [
+            "reading"
+          ],
+          "prompt": "How does Grandma know when the manti are ready?",
+          "options": [
+            "She can smell it.",
+            "She uses a timer.",
+            "She looks at a recipe."
+          ],
+          "answer": 0,
+          "explanation": "\"You can smell when they're ready\"."
+        },
+        {
+          "id": "a7",
+          "type": "writing",
+          "tags": [
+            "writing-paragraph",
+            "adverbs-verb-patterns"
+          ],
+          "prompt": "Write a recipe for a dish from your family. Add a short memory about it. Use at least four cookery verbs and four adverbs.",
+          "min_words": 120,
+          "max_words": 170
+        }
+      ],
+      "exit_check": [
+        {
+          "id": "x1",
+          "type": "mcq",
+          "tags": [
+            "adverbs-verb-patterns"
+          ],
+          "prompt": "I could ______ lift the pot. It was so heavy!",
+          "options": [
+            "hardly",
+            "hard",
+            "hardy"
+          ],
+          "answer": 0,
+          "explanation": "hardly = almost not."
+        },
+        {
+          "id": "x2",
+          "type": "mcq",
+          "tags": [
+            "adverbs-verb-patterns"
+          ],
+          "prompt": "I don't feel like ______ tonight. Let's order pizza.",
+          "options": [
+            "cooking",
+            "to cook",
+            "cook"
+          ],
+          "answer": 0,
+          "explanation": "feel like + -ing."
+        },
+        {
+          "id": "x3",
+          "type": "gapfill",
+          "tags": [
+            "vocab-cookery"
+          ],
+          "prompt": "______ the onions very finely before you fry them.",
+          "answers": [
+            "Chop"
+          ],
+          "explanation": "chop = cut into pieces."
+        }
+      ]
+    },
+    {
+      "id": "B2-u08-l2",
+      "title": "Exam task: matching headings",
+      "words": [
+        "v2",
+        "v3",
+        "v5",
+        "v6",
+        "v7",
+        "v9"
+      ],
+      "input": {
+        "type": "reading",
+        "title": "Exam task: matching headings",
+        "text_md": "**The science of a perfect meal**\n\n**A** Most people think that good cooking depends on expensive ingredients. In fact, according to chefs, technique matters far more. A cheap carrot, **grated** and cooked **carefully**, can taste better than an expensive one boiled for too long.\n\n**B** Heat is the cook's most important tool. Meat cooked fast at a high temperature tastes very different from meat that has been **simmered** gently for hours. Soups and stews need patience: if they boil too **hard**, the meat becomes tough.\n\n**C** Many home cooks avoid **whisking** by hand because it seems tiring, but a fork and a little practice are enough for light, fluffy eggs. The secret is to move your wrist, not your whole arm.\n\n**D** Even simple dishes like **mashed** potatoes have rules. **Drain** the potatoes **well**, or the mash will be watery. Add warm milk, not cold, and don't mix it too long.\n\n**E** Finally, presentation matters. Scientists have found that food served on white plates seems sweeter, and that people enjoy a meal more when the vegetables are **sliced** neatly. We really do eat with our eyes first."
+      },
+      "activities": [
+        {
+          "id": "b1",
+          "type": "order",
+          "tags": [
+            "adverbs-verb-patterns"
+          ],
+          "prompt": "Put the words in the right order.",
+          "answers": [
+            "Drain the potatoes well"
+          ],
+          "explanation": "well = adverb of good."
+        },
+        {
+          "id": "b2",
+          "type": "order",
+          "tags": [
+            "adverbs-verb-patterns"
+          ],
+          "prompt": "Put the words in the right order.",
+          "answers": [
+            "Many cooks avoid whisking by hand"
+          ],
+          "explanation": "avoid + -ing."
+        },
+        {
+          "id": "b4",
+          "type": "reading",
+          "tags": [
+            "reading"
+          ],
+          "prompt": "Exam task (IELTS Reading, matching headings): choose the best heading for each paragraph of \"The science of a perfect meal\".",
+          "title": "List of headings",
+          "text_md": "i. Why the colour of the plate matters\nii. Technique is more important than price\niii. Getting a basic dish right\niv. Fast or slow?\nv. An easy skill that people fear\nvi. The history of cooking",
+          "questions": [
+            {
+              "id": "b4a",
+              "type": "mcq",
+              "tags": [
+                "reading"
+              ],
+              "prompt": "Paragraph A",
+              "options": [
+                "ii. Technique is more important than price",
+                "vi. The history of cooking",
+                "iv. Fast or slow?"
+              ],
+              "answer": 0,
+              "explanation": "\"technique matters far more\" than expensive ingredients."
+            },
+            {
+              "id": "b4b",
+              "type": "mcq",
+              "tags": [
+                "reading"
+              ],
+              "prompt": "Paragraph B",
+              "options": [
+                "iv. Fast or slow?",
+                "iii. Getting a basic dish right",
+                "ii. Technique is more important than price"
+              ],
+              "answer": 0,
+              "explanation": "It compares fast, high heat with slow simmering."
+            },
+            {
+              "id": "b4c",
+              "type": "mcq",
+              "tags": [
+                "reading"
+              ],
+              "prompt": "Paragraph C",
+              "options": [
+                "v. An easy skill that people fear",
+                "iv. Fast or slow?",
+                "i. Why the colour of the plate matters"
+              ],
+              "answer": 0,
+              "explanation": "People avoid whisking, but it only needs a little practice."
+            },
+            {
+              "id": "b4d",
+              "type": "mcq",
+              "tags": [
+                "reading"
+              ],
+              "prompt": "Paragraph D",
+              "options": [
+                "iii. Getting a basic dish right",
+                "v. An easy skill that people fear",
+                "vi. The history of cooking"
+              ],
+              "answer": 0,
+              "explanation": "Rules for a simple dish: mashed potatoes."
+            },
+            {
+              "id": "b4e",
+              "type": "mcq",
+              "tags": [
+                "reading"
+              ],
+              "prompt": "Paragraph E",
+              "options": [
+                "i. Why the colour of the plate matters",
+                "ii. Technique is more important than price",
+                "iii. Getting a basic dish right"
+              ],
+              "answer": 0,
+              "explanation": "White plates, neat slices: presentation."
+            }
+          ]
+        },
+        {
+          "id": "b3",
+          "type": "mcq",
+          "tags": [
+            "adverbs-verb-patterns"
+          ],
+          "prompt": "If the soup boils too ______, the meat becomes tough.",
+          "options": [
+            "hard",
+            "hardly",
+            "hardness"
+          ],
+          "answer": 0,
+          "explanation": "hard is both adjective and adverb."
+        },
+        {
+          "id": "b5",
+          "type": "mcq",
+          "tags": [
+            "vocab-cookery"
+          ],
+          "prompt": "______ the cheese and sprinkle it on top.",
+          "options": [
+            "Grate",
+            "Drain",
+            "Steam"
+          ],
+          "answer": 0,
+          "explanation": "grate = make tiny pieces on a metal tool."
+        },
+        {
+          "id": "b6",
+          "type": "gapfill",
+          "tags": [
+            "vocab-cookery"
+          ],
+          "prompt": "Let the stew ______ gently for two hours.",
+          "answers": [
+            "simmer"
+          ],
+          "explanation": "simmer = cook just below boiling."
+        },
+        {
+          "id": "b7",
+          "type": "writing",
+          "tags": [
+            "writing-paragraph",
+            "adverbs-verb-patterns"
+          ],
+          "prompt": "Write a paragraph with tips for a beginner cook. Use at least three adverbs and three verbs from the -ing / to lists.",
+          "min_words": 100,
+          "max_words": 150
+        }
+      ],
+      "exit_check": [
+        {
+          "id": "y1",
+          "type": "mcq",
+          "tags": [
+            "adverbs-verb-patterns"
+          ],
+          "prompt": "I can't afford ______ in restaurants every day.",
+          "options": [
+            "to eat",
+            "eating",
+            "eat"
+          ],
+          "answer": 0,
+          "explanation": "afford + to."
+        },
+        {
+          "id": "y2",
+          "type": "mcq",
+          "tags": [
+            "adverbs-verb-patterns"
+          ],
+          "prompt": "Have you been cooking a lot ______?",
+          "options": [
+            "lately",
+            "late",
+            "latest"
+          ],
+          "answer": 0,
+          "explanation": "lately = recently."
+        },
+        {
+          "id": "y3",
+          "type": "gapfill",
+          "tags": [
+            "vocab-cookery"
+          ],
+          "prompt": "______ the pasta and add the sauce.",
+          "answers": [
+            "Drain"
+          ],
+          "explanation": "drain = pour away the water."
+        }
+      ]
+    },
+    {
+      "id": "B2-u08-l3",
+      "title": "Food idioms",
+      "words": [
+        "v13",
+        "v14",
+        "v15",
+        "v16",
+        "v17",
+        "v18"
+      ],
+      "input": {
+        "type": "reading",
+        "title": "Food idioms",
+        "text_md": "**Our first dinner party**\n\nMy flatmate and I decided to cook for six friends. \"**It's a piece of cake**,\" said Laziz. \"Plov for eight people, easy!\"\n\nIt wasn't. First, we found that the carrots had **gone off**. Then Laziz put in far too much salt – he said he was **cutting down on** oil, so he added more salt \"for taste\". When the rice burned, I wanted to cry, but **it's no use** crying over burnt rice. We ordered samsas instead.\n\nThe evening was great anyway. Everyone agreed that the samsas **went** really well **with** the salad we had made. And I **couldn't help** laughing when Laziz said, \"Next time, I'll make something really simple – like a wedding cake.\" "
+      },
+      "activities": [
+        {
+          "id": "c1",
+          "type": "match",
+          "tags": [
+            "idioms-kitchen"
+          ],
+          "prompt": "Match each word to its meaning.",
+          "pairs": [
+            [
+              "it's a piece of cake",
+              "it's very easy"
+            ],
+            [
+              "go off",
+              "(food) become bad"
+            ],
+            [
+              "go with",
+              "taste good together"
+            ],
+            [
+              "cut down on",
+              "eat or use less of"
+            ],
+            [
+              "can't help",
+              "can't stop yourself"
+            ]
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "mcq",
+          "tags": [
+            "idioms-kitchen"
+          ],
+          "prompt": "Don't drink that milk. It's ______.",
+          "options": [
+            "gone off",
+            "gone with",
+            "cut down"
+          ],
+          "answer": 0,
+          "explanation": "go off = become bad."
+        },
+        {
+          "id": "c3",
+          "type": "mcq",
+          "tags": [
+            "idioms-kitchen"
+          ],
+          "prompt": "______ complaining. The shop is closed now.",
+          "options": [
+            "It's no use",
+            "It's a piece of cake",
+            "I can't help"
+          ],
+          "answer": 0,
+          "explanation": "it's no use + -ing."
+        },
+        {
+          "id": "c4",
+          "type": "gapfill",
+          "tags": [
+            "idioms-kitchen"
+          ],
+          "prompt": "My doctor told me to cut down ______ salt.",
+          "answers": [
+            "on"
+          ],
+          "explanation": "cut down on."
+        },
+        {
+          "id": "c5",
+          "type": "gapfill",
+          "tags": [
+            "idioms-kitchen"
+          ],
+          "prompt": "I can't ______ smiling when I see this photo.",
+          "answers": [
+            "help"
+          ],
+          "explanation": "can't help + -ing."
+        },
+        {
+          "id": "c6",
+          "type": "writing",
+          "tags": [
+            "writing-paragraph",
+            "idioms-kitchen"
+          ],
+          "prompt": "Write about a meal that went wrong, or about your eating habits. Use at least four expressions from this lesson.",
+          "min_words": 70,
+          "max_words": 120
+        }
+      ],
+      "exit_check": [
+        {
+          "id": "z1",
+          "type": "mcq",
+          "tags": [
+            "idioms-kitchen"
+          ],
+          "prompt": "Lemon goes well ______ fish.",
+          "options": [
+            "with",
+            "off",
+            "on"
+          ],
+          "answer": 0,
+          "explanation": "go with."
+        },
+        {
+          "id": "z2",
+          "type": "gapfill",
+          "tags": [
+            "idioms-kitchen"
+          ],
+          "prompt": "The test was a piece of ______. I finished in ten minutes.",
+          "answers": [
+            "cake"
+          ],
+          "explanation": "a piece of cake = very easy."
+        },
+        {
+          "id": "z3",
+          "type": "mcq",
+          "tags": [
+            "idioms-kitchen"
+          ],
+          "prompt": "Which means \"become bad\" (food)?",
+          "options": [
+            "go off",
+            "go with",
+            "cut down on"
+          ],
+          "answer": 0,
+          "explanation": "go off."
+        }
+      ]
+    }
+  ],
+  "unit_test": {
+    "pass_mark": 0.8,
+    "items": [
+      {
+        "id": "t1",
+        "type": "mcq",
+        "tags": [
+          "adverbs-verb-patterns"
+        ],
+        "prompt": "The bread smells ______.",
+        "options": [
+          "fresh",
+          "freshly",
+          "freshness"
+        ],
+        "answer": 0,
+        "explanation": "After smell: adjective."
+      },
+      {
+        "id": "t2",
+        "type": "mcq",
+        "tags": [
+          "adverbs-verb-patterns"
+        ],
+        "prompt": "He speaks English very ______.",
+        "options": [
+          "well",
+          "good",
+          "goodly"
+        ],
+        "answer": 0,
+        "explanation": "Adverb of good: well."
+      },
+      {
+        "id": "t3",
+        "type": "mcq",
+        "tags": [
+          "adverbs-verb-patterns"
+        ],
+        "prompt": "I'm really looking forward to ______ your new restaurant.",
+        "options": [
+          "visiting",
+          "visit",
+          "to visit"
+        ],
+        "answer": 0,
+        "explanation": "look forward to + -ing."
+      },
+      {
+        "id": "t4",
+        "type": "mcq",
+        "tags": [
+          "adverbs-verb-patterns"
+        ],
+        "prompt": "She pretended ______ the soup, but she gave it to the dog.",
+        "options": [
+          "to like",
+          "liking",
+          "like"
+        ],
+        "answer": 0,
+        "explanation": "pretend + to."
+      },
+      {
+        "id": "t5",
+        "type": "gapfill",
+        "tags": [
+          "adverbs-verb-patterns"
+        ],
+        "prompt": "This recipe is worth ______ (try).",
+        "answers": [
+          "trying"
+        ],
+        "explanation": "be worth + -ing."
+      },
+      {
+        "id": "t6",
+        "type": "gapfill",
+        "tags": [
+          "adverbs-verb-patterns"
+        ],
+        "prompt": "We managed ______ (finish) the cake before the guests arrived.",
+        "answers": [
+          "to finish"
+        ],
+        "explanation": "manage + to."
+      },
+      {
+        "id": "t7",
+        "type": "order",
+        "tags": [
+          "adverbs-verb-patterns"
+        ],
+        "prompt": "Put the words in the right order.",
+        "answers": [
+          "Cut the meat very carefully"
+        ],
+        "explanation": "Adverb after the object."
+      },
+      {
+        "id": "t8",
+        "type": "transform",
+        "tags": [
+          "adverbs-verb-patterns"
+        ],
+        "prompt": "Rewrite the sentence with the word in capitals.\n\n*He is a fast runner.* (RUNS)",
+        "answers": [
+          "He runs fast",
+          "He runs very fast"
+        ],
+        "explanation": "fast is both adjective and adverb."
+      },
+      {
+        "id": "t9",
+        "type": "match",
+        "tags": [
+          "vocab-cookery"
+        ],
+        "prompt": "Match each word to its meaning.",
+        "pairs": [
+          [
+            "slice",
+            "cut into thin pieces"
+          ],
+          [
+            "whisk",
+            "mix eggs quickly"
+          ],
+          [
+            "mash",
+            "crush until soft"
+          ],
+          [
+            "stuff",
+            "fill with food"
+          ]
+        ]
+      },
+      {
+        "id": "t10",
+        "type": "reading",
+        "tags": [
+          "reading"
+        ],
+        "prompt": "Read the text, then answer the questions.",
+        "title": "A café review",
+        "text_md": "The new café on Amir Temur Street serves simple, home-cooked food. The soups are excellent, and the stuffed peppers are worth trying. Service can be slow at lunchtime, so avoid going between 1 and 2 pm if you're in a hurry. Prices are reasonable.",
+        "questions": [
+          {
+            "id": "t10a",
+            "type": "tfng",
+            "tags": [
+              "reading"
+            ],
+            "prompt": "The writer recommends the stuffed peppers.",
+            "answer": "true",
+            "explanation": "\"the stuffed peppers are worth trying\"."
+          },
+          {
+            "id": "t10b",
+            "type": "tfng",
+            "tags": [
+              "reading"
+            ],
+            "prompt": "Service is fastest at lunchtime.",
+            "answer": "false",
+            "explanation": "\"Service can be slow at lunchtime\"."
+          },
+          {
+            "id": "t10c",
+            "type": "tfng",
+            "tags": [
+              "reading"
+            ],
+            "prompt": "The café is open on Sundays.",
+            "answer": "not given",
+            "explanation": "The text does not say."
+          }
+        ]
+      },
+      {
+        "id": "t11",
+        "type": "mcq",
+        "tags": [
+          "idioms-kitchen"
+        ],
+        "prompt": "I'm trying to ______ sugar. I only have one spoon in my tea now.",
+        "options": [
+          "cut down on",
+          "go off",
+          "go with"
+        ],
+        "answer": 0,
+        "explanation": "cut down on."
+      },
+      {
+        "id": "t12",
+        "type": "mcq",
+        "tags": [
+          "vocab-cookery"
+        ],
+        "prompt": "We had the ______ from the party for lunch the next day.",
+        "options": [
+          "leftovers",
+          "slices",
+          "drains"
+        ],
+        "answer": 0,
+        "explanation": "leftovers."
+      }
+    ]
+  }
+}
