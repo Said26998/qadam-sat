@@ -100,6 +100,7 @@ def ge_check_unit(u, level, uid):
         assert isinstance(L.get('id'), str) and L['id'] not in lids, lw + ': lesson ids must be there and different'
         lids.add(L['id'])
         assert isinstance(L.get('title'), str) and L['title'], lw + ': needs a "title"'
+        assert isinstance(L.get('words', []), list) and all(w in vids for w in L.get('words', [])), lw + ': "words" must list word ids from this unit\'s "vocabulary"'
         inp = L.get('input')
         assert isinstance(inp, dict) and isinstance(inp.get('text_md'), str) and inp['text_md'].strip(), lw + ': needs "input" with "text_md"'
         ids = set()
@@ -121,6 +122,31 @@ def ge_check_unit(u, level, uid):
         ge_check_item(it, where + ' unit_test', tids, test=True)
     for k, v in (u.get('tag_names') or {}).items():
         assert isinstance(v, str) and v, where + ': tag_names needs a name for ' + k
+
+
+def ge_check_sets(d, level):
+    where = level + '/sets.json'
+    assert d.get('level') == level and isinstance(d.get('sets'), list) and d['sets'], where + ': needs "level": "' + level + '" and a list of "sets"'
+    sids = set()
+    for n, x in enumerate(d['sets']):
+        sw = where + ' set ' + str(x.get('id', n + 1))
+        assert x.get('id') == '%s-set-%02d' % (level, n + 1), sw + ': ids must be ' + level + '-set-01, ' + level + '-set-02, … in order'
+        assert x['id'] not in sids
+        sids.add(x['id'])
+        assert isinstance(x.get('title'), str) and x['title'] and isinstance(x.get('intro', ''), str), sw + ': needs a "title"'
+        vids = set()
+        ws = x.get('words')
+        assert isinstance(ws, list) and ws, sw + ': needs "words"'
+        for v in ws:
+            assert all(isinstance(v.get(k), str) and v[k] for k in ('id', 'term', 'pos', 'meaning', 'example')), sw + ': a word needs "id", "term", "pos", "meaning" and "example"'
+            assert v['id'] not in vids, sw + ': word id ' + v['id'] + ' is used twice'
+            vids.add(v['id'])
+        ids = set()
+        pr = x.get('practice')
+        assert isinstance(pr, list) and pr, sw + ': needs "practice"'
+        for it in pr:
+            assert it.get('type') in ('mcq', 'gapfill', 'match', 'order', 'transform'), sw + ': practice items must be mcq, gapfill, match, order or transform'
+            ge_check_item(it, sw, ids)
 
 
 def ge_check_exit(x, level):
@@ -202,11 +228,37 @@ def english_content():
             open(os.path.join(dst, lv['id'], uid + '.json'), 'w', encoding='utf-8').write(raw)
             entry = {'id': u['id'], 'file': lv['id'] + '/' + uid + '.json', 'title': u['title'], 'grammar': u['grammar']['title'],
                           'v': hashlib.sha1(raw.encode()).hexdigest()[:8],
-                          'lessons': [[L['id'], L['title']] for L in u['lessons']], 'test': sum(len(it['questions']) if it['type'] == 'reading' else 1 for it in (u.get('unit_test') or {}).get('items') or []), 'pass': (u.get('unit_test') or {}).get('pass_mark', 0.8)}
+                          'lessons': [[L['id'], L['title'], L.get('words') or []] for L in u['lessons']], 'test': sum(len(it['questions']) if it['type'] == 'reading' else 1 for it in (u.get('unit_test') or {}).get('items') or []), 'pass': (u.get('unit_test') or {}).get('pass_mark', 0.8)}
             if u.get('was'):  # the unit's old id, from before it moved to another level; the page carries progress over
                 assert isinstance(u['was'], str) and u['was'] != u['id'], where_was(lv['id'], uid)
                 entry['was'] = u['was']
             units.append(entry)
+        # Word sets: extra vocabulary outside the units (english/content/<level>/sets.json), each with a word list and a short practice
+        sets = None
+        f = os.path.join(src, lv['id'], 'sets.json')
+        if os.path.exists(f):
+            try:
+                sd = json.load(open(f, encoding='utf-8'))
+            except ValueError as e:
+                raise SystemExit('english/content/' + lv['id'] + '/sets.json is not valid JSON: ' + str(e))
+            ge_check_sets(sd, lv['id'])
+            raw = json.dumps(sd, ensure_ascii=False, separators=(',', ':'))
+            os.makedirs(os.path.join(dst, lv['id']), exist_ok=True)
+            open(os.path.join(dst, lv['id'], 'sets.json'), 'w', encoding='utf-8').write(raw)
+            sets = {'file': lv['id'] + '/sets.json', 'v': hashlib.sha1(raw.encode()).hexdigest()[:8],
+                    'list': [{'id': x['id'], 'title': x['title'], 'n': len(x['words'])} for x in sd['sets']]}
+        # Every word of the level in one small file (unit id -> [id, term, part of speech, meaning, example]), for flashcard review
+        wd = {}
+        for entry in units:
+            u = json.load(open(os.path.join(src, entry['file']), encoding='utf-8'))
+            wd[u['id']] = [[v['id'], v['term'], v['pos'], v['meaning'], v.get('example', '')] for v in u.get('vocabulary') or []]
+        for x in (sd['sets'] if sets else []):
+            wd[x['id']] = [[v['id'], v['term'], v['pos'], v['meaning'], v['example']] for v in x['words']]
+        words = None
+        if any(wd.values()):
+            raw = json.dumps(wd, ensure_ascii=False, separators=(',', ':'))
+            open(os.path.join(dst, lv['id'], 'words.json'), 'w', encoding='utf-8').write(raw)
+            words = {'file': lv['id'] + '/words.json', 'v': hashlib.sha1(raw.encode()).hexdigest()[:8], 'n': sum(len(x) for x in wd.values())}
         ex = None
         if lv.get('exit_test'):
             f = os.path.join(src, lv['id'], 'exit-test.json')
@@ -220,7 +272,7 @@ def english_content():
             os.makedirs(os.path.join(dst, lv['id']), exist_ok=True)
             open(os.path.join(dst, lv['id'], 'exit-test.json'), 'w', encoding='utf-8').write(raw)
             ex = {'id': x['id'], 'file': lv['id'] + '/exit-test.json', 'v': hashlib.sha1(raw.encode()).hexdigest()[:8], 'pass': x.get('pass_mark', 0.75)}
-        out.append({'id': lv['id'], 'stage': lv['stage'], 'title': lv['title'], 'units': units, 'exit': ex})
+        out.append({'id': lv['id'], 'stage': lv['stage'], 'title': lv['title'], 'units': units, 'exit': ex, 'words': words, 'sets': sets})
     return ('const GE_INDEX = ' + json.dumps(out, ensure_ascii=False) + ';\n'
             'const GE_PLACE = ' + json.dumps(ge_placement(src, dst)) + ';')
 

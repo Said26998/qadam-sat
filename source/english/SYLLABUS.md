@@ -166,6 +166,18 @@ Each C1 unit has three lessons: two on the topic and grammar, and one on idioms 
 
 ---
 
+## Word sets
+
+Besides the units, each level has 6 **word sets** of 15 words (in `content/<level>/sets.json`), on topics the units don't cover. Each set has a word list and a short practice (three matching tasks and three gap-fills, plus a few extra questions in some sets). A finished set's words join the student's flashcard review. Set words don't repeat words taught in the units, except where the meaning is different (for example *board* in a classroom and *board* a plane).
+
+| Level | Word sets |
+|---|---|
+| A1 | Time and Dates · My Body and How I Feel · Animals and Nature · At School · Colours and Describing Things · Getting Around |
+| A2 | Make or Do? · Weather and Seasons · Jobs Around the House · Phones and Computers · Everyday Phrasal Verbs · How Do You Feel? |
+| B1 | The Many Uses of Get · Agreeing and Disagreeing · Commonly Confused Verbs · False Friends · Strong Adjectives · School and University |
+| B2 | Take, Pay, Keep and Have · Health and Medicine · Relationships · Science and Technology · Phrasal Verbs for B2 · Houses and Housing |
+| C1 | Academic Verbs · Academic Nouns and Adjectives · Linking and Hedging · Tone and Attitude · Mind and Behaviour · Law and Ethics |
+
 ## Totals and order of work
 
 | Level | Built | To write | Total |

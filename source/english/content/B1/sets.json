@@ -1,0 +1,1502 @@
+{
+  "level": "B1",
+  "sets": [
+    {
+      "id": "B1-set-01",
+      "title": "The Many Uses of Get",
+      "intro": "*Get* is one of the most common verbs in English. It can mean *receive*, *become*, *arrive* and much more.",
+      "words": [
+        {
+          "id": "v1",
+          "term": "get a message",
+          "pos": "phrase",
+          "meaning": "receive a message",
+          "example": "Did you get my message about the party?"
+        },
+        {
+          "id": "v2",
+          "term": "get tired",
+          "pos": "phrase",
+          "meaning": "become tired",
+          "example": "I get tired if I study after ten."
+        },
+        {
+          "id": "v3",
+          "term": "get home",
+          "pos": "phrase",
+          "meaning": "arrive home",
+          "example": "What time did you get home last night?"
+        },
+        {
+          "id": "v4",
+          "term": "get the bus",
+          "pos": "phrase",
+          "meaning": "travel on the bus; catch the bus",
+          "example": "I usually get the bus to school."
+        },
+        {
+          "id": "v5",
+          "term": "get lost",
+          "pos": "phrase",
+          "meaning": "not know where you are or how to find your way",
+          "example": "We got lost in the old city."
+        },
+        {
+          "id": "v6",
+          "term": "get ready",
+          "pos": "phrase",
+          "meaning": "prepare for something",
+          "example": "Get ready. We leave in five minutes."
+        },
+        {
+          "id": "v7",
+          "term": "get better",
+          "pos": "phrase",
+          "meaning": "improve; become healthy again after being ill",
+          "example": "Your English is getting better every week."
+        },
+        {
+          "id": "v8",
+          "term": "get on with",
+          "pos": "phrasal verb",
+          "meaning": "have a friendly relationship with someone",
+          "example": "I get on with all my classmates."
+        },
+        {
+          "id": "v9",
+          "term": "get over",
+          "pos": "phrasal verb",
+          "meaning": "become well or happy again after an illness or a problem",
+          "example": "It took her a month to get over the flu."
+        },
+        {
+          "id": "v10",
+          "term": "get back",
+          "pos": "phrasal verb",
+          "meaning": "return to a place",
+          "example": "When did you get back from Bukhara?"
+        },
+        {
+          "id": "v11",
+          "term": "get rid of",
+          "pos": "phrasal verb",
+          "meaning": "throw away or remove something you do not want",
+          "example": "I want to get rid of these old magazines."
+        },
+        {
+          "id": "v12",
+          "term": "get together",
+          "pos": "phrasal verb",
+          "meaning": "meet in a group",
+          "example": "Our family gets together every Friday."
+        },
+        {
+          "id": "v13",
+          "term": "get a job",
+          "pos": "phrase",
+          "meaning": "find work",
+          "example": "My cousin got a job at a bank."
+        },
+        {
+          "id": "v14",
+          "term": "get the chance",
+          "pos": "phrase",
+          "meaning": "have the opportunity to do something",
+          "example": "If you get the chance, visit Khiva."
+        },
+        {
+          "id": "v15",
+          "term": "get a lift",
+          "pos": "phrase",
+          "meaning": "travel in someone else's car",
+          "example": "Can I get a lift to the station?"
+        }
+      ],
+      "practice": [
+        {
+          "id": "m1",
+          "type": "match",
+          "tags": [
+            "words"
+          ],
+          "prompt": "Match each word to its meaning.",
+          "pairs": [
+            [
+              "get a message",
+              "receive a message"
+            ],
+            [
+              "get tired",
+              "become tired"
+            ],
+            [
+              "get home",
+              "arrive home"
+            ],
+            [
+              "get the bus",
+              "travel on the bus; catch the bus"
+            ],
+            [
+              "get lost",
+              "not know where you are or how to find your way"
+            ]
+          ]
+        },
+        {
+          "id": "m2",
+          "type": "match",
+          "tags": [
+            "words"
+          ],
+          "prompt": "Match each word to its meaning.",
+          "pairs": [
+            [
+              "get ready",
+              "prepare for something"
+            ],
+            [
+              "get better",
+              "improve; become healthy again after being ill"
+            ],
+            [
+              "get on with",
+              "have a friendly relationship with someone"
+            ],
+            [
+              "get over",
+              "become well or happy again after an illness or a problem"
+            ],
+            [
+              "get back",
+              "return to a place"
+            ]
+          ]
+        },
+        {
+          "id": "m3",
+          "type": "match",
+          "tags": [
+            "words"
+          ],
+          "prompt": "Match each word to its meaning.",
+          "pairs": [
+            [
+              "get rid of",
+              "throw away or remove something you do not want"
+            ],
+            [
+              "get together",
+              "meet in a group"
+            ],
+            [
+              "get a job",
+              "find work"
+            ],
+            [
+              "get the chance",
+              "have the opportunity to do something"
+            ],
+            [
+              "get a lift",
+              "travel in someone else's car"
+            ]
+          ]
+        },
+        {
+          "id": "g1",
+          "type": "gapfill",
+          "tags": [
+            "words"
+          ],
+          "prompt": "Complete the sentence.\n\nI ______ if I study after ten.",
+          "answers": [
+            "get tired"
+          ],
+          "explanation": "get tired: become tired."
+        },
+        {
+          "id": "g2",
+          "type": "gapfill",
+          "tags": [
+            "words"
+          ],
+          "prompt": "Complete the sentence.\n\n______. We leave in five minutes.",
+          "answers": [
+            "get ready"
+          ],
+          "explanation": "get ready: prepare for something."
+        },
+        {
+          "id": "g3",
+          "type": "gapfill",
+          "tags": [
+            "words"
+          ],
+          "prompt": "Complete the sentence.\n\nI want to ______ these old magazines.",
+          "answers": [
+            "get rid of"
+          ],
+          "explanation": "get rid of: throw away or remove something you do not want."
+        }
+      ]
+    },
+    {
+      "id": "B1-set-02",
+      "title": "Agreeing and Disagreeing",
+      "intro": "Polite phrases for discussions: saying you agree, partly agree or disagree.",
+      "words": [
+        {
+          "id": "v1",
+          "term": "I couldn't agree more",
+          "pos": "phrase",
+          "meaning": "I agree completely",
+          "example": "\"Homework should be shorter.\" \"I couldn't agree more!\""
+        },
+        {
+          "id": "v2",
+          "term": "That's a good point",
+          "pos": "phrase",
+          "meaning": "you have said something sensible",
+          "example": "That's a good point. I hadn't thought of that."
+        },
+        {
+          "id": "v3",
+          "term": "I see what you mean, but",
+          "pos": "phrase",
+          "meaning": "I understand your idea, but I see it differently",
+          "example": "I see what you mean, but the bus is cheaper."
+        },
+        {
+          "id": "v4",
+          "term": "I'm not so sure",
+          "pos": "phrase",
+          "meaning": "I partly disagree or have doubts",
+          "example": "\"Cities are safer than villages.\" \"I'm not so sure.\""
+        },
+        {
+          "id": "v5",
+          "term": "I'm afraid I disagree",
+          "pos": "phrase",
+          "meaning": "a polite way to say you do not agree",
+          "example": "I'm afraid I disagree. I think phones help us learn."
+        },
+        {
+          "id": "v6",
+          "term": "Exactly",
+          "pos": "adverb",
+          "meaning": "used to say that someone is completely right",
+          "example": "\"So we need more time?\" \"Exactly.\""
+        },
+        {
+          "id": "v7",
+          "term": "Fair enough",
+          "pos": "phrase",
+          "meaning": "that is reasonable; I accept that",
+          "example": "\"I can't come because I'm working.\" \"Fair enough.\""
+        },
+        {
+          "id": "v8",
+          "term": "It depends",
+          "pos": "phrase",
+          "meaning": "the answer changes in different situations",
+          "example": "\"Is it better to study in the morning?\" \"It depends.\""
+        },
+        {
+          "id": "v9",
+          "term": "Absolutely",
+          "pos": "adverb",
+          "meaning": "yes, completely",
+          "example": "\"Should we help them?\" \"Absolutely.\""
+        },
+        {
+          "id": "v10",
+          "term": "Not necessarily",
+          "pos": "phrase",
+          "meaning": "that is not always true",
+          "example": "\"Expensive phones are better.\" \"Not necessarily.\""
+        },
+        {
+          "id": "v11",
+          "term": "You've got a point",
+          "pos": "phrase",
+          "meaning": "what you say is partly right",
+          "example": "You've got a point, but it's still too far to walk."
+        },
+        {
+          "id": "v12",
+          "term": "On the other hand",
+          "pos": "phrase",
+          "meaning": "used to give a different side of an argument",
+          "example": "Cars are fast. On the other hand, they pollute the air."
+        },
+        {
+          "id": "v13",
+          "term": "in my opinion",
+          "pos": "phrase",
+          "meaning": "used to give your own view",
+          "example": "In my opinion, school should start later."
+        },
+        {
+          "id": "v14",
+          "term": "as far as I know",
+          "pos": "phrase",
+          "meaning": "used when you think something is true, but you are not completely sure",
+          "example": "As far as I know, the museum is open on Mondays."
+        },
+        {
+          "id": "v15",
+          "term": "to be honest",
+          "pos": "phrase",
+          "meaning": "used before you say what you really think",
+          "example": "To be honest, I didn't like the film."
+        }
+      ],
+      "practice": [
+        {
+          "id": "m1",
+          "type": "match",
+          "tags": [
+            "words"
+          ],
+          "prompt": "Match each word to its meaning.",
+          "pairs": [
+            [
+              "I couldn't agree more",
+              "I agree completely"
+            ],
+            [
+              "That's a good point",
+              "you have said something sensible"
+            ],
+            [
+              "I see what you mean, but",
+              "I understand your idea, but I see it differently"
+            ],
+            [
+              "I'm not so sure",
+              "I partly disagree or have doubts"
+            ],
+            [
+              "I'm afraid I disagree",
+              "a polite way to say you do not agree"
+            ]
+          ]
+        },
+        {
+          "id": "m2",
+          "type": "match",
+          "tags": [
+            "words"
+          ],
+          "prompt": "Match each word to its meaning.",
+          "pairs": [
+            [
+              "Exactly",
+              "used to say that someone is completely right"
+            ],
+            [
+              "Fair enough",
+              "that is reasonable; I accept that"
+            ],
+            [
+              "It depends",
+              "the answer changes in different situations"
+            ],
+            [
+              "Absolutely",
+              "yes, completely"
+            ],
+            [
+              "Not necessarily",
+              "that is not always true"
+            ]
+          ]
+        },
+        {
+          "id": "m3",
+          "type": "match",
+          "tags": [
+            "words"
+          ],
+          "prompt": "Match each word to its meaning.",
+          "pairs": [
+            [
+              "You've got a point",
+              "what you say is partly right"
+            ],
+            [
+              "On the other hand",
+              "used to give a different side of an argument"
+            ],
+            [
+              "in my opinion",
+              "used to give your own view"
+            ],
+            [
+              "as far as I know",
+              "used when you think something is true, but you are not completely sure"
+            ],
+            [
+              "to be honest",
+              "used before you say what you really think"
+            ]
+          ]
+        },
+        {
+          "id": "g1",
+          "type": "gapfill",
+          "tags": [
+            "words"
+          ],
+          "prompt": "Complete the sentence.\n\n\"Homework should be shorter.\" \"______!\"",
+          "answers": [
+            "I couldn't agree more",
+            "I could not agree more"
+          ],
+          "explanation": "I couldn't agree more: I agree completely."
+        },
+        {
+          "id": "g2",
+          "type": "gapfill",
+          "tags": [
+            "words"
+          ],
+          "prompt": "Complete the sentence.\n\n\"So we need more time?\" \"______.\"",
+          "answers": [
+            "Exactly"
+          ],
+          "explanation": "Exactly: used to say that someone is completely right."
+        },
+        {
+          "id": "g3",
+          "type": "gapfill",
+          "tags": [
+            "words"
+          ],
+          "prompt": "Complete the sentence.\n\n______, but it's still too far to walk.",
+          "answers": [
+            "You've got a point"
+          ],
+          "explanation": "You've got a point: what you say is partly right."
+        }
+      ]
+    },
+    {
+      "id": "B1-set-03",
+      "title": "Commonly Confused Verbs",
+      "intro": "Pairs of verbs that learners often mix up.",
+      "words": [
+        {
+          "id": "v1",
+          "term": "say",
+          "pos": "verb",
+          "meaning": "speak words (say something, say that…)",
+          "example": "What did she say about the trip?"
+        },
+        {
+          "id": "v2",
+          "term": "tell",
+          "pos": "verb",
+          "meaning": "give information to someone (tell someone something)",
+          "example": "Can you tell me the way to the station?"
+        },
+        {
+          "id": "v3",
+          "term": "steal",
+          "pos": "verb",
+          "meaning": "take something that belongs to someone else (steal a thing)",
+          "example": "Someone tried to steal my bike."
+        },
+        {
+          "id": "v4",
+          "term": "rob",
+          "pos": "verb",
+          "meaning": "take money or things from a person or place (rob a person or a bank)",
+          "example": "Two men robbed the shop last night."
+        },
+        {
+          "id": "v5",
+          "term": "remind",
+          "pos": "verb",
+          "meaning": "make someone remember something",
+          "example": "Please remind me to call Grandma."
+        },
+        {
+          "id": "v6",
+          "term": "bring",
+          "pos": "verb",
+          "meaning": "carry something here, to where the speaker is",
+          "example": "Bring your dictionary to the next lesson."
+        },
+        {
+          "id": "v7",
+          "term": "take",
+          "pos": "verb",
+          "meaning": "carry something there, away from where the speaker is",
+          "example": "Don't forget to take an umbrella when you go out."
+        },
+        {
+          "id": "v8",
+          "term": "rise",
+          "pos": "verb",
+          "meaning": "go up (no object: prices rise, the sun rises)",
+          "example": "The sun rises at six in summer."
+        },
+        {
+          "id": "v9",
+          "term": "raise",
+          "pos": "verb",
+          "meaning": "lift or increase something (with an object)",
+          "example": "Raise your hand if you know the answer."
+        },
+        {
+          "id": "v10",
+          "term": "beat",
+          "pos": "verb",
+          "meaning": "win against a person or team",
+          "example": "We beat the other school 3–1."
+        },
+        {
+          "id": "v11",
+          "term": "lie",
+          "pos": "verb",
+          "meaning": "be in a flat position (lie, lay, lain); say something that is not true (lie, lied)",
+          "example": "I lie on the sofa after school."
+        },
+        {
+          "id": "v12",
+          "term": "lay",
+          "pos": "verb",
+          "meaning": "put something down carefully; put plates and forks on a table",
+          "example": "Can you lay the table for dinner?"
+        },
+        {
+          "id": "v13",
+          "term": "hear",
+          "pos": "verb",
+          "meaning": "notice sounds with your ears, without trying",
+          "example": "Did you hear that noise?"
+        },
+        {
+          "id": "v14",
+          "term": "listen",
+          "pos": "verb",
+          "meaning": "pay attention to sounds (listen to)",
+          "example": "Listen to the conversation and answer the questions."
+        },
+        {
+          "id": "v15",
+          "term": "look",
+          "pos": "verb",
+          "meaning": "turn your eyes towards something (look at)",
+          "example": "Look at this photo!"
+        }
+      ],
+      "practice": [
+        {
+          "id": "m1",
+          "type": "match",
+          "tags": [
+            "words"
+          ],
+          "prompt": "Match each word to its meaning.",
+          "pairs": [
+            [
+              "say",
+              "speak words (say something, say that…)"
+            ],
+            [
+              "tell",
+              "give information to someone (tell someone something)"
+            ],
+            [
+              "steal",
+              "take something that belongs to someone else (steal a thing)"
+            ],
+            [
+              "rob",
+              "take money or things from a person or place (rob a person or a bank)"
+            ],
+            [
+              "remind",
+              "make someone remember something"
+            ]
+          ]
+        },
+        {
+          "id": "m2",
+          "type": "match",
+          "tags": [
+            "words"
+          ],
+          "prompt": "Match each word to its meaning.",
+          "pairs": [
+            [
+              "bring",
+              "carry something here, to where the speaker is"
+            ],
+            [
+              "take",
+              "carry something there, away from where the speaker is"
+            ],
+            [
+              "rise",
+              "go up (no object: prices rise, the sun rises)"
+            ],
+            [
+              "raise",
+              "lift or increase something (with an object)"
+            ],
+            [
+              "beat",
+              "win against a person or team"
+            ]
+          ]
+        },
+        {
+          "id": "m3",
+          "type": "match",
+          "tags": [
+            "words"
+          ],
+          "prompt": "Match each word to its meaning.",
+          "pairs": [
+            [
+              "lie",
+              "be in a flat position (lie, lay, lain); say something that is not true (lie, lied)"
+            ],
+            [
+              "lay",
+              "put something down carefully; put plates and forks on a table"
+            ],
+            [
+              "hear",
+              "notice sounds with your ears, without trying"
+            ],
+            [
+              "listen",
+              "pay attention to sounds (listen to)"
+            ],
+            [
+              "look",
+              "turn your eyes towards something (look at)"
+            ]
+          ]
+        },
+        {
+          "id": "g1",
+          "type": "gapfill",
+          "tags": [
+            "words"
+          ],
+          "prompt": "Complete the sentence.\n\nWhat did she ______ about the trip?",
+          "answers": [
+            "say"
+          ],
+          "explanation": "say: speak words (say something, say that…)."
+        },
+        {
+          "id": "g2",
+          "type": "gapfill",
+          "tags": [
+            "words"
+          ],
+          "prompt": "Complete the sentence.\n\n______ your dictionary to the next lesson.",
+          "answers": [
+            "bring"
+          ],
+          "explanation": "bring: carry something here, to where the speaker is."
+        },
+        {
+          "id": "g3",
+          "type": "gapfill",
+          "tags": [
+            "words"
+          ],
+          "prompt": "Complete the sentence.\n\nI ______ on the sofa after school.",
+          "answers": [
+            "lie"
+          ],
+          "explanation": "lie: be in a flat position (lie, lay, lain); say something that is not true (lie, lied)."
+        },
+        {
+          "id": "x1",
+          "type": "mcq",
+          "tags": [
+            "words"
+          ],
+          "prompt": "Someone ______ my wallet on the bus.",
+          "options": [
+            "stole",
+            "robbed"
+          ],
+          "answer": 0,
+          "explanation": "steal a thing; rob a person or a place."
+        },
+        {
+          "id": "x2",
+          "type": "mcq",
+          "tags": [
+            "words"
+          ],
+          "prompt": "Could you ______ me what time it is?",
+          "options": [
+            "tell",
+            "say"
+          ],
+          "answer": 0,
+          "explanation": "tell someone something."
+        }
+      ]
+    },
+    {
+      "id": "B1-set-04",
+      "title": "False Friends",
+      "intro": "English words that look like Russian or Uzbek words but mean something different. Be careful!",
+      "words": [
+        {
+          "id": "v1",
+          "term": "actual",
+          "pos": "adjective",
+          "meaning": "real or exact (not \"current\" or \"important now\")",
+          "example": "The actual price was higher than in the advert."
+        },
+        {
+          "id": "v2",
+          "term": "magazine",
+          "pos": "noun",
+          "meaning": "a thin book with articles and photos, published every week or month (not a shop)",
+          "example": "I read a science magazine every month."
+        },
+        {
+          "id": "v3",
+          "term": "fabric",
+          "pos": "noun",
+          "meaning": "cloth used for making clothes (not a factory)",
+          "example": "This dress is made of silk fabric."
+        },
+        {
+          "id": "v4",
+          "term": "accurate",
+          "pos": "adjective",
+          "meaning": "correct and exact (not \"neat\" or \"tidy\")",
+          "example": "Is your watch accurate?"
+        },
+        {
+          "id": "v5",
+          "term": "sympathetic",
+          "pos": "adjective",
+          "meaning": "showing that you understand someone's problems (not \"good-looking\")",
+          "example": "My teacher was very sympathetic when I was ill."
+        },
+        {
+          "id": "v6",
+          "term": "decade",
+          "pos": "noun",
+          "meaning": "a period of ten years (not ten days)",
+          "example": "The city has changed a lot in the last decade."
+        },
+        {
+          "id": "v7",
+          "term": "prospect",
+          "pos": "noun",
+          "meaning": "the chance that something will happen in the future (not a wide street)",
+          "example": "The prospect of a holiday made us happy."
+        },
+        {
+          "id": "v8",
+          "term": "cabinet",
+          "pos": "noun",
+          "meaning": "a cupboard with shelves or drawers; also the group of top ministers in a government (not an office)",
+          "example": "The medicine is in the bathroom cabinet."
+        },
+        {
+          "id": "v9",
+          "term": "conductor",
+          "pos": "noun",
+          "meaning": "a person who leads an orchestra (on a bus, this job is now rare)",
+          "example": "The conductor bowed to the audience."
+        },
+        {
+          "id": "v10",
+          "term": "familiar",
+          "pos": "adjective",
+          "meaning": "known to you because you have seen or heard it before (not \"too friendly\")",
+          "example": "His face looks familiar."
+        },
+        {
+          "id": "v11",
+          "term": "artist",
+          "pos": "noun",
+          "meaning": "a person who paints or draws pictures (an actor is a performer, not usually an artist)",
+          "example": "The artist painted a portrait of my grandmother."
+        },
+        {
+          "id": "v12",
+          "term": "chef",
+          "pos": "noun",
+          "meaning": "the main cook in a restaurant (not a boss)",
+          "example": "The chef makes the best plov in town."
+        },
+        {
+          "id": "v13",
+          "term": "lyrics",
+          "pos": "noun",
+          "meaning": "the words of a song (not poetry in general)",
+          "example": "I know all the lyrics of this song."
+        },
+        {
+          "id": "v14",
+          "term": "pathetic",
+          "pos": "adjective",
+          "meaning": "so bad or weak that it makes you feel sorry or annoyed (not \"emotional\" or \"grand\")",
+          "example": "What a pathetic excuse!"
+        },
+        {
+          "id": "v15",
+          "term": "complexion",
+          "pos": "noun",
+          "meaning": "the natural colour and condition of the skin on your face (not body size)",
+          "example": "She has a clear complexion."
+        }
+      ],
+      "practice": [
+        {
+          "id": "m1",
+          "type": "match",
+          "tags": [
+            "words"
+          ],
+          "prompt": "Match each word to its meaning.",
+          "pairs": [
+            [
+              "actual",
+              "real or exact (not \"current\" or \"important now\")"
+            ],
+            [
+              "magazine",
+              "a thin book with articles and photos, published every week or month (not a shop)"
+            ],
+            [
+              "fabric",
+              "cloth used for making clothes (not a factory)"
+            ],
+            [
+              "accurate",
+              "correct and exact (not \"neat\" or \"tidy\")"
+            ],
+            [
+              "sympathetic",
+              "showing that you understand someone's problems (not \"good-looking\")"
+            ]
+          ]
+        },
+        {
+          "id": "m2",
+          "type": "match",
+          "tags": [
+            "words"
+          ],
+          "prompt": "Match each word to its meaning.",
+          "pairs": [
+            [
+              "decade",
+              "a period of ten years (not ten days)"
+            ],
+            [
+              "prospect",
+              "the chance that something will happen in the future (not a wide street)"
+            ],
+            [
+              "cabinet",
+              "a cupboard with shelves or drawers; also the group of top ministers in a government (not an office)"
+            ],
+            [
+              "conductor",
+              "a person who leads an orchestra (on a bus, this job is now rare)"
+            ],
+            [
+              "familiar",
+              "known to you because you have seen or heard it before (not \"too friendly\")"
+            ]
+          ]
+        },
+        {
+          "id": "m3",
+          "type": "match",
+          "tags": [
+            "words"
+          ],
+          "prompt": "Match each word to its meaning.",
+          "pairs": [
+            [
+              "artist",
+              "a person who paints or draws pictures (an actor is a performer, not usually an artist)"
+            ],
+            [
+              "chef",
+              "the main cook in a restaurant (not a boss)"
+            ],
+            [
+              "lyrics",
+              "the words of a song (not poetry in general)"
+            ],
+            [
+              "pathetic",
+              "so bad or weak that it makes you feel sorry or annoyed (not \"emotional\" or \"grand\")"
+            ],
+            [
+              "complexion",
+              "the natural colour and condition of the skin on your face (not body size)"
+            ]
+          ]
+        },
+        {
+          "id": "g1",
+          "type": "gapfill",
+          "tags": [
+            "words"
+          ],
+          "prompt": "Complete the sentence.\n\nThe ______ price was higher than in the advert.",
+          "answers": [
+            "actual"
+          ],
+          "explanation": "actual: real or exact (not \"current\" or \"important now\")."
+        },
+        {
+          "id": "g2",
+          "type": "gapfill",
+          "tags": [
+            "words"
+          ],
+          "prompt": "Complete the sentence.\n\nThe city has changed a lot in the last ______.",
+          "answers": [
+            "decade"
+          ],
+          "explanation": "decade: a period of ten years (not ten days)."
+        },
+        {
+          "id": "g3",
+          "type": "gapfill",
+          "tags": [
+            "words"
+          ],
+          "prompt": "Complete the sentence.\n\nThe ______ painted a portrait of my grandmother.",
+          "answers": [
+            "artist"
+          ],
+          "explanation": "artist: a person who paints or draws pictures (an actor is a performer, not usually an artist)."
+        }
+      ]
+    },
+    {
+      "id": "B1-set-05",
+      "title": "Strong Adjectives",
+      "intro": "Strong adjectives mean \"very + adjective\". Use *absolutely* or *really* with them, not *very*.",
+      "words": [
+        {
+          "id": "v1",
+          "term": "huge",
+          "pos": "adjective",
+          "meaning": "very big",
+          "example": "They live in a huge house."
+        },
+        {
+          "id": "v2",
+          "term": "tiny",
+          "pos": "adjective",
+          "meaning": "very small",
+          "example": "The kitten is tiny."
+        },
+        {
+          "id": "v3",
+          "term": "enormous",
+          "pos": "adjective",
+          "meaning": "extremely big",
+          "example": "We ate an enormous plate of plov."
+        },
+        {
+          "id": "v4",
+          "term": "awful",
+          "pos": "adjective",
+          "meaning": "very bad",
+          "example": "The weather was awful all week."
+        },
+        {
+          "id": "v5",
+          "term": "brilliant",
+          "pos": "adjective",
+          "meaning": "very good; very clever",
+          "example": "What a brilliant idea!"
+        },
+        {
+          "id": "v6",
+          "term": "delighted",
+          "pos": "adjective",
+          "meaning": "very pleased",
+          "example": "I was delighted with my present."
+        },
+        {
+          "id": "v7",
+          "term": "furious",
+          "pos": "adjective",
+          "meaning": "very angry",
+          "example": "My dad was furious when he saw the car."
+        },
+        {
+          "id": "v8",
+          "term": "exhausted",
+          "pos": "adjective",
+          "meaning": "very tired",
+          "example": "After the marathon I was exhausted."
+        },
+        {
+          "id": "v9",
+          "term": "starving",
+          "pos": "adjective",
+          "meaning": "very hungry",
+          "example": "I'm starving! Is dinner ready?"
+        },
+        {
+          "id": "v10",
+          "term": "terrified",
+          "pos": "adjective",
+          "meaning": "very frightened",
+          "example": "She is terrified of spiders."
+        },
+        {
+          "id": "v11",
+          "term": "hilarious",
+          "pos": "adjective",
+          "meaning": "very funny",
+          "example": "The film was hilarious."
+        },
+        {
+          "id": "v12",
+          "term": "fascinating",
+          "pos": "adjective",
+          "meaning": "very interesting",
+          "example": "The museum was fascinating."
+        },
+        {
+          "id": "v13",
+          "term": "filthy",
+          "pos": "adjective",
+          "meaning": "very dirty",
+          "example": "Take off your boots. They are filthy!"
+        },
+        {
+          "id": "v14",
+          "term": "gorgeous",
+          "pos": "adjective",
+          "meaning": "very beautiful",
+          "example": "What a gorgeous view!"
+        },
+        {
+          "id": "v15",
+          "term": "thrilled",
+          "pos": "adjective",
+          "meaning": "very excited and happy",
+          "example": "She was thrilled to win first prize."
+        }
+      ],
+      "practice": [
+        {
+          "id": "m1",
+          "type": "match",
+          "tags": [
+            "words"
+          ],
+          "prompt": "Match each word to its meaning.",
+          "pairs": [
+            [
+              "huge",
+              "very big"
+            ],
+            [
+              "tiny",
+              "very small"
+            ],
+            [
+              "enormous",
+              "extremely big"
+            ],
+            [
+              "awful",
+              "very bad"
+            ],
+            [
+              "brilliant",
+              "very good; very clever"
+            ]
+          ]
+        },
+        {
+          "id": "m2",
+          "type": "match",
+          "tags": [
+            "words"
+          ],
+          "prompt": "Match each word to its meaning.",
+          "pairs": [
+            [
+              "delighted",
+              "very pleased"
+            ],
+            [
+              "furious",
+              "very angry"
+            ],
+            [
+              "exhausted",
+              "very tired"
+            ],
+            [
+              "starving",
+              "very hungry"
+            ],
+            [
+              "terrified",
+              "very frightened"
+            ]
+          ]
+        },
+        {
+          "id": "m3",
+          "type": "match",
+          "tags": [
+            "words"
+          ],
+          "prompt": "Match each word to its meaning.",
+          "pairs": [
+            [
+              "hilarious",
+              "very funny"
+            ],
+            [
+              "fascinating",
+              "very interesting"
+            ],
+            [
+              "filthy",
+              "very dirty"
+            ],
+            [
+              "gorgeous",
+              "very beautiful"
+            ],
+            [
+              "thrilled",
+              "very excited and happy"
+            ]
+          ]
+        },
+        {
+          "id": "g1",
+          "type": "gapfill",
+          "tags": [
+            "words"
+          ],
+          "prompt": "Complete the sentence.\n\nThey live in a ______ house.",
+          "answers": [
+            "huge"
+          ],
+          "explanation": "huge: very big."
+        },
+        {
+          "id": "g2",
+          "type": "gapfill",
+          "tags": [
+            "words"
+          ],
+          "prompt": "Complete the sentence.\n\nI was ______ with my present.",
+          "answers": [
+            "delighted"
+          ],
+          "explanation": "delighted: very pleased."
+        },
+        {
+          "id": "g3",
+          "type": "gapfill",
+          "tags": [
+            "words"
+          ],
+          "prompt": "Complete the sentence.\n\nThe film was ______.",
+          "answers": [
+            "hilarious"
+          ],
+          "explanation": "hilarious: very funny."
+        },
+        {
+          "id": "x1",
+          "type": "mcq",
+          "tags": [
+            "words"
+          ],
+          "prompt": "The film was absolutely ______. I laughed all the way through.",
+          "options": [
+            "hilarious",
+            "funny"
+          ],
+          "answer": 0,
+          "explanation": "Use *absolutely* with strong adjectives: *absolutely hilarious*, but *very funny*."
+        },
+        {
+          "id": "x2",
+          "type": "mcq",
+          "tags": [
+            "words"
+          ],
+          "prompt": "After the long walk we were ______ exhausted.",
+          "options": [
+            "really",
+            "very"
+          ],
+          "answer": 0,
+          "explanation": "Strong adjectives go with *really* or *absolutely*, not *very*."
+        }
+      ]
+    },
+    {
+      "id": "B1-set-06",
+      "title": "School and University",
+      "intro": "Words for studying at school, college and university.",
+      "words": [
+        {
+          "id": "v1",
+          "term": "primary school",
+          "pos": "noun",
+          "meaning": "a school for children aged about 6 to 11",
+          "example": "My little brother is at primary school."
+        },
+        {
+          "id": "v2",
+          "term": "secondary school",
+          "pos": "noun",
+          "meaning": "a school for children aged about 11 to 18",
+          "example": "She teaches maths at a secondary school."
+        },
+        {
+          "id": "v3",
+          "term": "lecture",
+          "pos": "noun",
+          "meaning": "a talk to students about a subject, especially at university",
+          "example": "The lecture starts at nine."
+        },
+        {
+          "id": "v4",
+          "term": "assignment",
+          "pos": "noun",
+          "meaning": "a piece of work given to a student",
+          "example": "I have to finish my history assignment."
+        },
+        {
+          "id": "v5",
+          "term": "essay",
+          "pos": "noun",
+          "meaning": "a short piece of writing on one subject",
+          "example": "Write an essay of 250 words."
+        },
+        {
+          "id": "v6",
+          "term": "scholarship",
+          "pos": "noun",
+          "meaning": "money given to a good student to pay for their studies",
+          "example": "She won a scholarship to study abroad."
+        },
+        {
+          "id": "v7",
+          "term": "attendance",
+          "pos": "noun",
+          "meaning": "being present at school or lessons",
+          "example": "Good attendance is important for good marks."
+        },
+        {
+          "id": "v8",
+          "term": "enrol",
+          "pos": "verb",
+          "meaning": "officially join a school, course or university",
+          "example": "You can enrol on the course online."
+        },
+        {
+          "id": "v9",
+          "term": "curriculum",
+          "pos": "noun",
+          "meaning": "all the subjects taught at a school",
+          "example": "English is part of the curriculum from first grade."
+        },
+        {
+          "id": "v10",
+          "term": "tutor",
+          "pos": "noun",
+          "meaning": "a teacher who teaches one student or a small group",
+          "example": "He has a maths tutor twice a week."
+        },
+        {
+          "id": "v11",
+          "term": "certificate",
+          "pos": "noun",
+          "meaning": "an official paper that shows you have passed an exam or a course",
+          "example": "You get a certificate at the end of the course."
+        },
+        {
+          "id": "v12",
+          "term": "cheat",
+          "pos": "verb",
+          "meaning": "break the rules in a test or game to get an advantage",
+          "example": "Don't cheat in the exam."
+        },
+        {
+          "id": "v13",
+          "term": "hand in",
+          "pos": "phrasal verb",
+          "meaning": "give finished work to the person who asked for it, such as a teacher",
+          "example": "Hand in your essays on Monday."
+        },
+        {
+          "id": "v14",
+          "term": "fall behind",
+          "pos": "phrasal verb",
+          "meaning": "not do as much as you should; be slower than others",
+          "example": "He was ill and fell behind with his work."
+        },
+        {
+          "id": "v15",
+          "term": "catch up",
+          "pos": "phrasal verb",
+          "meaning": "reach the same level as others after falling behind",
+          "example": "I need to catch up after the holidays."
+        }
+      ],
+      "practice": [
+        {
+          "id": "m1",
+          "type": "match",
+          "tags": [
+            "words"
+          ],
+          "prompt": "Match each word to its meaning.",
+          "pairs": [
+            [
+              "primary school",
+              "a school for children aged about 6 to 11"
+            ],
+            [
+              "secondary school",
+              "a school for children aged about 11 to 18"
+            ],
+            [
+              "lecture",
+              "a talk to students about a subject, especially at university"
+            ],
+            [
+              "assignment",
+              "a piece of work given to a student"
+            ],
+            [
+              "essay",
+              "a short piece of writing on one subject"
+            ]
+          ]
+        },
+        {
+          "id": "m2",
+          "type": "match",
+          "tags": [
+            "words"
+          ],
+          "prompt": "Match each word to its meaning.",
+          "pairs": [
+            [
+              "scholarship",
+              "money given to a good student to pay for their studies"
+            ],
+            [
+              "attendance",
+              "being present at school or lessons"
+            ],
+            [
+              "enrol",
+              "officially join a school, course or university"
+            ],
+            [
+              "curriculum",
+              "all the subjects taught at a school"
+            ],
+            [
+              "tutor",
+              "a teacher who teaches one student or a small group"
+            ]
+          ]
+        },
+        {
+          "id": "m3",
+          "type": "match",
+          "tags": [
+            "words"
+          ],
+          "prompt": "Match each word to its meaning.",
+          "pairs": [
+            [
+              "certificate",
+              "an official paper that shows you have passed an exam or a course"
+            ],
+            [
+              "cheat",
+              "break the rules in a test or game to get an advantage"
+            ],
+            [
+              "hand in",
+              "give finished work to the person who asked for it, such as a teacher"
+            ],
+            [
+              "fall behind",
+              "not do as much as you should; be slower than others"
+            ],
+            [
+              "catch up",
+              "reach the same level as others after falling behind"
+            ]
+          ]
+        },
+        {
+          "id": "g1",
+          "type": "gapfill",
+          "tags": [
+            "words"
+          ],
+          "prompt": "Complete the sentence.\n\nMy little brother is at ______.",
+          "answers": [
+            "primary school"
+          ],
+          "explanation": "primary school: a school for children aged about 6 to 11."
+        },
+        {
+          "id": "g2",
+          "type": "gapfill",
+          "tags": [
+            "words"
+          ],
+          "prompt": "Complete the sentence.\n\nShe won a ______ to study abroad.",
+          "answers": [
+            "scholarship"
+          ],
+          "explanation": "scholarship: money given to a good student to pay for their studies."
+        },
+        {
+          "id": "g3",
+          "type": "gapfill",
+          "tags": [
+            "words"
+          ],
+          "prompt": "Complete the sentence.\n\nYou get a ______ at the end of the course.",
+          "answers": [
+            "certificate"
+          ],
+          "explanation": "certificate: an official paper that shows you have passed an exam or a course."
+        }
+      ]
+    }
+  ]
+}

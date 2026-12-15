@@ -1,0 +1,1445 @@
+{
+  "level": "C1",
+  "sets": [
+    {
+      "id": "C1-set-01",
+      "title": "Academic Verbs",
+      "intro": "Verbs you will meet again and again in academic texts, IELTS essays and SAT passages.",
+      "words": [
+        {
+          "id": "v1",
+          "term": "analyse",
+          "pos": "verb",
+          "meaning": "examine something in detail to understand it",
+          "example": "The researchers analysed data from 2,000 students."
+        },
+        {
+          "id": "v2",
+          "term": "assess",
+          "pos": "verb",
+          "meaning": "judge the quality, size or value of something",
+          "example": "Teachers assess each essay using the same criteria."
+        },
+        {
+          "id": "v3",
+          "term": "attribute",
+          "pos": "verb",
+          "meaning": "say that something is caused by something else (attribute A to B)",
+          "example": "She attributes her success to hard work."
+        },
+        {
+          "id": "v4",
+          "term": "constitute",
+          "pos": "verb",
+          "meaning": "form or make up something",
+          "example": "Women constitute over half of the workforce."
+        },
+        {
+          "id": "v5",
+          "term": "derive",
+          "pos": "verb",
+          "meaning": "get something from a source",
+          "example": "Many English words derive from Latin."
+        },
+        {
+          "id": "v6",
+          "term": "emphasise",
+          "pos": "verb",
+          "meaning": "show that something is especially important",
+          "example": "The report emphasises the need for clean water."
+        },
+        {
+          "id": "v7",
+          "term": "facilitate",
+          "pos": "verb",
+          "meaning": "make an action or process easier",
+          "example": "The new software will facilitate communication between teams."
+        },
+        {
+          "id": "v8",
+          "term": "illustrate",
+          "pos": "verb",
+          "meaning": "explain or show something with examples or pictures",
+          "example": "The graph illustrates the rise in prices."
+        },
+        {
+          "id": "v9",
+          "term": "imply",
+          "pos": "verb",
+          "meaning": "suggest something without saying it directly",
+          "example": "His silence seemed to imply that he agreed."
+        },
+        {
+          "id": "v10",
+          "term": "infer",
+          "pos": "verb",
+          "meaning": "reach an opinion from the information you have",
+          "example": "What can we infer from the last paragraph?"
+        },
+        {
+          "id": "v11",
+          "term": "interpret",
+          "pos": "verb",
+          "meaning": "explain the meaning of something",
+          "example": "Historians interpret the evidence in different ways."
+        },
+        {
+          "id": "v12",
+          "term": "justify",
+          "pos": "verb",
+          "meaning": "give good reasons for a decision or action",
+          "example": "How can they justify such a high price?"
+        },
+        {
+          "id": "v13",
+          "term": "maintain",
+          "pos": "verb",
+          "meaning": "continue to say firmly that something is true",
+          "example": "He maintains that he was at home that evening."
+        },
+        {
+          "id": "v14",
+          "term": "yield",
+          "pos": "verb",
+          "meaning": "produce a result or crop",
+          "example": "The experiment did not yield any useful results."
+        },
+        {
+          "id": "v15",
+          "term": "refute",
+          "pos": "verb",
+          "meaning": "prove that a statement or idea is wrong",
+          "example": "New evidence refutes the old theory."
+        }
+      ],
+      "practice": [
+        {
+          "id": "m1",
+          "type": "match",
+          "tags": [
+            "words"
+          ],
+          "prompt": "Match each word to its meaning.",
+          "pairs": [
+            [
+              "analyse",
+              "examine something in detail to understand it"
+            ],
+            [
+              "assess",
+              "judge the quality, size or value of something"
+            ],
+            [
+              "attribute",
+              "say that something is caused by something else (attribute A to B)"
+            ],
+            [
+              "constitute",
+              "form or make up something"
+            ],
+            [
+              "derive",
+              "get something from a source"
+            ]
+          ]
+        },
+        {
+          "id": "m2",
+          "type": "match",
+          "tags": [
+            "words"
+          ],
+          "prompt": "Match each word to its meaning.",
+          "pairs": [
+            [
+              "emphasise",
+              "show that something is especially important"
+            ],
+            [
+              "facilitate",
+              "make an action or process easier"
+            ],
+            [
+              "illustrate",
+              "explain or show something with examples or pictures"
+            ],
+            [
+              "imply",
+              "suggest something without saying it directly"
+            ],
+            [
+              "infer",
+              "reach an opinion from the information you have"
+            ]
+          ]
+        },
+        {
+          "id": "m3",
+          "type": "match",
+          "tags": [
+            "words"
+          ],
+          "prompt": "Match each word to its meaning.",
+          "pairs": [
+            [
+              "interpret",
+              "explain the meaning of something"
+            ],
+            [
+              "justify",
+              "give good reasons for a decision or action"
+            ],
+            [
+              "maintain",
+              "continue to say firmly that something is true"
+            ],
+            [
+              "yield",
+              "produce a result or crop"
+            ],
+            [
+              "refute",
+              "prove that a statement or idea is wrong"
+            ]
+          ]
+        },
+        {
+          "id": "g1",
+          "type": "gapfill",
+          "tags": [
+            "words"
+          ],
+          "prompt": "Complete the sentence.\n\nTeachers ______ each essay using the same criteria.",
+          "answers": [
+            "assess"
+          ],
+          "explanation": "assess: judge the quality, size or value of something."
+        },
+        {
+          "id": "g2",
+          "type": "gapfill",
+          "tags": [
+            "words"
+          ],
+          "prompt": "Complete the sentence.\n\nThe new software will ______ communication between teams.",
+          "answers": [
+            "facilitate"
+          ],
+          "explanation": "facilitate: make an action or process easier."
+        },
+        {
+          "id": "g3",
+          "type": "gapfill",
+          "tags": [
+            "words"
+          ],
+          "prompt": "Complete the sentence.\n\nHistorians ______ the evidence in different ways.",
+          "answers": [
+            "interpret"
+          ],
+          "explanation": "interpret: explain the meaning of something."
+        }
+      ]
+    },
+    {
+      "id": "C1-set-02",
+      "title": "Academic Nouns and Adjectives",
+      "intro": "Words for describing research, arguments and evidence.",
+      "words": [
+        {
+          "id": "v1",
+          "term": "hypothesis",
+          "pos": "noun",
+          "meaning": "an idea that is suggested as an explanation but not yet proved",
+          "example": "The results supported their hypothesis."
+        },
+        {
+          "id": "v2",
+          "term": "criteria",
+          "pos": "noun",
+          "meaning": "standards used to judge something (singular: criterion)",
+          "example": "The judges used three criteria: originality, skill and effort."
+        },
+        {
+          "id": "v3",
+          "term": "phenomenon",
+          "pos": "noun",
+          "meaning": "something that happens or exists, especially something unusual (plural: phenomena)",
+          "example": "The northern lights are a natural phenomenon."
+        },
+        {
+          "id": "v4",
+          "term": "framework",
+          "pos": "noun",
+          "meaning": "a set of ideas or rules used to plan or decide something",
+          "example": "The course provides a framework for further study."
+        },
+        {
+          "id": "v5",
+          "term": "methodology",
+          "pos": "noun",
+          "meaning": "the methods used in a piece of research",
+          "example": "The study was criticised for its weak methodology."
+        },
+        {
+          "id": "v6",
+          "term": "rationale",
+          "pos": "noun",
+          "meaning": "the reasons for a decision or plan",
+          "example": "The rationale for the new rule was never explained."
+        },
+        {
+          "id": "v7",
+          "term": "implication",
+          "pos": "noun",
+          "meaning": "a possible effect or result of an action or decision",
+          "example": "The findings have serious implications for public health."
+        },
+        {
+          "id": "v8",
+          "term": "coherent",
+          "pos": "adjective",
+          "meaning": "clear and logical, with parts that connect well",
+          "example": "Her argument was coherent and well supported."
+        },
+        {
+          "id": "v9",
+          "term": "comprehensive",
+          "pos": "adjective",
+          "meaning": "including everything or nearly everything",
+          "example": "The guide gives a comprehensive list of museums."
+        },
+        {
+          "id": "v10",
+          "term": "empirical",
+          "pos": "adjective",
+          "meaning": "based on observation or experiments, not theory",
+          "example": "There is little empirical evidence for the claim."
+        },
+        {
+          "id": "v11",
+          "term": "inherent",
+          "pos": "adjective",
+          "meaning": "existing as a natural, basic part of something",
+          "example": "Every sport has some inherent risk."
+        },
+        {
+          "id": "v12",
+          "term": "plausible",
+          "pos": "adjective",
+          "meaning": "seeming likely to be true",
+          "example": "His excuse sounded plausible, but nobody believed it."
+        },
+        {
+          "id": "v13",
+          "term": "subsequent",
+          "pos": "adjective",
+          "meaning": "happening after something else",
+          "example": "Subsequent studies confirmed the results."
+        },
+        {
+          "id": "v14",
+          "term": "substantial",
+          "pos": "adjective",
+          "meaning": "large in amount or importance",
+          "example": "The city received a substantial amount of money for the project."
+        },
+        {
+          "id": "v15",
+          "term": "viable",
+          "pos": "adjective",
+          "meaning": "able to work successfully",
+          "example": "Solar power is now a viable alternative to coal."
+        }
+      ],
+      "practice": [
+        {
+          "id": "m1",
+          "type": "match",
+          "tags": [
+            "words"
+          ],
+          "prompt": "Match each word to its meaning.",
+          "pairs": [
+            [
+              "hypothesis",
+              "an idea that is suggested as an explanation but not yet proved"
+            ],
+            [
+              "criteria",
+              "standards used to judge something (singular: criterion)"
+            ],
+            [
+              "phenomenon",
+              "something that happens or exists, especially something unusual (plural: phenomena)"
+            ],
+            [
+              "framework",
+              "a set of ideas or rules used to plan or decide something"
+            ],
+            [
+              "methodology",
+              "the methods used in a piece of research"
+            ]
+          ]
+        },
+        {
+          "id": "m2",
+          "type": "match",
+          "tags": [
+            "words"
+          ],
+          "prompt": "Match each word to its meaning.",
+          "pairs": [
+            [
+              "rationale",
+              "the reasons for a decision or plan"
+            ],
+            [
+              "implication",
+              "a possible effect or result of an action or decision"
+            ],
+            [
+              "coherent",
+              "clear and logical, with parts that connect well"
+            ],
+            [
+              "comprehensive",
+              "including everything or nearly everything"
+            ],
+            [
+              "empirical",
+              "based on observation or experiments, not theory"
+            ]
+          ]
+        },
+        {
+          "id": "m3",
+          "type": "match",
+          "tags": [
+            "words"
+          ],
+          "prompt": "Match each word to its meaning.",
+          "pairs": [
+            [
+              "inherent",
+              "existing as a natural, basic part of something"
+            ],
+            [
+              "plausible",
+              "seeming likely to be true"
+            ],
+            [
+              "subsequent",
+              "happening after something else"
+            ],
+            [
+              "substantial",
+              "large in amount or importance"
+            ],
+            [
+              "viable",
+              "able to work successfully"
+            ]
+          ]
+        },
+        {
+          "id": "g1",
+          "type": "gapfill",
+          "tags": [
+            "words"
+          ],
+          "prompt": "Complete the sentence.\n\nThe results supported their ______.",
+          "answers": [
+            "hypothesis"
+          ],
+          "explanation": "hypothesis: an idea that is suggested as an explanation but not yet proved."
+        },
+        {
+          "id": "g2",
+          "type": "gapfill",
+          "tags": [
+            "words"
+          ],
+          "prompt": "Complete the sentence.\n\nThe ______ for the new rule was never explained.",
+          "answers": [
+            "rationale"
+          ],
+          "explanation": "rationale: the reasons for a decision or plan."
+        },
+        {
+          "id": "g3",
+          "type": "gapfill",
+          "tags": [
+            "words"
+          ],
+          "prompt": "Complete the sentence.\n\nEvery sport has some ______ risk.",
+          "answers": [
+            "inherent"
+          ],
+          "explanation": "inherent: existing as a natural, basic part of something."
+        }
+      ]
+    },
+    {
+      "id": "C1-set-03",
+      "title": "Linking and Hedging",
+      "intro": "Formal linkers for essays, and phrases that make a claim more careful (hedging).",
+      "words": [
+        {
+          "id": "v1",
+          "term": "nevertheless",
+          "pos": "adverb",
+          "meaning": "despite what has just been said",
+          "example": "The plan was expensive. Nevertheless, it was approved."
+        },
+        {
+          "id": "v2",
+          "term": "whereas",
+          "pos": "conjunction",
+          "meaning": "used to compare two different facts",
+          "example": "Some students prefer mornings, whereas others work better at night."
+        },
+        {
+          "id": "v3",
+          "term": "hence",
+          "pos": "adverb",
+          "meaning": "for this reason; therefore",
+          "example": "The roads were icy, hence the delay."
+        },
+        {
+          "id": "v4",
+          "term": "thereby",
+          "pos": "adverb",
+          "meaning": "as a result of this action",
+          "example": "The city closed the centre to cars, thereby reducing pollution."
+        },
+        {
+          "id": "v5",
+          "term": "albeit",
+          "pos": "conjunction",
+          "meaning": "although (followed by an adjective or a phrase, not a full clause)",
+          "example": "The project succeeded, albeit slowly."
+        },
+        {
+          "id": "v6",
+          "term": "notwithstanding",
+          "pos": "preposition",
+          "meaning": "despite (formal)",
+          "example": "Notwithstanding the weather, the event was a success."
+        },
+        {
+          "id": "v7",
+          "term": "consequently",
+          "pos": "adverb",
+          "meaning": "as a result",
+          "example": "He missed the bus and consequently arrived late."
+        },
+        {
+          "id": "v8",
+          "term": "by contrast",
+          "pos": "phrase",
+          "meaning": "used to show a clear difference",
+          "example": "The north is wet. By contrast, the south is very dry."
+        },
+        {
+          "id": "v9",
+          "term": "in light of",
+          "pos": "phrase",
+          "meaning": "because of; after thinking about",
+          "example": "In light of the new evidence, the case was reopened."
+        },
+        {
+          "id": "v10",
+          "term": "with regard to",
+          "pos": "phrase",
+          "meaning": "about; concerning (formal)",
+          "example": "I am writing with regard to your advertisement."
+        },
+        {
+          "id": "v11",
+          "term": "to a large extent",
+          "pos": "phrase",
+          "meaning": "mostly, but not completely",
+          "example": "I agree with this view to a large extent."
+        },
+        {
+          "id": "v12",
+          "term": "arguably",
+          "pos": "adverb",
+          "meaning": "used to say something can be supported with good reasons",
+          "example": "Samarkand is arguably the most beautiful city in Central Asia."
+        },
+        {
+          "id": "v13",
+          "term": "it could be argued that",
+          "pos": "phrase",
+          "meaning": "used to introduce a view carefully, without claiming it is certain",
+          "example": "It could be argued that exams test memory more than understanding."
+        },
+        {
+          "id": "v14",
+          "term": "tend to",
+          "pos": "phrase",
+          "meaning": "usually do or be something",
+          "example": "Older people tend to read more newspapers."
+        },
+        {
+          "id": "v15",
+          "term": "on the whole",
+          "pos": "phrase",
+          "meaning": "generally; considering everything",
+          "example": "On the whole, the course was useful."
+        }
+      ],
+      "practice": [
+        {
+          "id": "m1",
+          "type": "match",
+          "tags": [
+            "words"
+          ],
+          "prompt": "Match each word to its meaning.",
+          "pairs": [
+            [
+              "nevertheless",
+              "despite what has just been said"
+            ],
+            [
+              "whereas",
+              "used to compare two different facts"
+            ],
+            [
+              "hence",
+              "for this reason; therefore"
+            ],
+            [
+              "thereby",
+              "as a result of this action"
+            ],
+            [
+              "albeit",
+              "although (followed by an adjective or a phrase, not a full clause)"
+            ]
+          ]
+        },
+        {
+          "id": "m2",
+          "type": "match",
+          "tags": [
+            "words"
+          ],
+          "prompt": "Match each word to its meaning.",
+          "pairs": [
+            [
+              "notwithstanding",
+              "despite (formal)"
+            ],
+            [
+              "consequently",
+              "as a result"
+            ],
+            [
+              "by contrast",
+              "used to show a clear difference"
+            ],
+            [
+              "in light of",
+              "because of; after thinking about"
+            ],
+            [
+              "with regard to",
+              "about; concerning (formal)"
+            ]
+          ]
+        },
+        {
+          "id": "m3",
+          "type": "match",
+          "tags": [
+            "words"
+          ],
+          "prompt": "Match each word to its meaning.",
+          "pairs": [
+            [
+              "to a large extent",
+              "mostly, but not completely"
+            ],
+            [
+              "arguably",
+              "used to say something can be supported with good reasons"
+            ],
+            [
+              "it could be argued that",
+              "used to introduce a view carefully, without claiming it is certain"
+            ],
+            [
+              "tend to",
+              "usually do or be something"
+            ],
+            [
+              "on the whole",
+              "generally; considering everything"
+            ]
+          ]
+        },
+        {
+          "id": "g1",
+          "type": "gapfill",
+          "tags": [
+            "words"
+          ],
+          "prompt": "Complete the sentence.\n\nThe plan was expensive. ______, it was approved.",
+          "answers": [
+            "nevertheless"
+          ],
+          "explanation": "nevertheless: despite what has just been said."
+        },
+        {
+          "id": "g2",
+          "type": "gapfill",
+          "tags": [
+            "words"
+          ],
+          "prompt": "Complete the sentence.\n\n______ the weather, the event was a success.",
+          "answers": [
+            "notwithstanding"
+          ],
+          "explanation": "notwithstanding: despite (formal)."
+        },
+        {
+          "id": "g3",
+          "type": "gapfill",
+          "tags": [
+            "words"
+          ],
+          "prompt": "Complete the sentence.\n\nI agree with this view ______.",
+          "answers": [
+            "to a large extent"
+          ],
+          "explanation": "to a large extent: mostly, but not completely."
+        }
+      ]
+    },
+    {
+      "id": "C1-set-04",
+      "title": "Tone and Attitude",
+      "intro": "Adjectives for describing a writer's or speaker's tone: very useful for SAT and IELTS reading questions.",
+      "words": [
+        {
+          "id": "v1",
+          "term": "sarcastic",
+          "pos": "adjective",
+          "meaning": "saying the opposite of what you mean, to mock or criticise",
+          "example": "\"Oh, great job,\" she said in a sarcastic voice."
+        },
+        {
+          "id": "v2",
+          "term": "cynical",
+          "pos": "adjective",
+          "meaning": "believing that people are only interested in themselves",
+          "example": "He is cynical about politicians' promises."
+        },
+        {
+          "id": "v3",
+          "term": "sceptical",
+          "pos": "adjective",
+          "meaning": "having doubts that something is true or useful",
+          "example": "Scientists remain sceptical about the claim."
+        },
+        {
+          "id": "v4",
+          "term": "dismissive",
+          "pos": "adjective",
+          "meaning": "showing that you think something is not worth considering",
+          "example": "The manager was dismissive of our suggestions."
+        },
+        {
+          "id": "v5",
+          "term": "condescending",
+          "pos": "adjective",
+          "meaning": "behaving as if you are more important or cleverer than others",
+          "example": "He spoke in a condescending way to the new staff."
+        },
+        {
+          "id": "v6",
+          "term": "nostalgic",
+          "pos": "adjective",
+          "meaning": "feeling happy and a little sad when thinking about the past",
+          "example": "The old songs make my grandfather nostalgic."
+        },
+        {
+          "id": "v7",
+          "term": "sombre",
+          "pos": "adjective",
+          "meaning": "serious and sad",
+          "example": "The speech had a sombre tone."
+        },
+        {
+          "id": "v8",
+          "term": "whimsical",
+          "pos": "adjective",
+          "meaning": "playful and unusual, in a light-hearted way",
+          "example": "The book has a whimsical style that children love."
+        },
+        {
+          "id": "v9",
+          "term": "earnest",
+          "pos": "adjective",
+          "meaning": "very serious and sincere",
+          "example": "She made an earnest request for help."
+        },
+        {
+          "id": "v10",
+          "term": "indignant",
+          "pos": "adjective",
+          "meaning": "angry because something seems unfair",
+          "example": "The residents were indignant about the new fees."
+        },
+        {
+          "id": "v11",
+          "term": "wry",
+          "pos": "adjective",
+          "meaning": "showing amusement in a dry, slightly ironic way",
+          "example": "He gave a wry smile when he heard the news."
+        },
+        {
+          "id": "v12",
+          "term": "detached",
+          "pos": "adjective",
+          "meaning": "not involved emotionally",
+          "example": "The report describes the events in a detached, factual way."
+        },
+        {
+          "id": "v13",
+          "term": "reverent",
+          "pos": "adjective",
+          "meaning": "showing deep respect",
+          "example": "Visitors spoke in reverent voices inside the mausoleum."
+        },
+        {
+          "id": "v14",
+          "term": "optimistic",
+          "pos": "adjective",
+          "meaning": "expecting good things to happen",
+          "example": "The author ends the article on an optimistic note."
+        },
+        {
+          "id": "v15",
+          "term": "critical",
+          "pos": "adjective",
+          "meaning": "saying what is wrong with something",
+          "example": "The review was highly critical of the film."
+        }
+      ],
+      "practice": [
+        {
+          "id": "m1",
+          "type": "match",
+          "tags": [
+            "words"
+          ],
+          "prompt": "Match each word to its meaning.",
+          "pairs": [
+            [
+              "sarcastic",
+              "saying the opposite of what you mean, to mock or criticise"
+            ],
+            [
+              "cynical",
+              "believing that people are only interested in themselves"
+            ],
+            [
+              "sceptical",
+              "having doubts that something is true or useful"
+            ],
+            [
+              "dismissive",
+              "showing that you think something is not worth considering"
+            ],
+            [
+              "condescending",
+              "behaving as if you are more important or cleverer than others"
+            ]
+          ]
+        },
+        {
+          "id": "m2",
+          "type": "match",
+          "tags": [
+            "words"
+          ],
+          "prompt": "Match each word to its meaning.",
+          "pairs": [
+            [
+              "nostalgic",
+              "feeling happy and a little sad when thinking about the past"
+            ],
+            [
+              "sombre",
+              "serious and sad"
+            ],
+            [
+              "whimsical",
+              "playful and unusual, in a light-hearted way"
+            ],
+            [
+              "earnest",
+              "very serious and sincere"
+            ],
+            [
+              "indignant",
+              "angry because something seems unfair"
+            ]
+          ]
+        },
+        {
+          "id": "m3",
+          "type": "match",
+          "tags": [
+            "words"
+          ],
+          "prompt": "Match each word to its meaning.",
+          "pairs": [
+            [
+              "wry",
+              "showing amusement in a dry, slightly ironic way"
+            ],
+            [
+              "detached",
+              "not involved emotionally"
+            ],
+            [
+              "reverent",
+              "showing deep respect"
+            ],
+            [
+              "optimistic",
+              "expecting good things to happen"
+            ],
+            [
+              "critical",
+              "saying what is wrong with something"
+            ]
+          ]
+        },
+        {
+          "id": "g1",
+          "type": "gapfill",
+          "tags": [
+            "words"
+          ],
+          "prompt": "Complete the sentence.\n\n\"Oh, great job,\" she said in a ______ voice.",
+          "answers": [
+            "sarcastic"
+          ],
+          "explanation": "sarcastic: saying the opposite of what you mean, to mock or criticise."
+        },
+        {
+          "id": "g2",
+          "type": "gapfill",
+          "tags": [
+            "words"
+          ],
+          "prompt": "Complete the sentence.\n\nThe old songs make my grandfather ______.",
+          "answers": [
+            "nostalgic"
+          ],
+          "explanation": "nostalgic: feeling happy and a little sad when thinking about the past."
+        },
+        {
+          "id": "g3",
+          "type": "gapfill",
+          "tags": [
+            "words"
+          ],
+          "prompt": "Complete the sentence.\n\nHe gave a ______ smile when he heard the news.",
+          "answers": [
+            "wry"
+          ],
+          "explanation": "wry: showing amusement in a dry, slightly ironic way."
+        }
+      ]
+    },
+    {
+      "id": "C1-set-05",
+      "title": "Mind and Behaviour",
+      "intro": "Words from psychology for talking about how people think, feel and act.",
+      "words": [
+        {
+          "id": "v1",
+          "term": "cognitive",
+          "pos": "adjective",
+          "meaning": "connected with thinking, learning and remembering",
+          "example": "Chess may improve cognitive skills."
+        },
+        {
+          "id": "v2",
+          "term": "motivation",
+          "pos": "noun",
+          "meaning": "the reason or desire to do something",
+          "example": "Her motivation for learning English is her dream of studying abroad."
+        },
+        {
+          "id": "v3",
+          "term": "perception",
+          "pos": "noun",
+          "meaning": "the way you notice or understand something",
+          "example": "Our perception of time changes as we get older."
+        },
+        {
+          "id": "v4",
+          "term": "bias",
+          "pos": "noun",
+          "meaning": "an unfair preference for or against someone or something",
+          "example": "Good researchers try to avoid bias."
+        },
+        {
+          "id": "v5",
+          "term": "self-esteem",
+          "pos": "noun",
+          "meaning": "the feeling of being happy with your own character and abilities",
+          "example": "Praise can help build a child's self-esteem."
+        },
+        {
+          "id": "v6",
+          "term": "anxiety",
+          "pos": "noun",
+          "meaning": "a feeling of worry or nervousness",
+          "example": "Many students feel anxiety before exams."
+        },
+        {
+          "id": "v7",
+          "term": "introvert",
+          "pos": "noun",
+          "meaning": "a quiet person who enjoys spending time alone",
+          "example": "As an introvert, I need time alone after a busy day."
+        },
+        {
+          "id": "v8",
+          "term": "extrovert",
+          "pos": "noun",
+          "meaning": "a lively person who enjoys being with others",
+          "example": "She is a real extrovert and loves parties."
+        },
+        {
+          "id": "v9",
+          "term": "empathy",
+          "pos": "noun",
+          "meaning": "the ability to understand how someone else feels",
+          "example": "Good doctors show empathy for their patients."
+        },
+        {
+          "id": "v10",
+          "term": "impulsive",
+          "pos": "adjective",
+          "meaning": "doing things suddenly without thinking first",
+          "example": "He made an impulsive decision to buy the car."
+        },
+        {
+          "id": "v11",
+          "term": "willpower",
+          "pos": "noun",
+          "meaning": "the ability to control your actions and do what you have decided",
+          "example": "It takes willpower to study every day."
+        },
+        {
+          "id": "v12",
+          "term": "conformity",
+          "pos": "noun",
+          "meaning": "behaving in the same way as most other people",
+          "example": "The school uniform encourages conformity."
+        },
+        {
+          "id": "v13",
+          "term": "subconscious",
+          "pos": "adjective",
+          "meaning": "happening in your mind without your being aware of it",
+          "example": "Dreams may reflect our subconscious fears."
+        },
+        {
+          "id": "v14",
+          "term": "instinct",
+          "pos": "noun",
+          "meaning": "a natural way of behaving that is not learned",
+          "example": "Her first instinct was to run."
+        },
+        {
+          "id": "v15",
+          "term": "habit",
+          "pos": "noun",
+          "meaning": "a thing you do so regularly that you hardly notice doing it",
+          "example": "Reading before bed is a good habit."
+        }
+      ],
+      "practice": [
+        {
+          "id": "m1",
+          "type": "match",
+          "tags": [
+            "words"
+          ],
+          "prompt": "Match each word to its meaning.",
+          "pairs": [
+            [
+              "cognitive",
+              "connected with thinking, learning and remembering"
+            ],
+            [
+              "motivation",
+              "the reason or desire to do something"
+            ],
+            [
+              "perception",
+              "the way you notice or understand something"
+            ],
+            [
+              "bias",
+              "an unfair preference for or against someone or something"
+            ],
+            [
+              "self-esteem",
+              "the feeling of being happy with your own character and abilities"
+            ]
+          ]
+        },
+        {
+          "id": "m2",
+          "type": "match",
+          "tags": [
+            "words"
+          ],
+          "prompt": "Match each word to its meaning.",
+          "pairs": [
+            [
+              "anxiety",
+              "a feeling of worry or nervousness"
+            ],
+            [
+              "introvert",
+              "a quiet person who enjoys spending time alone"
+            ],
+            [
+              "extrovert",
+              "a lively person who enjoys being with others"
+            ],
+            [
+              "empathy",
+              "the ability to understand how someone else feels"
+            ],
+            [
+              "impulsive",
+              "doing things suddenly without thinking first"
+            ]
+          ]
+        },
+        {
+          "id": "m3",
+          "type": "match",
+          "tags": [
+            "words"
+          ],
+          "prompt": "Match each word to its meaning.",
+          "pairs": [
+            [
+              "willpower",
+              "the ability to control your actions and do what you have decided"
+            ],
+            [
+              "conformity",
+              "behaving in the same way as most other people"
+            ],
+            [
+              "subconscious",
+              "happening in your mind without your being aware of it"
+            ],
+            [
+              "instinct",
+              "a natural way of behaving that is not learned"
+            ],
+            [
+              "habit",
+              "a thing you do so regularly that you hardly notice doing it"
+            ]
+          ]
+        },
+        {
+          "id": "g1",
+          "type": "gapfill",
+          "tags": [
+            "words"
+          ],
+          "prompt": "Complete the sentence.\n\nChess may improve ______ skills.",
+          "answers": [
+            "cognitive"
+          ],
+          "explanation": "cognitive: connected with thinking, learning and remembering."
+        },
+        {
+          "id": "g2",
+          "type": "gapfill",
+          "tags": [
+            "words"
+          ],
+          "prompt": "Complete the sentence.\n\nMany students feel ______ before exams.",
+          "answers": [
+            "anxiety"
+          ],
+          "explanation": "anxiety: a feeling of worry or nervousness."
+        },
+        {
+          "id": "g3",
+          "type": "gapfill",
+          "tags": [
+            "words"
+          ],
+          "prompt": "Complete the sentence.\n\nIt takes ______ to study every day.",
+          "answers": [
+            "willpower"
+          ],
+          "explanation": "willpower: the ability to control your actions and do what you have decided."
+        }
+      ]
+    },
+    {
+      "id": "C1-set-06",
+      "title": "Law and Ethics",
+      "intro": "Words for courts, rules and right and wrong.",
+      "words": [
+        {
+          "id": "v1",
+          "term": "legislation",
+          "pos": "noun",
+          "meaning": "laws, or the process of making laws",
+          "example": "New legislation protects workers' rights."
+        },
+        {
+          "id": "v2",
+          "term": "verdict",
+          "pos": "noun",
+          "meaning": "the decision of a court about whether someone is guilty",
+          "example": "The jury reached its verdict after two days."
+        },
+        {
+          "id": "v3",
+          "term": "jury",
+          "pos": "noun",
+          "meaning": "a group of ordinary people who decide a court case",
+          "example": "The jury found him not guilty."
+        },
+        {
+          "id": "v4",
+          "term": "defendant",
+          "pos": "noun",
+          "meaning": "the person in a court case who is accused of a crime",
+          "example": "The defendant denied all the charges."
+        },
+        {
+          "id": "v5",
+          "term": "prosecute",
+          "pos": "verb",
+          "meaning": "officially accuse someone of a crime in a court",
+          "example": "Shoplifters will be prosecuted."
+        },
+        {
+          "id": "v6",
+          "term": "acquit",
+          "pos": "verb",
+          "meaning": "decide officially that someone is not guilty",
+          "example": "She was acquitted of all charges."
+        },
+        {
+          "id": "v7",
+          "term": "testify",
+          "pos": "verb",
+          "meaning": "give evidence in a court",
+          "example": "Three witnesses will testify tomorrow."
+        },
+        {
+          "id": "v8",
+          "term": "sentence",
+          "pos": "noun",
+          "meaning": "the punishment given by a court",
+          "example": "He received a two-year sentence."
+        },
+        {
+          "id": "v9",
+          "term": "appeal",
+          "pos": "verb",
+          "meaning": "formally ask a higher court to change a decision",
+          "example": "The company plans to appeal against the decision."
+        },
+        {
+          "id": "v10",
+          "term": "loophole",
+          "pos": "noun",
+          "meaning": "a mistake in a law that lets people avoid obeying it",
+          "example": "They used a loophole to avoid paying tax."
+        },
+        {
+          "id": "v11",
+          "term": "liable",
+          "pos": "adjective",
+          "meaning": "legally responsible for something",
+          "example": "The owner is liable for any damage."
+        },
+        {
+          "id": "v12",
+          "term": "breach",
+          "pos": "noun",
+          "meaning": "an act of breaking a law, rule or agreement",
+          "example": "Sharing the photos was a breach of privacy."
+        },
+        {
+          "id": "v13",
+          "term": "enforce",
+          "pos": "verb",
+          "meaning": "make people obey a law or rule",
+          "example": "The new speed limit will be strictly enforced."
+        },
+        {
+          "id": "v14",
+          "term": "integrity",
+          "pos": "noun",
+          "meaning": "the quality of being honest and having strong moral principles",
+          "example": "She is a judge of great integrity."
+        },
+        {
+          "id": "v15",
+          "term": "unanimous",
+          "pos": "adjective",
+          "meaning": "agreed by everyone",
+          "example": "The decision was unanimous."
+        }
+      ],
+      "practice": [
+        {
+          "id": "m1",
+          "type": "match",
+          "tags": [
+            "words"
+          ],
+          "prompt": "Match each word to its meaning.",
+          "pairs": [
+            [
+              "legislation",
+              "laws, or the process of making laws"
+            ],
+            [
+              "verdict",
+              "the decision of a court about whether someone is guilty"
+            ],
+            [
+              "jury",
+              "a group of ordinary people who decide a court case"
+            ],
+            [
+              "defendant",
+              "the person in a court case who is accused of a crime"
+            ],
+            [
+              "prosecute",
+              "officially accuse someone of a crime in a court"
+            ]
+          ]
+        },
+        {
+          "id": "m2",
+          "type": "match",
+          "tags": [
+            "words"
+          ],
+          "prompt": "Match each word to its meaning.",
+          "pairs": [
+            [
+              "acquit",
+              "decide officially that someone is not guilty"
+            ],
+            [
+              "testify",
+              "give evidence in a court"
+            ],
+            [
+              "sentence",
+              "the punishment given by a court"
+            ],
+            [
+              "appeal",
+              "formally ask a higher court to change a decision"
+            ],
+            [
+              "loophole",
+              "a mistake in a law that lets people avoid obeying it"
+            ]
+          ]
+        },
+        {
+          "id": "m3",
+          "type": "match",
+          "tags": [
+            "words"
+          ],
+          "prompt": "Match each word to its meaning.",
+          "pairs": [
+            [
+              "liable",
+              "legally responsible for something"
+            ],
+            [
+              "breach",
+              "an act of breaking a law, rule or agreement"
+            ],
+            [
+              "enforce",
+              "make people obey a law or rule"
+            ],
+            [
+              "integrity",
+              "the quality of being honest and having strong moral principles"
+            ],
+            [
+              "unanimous",
+              "agreed by everyone"
+            ]
+          ]
+        },
+        {
+          "id": "g1",
+          "type": "gapfill",
+          "tags": [
+            "words"
+          ],
+          "prompt": "Complete the sentence.\n\nNew ______ protects workers' rights.",
+          "answers": [
+            "legislation"
+          ],
+          "explanation": "legislation: laws, or the process of making laws."
+        },
+        {
+          "id": "g2",
+          "type": "gapfill",
+          "tags": [
+            "words"
+          ],
+          "prompt": "Complete the sentence.\n\nThree witnesses will ______ tomorrow.",
+          "answers": [
+            "testify"
+          ],
+          "explanation": "testify: give evidence in a court."
+        },
+        {
+          "id": "g3",
+          "type": "gapfill",
+          "tags": [
+            "words"
+          ],
+          "prompt": "Complete the sentence.\n\nThe owner is ______ for any damage.",
+          "answers": [
+            "liable"
+          ],
+          "explanation": "liable: legally responsible for something."
+        }
+      ]
+    }
+  ]
+}
