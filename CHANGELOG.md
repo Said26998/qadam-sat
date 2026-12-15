@@ -20,6 +20,19 @@ A version with no student bullets (for example a quiet fix) does not pop up "Wha
 
 Versions before 2.1 were numbered afterwards from the project history.
 
+## 2.11.0 (2026-12-15)
+
+- Qadam English: a new Words tab! Every word from the lessons you finish becomes a flashcard. See the word, remember the meaning, then tap Again, Hard, Good or Easy. Words you know well come back less often.
+- The Learn page shows how many words you have to review today (up to 50 a day).
+- 30 new word sets, 6 for each level, with 15 words each: from Time and Dates and Animals and Nature at A1, through Make or Do?, False Friends and Phrasal Verbs, to Academic Verbs, Tone and Attitude and Law and Ethics at C1. Learn a set, practise it, and its words join your review.
+
+### Teacher
+
+- This is spec milestone M4 (vocabulary cards and spaced repetition), using the scheduling rules in spec section 8: Again (again today), Hard (interval × 1.2), Good (1 day, then 3, then interval × ease), Easy (× 1.3 more).
+- Students who finished lessons before this update get cards for those lessons' words automatically.
+- Word sets for a student's own level and the levels below are open; higher levels' sets open when the student reaches that level. Each set's words don't repeat words taught in the units.
+- The Class tab now shows how many words each student has in their deck.
+
 ## 2.10.0 (2026-12-15)
 
 - Qadam English: C1 is here, and the course is complete from A1 to C1! Twelve new units: People, Business, The Press, Persuasion, Formal Letters, Data & Trends, Society, Words in Context, Figurative Language, The Future, Careers and Easily Confused.

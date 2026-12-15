@@ -40,6 +40,14 @@
 .choice.paired{border-color:color-mix(in srgb,var(--cobalt) 50%,var(--line))}
 textarea.field{min-height:200px;resize:vertical;font-family:var(--f-read);font-size:17px;line-height:1.5}
 .wc{font-size:14px;font-weight:700;color:var(--muted);margin:0}.wc.ok{color:var(--good)}.wc.over{color:var(--bad)}
+/* vocabulary review */
+.rate{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.rate .btn{padding:10px 4px;display:flex;flex-direction:column;align-items:center;gap:2px;letter-spacing:.03em;font-size:15px}
+.rate .btn small{font-size:12px;font-weight:700;text-transform:none;letter-spacing:0;opacity:.9}
+.btn.again{background:var(--bad);box-shadow:0 4px 0 color-mix(in srgb,var(--bad) 70%,#000)}
+.fc .face{overflow:auto}.fc .back .wd{font-size:26px}
+.vunit{margin:14px 0 8px;font-weight:800}.vunit small{display:block;font-weight:600;color:var(--muted);font-size:13px}
+.wlist .vs{float:right;margin-left:8px}
 .gerr{border-color:var(--bad)}.gerr h2{color:var(--bad)}
 .quitask{display:flex;flex-direction:column;gap:10px}
 .quitask p{margin:0;font-weight:700}
@@ -133,6 +141,7 @@ const I = {
   book:'<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 3h11a3 3 0 0 1 3 3v15H7a2 2 0 0 1-2-2zm2 14v2h10v-2z"/></svg>',
   flag:'<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 21V3.5h11.5l-2 4 2 4H7V21z"/></svg>',
   cls:'<svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c.8-3.4 3.2-5 6-5s5.2 1.6 6 5"/><path d="M16 5.2a3 3 0 0 1 0 5.6M18 15c1.6.6 2.6 2.2 3 5"/></g></svg>',
+  cards:'<svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><rect x="6" y="3" width="13" height="16" rx="2"/><path d="M3.5 7v12.5A1.5 1.5 0 0 0 5 21h10"/></g></svg>',
   play:'<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5.5v13l10.5-6.5z"/></svg>',
 };
 const APP_VERSION=/*VERSION*/'0', CHANGES=/*CHANGES*/[];
@@ -232,7 +241,7 @@ function tagName(t,src){
 
 /* ---------- state ---------- */
 const KEY='qadam-english-v1'+(window.QADAM_UID?'-'+window.QADAM_UID:'');
-function fresh(){ return {v:1, level:'A2', placement:null, started:dkey(), lastDay:'', lessons:{}, units:{}, levels:{}, items:{}, tags:{}, subs:[], levelSet:null, updatedAt:0}; }
+function fresh(){ return {v:1, level:'A2', placement:null, started:dkey(), lastDay:'', lessons:{}, units:{}, levels:{}, items:{}, tags:{}, subs:[], levelSet:null, cards:{}, vday:null, sets:{}, updatedAt:0}; }
 let S=fresh();
 try{ const raw=localStorage.getItem(KEY); if(raw) S=Object.assign(fresh(),JSON.parse(raw)); }catch(e){}
 if(!LV[S.level]) S.level='A2';
@@ -248,7 +257,7 @@ function summary(){
   const done=Object.values(S.lessons).filter(x=>x.done);
   return {level:S.level, lessonsDone:done.length, unitsPassed:Object.values(S.units).filter(x=>x.passed).length,
     avg:done.length?Math.round(100*done.reduce((a,x)=>a+x.best,0)/done.length):null,
-    lastDay:S.lastDay, pendingWriting:S.subs.filter(s=>s.status==='pending').length};
+    lastDay:S.lastDay, words:Object.keys(S.cards||{}).length, pendingWriting:S.subs.filter(s=>s.status==='pending').length};
 }
 // Answers are kept in this browser first; if saving online fails (no signal mid-lesson), it tries again later.
 async function push(){
@@ -286,6 +295,45 @@ function nextStep(){
 }
 function stageStats(st){ let n=0,d=0; LEVELS.filter(l=>l.stage===st).forEach(l=>l.units.forEach(u=>u.lessons.forEach(x=>{ n++; if(lessonDone(x[0])) d++; }))); return {n,d}; }
 
+/* ---------- vocabulary review (spec section 8) ----------
+   Every word a student meets in a finished lesson becomes a card in their deck, keyed "<unit id>/<word id>":
+   e ease, i interval in days, d the day it is next due, r reviews, l lapses ("Again"), t the day it was last reviewed. */
+const VCAP=50, UNIT=Object.fromEntries(LEVELS.flatMap(l=>l.units.map(u=>[u.id,u])));
+// Word sets: extra words for each level, outside the units (content/<level>/sets.json)
+const SETMAP=Object.fromEntries(LEVELS.flatMap(l=>l.sets?l.sets.list.map(x=>[x.id,Object.assign({lv:l.id},x)]):[]));
+const dayPlus=n=>{ const d=new Date(); d.setDate(d.getDate()+n); return dkey(d); };
+function addCards(uid,ids){ let n=0; S.cards=S.cards||{}; (ids||[]).forEach(v=>{ const k=uid+'/'+v; if(!S.cards[k]){ S.cards[k]={e:2.5,i:0,d:dkey(),r:0,l:0}; n++; } }); return n; }
+// Cards for every finished lesson, including lessons finished before flashcards existed.
+function syncCards(){ let n=0; LEVELS.forEach(l=>l.units.forEach(u=>u.lessons.forEach(x=>{ if(lessonDone(x[0])) n+=addCards(u.id,x[2]); }))); if(n) saveLocal(); return n; }
+const cardLevel=k=>{ const id=k.slice(0,k.lastIndexOf('/')), u=UNIT[id]; return u?u.file.split('/')[0]:SETMAP[id]?SETMAP[id].lv:null; };
+const reviewedToday=()=>S.vday&&S.vday.d===dkey()?S.vday.n:0;
+// Due cards, most overdue first, cards seen before ahead of new ones; at most 50 a day.
+function dueKeys(){ const t=dkey(), c=S.cards||{};
+  return Object.keys(c).filter(k=>c[k].d<=t&&cardLevel(k)).sort((a,b)=>(c[a].r===0)-(c[b].r===0)||c[a].d.localeCompare(c[b].d)); }
+const dueToday=()=>Math.min(dueKeys().length,Math.max(0,VCAP-reviewedToday()));
+// 0 Again: again in this session · 1 Hard: interval × 1.2 · 2 Good: 1 day, then 3, then interval × ease · 3 Easy: interval × ease × 1.3
+function nextInterval(c,g){
+  if(g===0) return 0;
+  const good=c.i<1?1:c.i<3?3:Math.round(c.i*c.e);
+  const i=g===1?Math.max(1,Math.round(c.i*1.2)):g===2?good:Math.max(good+1,Math.round(Math.max(c.i,1)*c.e*1.3));
+  return Math.min(i,365);
+}
+function rateCard(c,g){
+  const i=nextInterval(c,g);
+  if(g===0){ c.l++; c.e=Math.max(1.3,c.e-0.2); } else if(g===1) c.e=Math.max(1.3,c.e-0.15); else if(g===3) c.e=Math.min(3.5,c.e+0.15);
+  c.i=i; c.d=dayPlus(i); c.r++; c.t=dkey();
+}
+const ivl=n=>n<1?'today':n===1?'1 day':n<30?n+' days':n<60?'1 month':Math.round(n/30)+' months';
+const cardState=c=>!c?'':c.r===0?'new':c.i>=21?'known':'learning';
+function deckStats(){ const c=Object.values(S.cards||{}); return {n:c.length, known:c.filter(x=>cardState(x)==='known').length, learning:c.filter(x=>cardState(x)==='learning').length, fresh:c.filter(x=>x.r===0).length,
+  tomorrow:c.filter(x=>x.d===dayPlus(1)).length}; }
+// The words of a level come from content/<level>/words.json: unit id -> [[id, term, pos, meaning, example], ...]
+const checkWords=w=>w&&typeof w==='object'&&!Array.isArray(w)&&Object.values(w).every(Array.isArray)?'':'the word list is broken';
+const WORDS={};
+async function loadWords(lvs){ for(const lv of lvs){ if(WORDS[lv]||!LV[lv]||!LV[lv].words) continue; const w=await loadFile(LV[lv].words,checkWords);
+  WORDS[lv]={}; Object.entries(w).forEach(([uid,ws])=>ws.forEach(([id,term,pos,meaning,ex])=>{ WORDS[lv][uid+'/'+id]={term,pos,meaning,ex,uid}; })); } }
+const wordOf=k=>{ const lv=cardLevel(k); return lv&&WORDS[lv]?WORDS[lv][k]:null; };
+
 /* ---------- shell ---------- */
 const view=$('view'), LS=$('lesson');
 let TAB='home', OPENU=null, CLASS=null, CLASS_ERR='', REVIEWS={};
@@ -293,10 +341,10 @@ function themeNow(){ const t=document.documentElement.getAttribute('data-theme')
 function setTheme(t){ document.documentElement.setAttribute('data-theme',t); try{ localStorage.setItem('qadam-theme',t); }catch(e){} renderTop(); }
 function renderTop(){ const dark=themeNow()==='dark'; $('cTheme').innerHTML=dark?I.sun:I.moon; $('cTheme').setAttribute('aria-label',dark?'Switch to light theme':'Switch to dark theme'); $('cLevel').textContent=S.level; $('cLevel').setAttribute('aria-label','Your level: '+S.level); }
 $('cTheme').onclick=()=>setTheme(themeNow()==='dark'?'light':'dark');
-function renderNav(){ $('nav').innerHTML=[['home','Learn',I.learn],['path','Path',I.path]].concat(OWNER?[['class','Class',I.cls]]:[]).concat([['me','Me',I.me]]).map(([k,l,ic])=>`<button data-tab="${k}"${TAB===k?' aria-current="page"':''}><span class="ic">${ic}</span>${l}</button>`).join('');
+function renderNav(){ $('nav').innerHTML=[['home','Learn',I.learn],['path','Path',I.path],['words','Words',I.cards]].concat(OWNER?[['class','Class',I.cls]]:[]).concat([['me','Me',I.me]]).map(([k,l,ic])=>`<button data-tab="${k}"${TAB===k?' aria-current="page"':''}><span class="ic">${ic}</span>${l}</button>`).join('');
   $('nav').querySelectorAll('button').forEach(b=>b.onclick=()=>goTab(b.dataset.tab)); }
 function goTab(t){ TAB=t; render(); scrollTo(0,0); }
-function render(){ renderTop(); renderNav(); if(TAB==='me') vMe(); else if(TAB==='path') vPath(); else if(TAB==='class'&&OWNER) vClass(); else vHome(); }
+function render(){ renderTop(); renderNav(); if(TAB==='me') vMe(); else if(TAB==='path') vPath(); else if(TAB==='words') vWords(); else if(TAB==='class'&&OWNER) vClass(); else vHome(); }
 // A level with no units yet and nothing below to practise: offer the first level above that has units.
 const fallbackLevel=()=>{ const i=levelIdx(S.level); if(LEVELS.slice(0,i+1).some(l=>l.units.length)) return null; const n=LEVELS.slice(i+1).find(l=>l.units.length); return n?n.id:null; };
 const levelFrom=()=>{ const l=S.levelSet||{}; return l.by==='self'?'You chose to start here': l.by==='placement'&&S.placement?'From your placement test on '+fmtDate(S.placement.at):l.by==='teacher'?'Set by your teacher':l.by==='exit'?'You moved up by passing the level exit test':''; };
@@ -335,6 +383,9 @@ function vHome(){
   else if(!lv.units.length){ const up=fallbackLevel();
     h+=`<div class="card stack" style="gap:10px"><h2>${lv.id} units are on the way</h2><p class="muted" style="margin:0">Lessons for ${lv.id} are being written.${up?` Until they are ready, you can start with ${up}. Take it slowly.`:' Until they are ready, the levels below yours are open for practice on your Path.'}</p>${up?`<button class="btn" id="useUp">Start with ${up} for now</button>`:''}</div>`; }
   else h+=`<div class="card"><h2>You're up to date</h2><p class="muted" style="margin:6px 0 0">You've finished everything that is ready at ${S.level}. New units are on the way.</p></div>`;
+  const nd=dueToday(), dk=deckStats();
+  if(nd) h+=`<button class="cont" id="goWords" style="--tone:var(--cobalt);--toned:var(--cobalt-d)"><span class="ci">${I.cards}</span><span class="ct"><small>Words to review today</small><b>${nd} word${nd===1?'':'s'}</b><span>About ${Math.max(1,Math.round(nd/6))} minute${Math.round(nd/6)>1?'s':''} · Keep them fresh</span></span><span class="cgo">${I.play}</span></button>`;
+  else if(dk.n) h+=`<div class="card row" style="gap:10px;align-items:center"><span class="pill good">Words</span><p style="margin:0">Words to review today: 0. ${reviewedToday()?'Well done!':'Come back tomorrow.'}</p></div>`;
   const ui=nx&&nx.u?nx.ui:Math.max(0,lv.units.findIndex((u,i)=>!unitOpen(lv.id,i+1)));
   if(lv.units[ui]){ const u=lv.units[ui];
     h+=`<div class="sechead"><h3>This unit</h3><span>Unit ${ui+1} of ${lv.units.length}</span></div><section class="unitc" style="${tone(lv.id)}"><span class="k">Unit ${ui+1}${unitDone(u)?' · done':''}</span><h2>${esc(u.title)}</h2><p>Grammar: ${esc(u.grammar)}</p>${unitActs(lv.id,ui)}</section>`; }
@@ -342,6 +393,7 @@ function vHome(){
   view.innerHTML=h;
   const g=$('goNext'); if(g) g.onclick=()=>nx.t==='lesson'?openLesson(nx.u,nx.li):nx.t==='test'?openTest('unit',nx.u):openTest('exit',LV[nx.lv]);
   $('toPath').onclick=()=>goTab('path');
+  const gw=$('goWords'); if(gw) gw.onclick=()=>openReview();
   wireActs(view); wirePlace();
   const uu=$('useUp'); if(uu) uu.onclick=()=>{ S.level=fallbackLevel(); S.levelSet={by:'self',at:Date.now()}; save(); render(); };
 }
@@ -386,6 +438,122 @@ function vMe(){
   wirePlace();
 }
 
+// Words: the student's deck, words to review today, and every word they have met, by level and unit.
+function vWords(){
+  const ds=deckStats(), nd=dueToday(), lvs=LEVELS.filter(l=>Object.keys(S.cards||{}).some(k=>cardLevel(k)===l.id)).map(l=>l.id);
+  let h=`<div class="wrap stack"><h1 style="font-size:28px">Words</h1><p class="muted" style="margin:0">Every word from the lessons and word sets you finish comes here. Review a few each day and they'll stay with you.</p>`;
+  if(!ds.n) h+=`<div class="card"><h2>No words yet</h2><p class="muted" style="margin:6px 0 0">Finish a lesson or a word set and its words will appear here, ready to review.</p></div>`;
+  else {
+    h+=nd?`<button class="cont" id="goWords" style="--tone:var(--cobalt);--toned:var(--cobalt-d)"><span class="ci">${I.cards}</span><span class="ct"><small>Words to review today</small><b>${nd} word${nd===1?'':'s'}</b><span>See the word, remember the meaning, then say how well you knew it</span></span><span class="cgo">${I.play}</span></button>`
+      :`<div class="card"><h2>All done for today</h2><p class="muted" style="margin:6px 0 0">${reviewedToday()>=VCAP&&dueKeys().length?`You've reviewed ${VCAP} words today, the most for one day. The rest wait for tomorrow.`:`Words to review today: 0.${ds.tomorrow?` ${ds.tomorrow} word${ds.tomorrow===1?'':'s'} tomorrow.`:''}`}</p></div>`;
+    h+=`<div class="tiles"><div class="tile"><div><b>${ds.n}</b><span>Words in your deck</span></div></div><div class="tile"><div><b>${ds.known}</b><span>Known well</span></div></div><div class="tile"><div><b>${ds.learning}</b><span>Learning</span></div></div><div class="tile"><div><b>${ds.fresh}</b><span>New, not reviewed yet</span></div></div></div>`;
+    h+=`<p class="muted" style="margin:0;font-size:14px">A word is <b>known well</b> once you remember it three weeks after the last review.</p>`;
+  }
+  // Word sets for the student's level first, then the levels below, then the levels above (locked)
+  const order=[S.level].concat(LEVELS.slice(0,levelIdx(S.level)).reverse().map(l=>l.id), LEVELS.slice(levelIdx(S.level)+1).map(l=>l.id)).filter(l=>LV[l].sets);
+  if(order.length){ h+=`<div class="sechead"><h3>Word sets</h3><span>Extra words for each level</span></div><p class="muted" style="margin:0">Learn a set of 15 words, practise them, and they join your review.</p>`;
+    order.forEach(l=>{ const done=LV[l].sets.list.filter(x=>((S.sets||{})[x.id]||{}).done).length;
+      h+=`<details class="card"${l===S.level?' open':''}><summary style="cursor:pointer;font-weight:800">${l} word sets · ${done} of ${LV[l].sets.list.length} done${setOpen(l)?'':' · reach '+l+' to open'}</summary><div class="stack" style="gap:10px;margin-top:10px">${setActs(l)}</div></details>`; }); }
+  if(ds.n){
+    h+=`<div class="sechead"><h3>Your words</h3><span>${ds.n} in your deck</span></div>`;
+    lvs.slice().reverse().forEach(lv=>{ const keys=Object.keys(S.cards).filter(k=>cardLevel(k)===lv);
+      h+=`<details class="card"${lv===lvs[lvs.length-1]?' open':''}><summary style="cursor:pointer;font-weight:800">${lv} · ${keys.length} of ${LV[lv].words?LV[lv].words.n:keys.length} words</summary>`;
+      if(!WORDS[lv]) h+=`<p class="muted">Loading…</p>`;
+      else LV[lv].units.concat(LV[lv].sets?LV[lv].sets.list:[]).forEach(u=>{ const ks=keys.filter(k=>k.startsWith(u.id+'/')); if(!ks.length) return;
+        h+=`<p class="vunit">${esc(u.title)}<small>${ks.length} word${ks.length===1?'':'s'}</small></p><div class="wlist">${ks.map(k=>{ const w=wordOf(k), st=cardState(S.cards[k]); if(!w) return '';
+          return `<div><span class="pill vs${st==='known'?' good':''}">${st==='known'?'Known':st==='new'?'New':'Learning'}</span><b>${esc(w.term)}</b><em>${esc(w.pos)}</em><p>${esc(w.meaning)}</p></div>`; }).join('')}</div>`; });
+      h+=`</details>`; });
+  }
+  view.innerHTML=h+`</div>`;
+  const gw=$('goWords'); if(gw) gw.onclick=()=>openReview();
+  view.querySelectorAll('[data-set]').forEach(b=>b.onclick=()=>openSet(b.dataset.slv,b.dataset.set));
+  const need=lvs.filter(l=>!WORDS[l]); if(need.length) loadWords(need).then(()=>{ if(TAB==='words'&&LS.hidden) vWords(); }).catch(()=>{});
+}
+// Review session: one card at a time; "Again" puts the card back at the end of today's session.
+let RV=null;
+async function openReview(){
+  sheet('Review words');
+  const keys=dueKeys(); try{ await loadWords([...new Set(keys.map(cardLevel))]); }catch(e){ loadFail(e,openReview); return; }
+  if(LS.hidden) return;
+  const q=keys.filter(wordOf).slice(0,Math.max(0,VCAP-reviewedToday()));
+  RV={q,n:q.length,done:0,seen:new Set(),flip:false,count:{0:0,1:0,2:0,3:0}};
+  drawCard();
+}
+function drawCard(){
+  if(!RV.q.length) return drawReviewDone();
+  const k=RV.q[0], w=wordOf(k), c=S.cards[k], pct=Math.round(100*RV.done/(RV.n||1)), u=UNIT[w.uid]||SETMAP[w.uid];
+  LS.innerHTML=`<div class="hd"><button class="x" id="lsX" aria-label="Close">${I.x}</button><div class="prog" role="progressbar" aria-label="Progress" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100"><i style="width:${pct}%"></i></div><span class="pill" style="font-size:14px">${RV.done} / ${RV.n}</span></div>
+  <div class="bd"><div class="in stack"><p class="steplbl">${c.r?'Review':'New word'}${u?' · '+esc(u.title):''}</p>
+    <div class="fc${RV.flip?' flip':''}" id="fc"><div class="inner">
+      <div class="face front"${RV.flip?' aria-hidden="true"':''}><div class="wd">${esc(w.term)}</div><div class="pos">${esc(w.pos)}</div><p class="muted" style="margin:0;font-size:14px">What does it mean? Say it to yourself, then check.</p></div>
+      <div class="face back"${RV.flip?'':' aria-hidden="true"'}><div class="wd">${esc(w.term)}</div><div class="df">${esc(w.meaning)}</div><div class="ex">${inl(w.ex)}</div></div></div></div>
+    ${RV.flip?'<p class="muted" style="margin:0;text-align:center;font-size:14px">How well did you know it?</p>':''}</div></div>
+  <div class="ft"><div class="in">${RV.flip?rateBtns(c):'<button class="btn" id="fShow">Show the meaning</button>'}</div></div>`;
+  $('lsX').onclick=()=>closeLesson();
+  const wire=()=>LS.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>rateNow(+b.dataset.g));
+  // Showing the meaning turns the card over in place (so it animates) and swaps the button for the four ratings.
+  const sh=$('fShow'); if(sh){ sh.onclick=()=>{ RV.flip=true; $('fc').classList.add('flip');
+    LS.querySelector('.fc .front').setAttribute('aria-hidden','true'); LS.querySelector('.fc .back').removeAttribute('aria-hidden');
+    LS.querySelector('.bd .in').insertAdjacentHTML('beforeend','<p class="muted" style="margin:0;text-align:center;font-size:14px">How well did you know it?</p>');
+    LS.querySelector('.ft .in').innerHTML=rateBtns(c); wire(); LS.querySelector('[data-g="2"]').focus(); }; sh.focus(); }
+  wire();
+}
+const rateBtns=c=>`<div class="rate" role="group" aria-label="How well did you know it?">${[['Again','again'],['Hard','saff'],['Good','good'],['Easy','']].map(([t,cl],g)=>`<button class="btn ${cl}" data-g="${g}"><span>${t}</span><small>${ivl(nextInterval(c,g))}</small></button>`).join('')}</div>`;
+function rateNow(g){
+  const k=RV.q.shift(), c=S.cards[k];
+  if(!RV.seen.has(k)){ RV.seen.add(k); RV.count[g]++; S.vday={d:dkey(), n:reviewedToday()+1}; }
+  rateCard(c,g);
+  if(g===0) RV.q.push(k); else RV.done++;
+  RV.flip=false; saveLocal(); drawCard();
+}
+function drawReviewDone(){
+  const n=RV.seen.size, ds=deckStats(); save();
+  LS.innerHTML=`<div class="hd"><button class="x" id="lsX" aria-label="Close">${I.x}</button><div class="prog"><i style="width:100%"></i></div></div>
+  <div class="bd"><div class="in"><div class="done-hero"><h1>${n?'Review complete!':'Nothing to review'}</h1><p class="muted" style="margin:0">${n?`You reviewed ${n} word${n===1?'':'s'}.`:'There are no words to review right now.'}</p>
+  ${n?`<div class="res"><div style="--c:var(--good)"><span>Knew it</span><b>${RV.count[2]+RV.count[3]}</b></div><div style="--c:var(--saffron)"><span>Hard</span><b>${RV.count[1]}</b></div><div style="--c:var(--bad)"><span>Again</span><b>${RV.count[0]}</b></div></div>`:''}
+  <p style="margin:8px 0 0">${ds.tomorrow?`${ds.tomorrow} word${ds.tomorrow===1?'':'s'} to review tomorrow.`:'Come back tomorrow for your next review.'}</p></div></div></div>
+  <div class="ft"><div class="in"><button class="btn" id="dBack">Done</button></div></div>`;
+  $('lsX').onclick=()=>closeLesson(); $('dBack').onclick=()=>closeLesson(); $('dBack').focus();
+}
+// Keyboard: Space or Enter shows the meaning; 1–4 rate it (Again, Hard, Good, Easy).
+addEventListener('keydown',e=>{
+  if(!RV||LS.hidden||!RV.q.length) return; const t=e.target; if(t&&(t.tagName==='TEXTAREA'||t.tagName==='INPUT')) return;
+  if(!RV.flip&&(e.key===' '||(e.key==='Enter'&&!(t&&t.tagName==='BUTTON')))){ e.preventDefault(); $('fShow').click(); }
+  else if(RV.flip&&/^[1-4]$/.test(e.key)){ e.preventDefault(); rateNow(+e.key-1); }
+});
+
+/* ---------- word sets ---------- */
+function checkSets(d){
+  if(!d||!Array.isArray(d.sets)) return 'the word sets file is broken';
+  for(const x of d.sets){ if(!Array.isArray(x.words)||!x.words.length||!Array.isArray(x.practice)) return 'word set '+x.id+' has no words';
+    const ids=new Set(); for(const it of x.practice){ const e=checkItem(it,'word set '+x.id,ids); if(e) return e; } }
+  return '';
+}
+const setOpen=lv=>levelIdx(lv)<=levelIdx(S.level);
+async function openSet(lv,id){
+  sheet((SETMAP[id]||{}).title||'Word set');
+  let d; try{ d=await loadFile(LV[lv].sets,checkSets); }catch(e){ loadFail(e,()=>openSet(lv,id)); return; }
+  if(LS.hidden) return;
+  const set=d.sets.find(x=>x.id===id); if(!set){ closeLesson(); return; }
+  L={mode:'set',meta:{lv,id},set,src:set,u:null,lesson:{id,title:set.title,input:{text_md:''}},steps:[{k:'words'}].concat(expand(set.practice,'practice')),
+     key:id,i:0,got:0,tot:0,tagRes:{},log:[],phase:'ask',quit:false,done:false};
+  enter();
+}
+function drawSetDone(){
+  const pct=Math.round(100*L.score), passed=L.score>=0.7;
+  LS.innerHTML=`<div class="hd"><button class="x" id="lsX" aria-label="Close">${I.x}</button><div class="prog"><i style="width:100%"></i></div></div>
+  <div class="bd"><div class="in"><div class="done-hero"><h1 style="${passed?'':'color:var(--cobalt)'}">${passed?'Word set complete!':'Nearly there'}</h1><p class="muted" style="margin:0">${esc(L.set.title)}</p>
+  <div class="res"><div style="--c:var(--good)"><span>Score</span><b>${pct}%</b></div><div style="--c:var(--cobalt)"><span>Questions</span><b>${L.tot}</b></div><div style="--c:var(--saffron)"><span>Best</span><b>${pc(S.sets[L.set.id].best)}</b></div></div>
+  <p style="margin:8px 0 0">${passed?(L.newCards?`${L.newCards} new word${L.newCards===1?' is':'s are'} now in your Words for review.`:'Your best score is saved.'):'You need 70% to finish a word set. Have another go: your best score is kept.'}</p></div></div></div>
+  <div class="ft"><div class="in">${passed?'':`<button class="btn" id="dAgain">Try again</button>`}<button class="btn ghost" id="dBack">Back to my words</button></div></div>`;
+  doneWire(null);
+}
+function setActs(lv){
+  const L2=LV[lv]; if(!L2.sets) return ''; const open=setOpen(lv);
+  return L2.sets.list.map(x=>{ const r=(S.sets||{})[x.id]||{}, d=!!r.done;
+    return `<button class="act${d?' done':''}${open?'':' locked'}" data-set="${x.id}" data-slv="${lv}"${open?'':' disabled'} style="${tone(lv)}"><span class="ai">${d?I.check:open?I.cards:I.lock}</span><span class="at"><b>${esc(x.title)}</b><small>${x.n} words${d?' · done · best '+pc(r.best):r.attempts?' · best so far '+pc(r.best):open?'':' · reach '+lv+' to open'}</small></span></button>`; }).join('');
+}
+
 /* ---------- teacher: class (placement results and level changes; the full dashboard comes in M5) ---------- */
 const stuName=d=>{ const p=d.profile||{}; return p.name||p.username||p.email||'Student'; };
 async function loadClass(){
@@ -404,7 +572,7 @@ function vClass(){
     return `<section class="card stu"><h2>${esc(stuName(d))} <span class="pill">${esc(cur)}</span>${waiting?`<span class="pill good">→ ${esc(rv.level)} next time</span>`:''}</h2>
       <p class="muted">Level from: ${by}${pl?` · placement ${esc(pl.level)} on ${fmtDate(pl.at)}`:''}</p>
       ${pl&&pl.per?`<p>${LEVELS.filter(l=>pl.per[l.id]).map(l=>`${l.id} ${pc(pl.per[l.id].ok/pl.per[l.id].n)} (${pl.per[l.id].n})`).join(' · ')}</p>`:''}
-      <p class="muted">${sm.lessonsDone||0} lessons · ${sm.unitsPassed||0} unit test${sm.unitsPassed===1?'':'s'} passed${sm.lastDay?' · last active '+esc(sm.lastDay):''}</p>
+      <p class="muted">${sm.lessonsDone||0} lessons · ${sm.unitsPassed||0} unit test${sm.unitsPassed===1?'':'s'} passed${sm.words?' · '+sm.words+' words':''}${sm.lastDay?' · last active '+esc(sm.lastDay):''}</p>
       ${w?`<details><summary>Placement writing (${w.words} words)</summary><p>${esc(w.text)}</p></details>`:''}
       <div class="srow"><label class="sr" for="lv-${esc(d.id)}">Level for ${esc(stuName(d))}</label><select class="field" id="lv-${esc(d.id)}" data-uid="${esc(d.id)}">${LEVELS.map(l=>`<option${l.id===(waiting?rv.level:cur)?' selected':''}>${l.id}</option>`).join('')}</select><button class="btn sm" data-set="${esc(d.id)}">Set level</button></div>
       <p class="muted" data-msg="${esc(d.id)}" role="status"></p></section>`; }).join('')||'<p class="muted">No students have opened Qadam English yet.</p>')+`</div>`;
@@ -420,7 +588,7 @@ async function setLevel(uid,lv,msg){
 /* ---------- player: lessons and tests ---------- */
 // Lessons: Review → Input → Language focus → Practice → Output → Check, one screen per activity, feedback after each answer.
 // Tests (unit and level exit): the same screens with no feedback until the end.
-const KIND={review:'Review · from an earlier lesson',input:'Read',focus:'Language focus',practice:'Practice',output:'Your turn: write',check:'Check',test:'Unit test',exit:'Level exit test',final:'Final test',pintro:'Placement test',place:'Placement test',pwrite:'Optional: writing sample'};
+const KIND={review:'Review · from an earlier lesson',input:'Read',focus:'Language focus',practice:'Practice',output:'Your turn: write',check:'Check',test:'Unit test',exit:'Level exit test',final:'Final test',words:'Word set',pintro:'Placement test',place:'Placement test',pwrite:'Optional: writing sample'};
 let L=null;
 // One step per question; a reading item becomes one step per question, each showing the text.
 const expand=(items,k)=>items.flatMap(it=>it.type==='reading'?it.questions.map(q=>({k,it:q,passage:it})):[{k,it}]);
@@ -493,8 +661,8 @@ function placeNext(){
   if(L.src.writing&&!P.wrote){ P.wrote=true; L.steps.push({k:'pwrite',it:Object.assign({id:'writing',type:'writing',tags:['placement','writing']},L.src.writing)}); L.i++; enter(); return; }
   finish();
 }
-function closeLesson(silent){ LS.hidden=true; LS.innerHTML=''; document.body.style.overflow=''; L=null; if(history.state&&history.state.ge&&silent!==true){ try{ history.back(); }catch(e){} } render(); }
-addEventListener('popstate',()=>{ if(LS.hidden) return; if(!L||L.done){ closeLesson(true); return; } try{ history.pushState({ge:1},''); }catch(e){} L.quit=true; draw(); });
+function closeLesson(silent){ if(RV){ RV=null; save(); } LS.hidden=true; LS.innerHTML=''; document.body.style.overflow=''; L=null; if(history.state&&history.state.ge&&silent!==true){ try{ history.back(); }catch(e){} } render(); }
+addEventListener('popstate',()=>{ if(LS.hidden) return; if(RV||!L||L.done){ closeLesson(true); return; } try{ history.pushState({ge:1},''); }catch(e){} L.quit=true; draw(); });
 
 function enter(){ // set up the current step's own state
   const s=L.steps[L.i], it=s.it; L.phase='ask'; L.cur={};
@@ -506,7 +674,7 @@ function enter(){ // set up the current step's own state
   draw(true);
 }
 const itemKey=it=>it._key||(L.key+'/'+it.id);
-const isTest=()=>L.mode!=='lesson';
+const isTest=()=>L.mode!=='lesson'&&L.mode!=='set';
 function passageHtml(s){
   const p=s.passage||(s.it&&s.it.type==='tfng'&&!isTest()?{title:'Read the text again',text_md:L.lesson.input.text_md,closed:true}:s.it&&s.it.text_md&&s.it.type!=='reading'?{title:'Text',text_md:s.it.text_md}:null);
   if(!p) return '';
@@ -527,6 +695,10 @@ function draw(first){
   } else if(s.k==='input'){
     body+=`<h2 style="font-size:24px">${esc(lesson.input.title||lesson.title)}</h2><div class="passage">${md(lesson.input.text_md)}</div><p class="muted" style="margin:0;font-size:14px">Words in <b>bold</b> are new. You'll see them in a moment.</p>`;
     foot=`<button class="btn" id="go">Continue</button>`;
+  } else if(s.k==='words'){
+    const st=L.set;
+    body+=`<h2 style="font-size:24px">${esc(st.title)}</h2>${st.intro?`<p class="muted" style="margin:0">${inl(st.intro)}</p>`:''}<div class="wlist">${st.words.map(v=>`<div><b>${esc(v.term)}</b><em>${esc(v.pos)}</em><p>${esc(v.meaning)}</p><i>${esc(v.example)}</i></div>`).join('')}</div>`;
+    foot=`<button class="btn" id="go">Start practice</button>`;
   } else if(s.k==='focus'){
     const g=u.grammar, ws=(lesson.words?lesson.words.map(id=>u.vocabulary.find(v=>v.id===id)).filter(Boolean):u.vocabulary||[]);
     body+=`<div class="card stack rule" style="gap:10px"><h2>Grammar: ${esc(g.title)}</h2>${md(g.rule_md)}</div>`;
@@ -648,8 +820,13 @@ function finish(){
   } else if(L.mode==='lesson'){
     const id=L.lesson.id, r=S.lessons[id]||{best:0,attempts:0,done:false};
     r.attempts++; r.best=Math.max(r.best,sc); r.last=sc;
-    L.first=!r.done&&score>=0.7; if(score>=0.7){ r.done=true; r.at=r.at||dkey(); }
+    L.first=!r.done&&score>=0.7; if(score>=0.7){ r.done=true; r.at=r.at||dkey(); L.newCards=addCards(L.u.id,L.lesson.words); }
     S.lessons[id]=r;
+  } else if(L.mode==='set'){
+    const id=L.set.id, r=S.sets[id]||{best:0,attempts:0,done:false};
+    r.attempts++; r.best=Math.max(r.best,sc); r.last=sc;
+    L.first=!r.done&&score>=0.7; if(score>=0.7){ r.done=true; r.at=r.at||dkey(); L.newCards=addCards(id,L.set.words.map(v=>v.id)); }
+    S.sets[id]=r;
   } else {
     const id=L.mode==='exit'?L.lv:L.src.id, bag=L.mode==='exit'?S.levels:S.units, r=bag[id]||{best:0,attempts:0};
     r.attempts++; r.best=Math.max(r.best||0,sc); r.last=sc;
@@ -677,18 +854,19 @@ function drawPlaceDone(){
 }
 function drawDone(){
   if(L.mode==='place') return drawPlaceDone();
+  if(L.mode==='set') return drawSetDone();
   if(L.mode!=='lesson') return drawTestDone();
   const pct=Math.round(100*L.score), passed=L.score>=0.7, nx=nextStep();
   LS.innerHTML=`<div class="hd"><button class="x" id="lsX" aria-label="Close">${I.x}</button><div class="prog"><i style="width:100%"></i></div></div>
   <div class="bd"><div class="in"><div class="done-hero"><h1 style="${passed?'':'color:var(--cobalt)'}">${passed?'Lesson complete!':'Nearly there'}</h1><p class="muted" style="margin:0">${esc(L.lesson.title)}</p>
   <div class="res"><div style="--c:var(--good)"><span>Score</span><b>${pct}%</b></div><div style="--c:var(--cobalt)"><span>Questions</span><b>${L.tot}</b></div><div style="--c:var(--saffron)"><span>Best</span><b>${pc(S.lessons[L.lesson.id].best)}</b></div></div>
-  <p style="margin:8px 0 0">${passed?(L.first&&nx?(nx.t==='test'?'All lessons done: the unit test is open.':'The next lesson is open.'):L.first?'Well done! Your score is saved.':'Your best score is saved.'):'You need 70% to complete a lesson. Have another go: your best score is kept.'}</p></div></div></div>
+  <p style="margin:8px 0 0">${passed?(L.first&&nx?(nx.t==='test'?'All lessons done: the unit test is open.':'The next lesson is open.'):L.first?'Well done! Your score is saved.':'Your best score is saved.'):'You need 70% to complete a lesson. Have another go: your best score is kept.'}${L.newCards?` ${L.newCards} new word${L.newCards===1?' is':'s are'} now in your Words for review.`:''}</p></div></div></div>
   <div class="ft"><div class="in">${passed&&nx?`<button class="btn" id="dNext">${nx.t==='lesson'?'Next lesson':nx.t==='test'?'Take the unit test':'Take the '+exitName(nx.lv).toLowerCase()}</button>`:''}${passed?'':`<button class="btn" id="dAgain">Try again</button>`}<button class="btn ghost" id="dBack">Back to my path</button></div></div>`;
   doneWire(nx);
 }
 function doneWire(nx){
   $('lsX').onclick=()=>closeLesson(); $('dBack').onclick=()=>closeLesson();
-  const a=$('dAgain'); if(a) a.onclick=()=>{ const m=L.mode, meta=L.meta, li=L.li; closeLesson(true); m==='lesson'?openLesson(meta,li):openTest(m,meta); };
+  const a=$('dAgain'); if(a) a.onclick=()=>{ const m=L.mode, meta=L.meta, li=L.li; closeLesson(true); m==='lesson'?openLesson(meta,li):m==='set'?openSet(meta.lv,meta.id):openTest(m,meta); };
   const n=$('dNext'); if(n) n.onclick=()=>{ closeLesson(true); nx.t==='lesson'?openLesson(nx.u,nx.li):nx.t==='test'?openTest('unit',nx.u):openTest('exit',LV[nx.lv]); };
   LS.querySelectorAll('[data-wl]').forEach(b=>b.onclick=()=>{ const u=L.meta, li=+b.dataset.wl; closeLesson(true); openLesson(u,li); });
   ($('dNext')||$('dAgain')||$('dBack')).focus();
@@ -718,11 +896,12 @@ addEventListener('keydown',e=>{
 });
 
 /* ---------- start ---------- */
+syncCards();
 render();
 (async()=>{
   try{ DB=await window.claude.use('db'); USER=await window.claude.use('user'); UID=await USER.id(); }catch(e){ return; }
   try{ const snap=await DB.doc('students/'+UID).get(), d=snap.exists?snap.data():null;
-    if(d&&d.state&&(d.state.updatedAt||0)>(S.updatedAt||0)){ S=Object.assign(fresh(),d.state); if(!LV[S.level]) S.level='A2'; carryOver(); saveLocal(); SYNC='ok'; }
+    if(d&&d.state&&(d.state.updatedAt||0)>(S.updatedAt||0)){ S=Object.assign(fresh(),d.state); if(!LV[S.level]) S.level='A2'; carryOver(); syncCards(); saveLocal(); SYNC='ok'; }
     else if(S.updatedAt) push(); else SYNC='ok';
   }catch(e){ SYNC='err'; }
   // A level the teacher set in the Class tab (english_reviews/{uid}) wins if it is newer than the student's own.
