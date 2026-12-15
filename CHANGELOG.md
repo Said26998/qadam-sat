@@ -20,6 +20,13 @@ A version with no student bullets (for example a quiet fix) does not pop up "Wha
 
 Versions before 2.1 were numbered afterwards from the project history.
 
+## 2.11.5 (2026-12-15)
+
+### Teacher
+
+- The teacher check now asks the database directly over the web instead of going through the app's offline cache. That cache could stall, especially with Qadam open in more than one tab or course, which left Settings on "Teacher access: checking…" and hid the Class tab.
+- The "Teacher access" line in Me › Settings updates by itself as soon as the check finishes.
+
 ## 2.11.4 (2026-12-15)
 
 ### Teacher

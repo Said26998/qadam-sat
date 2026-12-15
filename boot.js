@@ -112,8 +112,19 @@
     const wait = ms => new Promise(r => setTimeout(r, ms));
     const limit = (p, ms) => Promise.race([p, wait(ms).then(() => { throw { code: 'timeout' }; })]);
     const known = () => { try { return localStorage.getItem(TKEY) === u.uid; } catch (e) { return false; } };
-    const probe = () => limit(fs.collection(PFX + 'students').limit(1).get({ source: 'server' }), 8000)
-      .then(() => { window.QADAM_TEACHER_ERR = ''; try { localStorage.setItem(TKEY, u.uid); } catch (e) {} return true; });
+    // Asks the database directly over HTTPS (not through the Firestore library, whose offline cache can stall when the
+    // app is open in several tabs or courses). The rules answer 200 for the teacher and 403 for everyone else.
+    const TURL = 'https://firestore.googleapis.com/v1/projects/' + cfg.firebase.projectId + '/databases/(default)/documents/' + PFX + 'students?pageSize=1&mask.fieldPaths=updatedAt';
+    const told = () => { try { if (window.QADAM_TEACHER_UPDATE) window.QADAM_TEACHER_UPDATE(); } catch (e) {} };
+    const probe = async () => {
+      const t = await limit(u.getIdToken(), 8000);
+      let r; try { r = await limit(fetch(TURL, { headers: { Authorization: 'Bearer ' + t }, cache: 'no-store' }), 10000); }
+      catch (e) { throw (e && e.code) ? e : { code: 'network' }; }
+      if (r.status === 401 || r.status === 403) throw { code: 'permission-denied' };
+      if (!r.ok) throw { code: 'http-' + r.status };
+      window.QADAM_TEACHER_ERR = ''; try { localStorage.setItem(TKEY, u.uid); } catch (e) {} return true;
+    };
+    window.QADAM_TEACHER_ERR = undefined;
     const teacherCheck = limit(u.reload(), 6000).catch(() => {}).then(() => limit(u.getIdToken(true), 6000)).catch(() => {}).then(async () => {
       let code = 'unknown';
       for (let i = 0; i < 3; i++) {
@@ -123,10 +134,10 @@
       if (code === 'permission-denied') { try { localStorage.removeItem(TKEY); } catch (e) {} window.QADAM_TEACHER_ERR = code; return false; }
       (async () => { for (let i = 0; i < 10; i++) { await wait(20000);
         try { await probe(); if (window.QADAM_TEACHER_FOUND) window.QADAM_TEACHER_FOUND(); return; }
-        catch (e) { const c = (e && e.code) || 'unknown'; if (c === 'permission-denied') { window.QADAM_TEACHER_ERR = c; return; } } } })();
+        catch (e) { const c = (e && e.code) || 'unknown'; window.QADAM_TEACHER_ERR = c; told(); if (c === 'permission-denied') return; } } })();
       if (known()) { window.QADAM_TEACHER_ERR = ''; return true; }
       window.QADAM_TEACHER_ERR = code; return false;
-    });
+    }).then(ok => { setTimeout(told, 0); return ok; });
     const clean = o => JSON.parse(JSON.stringify(o));
     const userNs = { isOwner: () => teacherCheck, id: async () => u.uid, profiles: async () => ({}) };
     const dbNs = {
