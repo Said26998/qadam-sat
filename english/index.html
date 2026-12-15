@@ -750,7 +750,7 @@ const I = {
   cards:'<svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><rect x="6" y="3" width="13" height="16" rx="2"/><path d="M3.5 7v12.5A1.5 1.5 0 0 0 5 21h10"/></g></svg>',
   play:'<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5.5v13l10.5-6.5z"/></svg>',
 };
-const APP_VERSION="2.11.2", CHANGES=[["2.11.1", "2026-12-15", ["Qadam English: the SAT · IELTS · English switcher is now at the top of the Learn page, just like in SAT and IELTS, so you can change course in one tap."]], ["2.11.0", "2026-12-15", ["Qadam English: a new Words tab! Every word from the lessons you finish becomes a flashcard. See the word, remember the meaning, then tap Again, Hard, Good or Easy. Words you know well come back less often.", "The Learn page shows how many words you have to review today (up to 50 a day).", "30 new word sets, 6 for each level, with 15 words each: from Time and Dates and Animals and Nature at A1, through Make or Do?, False Friends and Phrasal Verbs, to Academic Verbs, Tone and Attitude and Law and Ethics at C1. Learn a set, practise it, and its words join your review."]]];
+const APP_VERSION="2.11.3", CHANGES=[["2.11.1", "2026-12-15", ["Qadam English: the SAT · IELTS · English switcher is now at the top of the Learn page, just like in SAT and IELTS, so you can change course in one tap."]], ["2.11.0", "2026-12-15", ["Qadam English: a new Words tab! Every word from the lessons you finish becomes a flashcard. See the word, remember the meaning, then tap Again, Hard, Good or Easy. Words you know well come back less often.", "The Learn page shows how many words you have to review today (up to 50 a day).", "30 new word sets, 6 for each level, with 15 words each: from Time and Dates and Animals and Nature at A1, through Make or Do?, False Friends and Phrasal Verbs, to Academic Verbs, Tone and Attitude and Law and Ethics at C1. Learn a set, practise it, and its words join your review."]]];
 const $=id=>document.getElementById(id);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 // A very small Markdown: **bold**, *italic*, "- " bullet lists, blank line = new paragraph.
@@ -1520,6 +1520,6 @@ render();
 })();
 };
 </script>
-<script src="../boot.js?v=d642246d"></script>
+<script src="../boot.js?v=8ff238cd"></script>
 </body>
 </html>
