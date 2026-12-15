@@ -20,6 +20,12 @@ A version with no student bullets (for example a quiet fix) does not pop up "Wha
 
 Versions before 2.1 were numbered afterwards from the project history.
 
+## 2.11.3 (2026-12-15)
+
+### Teacher
+
+- The Class tab no longer comes and goes when you switch between SAT, IELTS and English. The teacher check used to give up after one try, so a slow connection right after opening a course hid the tab. It now tries again a few times, and once this device has confirmed you as the teacher, a network hiccup can't hide the tab. Only a real "not the teacher" answer from the database rules does.
+
 ## 2.11.2 (2026-12-15)
 
 ### Teacher

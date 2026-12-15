@@ -104,8 +104,28 @@
     window.QADAM_SIGNOUT = () => auth.signOut().then(() => location.reload());
     // The teacher is whoever the database rules let read the whole class list; no email is stored in the site.
     // Refresh the sign-in token first so a just-verified email counts.
-    const teacherCheck = u.reload().catch(() => {}).then(() => u.getIdToken(true)).catch(() => {})
-      .then(() => fs.collection(PFX + 'students').limit(1).get({ source: 'server' })).then(() => { window.QADAM_TEACHER_ERR = ''; return true; }, e => { window.QADAM_TEACHER_ERR = (e && e.code) || 'unknown'; return false; });
+    // Only "permission-denied" means "not the teacher". Any other error (no connection yet, a slow network right after
+    // switching course) is retried, and a teacher already confirmed on this device stays the teacher, so the Class tab
+    // does not come and go. The database rules still guard every read, so the saved flag only decides what is shown.
+    const TKEY = 'qadam-teacher';
+    const wait = ms => new Promise(r => setTimeout(r, ms));
+    const teacherCheck = u.reload().catch(() => {}).then(() => u.getIdToken(true)).catch(() => {}).then(async () => {
+      let code = 'unknown';
+      for (let i = 0; i < 4; i++) {
+        try {
+          await fs.collection(PFX + 'students').limit(1).get({ source: 'server' });
+          window.QADAM_TEACHER_ERR = ''; try { localStorage.setItem(TKEY, u.uid); } catch (e) {}
+          return true;
+        } catch (e) {
+          code = (e && e.code) || 'unknown';
+          if (code === 'permission-denied') break;
+          await wait(1500 * (i + 1));
+        }
+      }
+      let known = false; try { known = localStorage.getItem(TKEY) === u.uid; if (code === 'permission-denied' && known) localStorage.removeItem(TKEY); } catch (e) {}
+      if (known && code !== 'permission-denied') { window.QADAM_TEACHER_ERR = ''; return true; }
+      window.QADAM_TEACHER_ERR = code; return false;
+    });
     const clean = o => JSON.parse(JSON.stringify(o));
     const userNs = { isOwner: () => teacherCheck, id: async () => u.uid, profiles: async () => ({}) };
     const dbNs = {
