@@ -4115,7 +4115,7 @@ const I = {
 const EXAM=window.QADAM_EXAM==='ielts'?'ielts':'sat', XN=EXAM==='ielts'?'IELTS':'SAT';
 const IE=EXAM==='ielts', MOCK_ON=!IE;
 /* App version and release notes: filled in by build.py from CHANGELOG.md (newest first: [version, date, [bullets]]). */
-const APP_VERSION="2.11.3", CHANGES=[["2.11.1", "2026-12-15", ["Qadam English: the SAT · IELTS · English switcher is now at the top of the Learn page, just like in SAT and IELTS, so you can change course in one tap."]], ["2.11.0", "2026-12-15", ["Qadam English: a new Words tab! Every word from the lessons you finish becomes a flashcard. See the word, remember the meaning, then tap Again, Hard, Good or Easy. Words you know well come back less often.", "The Learn page shows how many words you have to review today (up to 50 a day).", "30 new word sets, 6 for each level, with 15 words each: from Time and Dates and Animals and Nature at A1, through Make or Do?, False Friends and Phrasal Verbs, to Academic Verbs, Tone and Attitude and Law and Ethics at C1. Learn a set, practise it, and its words join your review."]]];
+const APP_VERSION="2.11.4", CHANGES=[["2.11.1", "2026-12-15", ["Qadam English: the SAT · IELTS · English switcher is now at the top of the Learn page, just like in SAT and IELTS, so you can change course in one tap."]], ["2.11.0", "2026-12-15", ["Qadam English: a new Words tab! Every word from the lessons you finish becomes a flashcard. See the word, remember the meaning, then tap Again, Hard, Good or Easy. Words you know well come back less often.", "The Learn page shows how many words you have to review today (up to 50 a day).", "30 new word sets, 6 for each level, with 15 words each: from Time and Dates and Animals and Nature at A1, through Make or Do?, False Friends and Phrasal Verbs, to Academic Verbs, Tone and Attitude and Law and Ethics at C1. Learn a set, practise it, and its words join your review."]]];
 const vShort=v=>String(v).replace(/\.0$/,'');
 const COURSE_URL={sat:EXAM==='ielts'?'../?sat':'./', ielts:EXAM==='ielts'?'./':'ielts/', english:EXAM==='ielts'?'../english/':'english/'};
 function courseSeg(){ return `<nav class="course" aria-label="Course">${[['sat','SAT'],['ielts','IELTS'],['english','English']].map(([k,l])=>`<a href="${COURSE_URL[k]}"${k===EXAM?' aria-current="page"':''}>${l}</a>`).join('')}</nav>`; }
@@ -4297,6 +4297,8 @@ async function connect(){
     loadBank(); watchBoard(); pushBoard(); loadClassDoc();
   }catch(e){ SYNC='err'; paintSync(); }
 }
+// The sign-in page found teacher access late (slow connection): show the Class tab now.
+window.QADAM_TEACHER_FOUND=()=>{ if(OWNER) return; OWNER=true; if(DB&&UID){ watchClass(); loadAccess(); loadLogins(); } if(LS.hidden) render(); else renderNav(); };
 const clean=s=>String(s||'').replace(/<\/?(script|iframe|object|embed|style|link|meta)[^>]*>/gi,'').replace(/\son\w+\s*=/gi,' data-x=');
 async function loadBank(){ const col=DB&&DB.collection('bank'); if(!col||!col.get) return;
   try{ const s=await col.get(); const items=s.docs.map(d=>Object.assign({},d.data(),{id:d.id})).filter(x=>x.c&&(IE?x.c.length>=3:x.c.length===4)&&UNIT[x.unit]).sort((a,b)=>(a.n||0)-(b.n||0));
@@ -5240,7 +5242,7 @@ function vMe(){
     <label class="switch" for="snd"><span>Sound effects</span><input type="checkbox" id="snd" ${S.sound?'checked':''}></label>
     <label class="switch" for="rlx"><span>Relaxed mode (no question timer)</span><input type="checkbox" id="rlx" ${S.relaxed?'checked':''}></label>
     <label class="switch" for="opn"><span>Open all lessons (skip ahead)</span><input type="checkbox" id="opn" ${S.openAll?'checked':''}></label>
-    ${window.QADAM_SIGNOUT?`<p class="muted" style="margin:0;font-size:14px">Signed in as ${esc((window.QADAM_PROFILE||{}).email||('username '+((window.QADAM_PROFILE||{}).username||'')))}${window.QADAM_VERIFIED===false?' · email not verified yet':''}</p><p style="margin:0;font-size:14px;font-weight:700;color:${OWNER?'var(--good)':'var(--muted)'}">Teacher access: ${OWNER?'yes':'no'}${!OWNER&&window.QADAM_TEACHER_ERR?' ('+esc(window.QADAM_TEACHER_ERR)+')':''}</p>${!OWNER&&window.QADAM_TEACHER_ERR==='permission-denied'&&window.QADAM_VERIFIED!==false?'<p class="muted" style="margin:0;font-size:13px">Teacher? The database rules in Firebase do not list this email. Open Firebase › Firestore › Rules, paste firestore.rules with your email in place of teacher-email@gmail.com, and publish. Then reload.</p>':''}${window.QADAM_VERIFIED===false?'<button class="btn ghost" id="vfy">Send verification email</button>':''}<button class="btn ghost" id="sgo">Sign out</button>`:''}
+    ${window.QADAM_SIGNOUT?`<p class="muted" style="margin:0;font-size:14px">Signed in as ${esc((window.QADAM_PROFILE||{}).email||('username '+((window.QADAM_PROFILE||{}).username||'')))}${window.QADAM_VERIFIED===false?' · email not verified yet':''}</p><p style="margin:0;font-size:14px;font-weight:700;color:${OWNER?'var(--good)':'var(--muted)'}">Teacher access: ${OWNER?'yes':window.QADAM_TEACHER_ERR===undefined?'checking…':'no'}${!OWNER&&window.QADAM_TEACHER_ERR?' ('+esc(window.QADAM_TEACHER_ERR)+')':''}</p>${!OWNER&&window.QADAM_TEACHER_ERR==='permission-denied'&&window.QADAM_VERIFIED!==false?'<p class="muted" style="margin:0;font-size:13px">Teacher? The database rules in Firebase do not list this email. Open Firebase › Firestore › Rules, paste firestore.rules with your email in place of teacher-email@gmail.com, and publish. Then reload.</p>':''}${window.QADAM_VERIFIED===false?'<button class="btn ghost" id="vfy">Send verification email</button>':''}<button class="btn ghost" id="sgo">Sign out</button>`:''}
     <button class="btn ghost" id="wlc">Why “Qadam”?</button>
     <button class="btn ghost" id="wnw">What's new · version ${esc(vShort(APP_VERSION))}</button>
     <button class="btn ghost" id="rst" style="color:var(--bad)">Reset my progress</button>
@@ -6277,6 +6279,6 @@ connect();
 try{ if(window.top===window && location.protocol==='https:' && !/claude\.ai|claudeusercontent/.test(location.host)){ const l=document.createElement('link'); l.rel='manifest'; const up=IE?'../':''; l.href=up+'manifest.webmanifest'; document.head.appendChild(l); if('serviceWorker' in navigator) navigator.serviceWorker.register(up+'sw.js').catch(()=>{}); } }catch(e){}
 };
 </script>
-<script src="../boot.js?v=8ff238cd"></script>
+<script src="../boot.js?v=068298c4"></script>
 </body>
 </html>

@@ -20,6 +20,13 @@ A version with no student bullets (for example a quiet fix) does not pop up "Wha
 
 Versions before 2.1 were numbered afterwards from the project history.
 
+## 2.11.4 (2026-12-15)
+
+### Teacher
+
+- The teacher check can no longer get stuck. Each step now has a time limit. If the server can't be reached, the app keeps trying in the background every 20 seconds and shows the Class tab as soon as it gets through, with no reload needed.
+- Me › Settings says "Teacher access: checking…" while the check is still running, and "no (reason)" only when it has finished.
+
 ## 2.11.3 (2026-12-15)
 
 ### Teacher

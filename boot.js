@@ -104,26 +104,27 @@
     window.QADAM_SIGNOUT = () => auth.signOut().then(() => location.reload());
     // The teacher is whoever the database rules let read the whole class list; no email is stored in the site.
     // Refresh the sign-in token first so a just-verified email counts.
-    // Only "permission-denied" means "not the teacher". Any other error (no connection yet, a slow network right after
-    // switching course) is retried, and a teacher already confirmed on this device stays the teacher, so the Class tab
-    // does not come and go. The database rules still guard every read, so the saved flag only decides what is shown.
+    // Only "permission-denied" means "not the teacher". Every step has a time limit, so a stalled connection can't leave
+    // the check waiting forever. Other errors are retried; a teacher already confirmed on this device stays the teacher;
+    // and if the check still can't reach the server it keeps trying in the background and shows the Class tab when it
+    // gets through (window.QADAM_TEACHER_FOUND, set by the app). The database rules still guard every read.
     const TKEY = 'qadam-teacher';
     const wait = ms => new Promise(r => setTimeout(r, ms));
-    const teacherCheck = u.reload().catch(() => {}).then(() => u.getIdToken(true)).catch(() => {}).then(async () => {
+    const limit = (p, ms) => Promise.race([p, wait(ms).then(() => { throw { code: 'timeout' }; })]);
+    const known = () => { try { return localStorage.getItem(TKEY) === u.uid; } catch (e) { return false; } };
+    const probe = () => limit(fs.collection(PFX + 'students').limit(1).get({ source: 'server' }), 8000)
+      .then(() => { window.QADAM_TEACHER_ERR = ''; try { localStorage.setItem(TKEY, u.uid); } catch (e) {} return true; });
+    const teacherCheck = limit(u.reload(), 6000).catch(() => {}).then(() => limit(u.getIdToken(true), 6000)).catch(() => {}).then(async () => {
       let code = 'unknown';
-      for (let i = 0; i < 4; i++) {
-        try {
-          await fs.collection(PFX + 'students').limit(1).get({ source: 'server' });
-          window.QADAM_TEACHER_ERR = ''; try { localStorage.setItem(TKEY, u.uid); } catch (e) {}
-          return true;
-        } catch (e) {
-          code = (e && e.code) || 'unknown';
-          if (code === 'permission-denied') break;
-          await wait(1500 * (i + 1));
-        }
+      for (let i = 0; i < 3; i++) {
+        try { return await probe(); }
+        catch (e) { code = (e && e.code) || 'unknown'; if (code === 'permission-denied') break; await wait(1500 * (i + 1)); }
       }
-      let known = false; try { known = localStorage.getItem(TKEY) === u.uid; if (code === 'permission-denied' && known) localStorage.removeItem(TKEY); } catch (e) {}
-      if (known && code !== 'permission-denied') { window.QADAM_TEACHER_ERR = ''; return true; }
+      if (code === 'permission-denied') { try { localStorage.removeItem(TKEY); } catch (e) {} window.QADAM_TEACHER_ERR = code; return false; }
+      (async () => { for (let i = 0; i < 10; i++) { await wait(20000);
+        try { await probe(); if (window.QADAM_TEACHER_FOUND) window.QADAM_TEACHER_FOUND(); return; }
+        catch (e) { const c = (e && e.code) || 'unknown'; if (c === 'permission-denied') { window.QADAM_TEACHER_ERR = c; return; } } } })();
+      if (known()) { window.QADAM_TEACHER_ERR = ''; return true; }
       window.QADAM_TEACHER_ERR = code; return false;
     });
     const clean = o => JSON.parse(JSON.stringify(o));
