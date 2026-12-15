@@ -4,127 +4,127 @@
   "title": "Ability & Personality",
   "grammar": {
     "tag": "modal-ability",
-    "title": "can, could and be able to",
-    "rule_md": "- **can** = ability now: *I can make friends easily.*\n- **could** = general ability in the past: *He could play chess at six.*\n- **was/were able to** = one success on one occasion in the past: *He was able to win the tournament.*\n- After *will*, *have*, *want to* and *would like to*, use **be able to**: *I'll be able to visit you next week.*\n- Negative: **can't**, **couldn't**, **wasn't able to**. For one failure in the past, *couldn't* and *wasn't able to* are both fine.",
+    "title": "can, could, be able to and managed to",
+    "rule_md": "- **can** for ability now: *My cousin **can** fix bikes.*\n- **could** for general ability in the past, over a long time: *Grandpa **could** read when he was four.*\n- **was / were able to** or **managed to** for one success at one moment in the past, often when it was difficult: *The road was closed, but we **were able to** find another way.*\n- *can* has no future or *-ing* form, so use **be able to** after *will*, *might*, *would like to* and *want to*: *Soon you**'ll be able to** buy tickets online.*\n- For something you didn't do, all three are fine: *I **couldn't** / **wasn't able to** / **didn't manage to** open the jar.*\n- No *to* after *can* and *could*: *She can swim*, not *She can to swim*.",
     "common_errors": [
       {
-        "wrong": "Next year I will can drive.",
-        "right": "Next year I will be able to drive."
+        "wrong": "Soon we will can buy tickets online.",
+        "right": "Soon we will be able to buy tickets online."
       },
       {
-        "wrong": "Last year he could win the tournament.",
-        "right": "Last year he was able to win the tournament."
+        "wrong": "The road was closed, but we could find another way.",
+        "right": "The road was closed, but we were able to find another way."
       },
       {
-        "wrong": "She cans speak three languages.",
-        "right": "She can speak three languages."
+        "wrong": "My cousin can to fix bikes.",
+        "right": "My cousin can fix bikes."
       }
     ]
   },
   "vocabulary": [
     {
       "id": "v1",
-      "term": "reliable",
-      "pos": "adj",
-      "meaning": "you can trust this person to do what they say",
-      "example": "You can always trust Malika — she's very reliable."
+      "term": "cheerful",
+      "pos": "adjective",
+      "meaning": "happy and smiling most of the time",
+      "example": "Our bus driver is always cheerful, even at 6 am."
     },
     {
       "id": "v2",
-      "term": "ambitious",
-      "pos": "adj",
-      "meaning": "wants very much to be successful",
-      "example": "He wants to start his own company — he's very ambitious."
+      "term": "brave",
+      "pos": "adjective",
+      "meaning": "not afraid to do something difficult or dangerous",
+      "example": "It was brave of you to sing in front of the whole school."
     },
     {
       "id": "v3",
-      "term": "patient",
-      "pos": "adj",
-      "meaning": "can wait or keep calm without getting angry",
-      "example": "My grandmother is very patient with small children."
+      "term": "calm",
+      "pos": "adjective",
+      "meaning": "relaxed; not worried, angry or excited",
+      "example": "Stay calm and read the question again."
     },
     {
       "id": "v4",
-      "term": "honest",
-      "pos": "adj",
-      "meaning": "always tells the truth",
-      "example": "Be honest — did you finish the homework?"
+      "term": "curious",
+      "pos": "adjective",
+      "meaning": "wanting to know or learn about many things",
+      "example": "Small children are curious about everything."
     },
     {
       "id": "v5",
-      "term": "selfish",
-      "pos": "adj",
-      "meaning": "thinks only about himself or herself",
-      "example": "It was selfish of him to eat all the cake."
+      "term": "lazy",
+      "pos": "adjective",
+      "meaning": "not wanting to work or make an effort",
+      "example": "Don't be lazy – help me carry these bags."
     },
     {
       "id": "v6",
-      "term": "generous",
-      "pos": "adj",
-      "meaning": "happy to give time, money or help to others",
-      "example": "Our neighbour is generous — she always shares her fruit."
+      "term": "bossy",
+      "pos": "adjective",
+      "meaning": "always telling other people what to do",
+      "example": "My older sister is a bit bossy."
     },
     {
       "id": "v7",
-      "term": "confident",
-      "pos": "adj",
-      "meaning": "sure about yourself and your abilities",
-      "example": "After a month of practice, Dilnoza felt confident on stage."
+      "term": "kind",
+      "pos": "adjective",
+      "meaning": "friendly, caring and helpful to other people",
+      "example": "It was kind of you to visit me in hospital."
     },
     {
       "id": "v8",
-      "term": "shy",
-      "pos": "adj",
-      "meaning": "nervous and quiet with people you don't know",
-      "example": "I was shy at my new school, but now I have lots of friends."
+      "term": "clever",
+      "pos": "adjective",
+      "meaning": "quick to learn and understand things",
+      "example": "Lola is clever – she finished the puzzle in two minutes."
     },
     {
       "id": "v9",
-      "term": "hard-working",
-      "pos": "adj",
-      "meaning": "puts a lot of effort into work or study",
-      "example": "Hard-working students usually do well in exams."
+      "term": "rude",
+      "pos": "adjective",
+      "meaning": "not polite; saying or doing things that upset people",
+      "example": "It's rude to look at your phone when someone is talking to you."
     },
     {
       "id": "v10",
-      "term": "talented",
-      "pos": "adj",
-      "meaning": "has a natural ability to do something well",
-      "example": "My brother is a talented footballer."
+      "term": "skilful",
+      "pos": "adjective",
+      "meaning": "very good at doing something, usually after a lot of practice",
+      "example": "She is a skilful tennis player."
     },
     {
       "id": "v11",
-      "term": "look up to",
+      "term": "pick up",
       "pos": "phrasal verb",
-      "meaning": "admire and respect someone",
-      "example": "I really look up to my older cousin."
+      "meaning": "learn something without lessons, just by listening or watching",
+      "example": "He picked up some Turkish from TV series."
     },
     {
       "id": "v12",
-      "term": "get on well with",
+      "term": "show off",
       "pos": "phrasal verb",
-      "meaning": "have a friendly relationship with someone",
-      "example": "I get on well with everyone in my class."
+      "meaning": "try to make people see how good, clever or rich you are",
+      "example": "Stop showing off your new trainers!"
     }
   ],
   "lessons": [
     {
       "id": "A2-u01-l1",
-      "title": "The friend I look up to",
+      "title": "Grandpa Rustam's garden",
       "words": [
         "v1",
         "v2",
         "v3",
         "v4",
-        "v5",
+        "v7",
+        "v8",
         "v10",
-        "v11",
-        "v12"
+        "v11"
       ],
       "input": {
         "type": "reading",
-        "title": "The friend I look up to",
-        "text_md": "My best friend, Aziz, is the person I **look up to** most. He is patient, **reliable** and very **honest**. If he says he will help you, he always does.\n\nAziz is also very **talented**. He could play chess when he was only six, and he could read before he started school. Last year he was able to win the city chess tournament, and the newspaper wrote a story about him.\n\nBut Aziz isn't perfect! He can't sing at all, and he couldn't swim until he was twelve. He isn't **selfish**, though, and he **gets on well with** everyone in our class.\n\nAziz is quite **ambitious**. He wants to study computer science abroad. First he needs to pass an English exam, so he practises every evening. I'm sure he'll be able to do it, because he never gives up."
+        "title": "Grandpa Rustam's garden",
+        "text_md": "**Grandpa Rustam's garden**\n\nMy grandfather Rustam is seventy-two, and he is the **kindest** person I know. He is always **cheerful**, even when things go wrong, and he is very **calm** – I have never heard him shout.\n\nWhen he was young, he couldn't go to university, because he had to work on his family's farm. But he was always **curious**. He **picked up** Russian from the radio, and he could fix any machine on the farm by the time he was fifteen.\n\nToday he can grow almost anything. Last spring a storm broke half of the trees in his garden, but he was able to save most of them. He is very **skilful** with his hands, and he is **clever** with plants: he can tell what a tree needs just by looking at its leaves.\n\nGrandpa is also **brave**. Two years ago he had a big operation on his heart. Three months later, he managed to walk to the top of the hill behind our village.\n\nI hope I'll be able to grow things like him one day. At the moment I can't even keep a cactus alive!"
       },
       "activities": [
         {
@@ -133,14 +133,14 @@
           "tags": [
             "modal-ability"
           ],
-          "prompt": "When I was five, I ______ ride a bike.",
+          "prompt": "Grandpa ______ fix any machine on the farm when he was fifteen.",
           "options": [
-            "can",
             "could",
-            "am able to"
+            "can",
+            "is able to"
           ],
-          "answer": 1,
-          "explanation": "General ability in the past → could."
+          "answer": 0,
+          "explanation": "General ability over a long time in the past: could."
         },
         {
           "id": "a2",
@@ -148,14 +148,14 @@
           "tags": [
             "modal-ability"
           ],
-          "prompt": "Next year my sister ______ drive.",
+          "prompt": "One day I hope I ______ grow vegetables like him.",
           "options": [
+            "'ll be able to",
             "will can",
-            "will be able to",
-            "could"
+            "can to"
           ],
-          "answer": 1,
-          "explanation": "After will, use be able to. Will can is never correct."
+          "answer": 0,
+          "explanation": "can has no future form: will be able to."
         },
         {
           "id": "a3",
@@ -163,12 +163,12 @@
           "tags": [
             "modal-ability"
           ],
-          "prompt": "The exam was hard, but I ______ (finish) it on time.",
+          "prompt": "The storm broke many trees, but he ______ (save) most of them.",
           "answers": [
-            "was able to finish",
-            "managed to finish"
+            "was able to save",
+            "managed to save"
           ],
-          "explanation": "One success on one occasion in the past → was able to."
+          "explanation": "One success at one moment in the past: was able to / managed to."
         },
         {
           "id": "a4",
@@ -176,14 +176,12 @@
           "tags": [
             "modal-ability"
           ],
-          "prompt": "Aziz ______ (not / swim) until he was twelve.",
+          "prompt": "At the moment I ______ (not / keep) a cactus alive!",
           "answers": [
-            "couldn't swim",
-            "could not swim",
-            "wasn't able to swim",
-            "was not able to swim"
+            "can't keep",
+            "cannot keep"
           ],
-          "explanation": "General inability in the past → couldn't (or wasn't able to)."
+          "explanation": "Ability now, negative: can't + verb."
         },
         {
           "id": "a5",
@@ -194,24 +192,24 @@
           "prompt": "Match each word to its meaning.",
           "pairs": [
             [
-              "reliable",
-              "you can trust this person"
+              "cheerful",
+              "happy and smiling most of the time"
             ],
             [
-              "ambitious",
-              "wants very much to be successful"
+              "calm",
+              "relaxed, not worried or angry"
             ],
             [
-              "selfish",
-              "thinks only about himself or herself"
+              "curious",
+              "wants to learn about many things"
             ],
             [
-              "honest",
-              "always tells the truth"
+              "skilful",
+              "very good at something after practice"
             ],
             [
-              "patient",
-              "keeps calm and doesn't get angry"
+              "pick up",
+              "learn without lessons"
             ]
           ]
         },
@@ -222,14 +220,14 @@
             "vocab-personality",
             "reading"
           ],
-          "prompt": "Why does the writer say Aziz is reliable?",
+          "prompt": "How did Grandpa learn Russian?",
           "options": [
-            "He always does what he says he will do.",
-            "He won a chess tournament.",
-            "He practises English every evening."
+            "He listened to the radio.",
+            "He studied at university.",
+            "His father taught him."
           ],
           "answer": 0,
-          "explanation": "A reliable person does what they promise: \"If he says he will help you, he always does.\""
+          "explanation": "\"He picked up Russian from the radio.\""
         },
         {
           "id": "a7",
@@ -239,7 +237,7 @@
             "modal-ability",
             "vocab-personality"
           ],
-          "prompt": "Write about a person you look up to and why. Use could, was able to and will be able to, and at least three words from this lesson.",
+          "prompt": "Write about an older person you admire. Say what they can do now, what they could do when they were young, and one thing they were able to do on a special day. Use at least four words from this lesson.",
           "min_words": 60,
           "max_words": 100
         }
@@ -251,14 +249,14 @@
           "tags": [
             "modal-ability"
           ],
-          "prompt": "I'd like to ______ speak Spanish one day.",
+          "prompt": "My sister ______ swim when she was four, but now she is afraid of water.",
           "options": [
-            "can",
             "could",
-            "be able to"
+            "can",
+            "will be able to"
           ],
-          "answer": 2,
-          "explanation": "After would like to, use be able to."
+          "answer": 0,
+          "explanation": "General ability in the past: could."
         },
         {
           "id": "x2",
@@ -266,11 +264,11 @@
           "tags": [
             "vocab-personality"
           ],
-          "prompt": "I really look ______ to my grandfather. He's so wise.",
+          "prompt": "He's very ______: he asks questions about everything.",
           "answers": [
-            "up"
+            "curious"
           ],
-          "explanation": "look up to someone = admire and respect them."
+          "explanation": "curious = wants to know about many things."
         },
         {
           "id": "x3",
@@ -278,31 +276,31 @@
           "tags": [
             "modal-ability"
           ],
-          "prompt": "The door was locked, but we ______ get in through the window.",
+          "prompt": "The bus was late, but we ______ get to the concert on time.",
           "options": [
-            "could",
             "were able to",
+            "could",
             "can"
           ],
-          "answer": 1,
-          "explanation": "One success on one occasion in the past → were able to."
+          "answer": 0,
+          "explanation": "One success on one occasion: were able to."
         }
       ]
     },
     {
       "id": "A2-u01-l2",
-      "title": "The school talent show",
+      "title": "The robotics club",
       "words": [
+        "v5",
         "v6",
-        "v7",
-        "v8",
         "v9",
-        "v10"
+        "v10",
+        "v12"
       ],
       "input": {
         "type": "reading",
-        "title": "The school talent show",
-        "text_md": "Last month our school had a talent show, and everyone was surprised by Kamola. She is very **shy** and she never speaks in class, but she can play the piano beautifully. When she was eight, she could already play difficult pieces. On the night of the show she was nervous, but she was able to play without a single mistake. Now she feels much more **confident**.\n\nBobur didn't win a prize, but he wasn't sad. He is a **hard-working** boy and he practised his magic tricks for weeks. Unfortunately, one trick went wrong and he couldn't finish it. Everybody laughed, and so did Bobur!\n\nThe money from the tickets went to a children's hospital. Our teachers were very **generous** too: they paid for all the drinks. Next year the school wants a bigger show, so more students will be able to take part."
+        "title": "The robotics club",
+        "text_md": "**The robotics club**\n\nEvery Thursday after school, eight of us meet in the computer room for robotics club. This year we entered a national competition in Tashkent. Our robot had to carry five small boxes across a table in under two minutes.\n\nAt first, things went badly. Jasur is very **skilful** with electronics, but he's also a bit **bossy**: he wanted to do everything himself. Timur was **lazy** and spent most of the time on his phone. And when Laylo said Jasur's idea wouldn't work, he was **rude** to her.\n\nOur teacher, Mr Saidov, sat us down. \"Nobody can build a robot alone,\" he said. \"And nobody needs to **show off**.\" After that, we worked as a team. Jasur taught Timur how to program the arm, and Laylo designed a new wheel.\n\nOn the day, our robot couldn't lift the last box the first time. But we fixed the arm, and on the second try we were able to carry all five boxes in 1 minute 48 seconds. We came third out of forty schools!\n\nNext year we want to win. Will we be able to do it? We'll see."
       },
       "activities": [
         {
@@ -313,10 +311,9 @@
           ],
           "prompt": "Put the words in the right order.",
           "answers": [
-            "She could play the piano when she was eight",
-            "When she was eight she could play the piano"
+            "Our robot was able to carry all five boxes"
           ],
-          "explanation": "could + verb for a general ability in the past."
+          "explanation": "One success in the past: was able to."
         },
         {
           "id": "b2",
@@ -324,11 +321,11 @@
           "tags": [
             "modal-ability"
           ],
-          "prompt": "Put the words in the right order to make a question.",
+          "prompt": "Put the words in the right order.",
           "answers": [
-            "Will you be able to come to my party"
+            "Will we be able to win next year"
           ],
-          "explanation": "Future ability: will + be able to. In a question, will comes first."
+          "explanation": "Future question: Will + subject + be able to."
         },
         {
           "id": "b3",
@@ -336,12 +333,12 @@
           "tags": [
             "modal-ability"
           ],
-          "prompt": "Rewrite the sentence with the word in capitals.\n\n*Kamola managed to play without a mistake.* (ABLE)",
+          "prompt": "Rewrite the sentence with the word in capitals.\n\n*We managed to fix the arm before the second try.* (ABLE)",
           "answers": [
-            "Kamola was able to play without a mistake",
-            "Kamola was able to play without any mistakes"
+            "We were able to fix the arm before the second try",
+            "We were able to fix the arm"
           ],
-          "explanation": "managed to = was able to (one success in the past)."
+          "explanation": "Here managed to and were able to mean the same."
         },
         {
           "id": "b4",
@@ -350,8 +347,8 @@
             "reading"
           ],
           "prompt": "Read the poster, then answer the questions.",
-          "title": "Talent show poster",
-          "text_md": "**Greenfield School Talent Show**\n\nFriday 14 March, 6 pm, school hall.\n\nCan you sing, dance, tell jokes or do magic? Sign up with Ms Karimova before 1 March. Each act can be up to four minutes long.\n\nTickets cost 10,000 som, and all the money goes to the children's hospital. Drinks are free.",
+          "title": "A poster",
+          "text_md": "**Young Inventors' Fair – Chilonzor Youth Centre**\n\nSaturday 12 April, 10 am to 4 pm.\n\nAre you 12 to 17? Can you build, code or design something useful? Bring it to the fair! Teams can have up to four people. Register online by 1 April.\n\nEntry is free for visitors. The three best projects win a weekend at a science camp in Chimgan.",
           "questions": [
             {
               "id": "b4a",
@@ -359,9 +356,9 @@
               "tags": [
                 "reading"
               ],
-              "prompt": "The show starts in the evening.",
-              "answer": "true",
-              "explanation": "6 pm is in the evening."
+              "prompt": "A team of five can enter.",
+              "answer": "false",
+              "explanation": "\"Teams can have up to four people.\""
             },
             {
               "id": "b4b",
@@ -369,9 +366,9 @@
               "tags": [
                 "reading"
               ],
-              "prompt": "Students can sign up after 1 March.",
-              "answer": "false",
-              "explanation": "The poster says: sign up before 1 March."
+              "prompt": "Visitors don't have to pay.",
+              "answer": "true",
+              "explanation": "\"Entry is free for visitors.\""
             },
             {
               "id": "b4c",
@@ -379,9 +376,9 @@
               "tags": [
                 "reading"
               ],
-              "prompt": "The winner gets a money prize.",
+              "prompt": "The fair happens every year.",
               "answer": "not given",
-              "explanation": "The poster says nothing about prizes."
+              "explanation": "The poster does not say."
             },
             {
               "id": "b4d",
@@ -389,14 +386,14 @@
               "tags": [
                 "reading"
               ],
-              "prompt": "How long can each act be?",
+              "prompt": "What do the best teams win?",
               "options": [
-                "four minutes or less",
-                "exactly four minutes",
-                "more than four minutes"
+                "a weekend at a science camp",
+                "a new computer",
+                "a trip to Tashkent"
               ],
               "answer": 0,
-              "explanation": "up to four minutes = four minutes or less."
+              "explanation": "\"a weekend at a science camp in Chimgan\"."
             }
           ]
         },
@@ -406,14 +403,14 @@
           "tags": [
             "vocab-personality"
           ],
-          "prompt": "Kamola never speaks in class. She is very ______.",
+          "prompt": "Don't be so ______! Let other people choose too.",
           "options": [
-            "shy",
-            "selfish",
-            "ambitious"
+            "bossy",
+            "calm",
+            "curious"
           ],
           "answer": 0,
-          "explanation": "shy = nervous and quiet with people."
+          "explanation": "bossy = always telling others what to do."
         },
         {
           "id": "b6",
@@ -421,11 +418,11 @@
           "tags": [
             "vocab-personality"
           ],
-          "prompt": "Our teachers paid for all the drinks. They were very ______.",
+          "prompt": "He always ______ off about his expensive phone.",
           "answers": [
-            "generous"
+            "shows"
           ],
-          "explanation": "generous = happy to give money, time or help."
+          "explanation": "show off = try to make people see how good or rich you are."
         },
         {
           "id": "b7",
@@ -434,7 +431,7 @@
             "writing-paragraph",
             "modal-ability"
           ],
-          "prompt": "Write about something you were able to do, or something you couldn't do, that surprised you or other people.",
+          "prompt": "Write about a time when you or your team tried to do something difficult. What couldn't you do at first? What were you able to do in the end?",
           "min_words": 40,
           "max_words": 70
         }
@@ -446,14 +443,14 @@
           "tags": [
             "modal-ability"
           ],
-          "prompt": "Bobur ______ finish his last trick.",
+          "prompt": "Mr Saidov ______ come to club next week, so it is cancelled.",
           "options": [
-            "couldn't",
-            "can't",
-            "won't able to"
+            "won't be able to",
+            "doesn't can",
+            "couldn't"
           ],
           "answer": 0,
-          "explanation": "Past inability → couldn't (or wasn't able to)."
+          "explanation": "Future: won't be able to."
         },
         {
           "id": "y2",
@@ -461,11 +458,12 @@
           "tags": [
             "modal-ability"
           ],
-          "prompt": "Next year more students will ______ take part.",
+          "prompt": "My little brother ______ (read) when he was four.",
           "answers": [
-            "be able to"
+            "could read",
+            "was able to read"
           ],
-          "explanation": "After will → be able to."
+          "explanation": "General ability in the past: could."
         },
         {
           "id": "y3",
@@ -473,14 +471,14 @@
           "tags": [
             "vocab-personality"
           ],
-          "prompt": "After the show, Kamola feels more ______.",
+          "prompt": "Timur didn't do any work. He was ______.",
           "options": [
-            "confident",
-            "shy",
-            "selfish"
+            "lazy",
+            "brave",
+            "kind"
           ],
           "answer": 0,
-          "explanation": "confident = sure about yourself."
+          "explanation": "lazy = doesn't want to work."
         }
       ]
     }
@@ -494,14 +492,14 @@
         "tags": [
           "modal-ability"
         ],
-        "prompt": "My grandfather ______ speak four languages when he was young.",
+        "prompt": "In ten years, robots ______ do most of the housework.",
         "options": [
-          "could",
-          "can",
-          "will be able to"
+          "will be able to",
+          "will can",
+          "can to"
         ],
         "answer": 0,
-        "explanation": "General ability in the past → could."
+        "explanation": "Future: will be able to."
       },
       {
         "id": "t2",
@@ -509,14 +507,14 @@
         "tags": [
           "modal-ability"
         ],
-        "prompt": "I'm sorry, I ______ come to your party next Saturday.",
+        "prompt": "My aunt ______ speak three languages: Uzbek, Russian and Korean.",
         "options": [
-          "won't be able to",
-          "couldn't",
-          "am not able"
+          "can",
+          "cans",
+          "is able"
         ],
         "answer": 0,
-        "explanation": "Future → won't be able to."
+        "explanation": "Ability now: can (no -s)."
       },
       {
         "id": "t3",
@@ -524,14 +522,14 @@
         "tags": [
           "modal-ability"
         ],
-        "prompt": "Sardor wants to ______ play the guitar.",
+        "prompt": "The test was very difficult, but in the end she ______ pass it.",
         "options": [
-          "can",
+          "managed to",
           "could",
-          "be able to"
+          "can"
         ],
-        "answer": 2,
-        "explanation": "After want to → be able to."
+        "answer": 0,
+        "explanation": "One success at one moment: managed to."
       },
       {
         "id": "t4",
@@ -539,12 +537,12 @@
         "tags": [
           "modal-ability"
         ],
-        "prompt": "The bus was late, but we ______ (get) to school on time.",
+        "prompt": "We lost the map, but we ______ (find) the way home.",
         "answers": [
-          "were able to get",
-          "managed to get"
+          "were able to find",
+          "managed to find"
         ],
-        "explanation": "One success in the past → were able to."
+        "explanation": "One success in the past."
       },
       {
         "id": "t5",
@@ -552,14 +550,11 @@
         "tags": [
           "modal-ability"
         ],
-        "prompt": "My little sister ______ (not / read) yet. She's only three.",
+        "prompt": "I'd like ______ (play) the guitar really well.",
         "answers": [
-          "can't read",
-          "cannot read",
-          "isn't able to read",
-          "is not able to read"
+          "to be able to play"
         ],
-        "explanation": "Ability now → can't."
+        "explanation": "would like + to be able to."
       },
       {
         "id": "t6",
@@ -567,12 +562,11 @@
         "tags": [
           "modal-ability"
         ],
-        "prompt": "Rewrite the sentence with the word in capitals.\n\n*It was impossible for me to open the window.* (COULDN'T)",
+        "prompt": "Rewrite the sentence with the word in capitals.\n\n*I know how to ride a horse.* (CAN)",
         "answers": [
-          "I couldn't open the window",
-          "I could not open the window"
+          "I can ride a horse"
         ],
-        "explanation": "couldn't = it was not possible for me."
+        "explanation": "Ability now: can + verb."
       },
       {
         "id": "t7",
@@ -582,10 +576,9 @@
         ],
         "prompt": "Put the words in the right order.",
         "answers": [
-          "We will be able to see the mountains from here",
-          "From here we will be able to see the mountains"
+          "My cousin could walk when he was nine months old"
         ],
-        "explanation": "will be able to + verb."
+        "explanation": "General past ability: could."
       },
       {
         "id": "t8",
@@ -596,20 +589,20 @@
         "prompt": "Match each word to its meaning.",
         "pairs": [
           [
-            "confident",
-            "sure about yourself"
+            "brave",
+            "not afraid of danger"
           ],
           [
-            "generous",
-            "happy to give to others"
+            "kind",
+            "caring and helpful"
           ],
           [
-            "hard-working",
-            "puts in a lot of effort"
+            "rude",
+            "not polite"
           ],
           [
-            "shy",
-            "quiet and nervous with new people"
+            "clever",
+            "quick to learn and understand"
           ]
         ]
       },
@@ -619,9 +612,9 @@
         "tags": [
           "reading"
         ],
-        "prompt": "Read the text, then answer the questions.",
-        "title": "The youngest player",
-        "text_md": "Nodira is fifteen and she is the youngest member of her city's chess club. Two years ago she couldn't play at all, but she is very hard-working: she practises for an hour every day. Last month she was able to beat the club's best player for the first time. Her coach says she will be able to play in the national championship next year.",
+        "prompt": "Read the message, then answer the questions.",
+        "title": "A message from Bobur",
+        "text_md": "Hi Dilshod! Good news: I was able to fix my old laptop! I watched a video online and changed the keyboard myself. It took three hours. I can't use the camera yet, but everything else works. Can you come and play chess on it on Saturday? Bobur",
         "questions": [
           {
             "id": "t9a",
@@ -629,9 +622,9 @@
             "tags": [
               "reading"
             ],
-            "prompt": "Nodira learned to play chess in the last two years.",
+            "prompt": "Bobur learned how to fix it from a video.",
             "answer": "true",
-            "explanation": "Two years ago she couldn't play at all, so she learned after that."
+            "explanation": "\"I watched a video online\"."
           },
           {
             "id": "t9b",
@@ -639,9 +632,9 @@
             "tags": [
               "reading"
             ],
-            "prompt": "Nodira has never beaten the club's best player.",
+            "prompt": "The camera works now.",
             "answer": "false",
-            "explanation": "Last month she was able to beat the best player."
+            "explanation": "\"I can't use the camera yet\"."
           },
           {
             "id": "t9c",
@@ -649,9 +642,9 @@
             "tags": [
               "reading"
             ],
-            "prompt": "Nodira's parents also play chess.",
+            "prompt": "The laptop is ten years old.",
             "answer": "not given",
-            "explanation": "The text doesn't talk about her parents."
+            "explanation": "The message only says it is old."
           }
         ]
       },
@@ -661,14 +654,14 @@
         "tags": [
           "vocab-personality"
         ],
-        "prompt": "Someone who always tells the truth is ______.",
+        "prompt": "My friend is always ______: she smiles even on Monday mornings.",
         "options": [
-          "honest",
-          "ambitious",
-          "patient"
+          "cheerful",
+          "lazy",
+          "rude"
         ],
         "answer": 0,
-        "explanation": "honest = always tells the truth."
+        "explanation": "cheerful = happy and smiling."
       }
     ]
   },
