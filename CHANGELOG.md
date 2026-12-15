@@ -20,6 +20,13 @@ A version with no student bullets (for example a quiet fix) does not pop up "Wha
 
 Versions before 2.1 were numbered afterwards from the project history.
 
+## 2.11.6 (2026-12-15)
+
+### Teacher
+
+- Qadam English: the Class tab now shows up for the teacher. The English app waited for your own progress to load before it checked for teacher access, and that load could stall, so the check never ran. Now it runs straight away.
+- Qadam English: Me › Settings shows the "Teacher access" line, like SAT and IELTS do.
+
 ## 2.11.5 (2026-12-15)
 
 ### Teacher

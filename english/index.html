@@ -750,7 +750,7 @@ const I = {
   cards:'<svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><rect x="6" y="3" width="13" height="16" rx="2"/><path d="M3.5 7v12.5A1.5 1.5 0 0 0 5 21h10"/></g></svg>',
   play:'<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5.5v13l10.5-6.5z"/></svg>',
 };
-const APP_VERSION="2.11.5", CHANGES=[["2.11.1", "2026-12-15", ["Qadam English: the SAT · IELTS · English switcher is now at the top of the Learn page, just like in SAT and IELTS, so you can change course in one tap."]], ["2.11.0", "2026-12-15", ["Qadam English: a new Words tab! Every word from the lessons you finish becomes a flashcard. See the word, remember the meaning, then tap Again, Hard, Good or Easy. Words you know well come back less often.", "The Learn page shows how many words you have to review today (up to 50 a day).", "30 new word sets, 6 for each level, with 15 words each: from Time and Dates and Animals and Nature at A1, through Make or Do?, False Friends and Phrasal Verbs, to Academic Verbs, Tone and Attitude and Law and Ethics at C1. Learn a set, practise it, and its words join your review."]]];
+const APP_VERSION="2.11.6", CHANGES=[["2.11.1", "2026-12-15", ["Qadam English: the SAT · IELTS · English switcher is now at the top of the Learn page, just like in SAT and IELTS, so you can change course in one tap."]], ["2.11.0", "2026-12-15", ["Qadam English: a new Words tab! Every word from the lessons you finish becomes a flashcard. See the word, remember the meaning, then tap Again, Hard, Good or Easy. Words you know well come back less often.", "The Learn page shows how many words you have to review today (up to 50 a day).", "30 new word sets, 6 for each level, with 15 words each: from Time and Dates and Animals and Nature at A1, through Make or Do?, False Friends and Phrasal Verbs, to Academic Verbs, Tone and Attitude and Law and Ethics at C1. Learn a set, practise it, and its words join your review."]]];
 const $=id=>document.getElementById(id);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 // A very small Markdown: **bold**, *italic*, "- " bullet lists, blank line = new paragraph.
@@ -1039,7 +1039,7 @@ function vMe(){
   <div class="card stack" style="gap:10px"><div><p style="margin:0 0 8px;font-weight:700">Course</p>${courseSeg()}
     <p class="muted" style="margin:6px 0 0;font-size:13px">Same account for all courses. Each course keeps its own progress.</p></div>
     <p class="muted" style="margin:0;font-size:14px">${SYNC==='ok'?'Progress saved online.':SYNC==='err'?'Saved on this phone. It will be saved online when you are connected.':'Saved on this phone.'}</p>
-    ${window.QADAM_SIGNOUT?`<p class="muted" style="margin:0;font-size:14px">Signed in as ${esc(p.email||('username '+(p.username||'')))}</p><button class="btn ghost" id="sgo">Sign out</button>`:''}
+    ${window.QADAM_SIGNOUT?`<p class="muted" style="margin:0;font-size:14px">Signed in as ${esc(p.email||('username '+(p.username||'')))}</p><p style="margin:0;font-size:14px;font-weight:700;color:${OWNER?'var(--good)':'var(--muted)'}">Teacher access: ${OWNER?'yes':window.QADAM_TEACHER_ERR===undefined?'checking…':'no'}${!OWNER&&window.QADAM_TEACHER_ERR?' ('+esc(window.QADAM_TEACHER_ERR)+')':''}</p><button class="btn ghost" id="sgo">Sign out</button>`:''}
     <p class="muted" style="margin:0;font-size:13px">Qadam English · version ${esc(APP_VERSION)}</p></div></div>`;
   const so=$('sgo'); if(so) so.onclick=()=>window.QADAM_SIGNOUT();
   wirePlace();
@@ -1507,6 +1507,10 @@ syncCards();
 render();
 (async()=>{
   try{ DB=await window.claude.use('db'); USER=await window.claude.use('user'); UID=await USER.id(); }catch(e){ return; }
+  // The teacher check runs on its own, so a slow progress read below can't hold back the Class tab.
+  window.QADAM_TEACHER_UPDATE=()=>{ if(TAB==='me'&&LS.hidden) vMe(); };
+  window.QADAM_TEACHER_FOUND=()=>{ if(OWNER) return; OWNER=true; loadClass(); if(LS.hidden) render(); else renderNav(); };
+  USER.isOwner().then(ok=>{ if(ok) window.QADAM_TEACHER_FOUND(); },()=>{});
   try{ const snap=await DB.doc('students/'+UID).get(), d=snap.exists?snap.data():null;
     if(d&&d.state&&(d.state.updatedAt||0)>(S.updatedAt||0)){ S=Object.assign(fresh(),d.state); if(!LV[S.level]) S.level='A2'; carryOver(); syncCards(); saveLocal(); SYNC='ok'; }
     else if(S.updatedAt) push(); else SYNC='ok';
@@ -1514,9 +1518,6 @@ render();
   // A level the teacher set in the Class tab (english_reviews/{uid}) wins if it is newer than the student's own.
   try{ const r=await DB.doc('reviews/'+UID).get(), d=r.exists?r.data():null;
     if(d&&d.level&&LV[d.level]&&(d.levelAt||0)>((S.levelSet||{}).at||0)){ S.level=d.level; S.levelSet={by:'teacher',at:d.levelAt}; save(); } }catch(e){}
-  window.QADAM_TEACHER_FOUND=()=>{ if(OWNER) return; OWNER=true; loadClass(); if(LS.hidden) render(); else renderNav(); };
-  try{ OWNER=await USER.isOwner(); }catch(e){}
-  if(OWNER) loadClass();
   if(LS.hidden) render(); else renderNav();
 })();
 };
