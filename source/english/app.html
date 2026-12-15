@@ -433,7 +433,7 @@ function vMe(){
   <div class="card stack" style="gap:10px"><div><p style="margin:0 0 8px;font-weight:700">Course</p>${courseSeg()}
     <p class="muted" style="margin:6px 0 0;font-size:13px">Same account for all courses. Each course keeps its own progress.</p></div>
     <p class="muted" style="margin:0;font-size:14px">${SYNC==='ok'?'Progress saved online.':SYNC==='err'?'Saved on this phone. It will be saved online when you are connected.':'Saved on this phone.'}</p>
-    ${window.QADAM_SIGNOUT?`<p class="muted" style="margin:0;font-size:14px">Signed in as ${esc(p.email||('username '+(p.username||'')))}</p><button class="btn ghost" id="sgo">Sign out</button>`:''}
+    ${window.QADAM_SIGNOUT?`<p class="muted" style="margin:0;font-size:14px">Signed in as ${esc(p.email||('username '+(p.username||'')))}</p><p style="margin:0;font-size:14px;font-weight:700;color:${OWNER?'var(--good)':'var(--muted)'}">Teacher access: ${OWNER?'yes':window.QADAM_TEACHER_ERR===undefined?'checking…':'no'}${!OWNER&&window.QADAM_TEACHER_ERR?' ('+esc(window.QADAM_TEACHER_ERR)+')':''}</p><button class="btn ghost" id="sgo">Sign out</button>`:''}
     <p class="muted" style="margin:0;font-size:13px">Qadam English · version ${esc(APP_VERSION)}</p></div></div>`;
   const so=$('sgo'); if(so) so.onclick=()=>window.QADAM_SIGNOUT();
   wirePlace();
@@ -901,6 +901,10 @@ syncCards();
 render();
 (async()=>{
   try{ DB=await window.claude.use('db'); USER=await window.claude.use('user'); UID=await USER.id(); }catch(e){ return; }
+  // The teacher check runs on its own, so a slow progress read below can't hold back the Class tab.
+  window.QADAM_TEACHER_UPDATE=()=>{ if(TAB==='me'&&LS.hidden) vMe(); };
+  window.QADAM_TEACHER_FOUND=()=>{ if(OWNER) return; OWNER=true; loadClass(); if(LS.hidden) render(); else renderNav(); };
+  USER.isOwner().then(ok=>{ if(ok) window.QADAM_TEACHER_FOUND(); },()=>{});
   try{ const snap=await DB.doc('students/'+UID).get(), d=snap.exists?snap.data():null;
     if(d&&d.state&&(d.state.updatedAt||0)>(S.updatedAt||0)){ S=Object.assign(fresh(),d.state); if(!LV[S.level]) S.level='A2'; carryOver(); syncCards(); saveLocal(); SYNC='ok'; }
     else if(S.updatedAt) push(); else SYNC='ok';
@@ -908,9 +912,6 @@ render();
   // A level the teacher set in the Class tab (english_reviews/{uid}) wins if it is newer than the student's own.
   try{ const r=await DB.doc('reviews/'+UID).get(), d=r.exists?r.data():null;
     if(d&&d.level&&LV[d.level]&&(d.levelAt||0)>((S.levelSet||{}).at||0)){ S.level=d.level; S.levelSet={by:'teacher',at:d.levelAt}; save(); } }catch(e){}
-  window.QADAM_TEACHER_FOUND=()=>{ if(OWNER) return; OWNER=true; loadClass(); if(LS.hidden) render(); else renderNav(); };
-  try{ OWNER=await USER.isOwner(); }catch(e){}
-  if(OWNER) loadClass();
   if(LS.hidden) render(); else renderNav();
 })();
 })();
