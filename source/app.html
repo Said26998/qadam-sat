@@ -791,6 +791,7 @@ async function connect(){
   }catch(e){ SYNC='err'; paintSync(); }
 }
 // The sign-in page found teacher access late (slow connection): show the Class tab now.
+window.QADAM_TEACHER_UPDATE=()=>{ if(TAB==='me'&&LS.hidden) vMe(); };
 window.QADAM_TEACHER_FOUND=()=>{ if(OWNER) return; OWNER=true; if(DB&&UID){ watchClass(); loadAccess(); loadLogins(); } if(LS.hidden) render(); else renderNav(); };
 const clean=s=>String(s||'').replace(/<\/?(script|iframe|object|embed|style|link|meta)[^>]*>/gi,'').replace(/\son\w+\s*=/gi,' data-x=');
 async function loadBank(){ const col=DB&&DB.collection('bank'); if(!col||!col.get) return;
