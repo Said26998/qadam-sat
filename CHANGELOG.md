@@ -20,6 +20,10 @@ A version with no student bullets (for example a quiet fix) does not pop up "Wha
 
 Versions before 2.1 were numbered afterwards from the project history.
 
+## 2.11.1 (2026-12-15)
+
+- Qadam English: the SAT · IELTS · English switcher is now at the top of the Learn page, just like in SAT and IELTS, so you can change course in one tap.
+
 ## 2.11.0 (2026-12-15)
 
 - Qadam English: a new Words tab! Every word from the lessons you finish becomes a flashcard. See the word, remember the meaning, then tap Again, Hard, Good or Easy. Words you know well come back less often.

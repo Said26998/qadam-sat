@@ -372,7 +372,7 @@ function wireActs(root){
 function vHome(){
   const lv=LV[S.level], st=stageStats(lv.stage), nx=nextStep();
   const pct=st.n?Math.round(100*st.d/st.n):0;
-  let h=`<div class="wrap stack">`;
+  let h=`<div class="wrap stack">${courseSeg()}`;
   if(PL&&isNew()) h+=`<section class="card stack" style="gap:10px;border-color:var(--saffron)"><h2>Find your level</h2><p class="muted" style="margin:0">A short test puts you at the right level, from A1 to C1: ${PL.n} questions, about 20–25 minutes.</p><button class="btn saff" id="plGo">Take the placement test</button><button class="glink2" id="plSkip">Skip for now and start at ${S.level}</button></section>`;
   h+=`<section class="gelv" style="${tone(lv.id)}"><span class="k">Stage ${lv.stage} · ${STAGE[lv.stage]}</span><h1>${lv.id} · ${esc(lv.title)}</h1>${levelFrom()?`<p>${esc(levelFrom())}</p>`:''}
     ${st.n?`<div><span class="cbar" role="progressbar" aria-label="Stage progress" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100"><i style="width:${pct}%"></i></span><p>${st.d} of ${st.n} lesson${st.n===1?'':'s'} in this stage done</p></div>`:''}</section>`;
@@ -422,14 +422,15 @@ function vPath(){
   wireActs(view);
 }
 
+// SAT · IELTS · English: the same switcher the SAT and IELTS pages show on their home screen
+const courseSeg=()=>`<nav class="course" aria-label="Course">${[['sat','SAT','../?sat'],['ielts','IELTS','../ielts/'],['english','English','./']].map(([k,l,u])=>`<a href="${u}"${k==='english'?' aria-current="page"':''}>${l}</a>`).join('')}</nav>`;
 function vMe(){
   const p=window.QADAM_PROFILE||{}, sm=summary();
-  const url={sat:'../?sat',ielts:'../ielts/',english:'./'};
   view.innerHTML=`<div class="wrap stack">
   <h1 style="font-size:28px">${esc(p.name||'Me')}</h1>
   <div class="tiles"><div class="tile"><div><b>${S.level}</b><span>Your level</span></div></div><div class="tile"><div><b>${sm.lessonsDone}</b><span>Lessons done</span></div></div><div class="tile"><div><b>${sm.unitsPassed}</b><span>Unit tests passed</span></div></div><div class="tile"><div><b>${sm.pendingWriting}</b><span>Writing with teacher</span></div></div></div>
   ${PL?`<div class="card stack" style="gap:8px"><h2>Placement test</h2>${S.placement?`<p style="margin:0">Last result: <b>${S.placement.level}</b> on ${fmtDate(S.placement.at)}.</p>`:`<p class="muted" style="margin:0">You haven't taken it yet. It finds your level, from A1 to C1.</p>`}${canRetake()?`<button class="btn ghost" id="plGo">${S.placement?'Take it again':'Take the placement test'}</button>`:`<p class="muted" style="margin:0;font-size:14px">You can take it again on ${fmtDate(S.placement.at+PL.retake_days*DAY)}.</p>`}</div>`:''}
-  <div class="card stack" style="gap:10px"><div><p style="margin:0 0 8px;font-weight:700">Course</p><nav class="course" aria-label="Course">${[['sat','SAT'],['ielts','IELTS'],['english','English']].map(([k,l])=>`<a href="${url[k]}"${k==='english'?' aria-current="page"':''}>${l}</a>`).join('')}</nav>
+  <div class="card stack" style="gap:10px"><div><p style="margin:0 0 8px;font-weight:700">Course</p>${courseSeg()}
     <p class="muted" style="margin:6px 0 0;font-size:13px">Same account for all courses. Each course keeps its own progress.</p></div>
     <p class="muted" style="margin:0;font-size:14px">${SYNC==='ok'?'Progress saved online.':SYNC==='err'?'Saved on this phone. It will be saved online when you are connected.':'Saved on this phone.'}</p>
     ${window.QADAM_SIGNOUT?`<p class="muted" style="margin:0;font-size:14px">Signed in as ${esc(p.email||('username '+(p.username||'')))}</p><button class="btn ghost" id="sgo">Sign out</button>`:''}
