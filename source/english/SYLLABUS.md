@@ -146,21 +146,23 @@ Each B2 unit has three lessons: two on the topic and grammar, and one on idioms,
 
 ## C1: Exam Mastery (school B2, C1 and C2, IELTS and SAT)
 
-| # | Unit | Grammar | Topic and vocabulary | Exam task |
-|---|---|---|---|---|
-| 1 | People | adjective + preposition (proud of, fond of, angry with) | describing people, feelings, clothes | Speaking: describing a photo |
-| 2 | Business | complex passives (*He is thought to have left*); one / you / they for the passive | setting up a company, work | Report or memo |
-| 3 | The Press | participle clauses (all types) | newspaper language, headlines | Summary of an article |
-| 4 | Persuasion | cleft sentences (*What I need is…*, *It was Ali who…*) | negotiating, persuading | Writing and giving a speech |
-| 5 | Formal Letters | inversion (*Never have I…*, *Not only…*) | complaints, letters to a newspaper | Letter to the editor |
-| 6 | Data & Trends | nominalisation (*decide → decision*) | rise, fall, increase in | IELTS Writing Task 1: graphs |
-| 7 | Society | subjunctive (*It's essential that he be…*); text organisers | social issues, ethics | IELTS Writing Task 2: discussion essay |
-| 8 | Words in Context | noun + preposition, preposition + noun (at all costs, by chance, out of order) | collocations | SAT: words in context and transitions |
-| 9 | Figurative Language | similes, metaphors, proverbs, idioms by theme | language play | SAT: text structure and purpose |
-| 10 | The Future | future forms and shades of meaning (be to, be about to, be due to) | science, technology, trends | IELTS Speaking Part 3 |
-| 11 | Careers | nouns with a special plural meaning (goods, damages, grounds) | CV, letter of application | CV and cover letter |
-| 12 | Easily Confused | confusables (affect / effect, principle / principal, ensure / insure) and punctuation | accuracy | SAT: boundaries and punctuation |
-| | **C1 final test** | | | 🆕 |
+Each C1 unit has three lessons: two on the topic and grammar, and one on idioms or fixed phrases. Every unit also has one exam task. C1 is the top level, so its exit test is the final test of the course.
+
+| # | Unit | Grammar | Topic and vocabulary | Exam task | Status |
+|---|---|---|---|---|---|
+| 1 | People | adjective + preposition (proud of, fond of, angry with) | describing people, feelings, clothes | Speaking: describing a photo | ✅ |
+| 2 | Business | complex passives (*He is thought to have left*); one / you / they for the passive | setting up a company, work | Report or memo | ✅ |
+| 3 | The Press | participle clauses (all types) | newspaper language, headlines | Summary of an article | ✅ |
+| 4 | Persuasion | cleft sentences (*What I need is…*, *It was Ali who…*) | negotiating, persuading | Writing and giving a speech | ✅ |
+| 5 | Formal Letters | inversion (*Never have I…*, *Not only…*) | complaints, letters to a newspaper | Letter to the editor | ✅ |
+| 6 | Data & Trends | nominalisation (*decide → decision*) | rise, fall, increase in | IELTS Writing Task 1: graphs | ✅ |
+| 7 | Society | subjunctive (*It's essential that he be…*); text organisers | social issues, ethics | IELTS Writing Task 2: discussion essay | ✅ |
+| 8 | Words in Context | noun + preposition, preposition + noun (at all costs, by chance, out of order) | collocations | SAT: words in context and transitions | ✅ |
+| 9 | Figurative Language | similes, metaphors, proverbs, idioms by theme | language play | SAT: text structure and purpose | ✅ |
+| 10 | The Future | future forms and shades of meaning (be to, be about to, be due to) | science, technology, trends | IELTS Speaking Part 3 | ✅ |
+| 11 | Careers | nouns with a special plural meaning (goods, damages, grounds) | CV, letter of application | CV and cover letter | ✅ |
+| 12 | Easily Confused | confusables (affect / effect, principle / principal, ensure / insure) and punctuation | accuracy | SAT: boundaries and punctuation | ✅ |
+| | **C1 final test** | | | | ✅ |
 
 ---
 
@@ -172,14 +174,14 @@ Each B2 unit has three lessons: two on the topic and grammar, and one on idioms,
 | A2 | 17 | 0 | 17 |
 | B1 | 14 | 0 | 14 |
 | B2 | 12 | 0 | 12 |
-| C1 | 0 | 12 | 12 |
+| C1 | 12 | 0 | 12 |
 
-That leaves 12 new units, for C1. Each level is one pull request, in this order:
+Every planned unit is now built. Each level was one pull request, in this order:
 
 1. A1 and A2 ✅
 2. B1 ✅
 3. B2 ✅
-4. C1
+4. C1 ✅
 
 Each pull request gets the same checks as before: the build passes, every lesson and test is played through in the browser, and new text is compared against the teacher's exam and slides.
 

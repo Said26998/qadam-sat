@@ -20,6 +20,19 @@ A version with no student bullets (for example a quiet fix) does not pop up "Wha
 
 Versions before 2.1 were numbered afterwards from the project history.
 
+## 2.10.0 (2026-12-15)
+
+- Qadam English: C1 is here, and the course is complete from A1 to C1! Twelve new units: People, Business, The Press, Persuasion, Formal Letters, Data & Trends, Society, Words in Context, Figurative Language, The Future, Careers and Easily Confused.
+- C1 grammar includes complex passives, participle clauses, cleft sentences, inversion, nominalisation and the subjunctive.
+- Every C1 unit has three lessons: two on grammar and the topic, and one on idioms or fixed phrases, like *cut corners*, *off the record* and *learn the ropes*.
+- Each unit has an exam task: IELTS Writing Task 1 and Task 2, IELTS Speaking Part 3, SAT words in context, transitions, text structure and punctuation, a report, a summary, a speech, a letter to the editor and a cover letter.
+- The C1 final test: pass it to complete the course.
+
+### Teacher
+
+- C1 follows the plan in source/english/SYLLABUS.md (your school B2, C1 and C2 lists, plus IELTS and SAT). All content is original.
+- C1 is the top level, so its exit test is called the final test. Passing it doesn't move the student anywhere: they see "Course complete!" and can go back to any unit for practice.
+
 ## 2.9.1 (2026-12-15)
 
 - Qadam English: four A2 units have new stories, words and questions: Ability & Personality, Rules & Responsibilities, Advice & Health, and The Passive & Inventions. The grammar in each unit is the same. If you've already finished a unit, your progress is kept.

@@ -1,0 +1,888 @@
+{
+  "id": "C1-unit-12",
+  "level": "C1",
+  "title": "Easily Confused: Affect or Effect?",
+  "tag_names": {
+    "reading": "Reading",
+    "writing-paragraph": "Writing",
+    "exam-task": "Exam task",
+    "confusables-punctuation": "Confusable words and punctuation",
+    "vocab-confusables": "Words that are easily confused",
+    "idioms-accuracy": "Idioms: accuracy and mistakes"
+  },
+  "grammar": {
+    "tag": "confusables-punctuation",
+    "title": "Confusable words and punctuation",
+    "rule_md": "**Words that are easily confused**\n- **affect** (verb: influence) / **effect** (noun: result): *Stress **affects** sleep.* · *Stress has an **effect** on sleep.*\n- **principle** (a rule or belief) / **principal** (main; the head of a school)\n- **ensure** (make certain) / **insure** (buy insurance against loss or damage)\n- **complement** (go well with) / **compliment** (praise)\n- **stationary** (not moving) / **stationery** (paper, pens, envelopes)\n- **discreet** (careful not to embarrass anyone) / **discrete** (separate)\n- **its** (belonging to it) / **it's** (it is / it has) · **their / there / they're** · **whose / who's** · **lose** (verb) / **loose** (not tight)\n\n**Punctuation (SAT: boundaries)**\n- Two complete sentences can't be joined with only a comma (a *comma splice*). Use a full stop, a **semicolon**, or a comma + *and / but / so*: *The test was long**;** it lasted four hours.*\n- A **colon** comes after a complete sentence and introduces a list, an explanation or an example: *She had one goal**:** to win.*\n- Put a pair of **commas** or **dashes** around extra information: *My brother**,** who lives in Bukhara**,** is a doctor.*\n- Don't put a comma between a subject and its verb: *The students in the back row were talking* (no comma after *row*).",
+    "common_errors": [
+      {
+        "wrong": "The new rules will effect everyone.",
+        "right": "The new rules will affect everyone."
+      },
+      {
+        "wrong": "Its been raining all day.",
+        "right": "It's been raining all day."
+      },
+      {
+        "wrong": "The test was long, it lasted four hours.",
+        "right": "The test was long; it lasted four hours."
+      }
+    ]
+  },
+  "vocabulary": [
+    {
+      "id": "v1",
+      "term": "affect",
+      "pos": "verb",
+      "meaning": "influence or change something",
+      "example": "The weather can affect your mood."
+    },
+    {
+      "id": "v2",
+      "term": "effect",
+      "pos": "noun",
+      "meaning": "a change or result caused by something",
+      "example": "The medicine had no effect."
+    },
+    {
+      "id": "v3",
+      "term": "principle",
+      "pos": "noun",
+      "meaning": "a basic rule or belief that guides what you do",
+      "example": "It is against my principles to lie."
+    },
+    {
+      "id": "v4",
+      "term": "principal",
+      "pos": "noun",
+      "meaning": "the head of a school or college (also an adjective: main)",
+      "example": "The principal spoke at the ceremony."
+    },
+    {
+      "id": "v5",
+      "term": "ensure",
+      "pos": "verb",
+      "meaning": "make certain that something happens",
+      "example": "Please ensure that all windows are closed."
+    },
+    {
+      "id": "v6",
+      "term": "insure",
+      "pos": "verb",
+      "meaning": "buy insurance to protect against loss or damage",
+      "example": "Have you insured your new car?"
+    },
+    {
+      "id": "v7",
+      "term": "complement",
+      "pos": "verb",
+      "meaning": "go well with something and make it better",
+      "example": "The sauce complements the fish perfectly."
+    },
+    {
+      "id": "v8",
+      "term": "compliment",
+      "pos": "verb",
+      "meaning": "say something nice about someone",
+      "example": "She complimented me on my English."
+    },
+    {
+      "id": "v9",
+      "term": "stationary",
+      "pos": "adjective",
+      "meaning": "not moving",
+      "example": "The bus hit a stationary car."
+    },
+    {
+      "id": "v10",
+      "term": "stationery",
+      "pos": "noun",
+      "meaning": "paper, pens, envelopes and other things for writing",
+      "example": "The office ordered more stationery."
+    },
+    {
+      "id": "v11",
+      "term": "discreet",
+      "pos": "adjective",
+      "meaning": "careful not to cause embarrassment or attract attention",
+      "example": "Please be discreet – it's a surprise."
+    },
+    {
+      "id": "v12",
+      "term": "discrete",
+      "pos": "adjective",
+      "meaning": "separate and different from each other",
+      "example": "The course is divided into four discrete modules."
+    },
+    {
+      "id": "v13",
+      "term": "dot the i's and cross the t's",
+      "pos": "phrase",
+      "meaning": "check every small detail carefully",
+      "example": "Before you send it, dot the i's and cross the t's."
+    },
+    {
+      "id": "v14",
+      "term": "to the letter",
+      "pos": "phrase",
+      "meaning": "exactly, paying attention to every detail",
+      "example": "She followed the instructions to the letter."
+    },
+    {
+      "id": "v15",
+      "term": "mind your p's and q's",
+      "pos": "phrase",
+      "meaning": "be careful to behave politely",
+      "example": "Mind your p's and q's at your grandmother's house."
+    },
+    {
+      "id": "v16",
+      "term": "a slip of the tongue",
+      "pos": "phrase",
+      "meaning": "a small mistake in speaking",
+      "example": "I called her \"Mum\" – it was a slip of the tongue."
+    },
+    {
+      "id": "v17",
+      "term": "get the wrong end of the stick",
+      "pos": "phrase",
+      "meaning": "misunderstand a situation completely",
+      "example": "He got the wrong end of the stick and went to the wrong school."
+    },
+    {
+      "id": "v18",
+      "term": "split hairs",
+      "pos": "phrase",
+      "meaning": "argue about very small, unimportant differences",
+      "example": "Let's not split hairs about five minutes."
+    }
+  ],
+  "lessons": [
+    {
+      "id": "C1-u12-l1",
+      "title": "A message from the principal",
+      "words": [
+        "v1",
+        "v2",
+        "v3",
+        "v4",
+        "v5",
+        "v6",
+        "v7",
+        "v8",
+        "v9",
+        "v10"
+      ],
+      "input": {
+        "type": "reading",
+        "title": "A message from the principal",
+        "text_md": "**A message from the principal**\n\nDear parents and students,\n\nAs many of you know, the heating system in the east building has not been working since Monday. I want to **ensure** that this does not **affect** your children's lessons, so classes in that building will move to the library until Friday.\n\nThe repairs will be expensive, but the school is **insured**, and most of the cost will be covered by our insurance company. The work should have no **effect** on the exam timetable.\n\nI would also like to **compliment** our Year 11 students, who organised a charity fair last weekend. Their stall of handmade **stationery** – notebooks, cards and bookmarks – raised over 3 million som. The fair **complemented** our lessons on local charities perfectly, and it reflected one of the school's guiding **principles**: that learning should help the community.\n\nFinally, a reminder: please do not stop your car by the gate at 8 am. **Stationary** cars block the school buses, and **it's** dangerous for younger children.\n\nWith best wishes,\nDilfuza Nurmatova\n**Principal**"
+      },
+      "activities": [
+        {
+          "id": "a1",
+          "type": "mcq",
+          "tags": [
+            "confusables-punctuation"
+          ],
+          "prompt": "I want to ______ that this does not affect lessons.",
+          "options": [
+            "ensure",
+            "insure",
+            "assure"
+          ],
+          "answer": 0,
+          "explanation": "ensure = make certain."
+        },
+        {
+          "id": "a2",
+          "type": "mcq",
+          "tags": [
+            "confusables-punctuation"
+          ],
+          "prompt": "The repairs should have no ______ on the timetable.",
+          "options": [
+            "effect",
+            "affect",
+            "affection"
+          ],
+          "answer": 0,
+          "explanation": "effect (noun) = result."
+        },
+        {
+          "id": "a3",
+          "type": "mcq",
+          "tags": [
+            "confusables-punctuation"
+          ],
+          "prompt": "The students sold handmade ______: notebooks and cards.",
+          "options": [
+            "stationery",
+            "stationary",
+            "stations"
+          ],
+          "answer": 0,
+          "explanation": "stationery = paper, pens and cards."
+        },
+        {
+          "id": "a4",
+          "type": "gapfill",
+          "tags": [
+            "confusables-punctuation"
+          ],
+          "prompt": "The fair ______ (complement / compliment) our lessons on local charities.",
+          "answers": [
+            "complemented"
+          ],
+          "explanation": "complement = go well with."
+        },
+        {
+          "id": "a5",
+          "type": "match",
+          "tags": [
+            "vocab-confusables"
+          ],
+          "prompt": "Match each word to its meaning.",
+          "pairs": [
+            [
+              "principle",
+              "a rule or belief that guides you"
+            ],
+            [
+              "principal",
+              "the head of a school"
+            ],
+            [
+              "insure",
+              "protect with insurance"
+            ],
+            [
+              "compliment",
+              "say something nice about someone"
+            ],
+            [
+              "stationary",
+              "not moving"
+            ]
+          ]
+        },
+        {
+          "id": "a6",
+          "type": "mcq",
+          "tags": [
+            "reading"
+          ],
+          "prompt": "Why will some classes move to the library?",
+          "options": [
+            "The heating in one building is broken.",
+            "The library is being repaired.",
+            "There are exams in the east building."
+          ],
+          "answer": 0,
+          "explanation": "\"the heating system in the east building has not been working\"."
+        },
+        {
+          "id": "a7",
+          "type": "writing",
+          "tags": [
+            "writing-paragraph",
+            "confusables-punctuation"
+          ],
+          "prompt": "Write a short message from a school principal or club leader to students and parents. Use at least six words from this lesson correctly.",
+          "min_words": 150,
+          "max_words": 220
+        }
+      ],
+      "exit_check": [
+        {
+          "id": "x1",
+          "type": "mcq",
+          "tags": [
+            "confusables-punctuation"
+          ],
+          "prompt": "______ been raining all day.",
+          "options": [
+            "It's",
+            "Its",
+            "Its'"
+          ],
+          "answer": 0,
+          "explanation": "it's = it has."
+        },
+        {
+          "id": "x2",
+          "type": "gapfill",
+          "tags": [
+            "confusables-punctuation"
+          ],
+          "prompt": "The dog wagged ______ tail.",
+          "answers": [
+            "its"
+          ],
+          "explanation": "its = belonging to it."
+        },
+        {
+          "id": "x3",
+          "type": "mcq",
+          "tags": [
+            "vocab-confusables"
+          ],
+          "prompt": "My new scarf ______ my coat perfectly.",
+          "options": [
+            "complements",
+            "compliments",
+            "completes"
+          ],
+          "answer": 0,
+          "explanation": "complement = go well with."
+        }
+      ]
+    },
+    {
+      "id": "C1-u12-l2",
+      "title": "Exam task: boundaries and punctuation",
+      "words": [
+        "v11",
+        "v12"
+      ],
+      "input": {
+        "type": "reading",
+        "title": "Exam task: boundaries and punctuation",
+        "text_md": "**SAT practice: boundaries and punctuation**\n\nThe Silk Road was not a single road; it was a network of routes connecting China with the Mediterranean. Merchants rarely travelled its whole length. Instead, goods passed from trader to trader, and cities such as Samarkand and Bukhara grew rich as **discrete** stages in a long chain.\n\nThese traders had to be **discreet**: a careless word about a valuable cargo could attract thieves. Their caravans – sometimes hundreds of camels long – moved slowly, covering perhaps thirty kilometres a day.\n\nThe merchants, who came from many countries, spoke dozens of languages. As a result, the routes carried more than silk and spices; they carried ideas, religions and inventions, including paper."
+      },
+      "activities": [
+        {
+          "id": "b1",
+          "type": "mcq",
+          "tags": [
+            "exam-task"
+          ],
+          "prompt": "The Silk Road was not a single ______ was a network of routes.",
+          "options": [
+            "road; it",
+            "road, it",
+            "road it"
+          ],
+          "answer": 0,
+          "explanation": "Two complete sentences: a semicolon, not a comma."
+        },
+        {
+          "id": "b2",
+          "type": "mcq",
+          "tags": [
+            "exam-task"
+          ],
+          "prompt": "Samarkand had one great ______ its position between east and west.",
+          "options": [
+            "advantage:",
+            "advantage;",
+            "advantage, and"
+          ],
+          "answer": 0,
+          "explanation": "A colon introduces an explanation after a complete sentence."
+        },
+        {
+          "id": "b3",
+          "type": "mcq",
+          "tags": [
+            "exam-task"
+          ],
+          "prompt": "The ______ came from many countries, spoke dozens of languages.",
+          "options": [
+            "merchants, who",
+            "merchants who",
+            "merchants; who"
+          ],
+          "answer": 0,
+          "explanation": "A pair of commas around extra information."
+        },
+        {
+          "id": "b4",
+          "type": "mcq",
+          "tags": [
+            "reading"
+          ],
+          "prompt": "As used in the text, 'discrete' most nearly means:",
+          "options": [
+            "separate",
+            "careful",
+            "secret"
+          ],
+          "answer": 0,
+          "explanation": "discrete stages = separate stages."
+        },
+        {
+          "id": "b4b",
+          "type": "mcq",
+          "tags": [
+            "reading"
+          ],
+          "prompt": "Why did traders have to be discreet?",
+          "options": [
+            "Talking carelessly about their cargo could attract thieves.",
+            "They were not allowed to speak foreign languages.",
+            "Their routes were secret."
+          ],
+          "answer": 0,
+          "explanation": "\"a careless word about a valuable cargo could attract thieves\"."
+        },
+        {
+          "id": "b5",
+          "type": "mcq",
+          "tags": [
+            "exam-task"
+          ],
+          "prompt": "Which sentence is punctuated correctly?",
+          "options": [
+            "The students in the back row were talking.",
+            "The students in the back row, were talking.",
+            "The students, in the back row were talking."
+          ],
+          "answer": 0,
+          "explanation": "No comma between the subject and its verb."
+        },
+        {
+          "id": "b6",
+          "type": "gapfill",
+          "tags": [
+            "vocab-confusables"
+          ],
+          "prompt": "Please be ______: don't tell anyone about the surprise party.",
+          "answers": [
+            "discreet"
+          ],
+          "explanation": "discreet = careful not to attract attention."
+        },
+        {
+          "id": "b7",
+          "type": "writing",
+          "tags": [
+            "exam-task",
+            "confusables-punctuation"
+          ],
+          "prompt": "Exam task (SAT boundaries): write a paragraph about the history of your town or region. Use at least one semicolon, one colon, one pair of commas around extra information and one pair of dashes correctly. Then check it for comma splices.",
+          "min_words": 120,
+          "max_words": 180
+        }
+      ],
+      "exit_check": [
+        {
+          "id": "y1",
+          "type": "mcq",
+          "tags": [
+            "exam-task"
+          ],
+          "prompt": "I love ______ my brother prefers science.",
+          "options": [
+            "history; however,",
+            "history, however",
+            "history however"
+          ],
+          "answer": 0,
+          "explanation": "Two sentences joined with however: semicolon before, comma after."
+        },
+        {
+          "id": "y2",
+          "type": "mcq",
+          "tags": [
+            "exam-task"
+          ],
+          "prompt": "She packed three ______ a map, a torch and some water.",
+          "options": [
+            "things:",
+            "things;",
+            "things,"
+          ],
+          "answer": 0,
+          "explanation": "A colon introduces a list."
+        },
+        {
+          "id": "y3",
+          "type": "mcq",
+          "tags": [
+            "vocab-confusables"
+          ],
+          "prompt": "The course is divided into four ______ modules.",
+          "options": [
+            "discrete",
+            "discreet",
+            "discretion"
+          ],
+          "answer": 0,
+          "explanation": "discrete = separate."
+        }
+      ]
+    },
+    {
+      "id": "C1-u12-l3",
+      "title": "An editor's advice",
+      "words": [
+        "v13",
+        "v14",
+        "v15",
+        "v16",
+        "v17",
+        "v18"
+      ],
+      "input": {
+        "type": "reading",
+        "title": "An editor's advice",
+        "text_md": "**An editor's advice**\n\nBefore you send any important document, **dot the i's and cross the t's**: check every name, date and number. Follow the instructions **to the letter** – if the form asks for black ink, don't use blue.\n\nIn interviews, **mind your p's and q's**: be polite to everyone, including the receptionist. Everyone makes **a slip of the tongue** sometimes; just correct yourself and move on. If someone seems to have **got the wrong end of the stick**, explain again calmly.\n\nBut don't **split hairs**: nobody cares whether a meeting started at 9.01 or 9.02."
+      },
+      "activities": [
+        {
+          "id": "c1",
+          "type": "match",
+          "tags": [
+            "idioms-accuracy"
+          ],
+          "prompt": "Match each word to its meaning.",
+          "pairs": [
+            [
+              "dot the i's and cross the t's",
+              "check every small detail"
+            ],
+            [
+              "to the letter",
+              "exactly"
+            ],
+            [
+              "mind your p's and q's",
+              "be careful to be polite"
+            ],
+            [
+              "a slip of the tongue",
+              "a small mistake in speaking"
+            ],
+            [
+              "split hairs",
+              "argue about tiny differences"
+            ]
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "mcq",
+          "tags": [
+            "idioms-accuracy"
+          ],
+          "prompt": "I said 'Tuesday' when I meant 'Thursday' – it was ______.",
+          "options": [
+            "a slip of the tongue",
+            "splitting hairs",
+            "to the letter"
+          ],
+          "answer": 0,
+          "explanation": "a slip of the tongue."
+        },
+        {
+          "id": "c3",
+          "type": "mcq",
+          "tags": [
+            "idioms-accuracy"
+          ],
+          "prompt": "She followed the recipe ______, and the cake was perfect.",
+          "options": [
+            "to the letter",
+            "by the wrong end",
+            "with her p's and q's"
+          ],
+          "answer": 0,
+          "explanation": "to the letter."
+        },
+        {
+          "id": "c4",
+          "type": "gapfill",
+          "tags": [
+            "idioms-accuracy"
+          ],
+          "prompt": "He got the wrong end of the ______ and thought the party was today.",
+          "answers": [
+            "stick"
+          ],
+          "explanation": "get the wrong end of the stick."
+        },
+        {
+          "id": "c5",
+          "type": "gapfill",
+          "tags": [
+            "idioms-accuracy"
+          ],
+          "prompt": "Stop splitting ______ – 9.58 is basically ten o'clock!",
+          "answers": [
+            "hairs"
+          ],
+          "explanation": "split hairs."
+        },
+        {
+          "id": "c6",
+          "type": "writing",
+          "tags": [
+            "writing-paragraph",
+            "idioms-accuracy"
+          ],
+          "prompt": "Write advice for someone who is preparing an important application. Use at least four expressions from this lesson.",
+          "min_words": 100,
+          "max_words": 160
+        }
+      ],
+      "exit_check": [
+        {
+          "id": "z1",
+          "type": "mcq",
+          "tags": [
+            "idioms-accuracy"
+          ],
+          "prompt": "Before you sign, dot the i's and ______.",
+          "options": [
+            "cross the t's",
+            "mind the q's",
+            "split the hairs"
+          ],
+          "answer": 0,
+          "explanation": "dot the i's and cross the t's."
+        },
+        {
+          "id": "z2",
+          "type": "gapfill",
+          "tags": [
+            "idioms-accuracy"
+          ],
+          "prompt": "When you meet her grandparents, mind your p's and ______.",
+          "answers": [
+            "q's",
+            "qs"
+          ],
+          "explanation": "mind your p's and q's."
+        },
+        {
+          "id": "z3",
+          "type": "mcq",
+          "tags": [
+            "idioms-accuracy"
+          ],
+          "prompt": "Which means 'arguing about very small, unimportant differences'?",
+          "options": [
+            "splitting hairs",
+            "a slip of the tongue",
+            "to the letter"
+          ],
+          "answer": 0,
+          "explanation": "split hairs."
+        }
+      ]
+    }
+  ],
+  "unit_test": {
+    "pass_mark": 0.8,
+    "items": [
+      {
+        "id": "t1",
+        "type": "mcq",
+        "tags": [
+          "confusables-punctuation"
+        ],
+        "prompt": "The new law will ______ thousands of drivers.",
+        "options": [
+          "affect",
+          "effect",
+          "afflict"
+        ],
+        "answer": 0,
+        "explanation": "affect (verb) = influence."
+      },
+      {
+        "id": "t2",
+        "type": "mcq",
+        "tags": [
+          "confusables-punctuation"
+        ],
+        "prompt": "The ______ reason for the delay was the weather.",
+        "options": [
+          "principal",
+          "principle",
+          "principled"
+        ],
+        "answer": 0,
+        "explanation": "principal = main."
+      },
+      {
+        "id": "t3",
+        "type": "mcq",
+        "tags": [
+          "confusables-punctuation"
+        ],
+        "prompt": "______ coming to the party tonight?",
+        "options": [
+          "Who's",
+          "Whose",
+          "Who"
+        ],
+        "answer": 0,
+        "explanation": "who's = who is."
+      },
+      {
+        "id": "t4",
+        "type": "mcq",
+        "tags": [
+          "confusables-punctuation"
+        ],
+        "prompt": "Which sentence is punctuated correctly?",
+        "options": [
+          "It was late; everyone had gone home.",
+          "It was late, everyone had gone home.",
+          "It was late everyone had gone home."
+        ],
+        "answer": 0,
+        "explanation": "No comma splice: use a semicolon."
+      },
+      {
+        "id": "t5",
+        "type": "gapfill",
+        "tags": [
+          "confusables-punctuation"
+        ],
+        "prompt": "Don't ______ your keys again! (lose / loose)",
+        "answers": [
+          "lose"
+        ],
+        "explanation": "lose (verb)."
+      },
+      {
+        "id": "t6",
+        "type": "gapfill",
+        "tags": [
+          "confusables-punctuation"
+        ],
+        "prompt": "They left ______ bags in the car. (their / there / they're)",
+        "answers": [
+          "their"
+        ],
+        "explanation": "their = belonging to them."
+      },
+      {
+        "id": "t7",
+        "type": "order",
+        "tags": [
+          "confusables-punctuation"
+        ],
+        "prompt": "Put the words in the right order.",
+        "answers": [
+          "The school is insured against fire and flood"
+        ],
+        "explanation": "insure = protect with insurance."
+      },
+      {
+        "id": "t8",
+        "type": "transform",
+        "tags": [
+          "confusables-punctuation"
+        ],
+        "prompt": "Rewrite the sentence with the word in capitals.\n\n*My teacher said my essay was excellent.* (COMPLIMENTED)",
+        "answers": [
+          "My teacher complimented me on my essay",
+          "My teacher complimented my essay"
+        ],
+        "explanation": "compliment = praise."
+      },
+      {
+        "id": "t9",
+        "type": "match",
+        "tags": [
+          "vocab-confusables"
+        ],
+        "prompt": "Match each word to its meaning.",
+        "pairs": [
+          [
+            "ensure",
+            "make certain that something happens"
+          ],
+          [
+            "effect",
+            "a result or change"
+          ],
+          [
+            "discreet",
+            "careful not to cause embarrassment"
+          ],
+          [
+            "discrete",
+            "separate and different"
+          ]
+        ]
+      },
+      {
+        "id": "t10",
+        "type": "reading",
+        "tags": [
+          "reading"
+        ],
+        "prompt": "Read the notice, then answer the questions.",
+        "title": "A museum notice",
+        "text_md": "The museum's new exhibition, which opens on Friday, brings together over 200 objects from the Silk Road: coins, textiles and manuscripts. Visitors are asked to remain stationary in the main hall during the light show; photography is not permitted.",
+        "questions": [
+          {
+            "id": "t10a",
+            "type": "tfng",
+            "tags": [
+              "reading"
+            ],
+            "prompt": "The exhibition opens on Friday.",
+            "answer": "true",
+            "explanation": "\"which opens on Friday\"."
+          },
+          {
+            "id": "t10b",
+            "type": "tfng",
+            "tags": [
+              "reading"
+            ],
+            "prompt": "Visitors may take photos.",
+            "answer": "false",
+            "explanation": "\"photography is not permitted\"."
+          },
+          {
+            "id": "t10c",
+            "type": "tfng",
+            "tags": [
+              "reading"
+            ],
+            "prompt": "Entry to the exhibition is free.",
+            "answer": "not given",
+            "explanation": "The notice does not mention prices."
+          }
+        ]
+      },
+      {
+        "id": "t11",
+        "type": "mcq",
+        "tags": [
+          "idioms-accuracy"
+        ],
+        "prompt": "You must follow the safety rules ______.",
+        "options": [
+          "to the letter",
+          "by a slip of the tongue",
+          "splitting hairs"
+        ],
+        "answer": 0,
+        "explanation": "to the letter."
+      },
+      {
+        "id": "t12",
+        "type": "mcq",
+        "tags": [
+          "vocab-confusables"
+        ],
+        "prompt": "The car was ______ when the bus hit it: it wasn't moving.",
+        "options": [
+          "stationary",
+          "stationery",
+          "discreet"
+        ],
+        "answer": 0,
+        "explanation": "stationary = not moving."
+      }
+    ]
+  }
+}
