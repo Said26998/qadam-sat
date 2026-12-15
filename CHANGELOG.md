@@ -20,6 +20,14 @@ A version with no student bullets (for example a quiet fix) does not pop up "Wha
 
 Versions before 2.1 were numbered afterwards from the project history.
 
+## 2.9.1 (2026-12-15)
+
+- Qadam English: four A2 units have new stories, words and questions: Ability & Personality, Rules & Responsibilities, Advice & Health, and The Passive & Inventions. The grammar in each unit is the same. If you've already finished a unit, your progress is kept.
+
+### Teacher
+
+- These four units were rewritten because they closely followed your Lesson 1, 2, 3 and 5 slides. Some lines were also in the mid-course check, the final exam or the revision questions. The new versions use different texts, words and examples.
+
 ## 2.9.0 (2026-12-15)
 
 - Qadam English: B2 is complete! Eleven new units: City Life, At the Airport, On the Road, Crime, Appearance & Character, Arts & Film, In the Kitchen, Work, Sport, In the News and Feelings.
