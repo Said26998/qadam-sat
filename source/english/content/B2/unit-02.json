@@ -1,0 +1,891 @@
+{
+  "id": "B2-unit-02",
+  "level": "B2",
+  "title": "City Life: Clauses That Tell You More",
+  "tag_names": {
+    "reading": "Reading",
+    "writing-paragraph": "Writing",
+    "exam-task": "Exam task",
+    "relative-participle": "Relative clauses and participle clauses",
+    "vocab-city": "Words for towns and cities",
+    "idioms-city": "Idioms and phrasal verbs: getting around"
+  },
+  "grammar": {
+    "tag": "relative-participle",
+    "title": "Relative clauses and participle clauses",
+    "rule_md": "- **Defining relative clauses** say which one we mean (no commas): *The café **that / which** opened last week is always full.*\n  The relative pronoun can be left out when it is the object: *The flat (**that**) we rented was tiny.*\n- **Non-defining clauses** add extra information (commas; never *that*): *Khiva, **which** is over 2,000 years old, attracts thousands of visitors.*\n- **whose** (possession), **where** (place), **when** (time): *the year **when** the metro opened*; *a district **where** nobody walks*\n- **Prepositions** can go at the end (informal) or before *which / whom* (formal): *the street I grew up **in*** = *the street **in which** I grew up*\n- **Participle clauses** make relative clauses shorter:\n  - **-ing** = active: *People **living** near the airport complain about the noise.* (= who live)\n  - **past participle** = passive: *Most of the flats **built** in the 1970s need repairs.* (= which were built)",
+    "common_errors": [
+      {
+        "wrong": "Tashkent, that is the capital, has a metro.",
+        "right": "Tashkent, which is the capital, has a metro."
+      },
+      {
+        "wrong": "The man which lives upstairs is a pilot.",
+        "right": "The man who lives upstairs is a pilot."
+      },
+      {
+        "wrong": "The houses building last year are already cracked.",
+        "right": "The houses built last year are already cracked."
+      }
+    ]
+  },
+  "vocabulary": [
+    {
+      "id": "v1",
+      "term": "bustling",
+      "pos": "adjective",
+      "meaning": "full of busy, noisy activity",
+      "example": "Chorsu Bazaar is bustling from early morning."
+    },
+    {
+      "id": "v2",
+      "term": "run-down",
+      "pos": "adjective",
+      "meaning": "in bad condition because nobody has looked after it",
+      "example": "The old cinema is run-down and closed."
+    },
+    {
+      "id": "v3",
+      "term": "derelict",
+      "pos": "adjective",
+      "meaning": "empty and falling to pieces",
+      "example": "Pigeons live in the derelict factory."
+    },
+    {
+      "id": "v4",
+      "term": "picturesque",
+      "pos": "adjective",
+      "meaning": "pretty, like a painting",
+      "example": "Sentob is a picturesque mountain village."
+    },
+    {
+      "id": "v5",
+      "term": "quaint",
+      "pos": "adjective",
+      "meaning": "attractive in an old-fashioned way",
+      "example": "The old town is full of quaint little shops."
+    },
+    {
+      "id": "v6",
+      "term": "prosperous",
+      "pos": "adjective",
+      "meaning": "rich and successful",
+      "example": "It became prosperous thanks to the Silk Road."
+    },
+    {
+      "id": "v7",
+      "term": "pedestrian area",
+      "pos": "noun",
+      "meaning": "streets where cars are not allowed",
+      "example": "Broadway in Tashkent is a pedestrian area."
+    },
+    {
+      "id": "v8",
+      "term": "housing estate",
+      "pos": "noun",
+      "meaning": "a large area of houses or flats built at the same time",
+      "example": "They live on a new housing estate."
+    },
+    {
+      "id": "v9",
+      "term": "skyscraper",
+      "pos": "noun",
+      "meaning": "a very tall modern building",
+      "example": "The city has three new skyscrapers."
+    },
+    {
+      "id": "v10",
+      "term": "building site",
+      "pos": "noun",
+      "meaning": "a place where something is being built",
+      "example": "Wear a helmet on the building site."
+    },
+    {
+      "id": "v11",
+      "term": "rush hour",
+      "pos": "noun",
+      "meaning": "the busy time when people travel to or from work",
+      "example": "Avoid the metro in rush hour."
+    },
+    {
+      "id": "v12",
+      "term": "a wide range of",
+      "pos": "phrase",
+      "meaning": "many different kinds of",
+      "example": "The mall has a wide range of shops."
+    },
+    {
+      "id": "v13",
+      "term": "be on the go",
+      "pos": "idiom",
+      "meaning": "be very busy and active all the time",
+      "example": "I've been on the go since six this morning."
+    },
+    {
+      "id": "v14",
+      "term": "peace and quiet",
+      "pos": "phrase",
+      "meaning": "a calm situation without noise",
+      "example": "We go to the dacha for some peace and quiet."
+    },
+    {
+      "id": "v15",
+      "term": "here and there",
+      "pos": "phrase",
+      "meaning": "in different places",
+      "example": "There were a few cafés here and there."
+    },
+    {
+      "id": "v16",
+      "term": "come across",
+      "pos": "phrasal verb",
+      "meaning": "find or meet by chance",
+      "example": "I came across an old bookshop in a side street."
+    },
+    {
+      "id": "v17",
+      "term": "head for",
+      "pos": "phrasal verb",
+      "meaning": "go towards a place",
+      "example": "After lunch we headed for the old town."
+    },
+    {
+      "id": "v18",
+      "term": "whereabouts",
+      "pos": "question word",
+      "meaning": "where, roughly? (informal)",
+      "example": "Whereabouts do you live?"
+    }
+  ],
+  "lessons": [
+    {
+      "id": "B2-u02-l1",
+      "title": "Two faces of a city",
+      "words": [
+        "v1",
+        "v2",
+        "v3",
+        "v7",
+        "v8",
+        "v9",
+        "v10"
+      ],
+      "input": {
+        "type": "reading",
+        "title": "Two faces of a city",
+        "text_md": "**Two faces of a city**\n\nWalk down Broadway, the **pedestrian area** **which** runs through the centre of Tashkent, and you see a **bustling**, modern city. Street artists **selling** paintings sit next to cafés **whose** terraces are full until midnight. Above them rise the glass **skyscrapers** of the new business district, **built** in less than ten years.\n\nBut take a bus for twenty minutes and you reach a different world. The **housing estate** **where** my grandparents live was built in the 1970s for workers **employed** at the nearby textile factory. Today the factory is **derelict**, and many of the blocks look **run-down**. \"The people **who** built this place were proud of it,\" says my grandfather, **who** has lived in the same flat for 48 years. \"Now nobody repairs anything.\"\n\nChange is coming, though. The empty land next to the factory, **which** has been a rubbish dump for years, is now a **building site**. A park with a sports ground, **planned** by local students, will open next spring. \"It's the first time **that** anyone has asked us what we want,\" says Shahnoza, 17, **whose** design won the competition."
+      },
+      "activities": [
+        {
+          "id": "a1",
+          "type": "mcq",
+          "tags": [
+            "relative-participle"
+          ],
+          "prompt": "My grandfather, ______ has lived here for 48 years, remembers the factory.",
+          "options": [
+            "who",
+            "that",
+            "which"
+          ],
+          "answer": 0,
+          "explanation": "Non-defining clause about a person: who (never that)."
+        },
+        {
+          "id": "a2",
+          "type": "mcq",
+          "tags": [
+            "relative-participle"
+          ],
+          "prompt": "Workers ______ at the factory lived on the estate.",
+          "options": [
+            "employed",
+            "employing",
+            "who employed"
+          ],
+          "answer": 0,
+          "explanation": "Passive meaning (= who were employed): past participle."
+        },
+        {
+          "id": "a3",
+          "type": "mcq",
+          "tags": [
+            "relative-participle"
+          ],
+          "prompt": "Street artists ______ paintings sit next to the cafés.",
+          "options": [
+            "selling",
+            "sold",
+            "who selling"
+          ],
+          "answer": 0,
+          "explanation": "Active meaning (= who sell): -ing."
+        },
+        {
+          "id": "a4",
+          "type": "gapfill",
+          "tags": [
+            "relative-participle"
+          ],
+          "prompt": "Shahnoza, ______ design won the competition, is 17.",
+          "answers": [
+            "whose"
+          ],
+          "explanation": "Possession: whose."
+        },
+        {
+          "id": "a5",
+          "type": "match",
+          "tags": [
+            "vocab-city"
+          ],
+          "prompt": "Match each word to its meaning.",
+          "pairs": [
+            [
+              "bustling",
+              "full of busy activity"
+            ],
+            [
+              "derelict",
+              "empty and falling to pieces"
+            ],
+            [
+              "run-down",
+              "in bad condition"
+            ],
+            [
+              "housing estate",
+              "many homes built at one time"
+            ],
+            [
+              "building site",
+              "where something is being built"
+            ]
+          ]
+        },
+        {
+          "id": "a6",
+          "type": "mcq",
+          "tags": [
+            "reading"
+          ],
+          "prompt": "What is being built next to the old factory?",
+          "options": [
+            "a park with a sports ground",
+            "a new skyscraper",
+            "a shopping centre"
+          ],
+          "answer": 0,
+          "explanation": "\"A park with a sports ground… will open next spring.\""
+        },
+        {
+          "id": "a7",
+          "type": "writing",
+          "tags": [
+            "writing-paragraph",
+            "relative-participle"
+          ],
+          "prompt": "Describe two very different parts of your town or city. Use at least two relative clauses and two participle clauses.",
+          "min_words": 120,
+          "max_words": 180
+        }
+      ],
+      "exit_check": [
+        {
+          "id": "x1",
+          "type": "mcq",
+          "tags": [
+            "relative-participle"
+          ],
+          "prompt": "The street ______ I grew up has changed completely.",
+          "options": [
+            "where",
+            "which",
+            "when"
+          ],
+          "answer": 0,
+          "explanation": "Place: where (= in which)."
+        },
+        {
+          "id": "x2",
+          "type": "mcq",
+          "tags": [
+            "relative-participle"
+          ],
+          "prompt": "Most of the houses ______ in the old town are made of brick.",
+          "options": [
+            "found",
+            "finding",
+            "are found"
+          ],
+          "answer": 0,
+          "explanation": "Passive participle clause."
+        },
+        {
+          "id": "x3",
+          "type": "gapfill",
+          "tags": [
+            "vocab-city"
+          ],
+          "prompt": "The factory has been empty for years. It's completely ______.",
+          "answers": [
+            "derelict"
+          ],
+          "explanation": "derelict = empty and falling to pieces."
+        }
+      ]
+    },
+    {
+      "id": "B2-u02-l2",
+      "title": "Describe a place",
+      "words": [
+        "v4",
+        "v5",
+        "v6",
+        "v11",
+        "v12"
+      ],
+      "input": {
+        "type": "reading",
+        "title": "Describe a place",
+        "text_md": "**Model answer: IELTS Speaking Part 2**\n\n*Task: Describe a town or city you have visited. Say where it is, when you went there, what you did there, and explain why you liked or didn't like it.*\n\n\"I'd like to talk about Shahrisabz, a small city **located** about ninety kilometres south of Samarkand. I went there two years ago with my family, during the spring holidays.\n\nShahrisabz, **which** was the birthplace of Amir Temur, was very **prosperous** in the fourteenth century. Today it's much quieter, but it's still very **picturesque**. The thing **that** impressed me most was the ruins of the Ak-Saray palace. Only part of the entrance gate is still standing, but it's enormous – you can imagine how big the palace must have been.\n\nWe spent most of the day walking around the old centre, **which** has been turned into a huge park. There are **quaint** little shops **selling** embroidery and copper plates, and there's **a wide range of** cafés. I bought a hand-made cap for my grandfather.\n\nWhat I liked most was the atmosphere. Unlike Tashkent, **where** you're stuck in traffic every **rush hour**, Shahrisabz feels calm and relaxed. I'd definitely like to go back – maybe in autumn, when it's not so hot.\" "
+      },
+      "activities": [
+        {
+          "id": "b1",
+          "type": "order",
+          "tags": [
+            "relative-participle"
+          ],
+          "prompt": "Put the words in the right order.",
+          "answers": [
+            "The city which I visited was very picturesque"
+          ],
+          "explanation": "Defining relative clause."
+        },
+        {
+          "id": "b2",
+          "type": "order",
+          "tags": [
+            "relative-participle"
+          ],
+          "prompt": "Put the words in the right order.",
+          "answers": [
+            "There are shops selling hand-made plates"
+          ],
+          "explanation": "Participle clause (= which sell)."
+        },
+        {
+          "id": "b3",
+          "type": "transform",
+          "tags": [
+            "relative-participle"
+          ],
+          "prompt": "Join the sentences with the word in capitals.\n\n*Shahrisabz is south of Samarkand. Amir Temur was born there.* (WHERE)",
+          "answers": [
+            "Shahrisabz, where Amir Temur was born, is south of Samarkand",
+            "Amir Temur was born in Shahrisabz, which is south of Samarkand"
+          ],
+          "explanation": "Place: where, with commas for extra information."
+        },
+        {
+          "id": "b4a",
+          "type": "tfng",
+          "tags": [
+            "reading"
+          ],
+          "prompt": "The speaker visited Shahrisabz in spring.",
+          "answer": "true",
+          "explanation": "\"during the spring holidays\"."
+        },
+        {
+          "id": "b4b",
+          "type": "tfng",
+          "tags": [
+            "reading"
+          ],
+          "prompt": "The Ak-Saray palace is complete today.",
+          "answer": "false",
+          "explanation": "\"Only part of the entrance gate is still standing\"."
+        },
+        {
+          "id": "b4c",
+          "type": "tfng",
+          "tags": [
+            "reading"
+          ],
+          "prompt": "The speaker stayed in Shahrisabz for a week.",
+          "answer": "not given",
+          "explanation": "She only says she spent \"most of the day\" walking around."
+        },
+        {
+          "id": "b4d",
+          "type": "mcq",
+          "tags": [
+            "reading"
+          ],
+          "prompt": "Why did the speaker like Shahrisabz?",
+          "options": [
+            "It feels calm compared with Tashkent.",
+            "The shops are cheap.",
+            "It has a lot of nightlife."
+          ],
+          "answer": 0,
+          "explanation": "\"Shahrisabz feels calm and relaxed\"."
+        },
+        {
+          "id": "b5",
+          "type": "mcq",
+          "tags": [
+            "vocab-city"
+          ],
+          "prompt": "In the 14th century the city was rich and ______.",
+          "options": [
+            "prosperous",
+            "derelict",
+            "quaint"
+          ],
+          "answer": 0,
+          "explanation": "prosperous = rich and successful."
+        },
+        {
+          "id": "b6",
+          "type": "gapfill",
+          "tags": [
+            "vocab-city"
+          ],
+          "prompt": "The trains are packed during ______ hour.",
+          "answers": [
+            "rush"
+          ],
+          "explanation": "rush hour = the busy travel time."
+        },
+        {
+          "id": "b7",
+          "type": "writing",
+          "tags": [
+            "exam-task",
+            "relative-participle"
+          ],
+          "prompt": "Exam task (IELTS Speaking Part 2): Describe a town or city you have visited. Say where it is, when you went, what you did there, and why you liked or didn't like it. Write what you would say in two minutes.",
+          "min_words": 150,
+          "max_words": 220
+        }
+      ],
+      "exit_check": [
+        {
+          "id": "y1",
+          "type": "mcq",
+          "tags": [
+            "relative-participle"
+          ],
+          "prompt": "This is the café ______ we first met.",
+          "options": [
+            "where",
+            "which",
+            "whose"
+          ],
+          "answer": 0,
+          "explanation": "Place: where."
+        },
+        {
+          "id": "y2",
+          "type": "mcq",
+          "tags": [
+            "relative-participle"
+          ],
+          "prompt": "Anyone ______ to visit should go in autumn.",
+          "options": [
+            "wanting",
+            "wanted",
+            "who want"
+          ],
+          "answer": 0,
+          "explanation": "Active participle (= who wants)."
+        },
+        {
+          "id": "y3",
+          "type": "gapfill",
+          "tags": [
+            "vocab-city"
+          ],
+          "prompt": "The old town is full of ______ little shops.",
+          "answers": [
+            "quaint"
+          ],
+          "explanation": "quaint = attractive and old-fashioned."
+        }
+      ]
+    },
+    {
+      "id": "B2-u02-l3",
+      "title": "Getting around: idioms",
+      "words": [
+        "v13",
+        "v14",
+        "v15",
+        "v16",
+        "v17",
+        "v18"
+      ],
+      "input": {
+        "type": "reading",
+        "title": "Getting around: idioms",
+        "text_md": "**A message from Diyora**\n\nHi Kamila! Sorry I haven't written – I**'ve been on the go** all week. Moving to a new city is exhausting!\n\nYou asked **whereabouts** my new flat is. It's in Yunusobod, near the big market. The area is quite noisy, but there are little parks **here and there**, so I can always find some **peace and quiet**.\n\nYesterday I **came across** a tiny bookshop in a side street. The owner, who is about eighty, has thousands of old books. I spent two hours there!\n\nThis weekend I'm **heading for** the mountains with my new flatmates. Come and visit soon!"
+      },
+      "activities": [
+        {
+          "id": "c1",
+          "type": "match",
+          "tags": [
+            "idioms-city"
+          ],
+          "prompt": "Match each word to its meaning.",
+          "pairs": [
+            [
+              "be on the go",
+              "be busy all the time"
+            ],
+            [
+              "peace and quiet",
+              "a calm situation"
+            ],
+            [
+              "here and there",
+              "in different places"
+            ],
+            [
+              "come across",
+              "find by chance"
+            ],
+            [
+              "head for",
+              "go towards"
+            ]
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "mcq",
+          "tags": [
+            "idioms-city"
+          ],
+          "prompt": "\"______ do you live?\" \"Near the big market.\"",
+          "options": [
+            "Whereabouts",
+            "Here and there",
+            "Head for"
+          ],
+          "answer": 0,
+          "explanation": "whereabouts = where, roughly."
+        },
+        {
+          "id": "c3",
+          "type": "mcq",
+          "tags": [
+            "idioms-city"
+          ],
+          "prompt": "I ______ an interesting article while I was looking for something else.",
+          "options": [
+            "came across",
+            "headed for",
+            "was on the go"
+          ],
+          "answer": 0,
+          "explanation": "come across = find by chance."
+        },
+        {
+          "id": "c4",
+          "type": "gapfill",
+          "tags": [
+            "idioms-city"
+          ],
+          "prompt": "I need some peace and ______ to study.",
+          "answers": [
+            "quiet"
+          ],
+          "explanation": "peace and quiet."
+        },
+        {
+          "id": "c5",
+          "type": "gapfill",
+          "tags": [
+            "idioms-city"
+          ],
+          "prompt": "After the concert, we headed ______ the metro.",
+          "answers": [
+            "for"
+          ],
+          "explanation": "head for = go towards."
+        },
+        {
+          "id": "c6",
+          "type": "writing",
+          "tags": [
+            "writing-paragraph",
+            "idioms-city"
+          ],
+          "prompt": "Write a short message to a friend about a place you have just moved to or visited. Use at least four expressions from this lesson.",
+          "min_words": 70,
+          "max_words": 120
+        }
+      ],
+      "exit_check": [
+        {
+          "id": "z1",
+          "type": "mcq",
+          "tags": [
+            "idioms-city"
+          ],
+          "prompt": "She has three jobs, so she's always ______.",
+          "options": [
+            "on the go",
+            "here and there",
+            "peace and quiet"
+          ],
+          "answer": 0,
+          "explanation": "be on the go = very busy."
+        },
+        {
+          "id": "z2",
+          "type": "gapfill",
+          "tags": [
+            "idioms-city"
+          ],
+          "prompt": "There were a few trees here and ______, but no real park.",
+          "answers": [
+            "there"
+          ],
+          "explanation": "here and there = in different places."
+        },
+        {
+          "id": "z3",
+          "type": "mcq",
+          "tags": [
+            "idioms-city"
+          ],
+          "prompt": "Which means \"find by chance\"?",
+          "options": [
+            "come across",
+            "head for",
+            "run down"
+          ],
+          "answer": 0,
+          "explanation": "come across."
+        }
+      ]
+    }
+  ],
+  "unit_test": {
+    "pass_mark": 0.8,
+    "items": [
+      {
+        "id": "t1",
+        "type": "mcq",
+        "tags": [
+          "relative-participle"
+        ],
+        "prompt": "Navoi, ______ poems are still read today, was born in Herat.",
+        "options": [
+          "whose",
+          "who",
+          "which"
+        ],
+        "answer": 0,
+        "explanation": "Possession: whose."
+      },
+      {
+        "id": "t2",
+        "type": "mcq",
+        "tags": [
+          "relative-participle"
+        ],
+        "prompt": "The bridge ______ last year has already been repaired twice.",
+        "options": [
+          "built",
+          "building",
+          "which built"
+        ],
+        "answer": 0,
+        "explanation": "Passive participle."
+      },
+      {
+        "id": "t3",
+        "type": "mcq",
+        "tags": [
+          "relative-participle"
+        ],
+        "prompt": "Students ______ in the dormitory must be back by ten.",
+        "options": [
+          "living",
+          "lived",
+          "who living"
+        ],
+        "answer": 0,
+        "explanation": "Active participle."
+      },
+      {
+        "id": "t4",
+        "type": "mcq",
+        "tags": [
+          "relative-participle"
+        ],
+        "prompt": "That's the hotel in ______ we stayed.",
+        "options": [
+          "which",
+          "that",
+          "where"
+        ],
+        "answer": 0,
+        "explanation": "After a preposition: which (not that)."
+      },
+      {
+        "id": "t5",
+        "type": "gapfill",
+        "tags": [
+          "relative-participle"
+        ],
+        "prompt": "Samarkand, ______ is one of the oldest cities in Asia, gets many tourists.",
+        "answers": [
+          "which"
+        ],
+        "explanation": "Non-defining, thing: which."
+      },
+      {
+        "id": "t6",
+        "type": "gapfill",
+        "tags": [
+          "relative-participle"
+        ],
+        "prompt": "I'll never forget the day ______ I arrived in London.",
+        "answers": [
+          "when",
+          "that"
+        ],
+        "explanation": "Time: when."
+      },
+      {
+        "id": "t7",
+        "type": "order",
+        "tags": [
+          "relative-participle"
+        ],
+        "prompt": "Put the words in the right order.",
+        "answers": [
+          "The man standing by the door is my uncle"
+        ],
+        "explanation": "Participle clause (= who is standing)."
+      },
+      {
+        "id": "t8",
+        "type": "transform",
+        "tags": [
+          "relative-participle"
+        ],
+        "prompt": "Make the sentence shorter with a participle clause. Use the word in capitals.\n\n*The flats which were built in 1975 need new roofs.* (BUILT)",
+        "answers": [
+          "The flats built in 1975 need new roofs"
+        ],
+        "explanation": "which were built → built."
+      },
+      {
+        "id": "t9",
+        "type": "match",
+        "tags": [
+          "vocab-city"
+        ],
+        "prompt": "Match each word to its meaning.",
+        "pairs": [
+          [
+            "picturesque",
+            "pretty, like a painting"
+          ],
+          [
+            "skyscraper",
+            "a very tall building"
+          ],
+          [
+            "pedestrian area",
+            "streets with no cars"
+          ],
+          [
+            "a wide range of",
+            "many different kinds of"
+          ]
+        ]
+      },
+      {
+        "id": "t10",
+        "type": "reading",
+        "tags": [
+          "reading"
+        ],
+        "prompt": "Read the text, then answer the questions.",
+        "title": "A new life for the old station",
+        "text_md": "The railway station in our town, which closed in 1998, was derelict for over twenty years. Last year a group of young architects turned it into a market selling local food and crafts. The ticket hall, where passengers once waited, is now a café. Some older residents say the market is too expensive, but most people are happy that the building has been saved.",
+        "questions": [
+          {
+            "id": "t10a",
+            "type": "tfng",
+            "tags": [
+              "reading"
+            ],
+            "prompt": "The station closed in the 1990s.",
+            "answer": "true",
+            "explanation": "\"closed in 1998\"."
+          },
+          {
+            "id": "t10b",
+            "type": "tfng",
+            "tags": [
+              "reading"
+            ],
+            "prompt": "Everyone likes the new market.",
+            "answer": "false",
+            "explanation": "\"Some older residents say the market is too expensive\"."
+          },
+          {
+            "id": "t10c",
+            "type": "tfng",
+            "tags": [
+              "reading"
+            ],
+            "prompt": "The architects were paid by the town council.",
+            "answer": "not given",
+            "explanation": "The text does not say who paid them."
+          }
+        ]
+      },
+      {
+        "id": "t11",
+        "type": "mcq",
+        "tags": [
+          "idioms-city"
+        ],
+        "prompt": "I've been ______ all day. I haven't even had lunch.",
+        "options": [
+          "on the go",
+          "head for",
+          "here and there"
+        ],
+        "answer": 0,
+        "explanation": "be on the go = very busy."
+      },
+      {
+        "id": "t12",
+        "type": "mcq",
+        "tags": [
+          "vocab-city"
+        ],
+        "prompt": "The old cinema looks ______. Nobody has painted it for years.",
+        "options": [
+          "run-down",
+          "prosperous",
+          "bustling"
+        ],
+        "answer": 0,
+        "explanation": "run-down = in bad condition."
+      }
+    ]
+  }
+}

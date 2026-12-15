@@ -20,6 +20,21 @@ A version with no student bullets (for example a quiet fix) does not pop up "Wha
 
 Versions before 2.1 were numbered afterwards from the project history.
 
+## 2.9.0 (2026-12-15)
+
+- Qadam English: B2 is complete! Eleven new units: City Life, At the Airport, On the Road, Crime, Appearance & Character, Arts & Film, In the Kitchen, Work, Sport, In the News and Feelings.
+- Every B2 unit has three lessons: two on grammar and the topic, and one on idioms and phrasal verbs, like *a piece of cake*, *call off* and *under the weather*.
+- Each unit also has an exam-style task: IELTS reading and speaking tasks, a story, a review, a formal email, an opinion essay and SAT words in context.
+- Have Something Done has new stories, words and questions, plus a third lesson on idioms and describing a process. If you've already finished it, your progress is kept.
+- A B2 exit test: pass it to move up to C1.
+
+### Teacher
+
+- B2 follows the plan in source/english/SYLLABUS.md (your school B1 and B1+ lists). The idiom lessons use expressions from the B1+ list. Crime words that aren't suitable for under-18s were left out.
+- Have Something Done (B2 Unit 4) has been rewritten. It closely followed your Lesson 6 slides, and a few lines were also in the mid-course check, the final exam or the revision questions.
+- C1 has no units yet, so students who pass the B2 exit test will find an empty level until the C1 units are written.
+- All new content is original.
+
 ## 2.8.0 (2026-12-15)
 
 - Qadam English: B1 is complete! Nine new units: Books & Films, Careers, Rules & Abilities, Town & Country, Tourism, The Internet, Sport & Health, Interests and The Environment.

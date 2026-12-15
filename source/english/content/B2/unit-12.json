@@ -1,0 +1,876 @@
+{
+  "id": "B2-unit-12",
+  "level": "B2",
+  "title": "Feelings: Embarrassed, Amazed, Fed Up",
+  "tag_names": {
+    "reading": "Reading",
+    "writing-paragraph": "Writing",
+    "exam-task": "Exam task",
+    "ing-ed-body": "-ing / -ed adjectives; verbs for actions of the body",
+    "vocab-feelings-actions": "Words for feelings and body actions",
+    "idioms-feelings": "Idioms about feeling ill, angry or low"
+  },
+  "grammar": {
+    "tag": "ing-ed-body",
+    "title": "-ing and -ed adjectives; body verbs",
+    "rule_md": "- **-ed adjectives** describe how a person feels: *I was **embarrassed** when I fell.*\n- **-ing adjectives** describe the thing or person that causes the feeling: *It was an **embarrassing** moment.*\n- Common pairs: *amazed / amazing, amused / amusing, annoyed / annoying, astonished / astonishing, confused / confusing, disappointed / disappointing, embarrassed / embarrassing, frustrated / frustrating*\n- Prepositions: *annoyed **with** someone / **about** something, disappointed **with / by**, embarrassed **about**, amazed **at / by***\n- **Body verbs** often show feelings: *yawn* (tired / bored), *nod* (yes), *shake your head* (no), *frown* (worried / angry), *lean* (forward = interested), *fold your arms* (defensive), *wave*, *blow your nose*, *bend down*, *breathe deeply*",
+    "common_errors": [
+      {
+        "wrong": "I was very confusing by the instructions.",
+        "right": "I was very confused by the instructions."
+      },
+      {
+        "wrong": "The film was so bored that I fell asleep.",
+        "right": "The film was so boring that I fell asleep."
+      },
+      {
+        "wrong": "She was annoyed of her brother.",
+        "right": "She was annoyed with her brother."
+      }
+    ]
+  },
+  "vocabulary": [
+    {
+      "id": "v1",
+      "term": "amazed",
+      "pos": "adjective",
+      "meaning": "very surprised",
+      "example": "I was amazed at how fast she learned."
+    },
+    {
+      "id": "v2",
+      "term": "amusing",
+      "pos": "adjective",
+      "meaning": "funny and entertaining",
+      "example": "He told an amusing story."
+    },
+    {
+      "id": "v3",
+      "term": "annoying",
+      "pos": "adjective",
+      "meaning": "making you a little angry",
+      "example": "The noise from the building site is really annoying."
+    },
+    {
+      "id": "v4",
+      "term": "astonished",
+      "pos": "adjective",
+      "meaning": "extremely surprised",
+      "example": "We were astonished by the news."
+    },
+    {
+      "id": "v5",
+      "term": "confusing",
+      "pos": "adjective",
+      "meaning": "difficult to understand",
+      "example": "The instructions were very confusing."
+    },
+    {
+      "id": "v6",
+      "term": "disappointed",
+      "pos": "adjective",
+      "meaning": "sad because something was not as good as you hoped",
+      "example": "I was disappointed with my result."
+    },
+    {
+      "id": "v7",
+      "term": "embarrassing",
+      "pos": "adjective",
+      "meaning": "making you feel silly in front of others",
+      "example": "It was so embarrassing when my phone rang in the exam."
+    },
+    {
+      "id": "v8",
+      "term": "frustrated",
+      "pos": "adjective",
+      "meaning": "annoyed because you can't do what you want",
+      "example": "I get frustrated when the internet is slow."
+    },
+    {
+      "id": "v9",
+      "term": "yawn",
+      "pos": "verb",
+      "meaning": "open your mouth wide because you are tired or bored",
+      "example": "He yawned all through the meeting."
+    },
+    {
+      "id": "v10",
+      "term": "nod",
+      "pos": "verb",
+      "meaning": "move your head up and down to say yes",
+      "example": "She nodded and smiled."
+    },
+    {
+      "id": "v11",
+      "term": "lean",
+      "pos": "verb",
+      "meaning": "bend your body in a direction",
+      "example": "He leaned forward to hear better."
+    },
+    {
+      "id": "v12",
+      "term": "fold your arms",
+      "pos": "phrase",
+      "meaning": "cross your arms over your chest",
+      "example": "She folded her arms and said nothing."
+    },
+    {
+      "id": "v13",
+      "term": "feel under the weather",
+      "pos": "idiom",
+      "meaning": "feel a little ill",
+      "example": "I'm feeling a bit under the weather today."
+    },
+    {
+      "id": "v14",
+      "term": "look like death warmed up",
+      "pos": "idiom",
+      "meaning": "look very ill or tired (informal)",
+      "example": "You look like death warmed up! Go to bed."
+    },
+    {
+      "id": "v15",
+      "term": "red in the face",
+      "pos": "phrase",
+      "meaning": "with a red face because you are angry or embarrassed",
+      "example": "He went red in the face when everyone laughed."
+    },
+    {
+      "id": "v16",
+      "term": "cheer up",
+      "pos": "phrasal verb",
+      "meaning": "become or make someone happier",
+      "example": "Cheer up! It's nearly the weekend."
+    },
+    {
+      "id": "v17",
+      "term": "get someone down",
+      "pos": "phrasal verb",
+      "meaning": "make someone feel sad",
+      "example": "This grey weather really gets me down."
+    },
+    {
+      "id": "v18",
+      "term": "be down",
+      "pos": "phrase",
+      "meaning": "feel sad",
+      "example": "She's been a bit down since her friend moved away."
+    }
+  ],
+  "lessons": [
+    {
+      "id": "B2-u12-l1",
+      "title": "The most embarrassing day",
+      "words": [
+        "v1",
+        "v4",
+        "v6",
+        "v7",
+        "v9",
+        "v10",
+        "v11"
+      ],
+      "input": {
+        "type": "reading",
+        "title": "The most embarrassing day",
+        "text_md": "**\"The most embarrassing day of my life\"** – readers' stories\n\n**Kamola, 16:** \"It was my first day at a new school. I walked into the classroom, said 'Good morning!' very loudly – and realised it was the wrong class. Thirty students turned and stared at me. The teacher just **nodded** at the door. I've never been so **embarrassed**!\"\n\n**Sherzod, 17:** \"I was giving a presentation in English, and I'd practised for weeks. In the middle, I saw the examiner **yawn**. I was so **disappointed** that I forgot my next sentence. Later I found out she had been up all night with her baby. I got the highest mark in the class! I was **astonished**.\"\n\n**Nilufar, 15:** \"At my cousin's wedding, I **leaned** back on my chair to take a photo... and fell into the cake. Everyone was **amazed** – and then they laughed for ten minutes. Now it's the most **amusing** story in our family, but at the time it was absolutely **embarrassing**.\" "
+      },
+      "activities": [
+        {
+          "id": "a1",
+          "type": "mcq",
+          "tags": [
+            "ing-ed-body"
+          ],
+          "prompt": "Kamola had never been so ______.",
+          "options": [
+            "embarrassed",
+            "embarrassing",
+            "embarrass"
+          ],
+          "answer": 0,
+          "explanation": "How a person feels: -ed."
+        },
+        {
+          "id": "a2",
+          "type": "mcq",
+          "tags": [
+            "ing-ed-body"
+          ],
+          "prompt": "At the time, Nilufar's fall was absolutely ______.",
+          "options": [
+            "embarrassing",
+            "embarrassed",
+            "embarrassment"
+          ],
+          "answer": 0,
+          "explanation": "The thing that causes the feeling: -ing."
+        },
+        {
+          "id": "a3",
+          "type": "mcq",
+          "tags": [
+            "ing-ed-body"
+          ],
+          "prompt": "Sherzod was ______ when he got the highest mark.",
+          "options": [
+            "astonished",
+            "astonishing",
+            "astonish"
+          ],
+          "answer": 0,
+          "explanation": "-ed for the person."
+        },
+        {
+          "id": "a4",
+          "type": "gapfill",
+          "tags": [
+            "ing-ed-body"
+          ],
+          "prompt": "Now it's the most ______ (amuse) story in our family.",
+          "answers": [
+            "amusing"
+          ],
+          "explanation": "The story causes the feeling: -ing."
+        },
+        {
+          "id": "a5",
+          "type": "match",
+          "tags": [
+            "vocab-feelings-actions"
+          ],
+          "prompt": "Match each word to its meaning.",
+          "pairs": [
+            [
+              "yawn",
+              "open your mouth wide when tired"
+            ],
+            [
+              "nod",
+              "move your head to say yes"
+            ],
+            [
+              "lean",
+              "bend your body in a direction"
+            ],
+            [
+              "astonished",
+              "extremely surprised"
+            ],
+            [
+              "disappointed",
+              "sad: not as good as you hoped"
+            ]
+          ]
+        },
+        {
+          "id": "a6",
+          "type": "mcq",
+          "tags": [
+            "reading"
+          ],
+          "prompt": "Why did the examiner yawn?",
+          "options": [
+            "She had been up all night with her baby.",
+            "The presentation was boring.",
+            "She was ill."
+          ],
+          "answer": 0,
+          "explanation": "\"she had been up all night with her baby\"."
+        },
+        {
+          "id": "a7",
+          "type": "writing",
+          "tags": [
+            "writing-paragraph",
+            "ing-ed-body"
+          ],
+          "prompt": "Write about an embarrassing, amusing or disappointing moment in your life. Use at least four -ing / -ed adjectives and two body verbs.",
+          "min_words": 120,
+          "max_words": 170
+        }
+      ],
+      "exit_check": [
+        {
+          "id": "x1",
+          "type": "mcq",
+          "tags": [
+            "ing-ed-body"
+          ],
+          "prompt": "I was ______ at how big the city was.",
+          "options": [
+            "amazed",
+            "amazing",
+            "amaze"
+          ],
+          "answer": 0,
+          "explanation": "-ed + at."
+        },
+        {
+          "id": "x2",
+          "type": "mcq",
+          "tags": [
+            "ing-ed-body"
+          ],
+          "prompt": "He didn't say yes – he just ______.",
+          "options": [
+            "nodded",
+            "yawned",
+            "leaned"
+          ],
+          "answer": 0,
+          "explanation": "nod = move your head to say yes."
+        },
+        {
+          "id": "x3",
+          "type": "gapfill",
+          "tags": [
+            "vocab-feelings-actions"
+          ],
+          "prompt": "I was very ______ with my exam result. I expected more.",
+          "answers": [
+            "disappointed"
+          ],
+          "explanation": "disappointed."
+        }
+      ]
+    },
+    {
+      "id": "B2-u12-l2",
+      "title": "Exam task: a discussion",
+      "words": [
+        "v2",
+        "v3",
+        "v5",
+        "v8",
+        "v12"
+      ],
+      "input": {
+        "type": "reading",
+        "title": "Exam task: a discussion",
+        "text_md": "**IELTS Speaking Part 3 – model answers**\n\n*Topic: Feelings and emotions*\n\n**Examiner: Why do you think some people find it hard to show their feelings?**\n\"I think it depends a lot on culture and family. In some families, showing that you are **frustrated** or sad is seen as weak, especially for boys. So people learn to hide their feelings – they **fold their arms**, stay quiet, or make a joke. Personally, I find that **confusing**, because you never know what they really think.\"\n\n**Examiner: Do you think technology has made people more or less patient?**\n\"Definitely less patient, in my opinion. When a website takes more than three seconds to load, people get **annoyed**. My grandparents waited months for letters! On the other hand, technology has made some things less **annoying** – for example, we don't have to queue for hours to pay bills.\"\n\n**Examiner: Is it a good idea for schools to teach students how to manage their emotions?**\n\"Yes, I'm convinced it is. Exams and social media can be very stressful, and many teenagers don't know what to do when they feel **frustrated** or **disappointed**. Simple things, like learning to breathe deeply or talking to someone, could make a big difference. That said, I don't think it should be an exam subject – that would be rather **amusing**, actually: 'Grade C in Happiness'!\"\n\n*(Teacher's note: notice how each answer gives an opinion, a reason, an example – and sometimes the other side.)*"
+      },
+      "activities": [
+        {
+          "id": "b1",
+          "type": "order",
+          "tags": [
+            "ing-ed-body"
+          ],
+          "prompt": "Put the words in the right order.",
+          "answers": [
+            "People get annoyed when websites are slow"
+          ],
+          "explanation": "-ed for the person."
+        },
+        {
+          "id": "b2",
+          "type": "order",
+          "tags": [
+            "ing-ed-body"
+          ],
+          "prompt": "Put the words in the right order.",
+          "answers": [
+            "I find that very confusing"
+          ],
+          "explanation": "-ing for the thing."
+        },
+        {
+          "id": "b3",
+          "type": "transform",
+          "tags": [
+            "ing-ed-body"
+          ],
+          "prompt": "Rewrite the sentence with the word in capitals.\n\n*The rules confused me.* (CONFUSING)",
+          "answers": [
+            "The rules were confusing",
+            "I found the rules confusing"
+          ],
+          "explanation": "The thing that causes the feeling: -ing."
+        },
+        {
+          "id": "b4",
+          "type": "mcq",
+          "tags": [
+            "reading"
+          ],
+          "prompt": "Why does the speaker think people are less patient now?",
+          "options": [
+            "Technology makes them expect things fast.",
+            "They are more stressed by exams.",
+            "Their families are different."
+          ],
+          "answer": 0,
+          "explanation": "\"When a website takes more than three seconds to load, people get annoyed.\""
+        },
+        {
+          "id": "b4b",
+          "type": "mcq",
+          "tags": [
+            "reading"
+          ],
+          "prompt": "What does the speaker think about an exam in managing emotions?",
+          "options": [
+            "It would be a bad idea, even funny.",
+            "It is the best solution.",
+            "It already exists."
+          ],
+          "answer": 0,
+          "explanation": "\"I don't think it should be an exam subject\"."
+        },
+        {
+          "id": "b5",
+          "type": "mcq",
+          "tags": [
+            "vocab-feelings-actions"
+          ],
+          "prompt": "When he ______, it often means he doesn't agree.",
+          "options": [
+            "folds his arms",
+            "nods",
+            "yawns"
+          ],
+          "answer": 0,
+          "explanation": "fold your arms = a defensive position."
+        },
+        {
+          "id": "b6",
+          "type": "gapfill",
+          "tags": [
+            "vocab-feelings-actions"
+          ],
+          "prompt": "I get really ______ when I can't solve a maths problem.",
+          "answers": [
+            "frustrated"
+          ],
+          "explanation": "frustrated."
+        },
+        {
+          "id": "b7",
+          "type": "writing",
+          "tags": [
+            "exam-task",
+            "ing-ed-body"
+          ],
+          "prompt": "Exam task (IELTS Speaking Part 3): Answer these discussion questions in full sentences, giving a reason and an example for each. 1) Why do people get annoyed more easily when they are tired? 2) Do you think young people today are under more pressure than their parents were? 3) What can families do to help each other when someone is disappointed?",
+          "min_words": 180,
+          "max_words": 260
+        }
+      ],
+      "exit_check": [
+        {
+          "id": "y1",
+          "type": "mcq",
+          "tags": [
+            "ing-ed-body"
+          ],
+          "prompt": "Waiting in queues is so ______.",
+          "options": [
+            "annoying",
+            "annoyed",
+            "annoy"
+          ],
+          "answer": 0,
+          "explanation": "The thing: -ing."
+        },
+        {
+          "id": "y2",
+          "type": "mcq",
+          "tags": [
+            "ing-ed-body"
+          ],
+          "prompt": "She was annoyed ______ her brother for reading her diary.",
+          "options": [
+            "with",
+            "of",
+            "on"
+          ],
+          "answer": 0,
+          "explanation": "annoyed with someone."
+        },
+        {
+          "id": "y3",
+          "type": "gapfill",
+          "tags": [
+            "vocab-feelings-actions"
+          ],
+          "prompt": "The film was very ______. We laughed a lot.",
+          "answers": [
+            "amusing"
+          ],
+          "explanation": "amusing = funny."
+        }
+      ]
+    },
+    {
+      "id": "B2-u12-l3",
+      "title": "Feeling low: idioms",
+      "words": [
+        "v13",
+        "v14",
+        "v15",
+        "v16",
+        "v17",
+        "v18"
+      ],
+      "input": {
+        "type": "reading",
+        "title": "Feeling low: idioms",
+        "text_md": "**Messages between friends**\n\n**Gulnoza:** Are you coming to school today?\n**Sabina:** No, I'm **feeling** a bit **under the weather**. I've got a cold.\n**Gulnoza:** Oh no! Yesterday you **looked like death warmed up**, honestly.\n**Sabina:** Thanks! 😅 I think I'm also a bit **down**. I didn't get into the debate team.\n**Gulnoza:** Don't let it **get you down**. You can try again next term.\n**Sabina:** I know. But I went so **red in the face** when I forgot my speech. Everyone saw.\n**Gulnoza:** Nobody remembers that! **Cheer up** – I'll bring you some soup after school 🍲"
+      },
+      "activities": [
+        {
+          "id": "c1",
+          "type": "match",
+          "tags": [
+            "idioms-feelings"
+          ],
+          "prompt": "Match each word to its meaning.",
+          "pairs": [
+            [
+              "feel under the weather",
+              "feel a little ill"
+            ],
+            [
+              "look like death warmed up",
+              "look very ill or tired"
+            ],
+            [
+              "be down",
+              "feel sad"
+            ],
+            [
+              "get someone down",
+              "make someone sad"
+            ],
+            [
+              "cheer up",
+              "become happier"
+            ]
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "mcq",
+          "tags": [
+            "idioms-feelings"
+          ],
+          "prompt": "He went ______ when the teacher read out his love letter.",
+          "options": [
+            "red in the face",
+            "under the weather",
+            "down"
+          ],
+          "answer": 0,
+          "explanation": "red in the face."
+        },
+        {
+          "id": "c3",
+          "type": "mcq",
+          "tags": [
+            "idioms-feelings"
+          ],
+          "prompt": "Don't let one bad mark ______.",
+          "options": [
+            "get you down",
+            "cheer you up",
+            "be down"
+          ],
+          "answer": 0,
+          "explanation": "get someone down."
+        },
+        {
+          "id": "c4",
+          "type": "gapfill",
+          "tags": [
+            "idioms-feelings"
+          ],
+          "prompt": "Cheer ______! Things will get better.",
+          "answers": [
+            "up"
+          ],
+          "explanation": "cheer up."
+        },
+        {
+          "id": "c5",
+          "type": "gapfill",
+          "tags": [
+            "idioms-feelings"
+          ],
+          "prompt": "I'm feeling under the ______, so I'll stay at home.",
+          "answers": [
+            "weather"
+          ],
+          "explanation": "under the weather."
+        },
+        {
+          "id": "c6",
+          "type": "writing",
+          "tags": [
+            "writing-paragraph",
+            "idioms-feelings"
+          ],
+          "prompt": "Write a message to a friend who is feeling ill or sad. Use at least four expressions from this lesson.",
+          "min_words": 70,
+          "max_words": 120
+        }
+      ],
+      "exit_check": [
+        {
+          "id": "z1",
+          "type": "mcq",
+          "tags": [
+            "idioms-feelings"
+          ],
+          "prompt": "You look like death ______ up! Did you sleep at all?",
+          "options": [
+            "warmed",
+            "heated",
+            "woke"
+          ],
+          "answer": 0,
+          "explanation": "look like death warmed up."
+        },
+        {
+          "id": "z2",
+          "type": "gapfill",
+          "tags": [
+            "idioms-feelings"
+          ],
+          "prompt": "She's been a bit ______ since her cat died.",
+          "answers": [
+            "down"
+          ],
+          "explanation": "be down = feel sad."
+        },
+        {
+          "id": "z3",
+          "type": "mcq",
+          "tags": [
+            "idioms-feelings"
+          ],
+          "prompt": "Which means \"feel a little ill\"?",
+          "options": [
+            "feel under the weather",
+            "cheer up",
+            "red in the face"
+          ],
+          "answer": 0,
+          "explanation": "feel under the weather."
+        }
+      ]
+    }
+  ],
+  "unit_test": {
+    "pass_mark": 0.8,
+    "items": [
+      {
+        "id": "t1",
+        "type": "mcq",
+        "tags": [
+          "ing-ed-body"
+        ],
+        "prompt": "The end of the film was really ______.",
+        "options": [
+          "disappointing",
+          "disappointed",
+          "disappoint"
+        ],
+        "answer": 0,
+        "explanation": "The thing: -ing."
+      },
+      {
+        "id": "t2",
+        "type": "mcq",
+        "tags": [
+          "ing-ed-body"
+        ],
+        "prompt": "I'm ______ about tomorrow's test. I don't understand the questions.",
+        "options": [
+          "confused",
+          "confusing",
+          "confuse"
+        ],
+        "answer": 0,
+        "explanation": "The person: -ed."
+      },
+      {
+        "id": "t3",
+        "type": "mcq",
+        "tags": [
+          "ing-ed-body"
+        ],
+        "prompt": "We were ______ by the size of the mountains.",
+        "options": [
+          "astonished",
+          "astonishing",
+          "astonishment"
+        ],
+        "answer": 0,
+        "explanation": "-ed + by."
+      },
+      {
+        "id": "t4",
+        "type": "mcq",
+        "tags": [
+          "ing-ed-body"
+        ],
+        "prompt": "It's ______ when people talk in the cinema.",
+        "options": [
+          "annoying",
+          "annoyed",
+          "annoy"
+        ],
+        "answer": 0,
+        "explanation": "The situation: -ing."
+      },
+      {
+        "id": "t5",
+        "type": "gapfill",
+        "tags": [
+          "ing-ed-body"
+        ],
+        "prompt": "I felt so ______ (embarrass) when I called my teacher \"Mum\".",
+        "answers": [
+          "embarrassed"
+        ],
+        "explanation": "The person: -ed."
+      },
+      {
+        "id": "t6",
+        "type": "gapfill",
+        "tags": [
+          "ing-ed-body"
+        ],
+        "prompt": "Learning to drive can be very ______ (frustrate).",
+        "answers": [
+          "frustrating"
+        ],
+        "explanation": "The activity: -ing."
+      },
+      {
+        "id": "t7",
+        "type": "order",
+        "tags": [
+          "ing-ed-body"
+        ],
+        "prompt": "Put the words in the right order.",
+        "answers": [
+          "She leaned forward and nodded"
+        ],
+        "explanation": "Body verbs."
+      },
+      {
+        "id": "t8",
+        "type": "transform",
+        "tags": [
+          "ing-ed-body"
+        ],
+        "prompt": "Rewrite the sentence with the word in capitals.\n\n*The joke amused everyone.* (AMUSING)",
+        "answers": [
+          "Everyone found the joke amusing",
+          "The joke was amusing"
+        ],
+        "explanation": "The thing: -ing."
+      },
+      {
+        "id": "t9",
+        "type": "match",
+        "tags": [
+          "vocab-feelings-actions"
+        ],
+        "prompt": "Match each word to its meaning.",
+        "pairs": [
+          [
+            "yawn",
+            "open your mouth when tired"
+          ],
+          [
+            "fold your arms",
+            "cross your arms over your chest"
+          ],
+          [
+            "amazed",
+            "very surprised"
+          ],
+          [
+            "frustrated",
+            "annoyed because you can't do something"
+          ]
+        ]
+      },
+      {
+        "id": "t10",
+        "type": "reading",
+        "tags": [
+          "reading"
+        ],
+        "prompt": "Read the text, then answer the questions.",
+        "title": "A diary entry",
+        "text_md": "Today was a strange day. In the morning I was disappointed because my cousin cancelled her visit. But in the afternoon I got an amazing message: I've been chosen for the city orchestra! I was so astonished that I read it five times. Mum cried, and Dad just nodded and smiled.",
+        "questions": [
+          {
+            "id": "t10a",
+            "type": "tfng",
+            "tags": [
+              "reading"
+            ],
+            "prompt": "The writer's cousin did not visit.",
+            "answer": "true",
+            "explanation": "\"my cousin cancelled her visit\"."
+          },
+          {
+            "id": "t10b",
+            "type": "tfng",
+            "tags": [
+              "reading"
+            ],
+            "prompt": "The writer read the message only once.",
+            "answer": "false",
+            "explanation": "\"I read it five times\"."
+          },
+          {
+            "id": "t10c",
+            "type": "tfng",
+            "tags": [
+              "reading"
+            ],
+            "prompt": "The writer plays the violin.",
+            "answer": "not given",
+            "explanation": "The text does not say which instrument."
+          }
+        ]
+      },
+      {
+        "id": "t11",
+        "type": "mcq",
+        "tags": [
+          "idioms-feelings"
+        ],
+        "prompt": "This rainy weather really ______ me down.",
+        "options": [
+          "gets",
+          "cheers",
+          "goes"
+        ],
+        "answer": 0,
+        "explanation": "get someone down."
+      },
+      {
+        "id": "t12",
+        "type": "mcq",
+        "tags": [
+          "vocab-feelings-actions"
+        ],
+        "prompt": "The instructions were so ______ that nobody knew what to do.",
+        "options": [
+          "confusing",
+          "amusing",
+          "amazed"
+        ],
+        "answer": 0,
+        "explanation": "confusing."
+      }
+    ]
+  }
+}

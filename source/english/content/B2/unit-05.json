@@ -1,0 +1,909 @@
+{
+  "id": "B2-unit-05",
+  "level": "B2",
+  "title": "Crime: It Must Have Been…",
+  "tag_names": {
+    "reading": "Reading",
+    "writing-paragraph": "Writing",
+    "exam-task": "Exam task",
+    "past-modals": "Past modals: must have, might have, can't have",
+    "vocab-crime": "Words for crime and the law",
+    "idioms-crime": "Phrasal verbs and idioms: finding the truth"
+  },
+  "grammar": {
+    "tag": "past-modals",
+    "title": "Past modals of deduction",
+    "rule_md": "To guess about the past, use a modal + **have + past participle**:\n- **must have** = I'm almost certain it happened: *The window is broken. Someone **must have climbed** in.*\n- **might / may / could have** = perhaps it happened: *The thief **might have used** a ladder.*\n- **can't / couldn't have** = I'm almost certain it didn't happen: *He **can't have stolen** it. He was in Bukhara.*\n- Continuous form: **must have been + -ing**: *She **must have been waiting** for hours.*\n- Compare **should have** (criticism or regret): *You **should have locked** the door!* (you didn't)",
+    "common_errors": [
+      {
+        "wrong": "He mustn't have seen us.",
+        "right": "He can't have seen us."
+      },
+      {
+        "wrong": "She must have went home.",
+        "right": "She must have gone home."
+      },
+      {
+        "wrong": "They might stolen the car.",
+        "right": "They might have stolen the car."
+      }
+    ]
+  },
+  "vocabulary": [
+    {
+      "id": "v1",
+      "term": "burglary",
+      "pos": "noun",
+      "meaning": "the crime of going into a building to steal",
+      "example": "There was a burglary in our street last night."
+    },
+    {
+      "id": "v2",
+      "term": "theft",
+      "pos": "noun",
+      "meaning": "the crime of stealing",
+      "example": "Bike theft is common near the university."
+    },
+    {
+      "id": "v3",
+      "term": "shoplifting",
+      "pos": "noun",
+      "meaning": "stealing from a shop while it is open",
+      "example": "Cameras have reduced shoplifting."
+    },
+    {
+      "id": "v4",
+      "term": "robbery",
+      "pos": "noun",
+      "meaning": "stealing from a person or place, often using force",
+      "example": "The bank robbery was on the news."
+    },
+    {
+      "id": "v5",
+      "term": "vandalism",
+      "pos": "noun",
+      "meaning": "damaging public or private property on purpose",
+      "example": "Breaking bus shelters is vandalism."
+    },
+    {
+      "id": "v6",
+      "term": "fraud",
+      "pos": "noun",
+      "meaning": "tricking people to get money",
+      "example": "Online fraud is growing fast."
+    },
+    {
+      "id": "v7",
+      "term": "smuggling",
+      "pos": "noun",
+      "meaning": "taking goods into a country illegally",
+      "example": "They were arrested for smuggling cigarettes."
+    },
+    {
+      "id": "v8",
+      "term": "forgery",
+      "pos": "noun",
+      "meaning": "making a copy of something to trick people",
+      "example": "The painting turned out to be a forgery."
+    },
+    {
+      "id": "v9",
+      "term": "witness",
+      "pos": "noun",
+      "meaning": "a person who sees a crime or accident",
+      "example": "The police are looking for witnesses."
+    },
+    {
+      "id": "v10",
+      "term": "suspect",
+      "pos": "noun",
+      "meaning": "a person the police think may be guilty",
+      "example": "The suspect was questioned for hours."
+    },
+    {
+      "id": "v11",
+      "term": "find someone guilty",
+      "pos": "phrase",
+      "meaning": "(a court) decide that someone did the crime",
+      "example": "The court found him guilty of fraud."
+    },
+    {
+      "id": "v12",
+      "term": "sue",
+      "pos": "verb",
+      "meaning": "ask a court to make someone pay you because they harmed you",
+      "example": "She sued the company for damages."
+    },
+    {
+      "id": "v13",
+      "term": "get to the bottom of",
+      "pos": "idiom",
+      "meaning": "find the real cause of something",
+      "example": "We'll get to the bottom of this."
+    },
+    {
+      "id": "v14",
+      "term": "account for",
+      "pos": "phrasal verb",
+      "meaning": "explain",
+      "example": "How do you account for the missing money?"
+    },
+    {
+      "id": "v15",
+      "term": "break out",
+      "pos": "phrasal verb",
+      "meaning": "(a fire, war, fight) start suddenly",
+      "example": "A fire broke out in the warehouse."
+    },
+    {
+      "id": "v16",
+      "term": "face up to",
+      "pos": "phrasal verb",
+      "meaning": "accept a difficult truth",
+      "example": "He had to face up to what he had done."
+    },
+    {
+      "id": "v17",
+      "term": "above board",
+      "pos": "idiom",
+      "meaning": "honest and legal",
+      "example": "Everything about the deal was above board."
+    },
+    {
+      "id": "v18",
+      "term": "deal with",
+      "pos": "phrasal verb",
+      "meaning": "take action about a problem",
+      "example": "The police are dealing with the case."
+    }
+  ],
+  "lessons": [
+    {
+      "id": "B2-u05-l1",
+      "title": "The empty display case",
+      "words": [
+        "v1",
+        "v2",
+        "v4",
+        "v8",
+        "v9",
+        "v10"
+      ],
+      "input": {
+        "type": "reading",
+        "title": "The empty display case",
+        "text_md": "**The empty display case**\n\nWhen the cleaner arrived at the small history museum in Kokand at 7 am on Monday, she found the front door open and an empty glass case. A gold belt buckle, more than 600 years old, had disappeared.\n\nDetective Akbarov studied the scene. There was no broken glass. \"The thief **must have had** a key to the case,\" he said. \"Or someone **might have left** it unlocked.\"\n\nThe museum had three suspects. The director said he had locked everything on Friday evening. The night guard, Mr Toshev, had been on duty all weekend, but he said he had fallen asleep for an hour on Sunday night. \"He **can't have stolen** it,\" said his wife. \"He was on the phone to me the whole night!\" The third suspect was a young art student who had spent Saturday drawing the buckle. \"She **could have hidden** inside the museum at closing time,\" someone suggested.\n\nThen a **witness** came forward: a neighbour had seen a van outside the museum at 3 am. The number plate belonged to a man who had been arrested for **forgery** before. Two weeks later, the police found the real buckle in his garage – and a very good copy he **must have been making** to sell to a collector.\n\nIt turned out that the director had lent his keys to a \"repairman\" the week before. \"I **should have checked** who he was,\" he admitted."
+      },
+      "activities": [
+        {
+          "id": "a1",
+          "type": "mcq",
+          "tags": [
+            "past-modals"
+          ],
+          "prompt": "There was no broken glass, so the thief ______ a key.",
+          "options": [
+            "must have had",
+            "can't have had",
+            "must had"
+          ],
+          "answer": 0,
+          "explanation": "Almost certain about the past: must have + past participle."
+        },
+        {
+          "id": "a2",
+          "type": "mcq",
+          "tags": [
+            "past-modals"
+          ],
+          "prompt": "The guard was on the phone all night, so he ______ the buckle.",
+          "options": [
+            "can't have stolen",
+            "must have stolen",
+            "mustn't have stolen"
+          ],
+          "answer": 0,
+          "explanation": "Almost certain it didn't happen: can't have."
+        },
+        {
+          "id": "a3",
+          "type": "mcq",
+          "tags": [
+            "past-modals"
+          ],
+          "prompt": "The student ______ inside the museum. Nobody knows.",
+          "options": [
+            "could have hidden",
+            "must hide",
+            "can't hide"
+          ],
+          "answer": 0,
+          "explanation": "Perhaps: could have + past participle."
+        },
+        {
+          "id": "a4",
+          "type": "gapfill",
+          "tags": [
+            "past-modals"
+          ],
+          "prompt": "The director said, \"I ______ (check) who he was.\" (I didn't)",
+          "answers": [
+            "should have checked"
+          ],
+          "explanation": "Regret: should have + past participle."
+        },
+        {
+          "id": "a5",
+          "type": "match",
+          "tags": [
+            "vocab-crime"
+          ],
+          "prompt": "Match each word to its meaning.",
+          "pairs": [
+            [
+              "burglary",
+              "going into a building to steal"
+            ],
+            [
+              "forgery",
+              "a copy made to trick people"
+            ],
+            [
+              "witness",
+              "someone who sees a crime"
+            ],
+            [
+              "suspect",
+              "someone the police think may be guilty"
+            ],
+            [
+              "robbery",
+              "stealing, often using force"
+            ]
+          ]
+        },
+        {
+          "id": "a6",
+          "type": "mcq",
+          "tags": [
+            "reading"
+          ],
+          "prompt": "How did the thief get into the museum?",
+          "options": [
+            "with the director's keys, which he had copied or used",
+            "through a broken window",
+            "the guard let him in"
+          ],
+          "answer": 0,
+          "explanation": "The director had lent his keys to a \"repairman\"."
+        },
+        {
+          "id": "a7",
+          "type": "writing",
+          "tags": [
+            "writing-paragraph",
+            "past-modals"
+          ],
+          "prompt": "Something has disappeared from your classroom. Write what the detective says about each suspect, using must have, might have, can't have and should have.",
+          "min_words": 120,
+          "max_words": 170
+        }
+      ],
+      "exit_check": [
+        {
+          "id": "x1",
+          "type": "mcq",
+          "tags": [
+            "past-modals"
+          ],
+          "prompt": "Her eyes are red. She ______ crying.",
+          "options": [
+            "must have been",
+            "can't have been",
+            "must be have"
+          ],
+          "answer": 0,
+          "explanation": "must have been + -ing."
+        },
+        {
+          "id": "x2",
+          "type": "mcq",
+          "tags": [
+            "past-modals"
+          ],
+          "prompt": "I can't find my wallet. I ______ it on the bus.",
+          "options": [
+            "might have left",
+            "must leave",
+            "can't have leave"
+          ],
+          "answer": 0,
+          "explanation": "Perhaps: might have + past participle."
+        },
+        {
+          "id": "x3",
+          "type": "gapfill",
+          "tags": [
+            "vocab-crime"
+          ],
+          "prompt": "The police are looking for ______ who saw the accident.",
+          "answers": [
+            "witnesses"
+          ],
+          "explanation": "witness = someone who sees a crime or accident."
+        }
+      ]
+    },
+    {
+      "id": "B2-u05-l2",
+      "title": "Exam task: True, False or Not Given",
+      "words": [
+        "v3",
+        "v5",
+        "v6",
+        "v7",
+        "v11",
+        "v12"
+      ],
+      "input": {
+        "type": "reading",
+        "title": "Exam task: True, False or Not Given",
+        "text_md": "**Crime in the digital age**\n\nFifty years ago, most crimes involved physical objects: stolen cars, broken windows, **shoplifting** from department stores. Today, police in many countries say the biggest growth is in crimes that happen online.\n\nThe most common is **fraud**. Criminals send messages pretending to be banks, delivery companies or even family members, asking people to send money or bank details. In one case in Uzbekistan last year, a man lost his savings after receiving a message that seemed to come from his son. \"He must have been very frightened,\" a police officer said. \"Criminals use fear to stop people thinking clearly.\"\n\nOlder crimes have not disappeared, but they have changed. **Smuggling** now often involves goods sold on websites rather than hidden in lorries. **Vandalism**, on the other hand, has fallen in many cities, partly because of security cameras.\n\nCourts are also changing. In several countries, companies whose poor security allowed criminals to steal customers' data have been **sued** by those customers. In a famous case in 2023, a court **found** a bank **guilty** of failing to protect its clients.\n\nExperts say the best protection is education. Simple rules – never share a code sent by text message, and check who is really writing to you – could have prevented most of the cases reported last year."
+      },
+      "activities": [
+        {
+          "id": "b1",
+          "type": "order",
+          "tags": [
+            "past-modals"
+          ],
+          "prompt": "Put the words in the right order.",
+          "answers": [
+            "He must have been very frightened"
+          ],
+          "explanation": "must have been."
+        },
+        {
+          "id": "b2",
+          "type": "order",
+          "tags": [
+            "past-modals"
+          ],
+          "prompt": "Put the words in the right order.",
+          "answers": [
+            "Simple rules could have prevented these crimes"
+          ],
+          "explanation": "could have + past participle."
+        },
+        {
+          "id": "b4",
+          "type": "reading",
+          "tags": [
+            "reading"
+          ],
+          "prompt": "Exam task (IELTS Reading, True / False / Not Given): do these statements agree with the information in the text?",
+          "title": "Crime in the digital age",
+          "text_md": "*True* = the statement agrees with the text. *False* = it contradicts the text. *Not given* = there is no information about this.",
+          "questions": [
+            {
+              "id": "b4a",
+              "type": "tfng",
+              "tags": [
+                "reading"
+              ],
+              "prompt": "Police say online crime is growing faster than other types of crime.",
+              "answer": "true",
+              "explanation": "\"the biggest growth is in crimes that happen online\"."
+            },
+            {
+              "id": "b4b",
+              "type": "tfng",
+              "tags": [
+                "reading"
+              ],
+              "prompt": "Vandalism has increased in many cities.",
+              "answer": "false",
+              "explanation": "\"Vandalism… has fallen in many cities\"."
+            },
+            {
+              "id": "b4c",
+              "type": "tfng",
+              "tags": [
+                "reading"
+              ],
+              "prompt": "The man who lost his savings got his money back.",
+              "answer": "not given",
+              "explanation": "The text does not say."
+            },
+            {
+              "id": "b4d",
+              "type": "tfng",
+              "tags": [
+                "reading"
+              ],
+              "prompt": "Some customers have taken companies to court over stolen data.",
+              "answer": "true",
+              "explanation": "\"have been sued by those customers\"."
+            },
+            {
+              "id": "b4e",
+              "type": "tfng",
+              "tags": [
+                "reading"
+              ],
+              "prompt": "Most of last year's cases were in Uzbekistan.",
+              "answer": "not given",
+              "explanation": "The text does not say where most cases were."
+            }
+          ]
+        },
+        {
+          "id": "b3",
+          "type": "mcq",
+          "tags": [
+            "past-modals"
+          ],
+          "prompt": "Which sentence means \"I'm almost certain it didn't happen\"?",
+          "options": [
+            "He can't have sent the message.",
+            "He must have sent the message.",
+            "He might have sent the message."
+          ],
+          "answer": 0,
+          "explanation": "can't have = almost certain it didn't happen."
+        },
+        {
+          "id": "b5",
+          "type": "mcq",
+          "tags": [
+            "vocab-crime"
+          ],
+          "prompt": "Damaging bus shelters on purpose is ______.",
+          "options": [
+            "vandalism",
+            "fraud",
+            "smuggling"
+          ],
+          "answer": 0,
+          "explanation": "vandalism = damaging property on purpose."
+        },
+        {
+          "id": "b6",
+          "type": "gapfill",
+          "tags": [
+            "vocab-crime"
+          ],
+          "prompt": "The court found the company ______ of fraud.",
+          "answers": [
+            "guilty"
+          ],
+          "explanation": "find someone guilty."
+        },
+        {
+          "id": "b7",
+          "type": "writing",
+          "tags": [
+            "writing-paragraph",
+            "past-modals"
+          ],
+          "prompt": "How can young people protect themselves from online fraud? Write a short article with at least three tips, and include one example of what someone should have done.",
+          "min_words": 120,
+          "max_words": 170
+        }
+      ],
+      "exit_check": [
+        {
+          "id": "y1",
+          "type": "mcq",
+          "tags": [
+            "past-modals"
+          ],
+          "prompt": "You ______ that message. It was obviously fake!",
+          "options": [
+            "shouldn't have answered",
+            "mustn't have answered",
+            "can't answer"
+          ],
+          "answer": 0,
+          "explanation": "Criticism: shouldn't have + past participle."
+        },
+        {
+          "id": "y2",
+          "type": "mcq",
+          "tags": [
+            "past-modals"
+          ],
+          "prompt": "The money ______ stolen by someone in the office. There's no other explanation.",
+          "options": [
+            "must have been",
+            "might be",
+            "can't have"
+          ],
+          "answer": 0,
+          "explanation": "Passive: must have been + past participle."
+        },
+        {
+          "id": "y3",
+          "type": "gapfill",
+          "tags": [
+            "vocab-crime"
+          ],
+          "prompt": "Stealing from a shop while it's open is ______.",
+          "answers": [
+            "shoplifting"
+          ],
+          "explanation": "shoplifting."
+        }
+      ]
+    },
+    {
+      "id": "B2-u05-l3",
+      "title": "Finding the truth: phrasal verbs",
+      "words": [
+        "v13",
+        "v14",
+        "v15",
+        "v16",
+        "v17",
+        "v18"
+      ],
+      "input": {
+        "type": "reading",
+        "title": "Finding the truth: phrasal verbs",
+        "text_md": "**From the school newspaper: Fire in the science lab**\n\nLast Thursday a small fire **broke out** in the science lab during the lunch break. Nobody was hurt, and the caretaker **dealt with** it quickly using a fire extinguisher.\n\nThe head teacher has promised to **get to the bottom of** what happened. So far, nobody can **account for** the burning paper found next to a heater.\n\nSome students have suggested that the heater is very old. \"The school must **face up to** the fact that the equipment needs replacing,\" said Dilnoza, head of the student council.\n\nThe head teacher says the new equipment will be bought soon and that the whole process will be completely **above board**: parents will be able to see where every sum goes."
+      },
+      "activities": [
+        {
+          "id": "c1",
+          "type": "match",
+          "tags": [
+            "idioms-crime"
+          ],
+          "prompt": "Match each word to its meaning.",
+          "pairs": [
+            [
+              "break out",
+              "start suddenly"
+            ],
+            [
+              "deal with",
+              "take action about a problem"
+            ],
+            [
+              "get to the bottom of",
+              "find the real cause"
+            ],
+            [
+              "account for",
+              "explain"
+            ],
+            [
+              "face up to",
+              "accept a difficult truth"
+            ]
+          ]
+        },
+        {
+          "id": "c2",
+          "type": "mcq",
+          "tags": [
+            "idioms-crime"
+          ],
+          "prompt": "The business was completely ______. Nothing illegal happened.",
+          "options": [
+            "above board",
+            "broken out",
+            "faced up"
+          ],
+          "answer": 0,
+          "explanation": "above board = honest and legal."
+        },
+        {
+          "id": "c3",
+          "type": "mcq",
+          "tags": [
+            "idioms-crime"
+          ],
+          "prompt": "A fight ______ outside the stadium after the match.",
+          "options": [
+            "broke out",
+            "accounted for",
+            "dealt with"
+          ],
+          "answer": 0,
+          "explanation": "break out = start suddenly."
+        },
+        {
+          "id": "c4",
+          "type": "gapfill",
+          "tags": [
+            "idioms-crime"
+          ],
+          "prompt": "How do you account ______ the missing money?",
+          "answers": [
+            "for"
+          ],
+          "explanation": "account for = explain."
+        },
+        {
+          "id": "c5",
+          "type": "gapfill",
+          "tags": [
+            "idioms-crime"
+          ],
+          "prompt": "He finally faced up ______ his mistakes.",
+          "answers": [
+            "to"
+          ],
+          "explanation": "face up to."
+        },
+        {
+          "id": "c6",
+          "type": "writing",
+          "tags": [
+            "writing-paragraph",
+            "idioms-crime"
+          ],
+          "prompt": "Write a short news report about a mystery at your school or in your street. Use at least four expressions from this lesson.",
+          "min_words": 70,
+          "max_words": 120
+        }
+      ],
+      "exit_check": [
+        {
+          "id": "z1",
+          "type": "mcq",
+          "tags": [
+            "idioms-crime"
+          ],
+          "prompt": "Don't worry, the manager will ______ your complaint.",
+          "options": [
+            "deal with",
+            "break out",
+            "face up"
+          ],
+          "answer": 0,
+          "explanation": "deal with = take action about."
+        },
+        {
+          "id": "z2",
+          "type": "gapfill",
+          "tags": [
+            "idioms-crime"
+          ],
+          "prompt": "The police want to get to the ______ of the robbery.",
+          "answers": [
+            "bottom"
+          ],
+          "explanation": "get to the bottom of."
+        },
+        {
+          "id": "z3",
+          "type": "mcq",
+          "tags": [
+            "idioms-crime"
+          ],
+          "prompt": "Which means \"start suddenly\" (a fire or war)?",
+          "options": [
+            "break out",
+            "account for",
+            "deal with"
+          ],
+          "answer": 0,
+          "explanation": "break out."
+        }
+      ]
+    }
+  ],
+  "unit_test": {
+    "pass_mark": 0.8,
+    "items": [
+      {
+        "id": "t1",
+        "type": "mcq",
+        "tags": [
+          "past-modals"
+        ],
+        "prompt": "The door was open when I got home. I ______ to lock it.",
+        "options": [
+          "must have forgotten",
+          "can't have forgotten",
+          "must forget"
+        ],
+        "answer": 0,
+        "explanation": "must have + past participle."
+      },
+      {
+        "id": "t2",
+        "type": "mcq",
+        "tags": [
+          "past-modals"
+        ],
+        "prompt": "She ______ the money. She was abroad at the time.",
+        "options": [
+          "can't have taken",
+          "must have taken",
+          "mustn't have taken"
+        ],
+        "answer": 0,
+        "explanation": "Impossible: can't have."
+      },
+      {
+        "id": "t3",
+        "type": "mcq",
+        "tags": [
+          "past-modals"
+        ],
+        "prompt": "I'm not sure where he is. He ______ gone to the library.",
+        "options": [
+          "may have",
+          "must",
+          "can't"
+        ],
+        "answer": 0,
+        "explanation": "Perhaps: may have."
+      },
+      {
+        "id": "t4",
+        "type": "mcq",
+        "tags": [
+          "past-modals"
+        ],
+        "prompt": "You ______ me! I would have helped.",
+        "options": [
+          "should have told",
+          "must have told",
+          "can have told"
+        ],
+        "answer": 0,
+        "explanation": "Regret / criticism: should have."
+      },
+      {
+        "id": "t5",
+        "type": "gapfill",
+        "tags": [
+          "past-modals"
+        ],
+        "prompt": "The ground is wet. It must ______ rained in the night.",
+        "answers": [
+          "have"
+        ],
+        "explanation": "must have + past participle."
+      },
+      {
+        "id": "t6",
+        "type": "gapfill",
+        "tags": [
+          "past-modals"
+        ],
+        "prompt": "He looks exhausted. He must have ______ (work) all night.",
+        "answers": [
+          "been working"
+        ],
+        "explanation": "must have been + -ing."
+      },
+      {
+        "id": "t7",
+        "type": "order",
+        "tags": [
+          "past-modals"
+        ],
+        "prompt": "Put the words in the right order.",
+        "answers": [
+          "They can't have heard the alarm"
+        ],
+        "explanation": "can't have + past participle."
+      },
+      {
+        "id": "t8",
+        "type": "transform",
+        "tags": [
+          "past-modals"
+        ],
+        "prompt": "Rewrite the sentence with the word in capitals.\n\n*I'm sure the thief came in through the window.* (MUST)",
+        "answers": [
+          "The thief must have come in through the window"
+        ],
+        "explanation": "I'm sure + past → must have."
+      },
+      {
+        "id": "t9",
+        "type": "match",
+        "tags": [
+          "vocab-crime"
+        ],
+        "prompt": "Match each word to its meaning.",
+        "pairs": [
+          [
+            "theft",
+            "the crime of stealing"
+          ],
+          [
+            "fraud",
+            "tricking people to get money"
+          ],
+          [
+            "smuggling",
+            "taking goods into a country illegally"
+          ],
+          [
+            "sue",
+            "ask a court to make someone pay you"
+          ]
+        ]
+      },
+      {
+        "id": "t10",
+        "type": "reading",
+        "tags": [
+          "reading"
+        ],
+        "prompt": "Read the text, then answer the questions.",
+        "title": "A local news item",
+        "text_md": "Police are looking for witnesses after a burglary on Navoi Street on Tuesday afternoon. The thieves must have known the family was away, as they entered through the back garden in daylight. They took jewellery and two laptops. A neighbour saw a white car parked outside, but did not see the number plate.",
+        "questions": [
+          {
+            "id": "t10a",
+            "type": "tfng",
+            "tags": [
+              "reading"
+            ],
+            "prompt": "The burglary happened during the day.",
+            "answer": "true",
+            "explanation": "\"on Tuesday afternoon… in daylight\"."
+          },
+          {
+            "id": "t10b",
+            "type": "tfng",
+            "tags": [
+              "reading"
+            ],
+            "prompt": "The neighbour remembered the car's number.",
+            "answer": "false",
+            "explanation": "\"did not see the number plate\"."
+          },
+          {
+            "id": "t10c",
+            "type": "tfng",
+            "tags": [
+              "reading"
+            ],
+            "prompt": "The family had gone on holiday.",
+            "answer": "not given",
+            "explanation": "The text only says \"the family was away\"."
+          }
+        ]
+      },
+      {
+        "id": "t11",
+        "type": "mcq",
+        "tags": [
+          "idioms-crime"
+        ],
+        "prompt": "A fire ______ in the kitchen of the restaurant.",
+        "options": [
+          "broke out",
+          "dealt with",
+          "faced up"
+        ],
+        "answer": 0,
+        "explanation": "break out."
+      },
+      {
+        "id": "t12",
+        "type": "mcq",
+        "tags": [
+          "vocab-crime"
+        ],
+        "prompt": "The police questioned the main ______ for five hours.",
+        "options": [
+          "suspect",
+          "witness",
+          "forgery"
+        ],
+        "answer": 0,
+        "explanation": "suspect = someone thought to be guilty."
+      }
+    ]
+  }
+}

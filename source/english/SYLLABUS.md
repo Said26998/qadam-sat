@@ -126,21 +126,21 @@ This is the plan for every level, A1 to C1. New units follow it, and a unit that
 
 Each B2 unit has three lessons: two on the topic and grammar, and one on idioms, phrasal verbs and collocations from the school B1+ list. Every unit also has one exam task.
 
-| # | Unit | Grammar | Topic and vocabulary | Exam task |
-|---|---|---|---|---|
-| 1 | City Life | relative and participle clauses | town and city (bustling, run-down, pedestrian area) | IELTS Speaking Part 2: describe a place |
-| 2 | At the Airport | future continuous and future perfect | airports, flying | IELTS Listening-style form completion (as reading) |
-| 3 | On the Road | narrative tenses (review) | driving: overtake, puncture, speed limit, fine | Writing a story |
-| 4 | Have Something Done | causatives: have / get something done | services, DIY (✅ moved from B1) | Describing a process |
-| 5 | Crime | past modals: must have, might have, can't have | crime words (school list, adapted) | IELTS True / False / Not Given |
-| 6 | Appearance & Character | compound adjectives; adjective order (review) | appearance, character | Describing a photo |
-| 7 | Arts & Film | verb + -ing / to with a change in meaning (stop, remember, try) | arts, crafts, film-making | Writing a review |
-| 8 | In the Kitchen | adverbs and adjectives; verbs + -ing / infinitive (school list) | cookery verbs | IELTS matching headings |
-| 9 | Work | wish, if only, it's time | employment, work | Formal email: job application |
-| 10 | Sport | mixed conditionals | sport | IELTS Writing Task 2: opinion essay |
-| 11 | In the News | it is said that…, he is believed to… | newspaper language, headlines | SAT Reading: words in context |
-| 12 | Feelings | -ing / -ed adjectives with amaze, annoy, embarrass…; body verbs (yawn, nod, lean) | feelings, everyday actions | IELTS Speaking Part 3: discussion |
-| | **B2 exit test** | | | 🆕 |
+| # | Unit | Grammar | Topic and vocabulary | Exam task | Status |
+|---|---|---|---|---|---|
+| 1 | City Life | relative and participle clauses | town and city (bustling, run-down, pedestrian area) | IELTS Speaking Part 2: describe a place | ✅ |
+| 2 | At the Airport | future continuous and future perfect | airports, flying | IELTS Listening-style form completion (as reading) | ✅ |
+| 3 | On the Road | narrative tenses (review) | driving: overtake, puncture, speed limit, fine | Writing a story | ✅ |
+| 4 | Have Something Done | causatives: have / get something done | services, DIY (moved from B1; third lesson added) | Describing a process | ✅ |
+| 5 | Crime | past modals: must have, might have, can't have | crime words (school list, adapted) | IELTS True / False / Not Given | ✅ |
+| 6 | Appearance & Character | compound adjectives; adjective order (review) | appearance, character | Describing a photo | ✅ |
+| 7 | Arts & Film | verb + -ing / to with a change in meaning (stop, remember, try) | arts, crafts, film-making | Writing a review | ✅ |
+| 8 | In the Kitchen | adverbs and adjectives; verbs + -ing / infinitive (school list) | cookery verbs | IELTS matching headings | ✅ |
+| 9 | Work | wish, if only, it's time | employment, work | Formal email: job application | ✅ |
+| 10 | Sport | mixed conditionals | sport | IELTS Writing Task 2: opinion essay | ✅ |
+| 11 | In the News | it is said that…, he is believed to… | newspaper language, headlines | SAT Reading: words in context | ✅ |
+| 12 | Feelings | -ing / -ed adjectives with amaze, annoy, embarrass…; body verbs (yawn, nod, lean) | feelings, everyday actions | IELTS Speaking Part 3: discussion | ✅ |
+| | **B2 exit test** | | | | ✅ |
 
 ---
 
@@ -171,14 +171,14 @@ Each B2 unit has three lessons: two on the topic and grammar, and one on idioms,
 | A1 | 12 | 0 | 12 |
 | A2 | 17 | 0 | 17 |
 | B1 | 14 | 0 | 14 |
-| B2 | 1 | 11 | 12 |
+| B2 | 12 | 0 | 12 |
 | C1 | 0 | 12 | 12 |
 
-That leaves 23 new units, for B2 and C1. Each level is one pull request, in this order:
+That leaves 12 new units, for C1. Each level is one pull request, in this order:
 
 1. A1 and A2 ✅
 2. B1 ✅
-3. B2
+3. B2 ✅
 4. C1
 
 Each pull request gets the same checks as before: the build passes, every lesson and test is played through in the browser, and new text is compared against the teacher's exam and slides.
