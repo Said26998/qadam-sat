@@ -20,6 +20,14 @@ A version with no student bullets (for example a quiet fix) does not pop up "Wha
 
 Versions before 2.1 were numbered afterwards from the project history.
 
+## 2.11.7 (2026-12-16)
+
+- On some devices and networks your progress could get stuck while saving to your class or loading from it. If the normal connection doesn't answer within a few seconds, the app now uses a second way to reach the database, so your progress still saves.
+
+### Teacher
+
+- The Class tab loads your students again. When the database library stalls (the same problem the teacher check had), the app fetches the class list straight from the database over HTTPS within about 6 seconds, and refreshes it every 30 seconds until the live connection comes back. This works in SAT, IELTS and English. Saving progress, announcements, homework and levels have the same backup.
+
 ## 2.11.6 (2026-12-15)
 
 ### Teacher

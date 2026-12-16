@@ -4115,7 +4115,7 @@ const I = {
 const EXAM=window.QADAM_EXAM==='ielts'?'ielts':'sat', XN=EXAM==='ielts'?'IELTS':'SAT';
 const IE=EXAM==='ielts', MOCK_ON=!IE;
 /* App version and release notes: filled in by build.py from CHANGELOG.md (newest first: [version, date, [bullets]]). */
-const APP_VERSION="2.11.6", CHANGES=[["2.11.1", "2026-12-15", ["Qadam English: the SAT · IELTS · English switcher is now at the top of the Learn page, just like in SAT and IELTS, so you can change course in one tap."]], ["2.11.0", "2026-12-15", ["Qadam English: a new Words tab! Every word from the lessons you finish becomes a flashcard. See the word, remember the meaning, then tap Again, Hard, Good or Easy. Words you know well come back less often.", "The Learn page shows how many words you have to review today (up to 50 a day).", "30 new word sets, 6 for each level, with 15 words each: from Time and Dates and Animals and Nature at A1, through Make or Do?, False Friends and Phrasal Verbs, to Academic Verbs, Tone and Attitude and Law and Ethics at C1. Learn a set, practise it, and its words join your review."]]];
+const APP_VERSION="2.11.7", CHANGES=[["2.11.7", "2026-12-16", ["On some devices and networks your progress could get stuck while saving to your class or loading from it. If the normal connection doesn't answer within a few seconds, the app now uses a second way to reach the database, so your progress still saves."]], ["2.11.1", "2026-12-15", ["Qadam English: the SAT · IELTS · English switcher is now at the top of the Learn page, just like in SAT and IELTS, so you can change course in one tap."]]];
 const vShort=v=>String(v).replace(/\.0$/,'');
 const COURSE_URL={sat:EXAM==='ielts'?'../?sat':'./', ielts:EXAM==='ielts'?'./':'ielts/', english:EXAM==='ielts'?'../english/':'english/'};
 function courseSeg(){ return `<nav class="course" aria-label="Course">${[['sat','SAT'],['ielts','IELTS'],['english','English']].map(([k,l])=>`<a href="${COURSE_URL[k]}"${k===EXAM?' aria-current="page"':''}>${l}</a>`).join('')}</nav>`; }
@@ -6280,6 +6280,6 @@ connect();
 try{ if(window.top===window && location.protocol==='https:' && !/claude\.ai|claudeusercontent/.test(location.host)){ const l=document.createElement('link'); l.rel='manifest'; const up=IE?'../':''; l.href=up+'manifest.webmanifest'; document.head.appendChild(l); if('serviceWorker' in navigator) navigator.serviceWorker.register(up+'sw.js').catch(()=>{}); } }catch(e){}
 };
 </script>
-<script src="../boot.js?v=e85c9f50"></script>
+<script src="../boot.js?v=9aa9e5d8"></script>
 </body>
 </html>
