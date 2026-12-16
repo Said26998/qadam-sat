@@ -140,15 +140,58 @@
     }).then(ok => { setTimeout(told, 0); return ok; });
     const clean = o => JSON.parse(JSON.stringify(o));
     const userNs = { isOwner: () => teacherCheck, id: async () => u.uid, profiles: async () => ({}) };
+    // Every read and write goes through the Firestore library first. If the library stalls (its offline cache can hang,
+    // and some networks block its live connection), the same request is sent straight to the database over HTTPS after
+    // a few seconds, so the class list, progress and settings still load. The database rules apply to both paths.
+    const RB = 'https://firestore.googleapis.com/v1/projects/' + cfg.firebase.projectId + '/databases/(default)/documents/';
+    const dec = v => v == null ? null : 'mapValue' in v ? decF(v.mapValue.fields) : 'arrayValue' in v ? (v.arrayValue.values || []).map(dec)
+      : 'integerValue' in v ? Number(v.integerValue) : 'doubleValue' in v ? Number(v.doubleValue) : 'booleanValue' in v ? v.booleanValue
+      : 'stringValue' in v ? v.stringValue : 'timestampValue' in v ? v.timestampValue : 'nullValue' in v ? null
+      : (v.referenceValue || v.bytesValue || v.geoPointValue || null);
+    const decF = f => { const o = {}; for (const k in (f || {})) o[k] = dec(f[k]); return o; };
+    const enc = v => v === null || v === undefined ? { nullValue: null } : Array.isArray(v) ? { arrayValue: { values: v.map(enc) } }
+      : typeof v === 'object' ? { mapValue: { fields: encF(v) } } : typeof v === 'boolean' ? { booleanValue: v }
+      : typeof v === 'number' ? (Number.isInteger(v) ? { integerValue: String(v) } : { doubleValue: v }) : { stringValue: String(v) };
+    const encF = o => { const f = {}; for (const k in o) if (o[k] !== undefined) f[k] = enc(o[k]); return f; };
+    const rest = async (path, opt = {}) => {
+      const t = await limit(u.getIdToken(), 8000);
+      let r; try { r = await limit(fetch(RB + path, Object.assign({ cache: 'no-store' }, opt, { headers: { Authorization: 'Bearer ' + t, 'Content-Type': 'application/json' } })), 15000); }
+      catch (e) { throw (e && e.code) ? e : { code: 'unavailable' }; }
+      if (r.status === 404 && !opt.method) return null;
+      if (r.status === 401 || r.status === 403) throw { code: 'permission-denied' };
+      if (!r.ok) throw { code: 'http-' + r.status };
+      return opt.method === 'DELETE' ? {} : r.json();
+    };
+    const restList = async p => { const docs = []; let tok = '';
+      do { const j = await rest(p + '?pageSize=300' + (tok ? '&pageToken=' + encodeURIComponent(tok) : '')) || {};
+        (j.documents || []).forEach(d => { const data = decF(d.fields); docs.push({ id: d.name.split('/').pop(), data: () => data }); }); tok = j.nextPageToken || '';
+      } while (tok);
+      return { docs }; };
+    // Library first; after `ms` without an answer, also try over HTTPS. Whichever answers first wins.
+    const either = (sdk, viaRest, ms = 6000) => new Promise((res, rej) => {
+      let done = false, fails = 0, went = false; const ok = v => { if (!done) { done = true; res(v); } }; const bad = e => { if (++fails === 2 && !done) { done = true; rej(e); } };
+      const go = () => { if (!went) { went = true; viaRest().then(ok, bad); } };
+      const t = setTimeout(go, ms);
+      sdk().then(ok, e => { clearTimeout(t); if (e && e.code === 'permission-denied') { if (!done) { done = true; rej(e); } } else { bad(e); go(); } });
+    });
     const dbNs = {
       doc: p => (p = PFX + p, {
-        get: async () => { const s = await fs.doc(p).get(); return { exists: s.exists, data: () => s.data() }; },
-        set: d => fs.doc(p).set(clean(d)),
-        delete: () => fs.doc(p).delete(),
+        get: () => either(() => fs.doc(p).get().then(s => ({ exists: s.exists, data: () => s.data() })),
+          () => rest(p).then(j => j ? (data => ({ exists: true, data: () => data }))(decF(j.fields)) : { exists: false, data: () => undefined })),
+        set: d => either(() => fs.doc(p).set(clean(d)), () => rest(p, { method: 'PATCH', body: JSON.stringify({ fields: encF(clean(d)) }) }), 10000),
+        delete: () => either(() => fs.doc(p).delete(), () => rest(p, { method: 'DELETE' }), 10000),
       }),
       collection: p => (p = PFX + p, {
-        onSnapshot: (next, err) => fs.collection(p).onSnapshot(s => next({ docs: s.docs.map(d => ({ id: d.id, data: () => d.data() })) }), err),
-        get: async () => { const s = await fs.collection(p).get({ source: 'server' }); return { docs: s.docs.map(d => ({ id: d.id, data: () => d.data() })) }; },
+        onSnapshot: (next, err) => {
+          let live = false, stop = false;
+          const off = fs.collection(p).onSnapshot(s => { live = true; next({ docs: s.docs.map(d => ({ id: d.id, data: () => d.data() })) }); }, e => { if (live || (e && e.code === 'permission-denied')) { stop = true; err && err(e); } });
+          // Until the live connection delivers, load the list over HTTPS now and then.
+          (async () => { await wait(6000); for (let i = 0; !live && !stop && i < 60; i++) {
+            try { const r = await restList(p); if (!live) next(r); } catch (e) { if (e && e.code === 'permission-denied') { stop = true; if (!live && err) err(e); return; } }
+            await wait(30000); } })();
+          return () => { stop = true; off(); };
+        },
+        get: () => either(() => fs.collection(p).get({ source: 'server' }).then(s => ({ docs: s.docs.map(d => ({ id: d.id, data: () => d.data() })) })), () => restList(p)),
         setMany: async list => { for (let i = 0; i < list.length; i += 400) { const b = fs.batch(); list.slice(i, i + 400).forEach(([id, d]) => b.set(fs.collection(p).doc(id), clean(d))); await b.commit(); } },
       }),
     };
