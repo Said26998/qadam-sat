@@ -6,6 +6,19 @@
   const $ = id => document.getElementById(id);
   const PFX = window.QADAM_EXAM === 'ielts' ? 'ielts_' : window.QADAM_EXAM === 'english' ? 'english_' : '';
   const msg = (t, bad) => { const m = $('gMsg'); m.textContent = t || ''; m.className = 'gmsg' + (bad ? ' bad' : ''); };
+  // sw.js opens the app from the offline copy straight away and looks for a newer version in the background. When it finds
+  // one it says so here, and a small bar offers to reload (no surprise reload in the middle of a lesson).
+  if ('serviceWorker' in navigator) try {
+    navigator.serviceWorker.addEventListener('message', e => {
+      if (!e.data || e.data.type !== 'qadam-updated' || $('updBar')) return;
+      const b = document.createElement('div'); b.className = 'updbar'; b.id = 'updBar'; b.setAttribute('role', 'status');
+      b.innerHTML = '<span>A new version of Qadam is ready.</span><button type="button">Update</button><button type="button" class="x2" aria-label="Later">\u00d7</button>';
+      b.children[1].onclick = () => location.reload();
+      b.children[2].onclick = () => b.remove();
+      document.body.appendChild(b);
+    });
+    navigator.serviceWorker.startMessages();
+  } catch (e) {}
   const configured = cfg.firebase && cfg.firebase.apiKey && !/^PASTE/.test(cfg.firebase.apiKey);
   if (!configured || !window.firebase) {
     $('gForm').hidden = true; $('gGoogle').hidden = true; $('gOr').hidden = true;
@@ -15,7 +28,9 @@
   firebase.initializeApp(cfg.firebase);
   const auth = firebase.auth();
   const fs = firebase.firestore();
-  try { fs.enablePersistence({ synchronizeTabs: true }).catch(() => {}); } catch (e) {}
+  // No Firestore offline cache (enablePersistence): the app already keeps progress on the device in localStorage, and the
+  // cache's start-up (an IndexedDB database shared between tabs) slowed every launch and is what stalled reads and the
+  // teacher check when Qadam was open in more than one tab or course.
 
   const ERR = {
     'auth/invalid-credential': 'That email and password do not match. Try again or reset your password.',
@@ -168,10 +183,15 @@
       } while (tok);
       return { docs }; };
     // Library first; after `ms` without an answer, also try over HTTPS. Whichever answers first wins.
-    const either = (sdk, viaRest, ms = 6000) => new Promise((res, rej) => {
-      let done = false, fails = 0, went = false; const ok = v => { if (!done) { done = true; res(v); } }; const bad = e => { if (++fails === 2 && !done) { done = true; rej(e); } };
-      const go = () => { if (!went) { went = true; viaRest().then(ok, bad); } };
-      const t = setTimeout(go, ms);
+    // The device remembers which way answered last time: where HTTPS won, both start at once next time instead of waiting.
+    const NETK = 'qadam-net';
+    let restFirst = false; try { restFirst = localStorage.getItem(NETK) === 'rest'; } catch (e) {}
+    const wonBy = w => { if ((w === 'rest') === restFirst) return; restFirst = w === 'rest'; try { restFirst ? localStorage.setItem(NETK, 'rest') : localStorage.removeItem(NETK); } catch (e) {} };
+    const either = (sdk, viaRest, ms = 3000) => new Promise((res, rej) => {
+      let done = false, fails = 0, went = false; const win = w => v => { if (!done) { done = true; wonBy(w); res(v); } }; const bad = e => { if (++fails === 2 && !done) { done = true; rej(e); } };
+      const ok = win('sdk');
+      const go = () => { if (!went) { went = true; viaRest().then(win('rest'), bad); } };
+      const t = setTimeout(go, restFirst ? 0 : ms);
       sdk().then(ok, e => { clearTimeout(t); if (e && e.code === 'permission-denied') { if (!done) { done = true; rej(e); } } else { bad(e); go(); } });
     });
     const dbNs = {
@@ -186,7 +206,7 @@
           let live = false, stop = false;
           const off = fs.collection(p).onSnapshot(s => { live = true; next({ docs: s.docs.map(d => ({ id: d.id, data: () => d.data() })) }); }, e => { if (live || (e && e.code === 'permission-denied')) { stop = true; err && err(e); } });
           // Until the live connection delivers, load the list over HTTPS now and then.
-          (async () => { await wait(6000); for (let i = 0; !live && !stop && i < 60; i++) {
+          (async () => { await wait(restFirst ? 0 : 3000); for (let i = 0; !live && !stop && i < 60; i++) {
             try { const r = await restList(p); if (!live) next(r); } catch (e) { if (e && e.code === 'permission-denied') { stop = true; if (!live && err) err(e); return; } }
             await wait(30000); } })();
           return () => { stop = true; off(); };

@@ -20,6 +20,18 @@ A version with no student bullets (for example a quiet fix) does not pop up "Wha
 
 Versions before 2.1 were numbered afterwards from the project history.
 
+## 2.12.0 (2026-12-16)
+
+- Qadam opens much faster. After the first visit, the app starts from the copy saved on your phone instead of waiting for the internet, and checks for updates in the background. When an update is ready, a small bar at the bottom offers to reload.
+- Your progress loads sooner when you open the app, and the leaderboards and class news appear sooner too.
+- Smooth transitions: tabs slide in from the side you tap toward, lessons rise into place, each new question slides in, and results fade up. If your phone is set to reduce motion, Qadam stays still.
+
+### Teacher
+
+- Why it felt slow: every open waited on the internet for the whole 1.6 MB page, then for Google Fonts, then for Firebase, and the app asked "is this the teacher?" (several server trips) before it even started loading the student's progress. Firebase's offline cache also had a slow start-up and was what stalled reads.
+- What changed: the offline copy (sw.js) now serves the app at once and refreshes it in the background; the Firebase library and fonts are saved on the device; fonts no longer hold up the first paint; Firebase loads while the page is being read; the teacher check runs alongside the progress load; the Firestore offline cache is switched off (progress is already kept on the device); and the HTTPS backup now starts after 3 seconds instead of 6, or straight away on devices where it was needed before.
+- Students on the old version get the new one the next time they open the app, then see the update bar for later updates.
+
 ## 2.11.7 (2026-12-16)
 
 - On some devices and networks your progress could get stuck while saving to your class or loading from it. If the normal connection doesn't answer within a few seconds, the app now uses a second way to reach the database, so your progress still saves.
