@@ -2,7 +2,10 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="theme-color" content="#1F45C8">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;600;700;800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Fonts load without holding up the first paint: the page shows in system fonts and switches when they arrive. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;600;700;800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;600;700;800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap"></noscript>
 <style>
 /*QADAM_CSS*/
 /* ---------- Qadam General English: additions on top of the main app's styles (copied in by build.py) ---------- */
@@ -336,6 +339,12 @@ const wordOf=k=>{ const lv=cardLevel(k); return lv&&WORDS[lv]?WORDS[lv][k]:null;
 
 /* ---------- shell ---------- */
 const view=$('view'), LS=$('lesson');
+// Screen transitions (styles come from the main app): a new tab slides in from the side you tapped toward, and a lesson rises into place.
+const TORDER=['home','path','words','class','me'];
+function vAnim(dir){ view.classList.remove('vin','fromr','froml'); void view.offsetWidth; view.classList.add('vin'); if(dir) view.classList.add(dir); }
+view.addEventListener('animationend',e=>{ if(e.target===view) view.classList.remove('vin','fromr','froml'); });
+new MutationObserver(()=>{ if(!LS.hidden){ LS.classList.remove('lsin'); void LS.offsetWidth; LS.classList.add('lsin'); } }).observe(LS,{attributes:true,attributeFilter:['hidden']});
+LS.addEventListener('animationend',e=>{ if(e.target===LS) LS.classList.remove('lsin'); });
 let TAB='home', OPENU=null, CLASS=null, CLASS_ERR='', REVIEWS={};
 function themeNow(){ const t=document.documentElement.getAttribute('data-theme'); if(t) return t; try{ return matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'; }catch(e){ return 'light'; } }
 function setTheme(t){ document.documentElement.setAttribute('data-theme',t); try{ localStorage.setItem('qadam-theme',t); }catch(e){} renderTop(); }
@@ -343,7 +352,7 @@ function renderTop(){ const dark=themeNow()==='dark'; $('cTheme').innerHTML=dark
 $('cTheme').onclick=()=>setTheme(themeNow()==='dark'?'light':'dark');
 function renderNav(){ $('nav').innerHTML=[['home','Learn',I.learn],['path','Path',I.path],['words','Words',I.cards]].concat(OWNER?[['class','Class',I.cls]]:[]).concat([['me','Me',I.me]]).map(([k,l,ic])=>`<button data-tab="${k}"${TAB===k?' aria-current="page"':''}><span class="ic">${ic}</span>${l}</button>`).join('');
   $('nav').querySelectorAll('button').forEach(b=>b.onclick=()=>goTab(b.dataset.tab)); }
-function goTab(t){ TAB=t; render(); scrollTo(0,0); }
+function goTab(t){ const d=t===TAB?'':TORDER.indexOf(t)>TORDER.indexOf(TAB)?'fromr':'froml'; TAB=t; render(); scrollTo(0,0); vAnim(d); const b=$('nav').querySelector('[aria-current]'); if(b) b.classList.add('pop'); }
 function render(){ renderTop(); renderNav(); if(TAB==='me') vMe(); else if(TAB==='path') vPath(); else if(TAB==='words') vWords(); else if(TAB==='class'&&OWNER) vClass(); else vHome(); }
 // A level with no units yet and nothing below to practise: offer the first level above that has units.
 const fallbackLevel=()=>{ const i=levelIdx(S.level); if(LEVELS.slice(0,i+1).some(l=>l.units.length)) return null; const n=LEVELS.slice(i+1).find(l=>l.units.length); return n?n.id:null; };

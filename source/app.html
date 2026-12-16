@@ -2,7 +2,10 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="theme-color" content="#1F45C8">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;600;700;800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Fonts load without holding up the first paint: the page shows in system fonts and switches when they arrive. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;600;700;800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;600;700;800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap"></noscript>
 <style>
 /* Layout: one phone-width column; sticky stats bar, grid of topic chests, fixed tab bar. Lessons open as a full-screen sheet.
    Palette: Rishtan ceramic cobalt + turquoise on porcelain, saffron for streak/XP. */
@@ -315,6 +318,28 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 @keyframes up{from{transform:translateY(40px);opacity:0}}
 .sheet h2{font-size:22px}
 .sheet p{margin:0}
+.scrim{animation:fadein .18s ease-out}
+@keyframes fadein{from{opacity:0}}
+
+/* screen transitions: a new tab or topic slides in from the side you tapped toward, a lesson rises into place, each new
+   question slides in, and result screens fade up. All of it switches off when the phone asks for reduced motion (below). */
+#view.vin{animation:vin .26s cubic-bezier(.2,.8,.2,1)}
+#view.vin.fromr{--vx:28px;--vy:0px}#view.vin.froml{--vx:-28px;--vy:0px}
+@keyframes vin{from{opacity:0;transform:translate3d(var(--vx,0px),var(--vy,10px),0)}}
+.ls.lsin{animation:lsin .28s cubic-bezier(.2,.8,.2,1)}
+@keyframes lsin{from{opacity:0;transform:translateY(28px)}}
+.ls .bd>.in.qin{animation:qin .24s ease-out}
+@keyframes qin{from{opacity:0;transform:translateX(18px)}}
+.done-hero{animation:dhin .32s ease-out}
+@keyframes dhin{from{opacity:0;transform:translateY(14px)}}
+.nav button.pop .ic{animation:npop .32s cubic-bezier(.2,1.6,.4,1)}
+@keyframes npop{45%{transform:scale(1.16)}}
+/* "A new version is ready" bar, shown by boot.js when the offline copy was updated in the background */
+.updbar{position:fixed;left:0;right:0;margin-inline:auto;width:fit-content;bottom:calc(92px + env(safe-area-inset-bottom,0px));z-index:45;display:flex;align-items:center;gap:10px;
+  max-width:calc(100% - 32px);padding:10px 12px 10px 16px;border-radius:14px;background:var(--ink);color:var(--bg);font-weight:700;font-size:14px;box-shadow:0 6px 20px rgba(10,14,40,.3);animation:updin .3s ease-out}
+.updbar button{border:0;border-radius:10px;padding:8px 12px;background:var(--cobalt);color:var(--on);font-weight:800;font-size:13px;text-transform:uppercase;letter-spacing:.04em}
+.updbar .x2{background:none;color:inherit;padding:6px;font-size:18px;line-height:1}
+@keyframes updin{from{opacity:0;transform:translateY(16px)}}
 
 /* flashcards */
 .fc{perspective:1200px;height:300px}
@@ -755,7 +780,8 @@ async function push(){ if(!DB||!UID) return; if(writing){again=true;return;} wri
 let BOARD=null, BOARD_LAST='';
 function boardName(){ const n=String(S.nick||((window.QADAM_PROFILE||{}).name)||'').trim(); if(!n) return 'Student'; const p=n.split(/\s+/); return p.length>1 ? p[0]+' '+p[p.length-1][0].toUpperCase()+'.' : p[0]; }
 function boardDays(){ const o={}; for(let i=0;i<7;i++){ const d=new Date(); d.setDate(d.getDate()-i); const k=dkey(d); if(S.hist[k]) o[k]=S.hist[k]; } return o; }
-async function pushBoard(){ if(!DB||!UID||OWNER) return; const ref=DB.doc('board/'+UID);
+let OWNCHK=false; // true once the teacher check has answered; the teacher never goes on the leaderboard
+async function pushBoard(){ if(!DB||!UID||OWNER||!OWNCHK) return; const ref=DB.doc('board/'+UID);
   try{ if(S.board===false){ if(BOARD_LAST!=='off' && ref.delete){ await ref.delete(); BOARD_LAST='off'; } return; }
     const d={name:boardName(), days:boardDays(), score:scoreShown(), streak:streakNow(), lastDay:S.lastDay, xp:S.xp, dc:S.dc||null, ga:gBoardData(), lb:lbData()}; const j=JSON.stringify(d); if(j===BOARD_LAST) return; d.at=Date.now(); await ref.set(d); BOARD_LAST=j; }catch(e){} }
 function watchBoard(){ try{ DB.collection('board').onSnapshot(s=>{ BOARD=s.docs.map(d=>Object.assign({id:d.id},d.data())); if(LS.hidden && TAB==='home') vHome(); else if(LS.hidden && modal.hidden && TAB==='compete') vPlay(); renderNav(); }, ()=>{ BOARD=null; }); }catch(e){} }
@@ -779,15 +805,19 @@ async function connect(){
   if(!window.claude || !window.claude.use) return;
   try{
     USER = await window.claude.use('user');
-    if(USER){ OWNER = await USER.isOwner().catch(()=>false); UID = await USER.id().catch(()=>null); }
+    // The teacher check and the progress load run side by side: the teacher check makes a few trips to the server,
+    // and the student's own progress shouldn't wait for them. The Class tab appears as soon as the check says yes.
+    const ownerP = USER ? USER.isOwner().catch(()=>false) : Promise.resolve(false);
+    if(USER) UID = await USER.id().catch(()=>null);
     DB = await window.claude.use('db');
-    if(!DB || !UID){ paintSync(); if(OWNER) renderNav(); return; }
+    ownerP.then(ok=>{ OWNCHK=true; if(ok) window.QADAM_TEACHER_FOUND(); });
+    if(!DB || !UID){ paintSync(); return; }
     const snap = await DB.doc('students/'+UID).get();
     if(snap.exists){ const d=snap.data(); if(d && d.state && (d.updatedAt||0) > (S.updatedAt||0)){ S = Object.assign(fresh(), JSON.parse(JSON.stringify(d.state))); save(false); render(); } else push(); SYNC='ok'; }
     else { await push(); }
     paintSync();
-    if(OWNER){ renderNav(); watchClass(); loadAccess(); loadLogins(); }
-    loadBank(); watchBoard(); pushBoard(); loadClassDoc();
+    loadBank(); watchBoard(); loadClassDoc();
+    ownerP.then(ok=>{ if(!ok) pushBoard(); });
   }catch(e){ SYNC='err'; paintSync(); }
 }
 // The sign-in page found teacher access late (slow connection): show the Class tab now.
@@ -858,8 +888,14 @@ function watchClass(){
 
 /* ---------- shell ---------- */
 let TAB='home', LSEG='skills', OPENSEC=null, LBP='week', LBC='xp', LBALL=false;
-function goTab(t, seg){ TAB=t; if(seg) LSEG=seg; if(CHEST||WCHEST){ CHEST=WCHEST=null; if(CH_PUSHED){ CH_PUSHED=false; try{ history.replaceState(null,''); }catch(e){} } } if(!modal.hidden) closeModal(); render(); window.scrollTo(0,0); }
+function goTab(t, seg){ const d=tabDir(TAB,t); TAB=t; if(seg) LSEG=seg; if(CHEST||WCHEST){ CHEST=WCHEST=null; if(CH_PUSHED){ CH_PUSHED=false; try{ history.replaceState(null,''); }catch(e){} } } if(!modal.hidden) closeModal(); render(); window.scrollTo(0,0); vAnim(d); }
 const view=document.getElementById('view');
+// Screen transitions (CSS in "screen transitions"): only real navigation animates, never a background refresh of the same screen.
+const TORDER=['home','plan','learn','practice','compete','me','class'];
+const tabDir=(a,b)=>a===b?'':TORDER.indexOf(b)>TORDER.indexOf(a)?'fromr':'froml';
+function vAnim(dir){ view.classList.remove('vin','fromr','froml'); void view.offsetWidth; view.classList.add('vin'); if(dir) view.classList.add(dir); }
+view.addEventListener('animationend',e=>{ if(e.target===view) view.classList.remove('vin','fromr','froml'); });
+function navPop(){ const b=document.querySelector('#nav [aria-current="page"]'); if(b) b.classList.add('pop'); }
 function themeNow(){ const t=document.documentElement.getAttribute('data-theme'); if(t) return t; try{ return matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'; }catch(e){ return 'light'; } }
 function setTheme(t){ if(t==='auto'){ document.documentElement.removeAttribute('data-theme'); } else document.documentElement.setAttribute('data-theme',t); try{ t==='auto'?localStorage.removeItem('qadam-theme'):localStorage.setItem('qadam-theme',t); }catch(e){} renderTop(); }
 function renderTop(){
@@ -878,7 +914,7 @@ function renderNav(){
   if(OWNER) tabs.push(['class','Class',I.cls]);
   document.getElementById('nav').innerHTML = tabs.map(([k,l,ic])=>`<button data-tab="${k}" ${cur===k?'aria-current="page"':''}><span class="ic">${ic}${k==='compete'&&gb?`<em class="ndot" aria-label="${gb} new">${gb}</em>`:''}</span>${l}</button>`).join('');
 }
-document.getElementById('nav').addEventListener('click',e=>{ const b=e.target.closest('[data-tab]'); if(!b)return; TAB=b.dataset.tab; if(CHEST||WCHEST){ CHEST=WCHEST=null; if(CH_PUSHED){ CH_PUSHED=false; try{ history.replaceState(null,''); }catch(e){} } } render(); window.scrollTo(0,0); });
+document.getElementById('nav').addEventListener('click',e=>{ const b=e.target.closest('[data-tab]'); if(!b)return; const d=tabDir(TAB,b.dataset.tab); TAB=b.dataset.tab; if(CHEST||WCHEST){ CHEST=WCHEST=null; if(CH_PUSHED){ CH_PUSHED=false; try{ history.replaceState(null,''); }catch(e){} } } render(); window.scrollTo(0,0); vAnim(d); navPop(); });
 document.getElementById('cEnergy').onclick=()=>energySheet();
 document.getElementById('cTheme').onclick=()=>{ setTheme(themeNow()==='dark'?'light':'dark'); if(TAB==='me') vMe(); };
 document.getElementById('cScore').onclick=()=>scoreSheet();
@@ -915,9 +951,9 @@ function chestSvg(st){
 // one chest tile; o = {id, attr, tone, st:'locked'|'closed'|'open', k, title, done, total, meta, next}
 function chestTile(o){ const pct=o.total?Math.round(o.done/o.total*100):0;
   return `<button class="chest ${o.st}${o.next?' next':''}" ${o.attr}="${o.id}" style="--tone:var(--${o.tone});--toned:var(--${o.tone}d)" aria-label="${esc(o.title)}, ${o.st==='locked'?'locked':o.done+' of '+o.total+' done'}">${o.next?'<span class="cnext">Next</span>':''}${chestSvg(o.st)}<span class="ck">${o.k}</span><b>${o.title}</b><span class="cbar"><i style="width:${pct}%"></i></span><span class="cmeta">${o.meta}</span></button>`; }
-function chestOpen(kind, id){ TAB='learn'; if(kind==='w'){ WCHEST=id; LSEG='words'; } else { CHEST=id; LSEG='skills'; } try{ history.pushState({qadamChest:1},''); CH_PUSHED=true; }catch(e){ CH_PUSHED=false; } render(); window.scrollTo(0,0); }
-function chestClose(){ if(CH_PUSHED){ CH_PUSHED=false; try{ history.back(); return; }catch(e){} } CHEST=WCHEST=null; render(); window.scrollTo(0,0); }
-window.addEventListener('popstate',()=>{ CH_PUSHED=false; if(CHEST||WCHEST){ CHEST=WCHEST=null; if(!modal.hidden) closeModal(); if(LS.hidden) render(); } });
+function chestOpen(kind, id){ TAB='learn'; if(kind==='w'){ WCHEST=id; LSEG='words'; } else { CHEST=id; LSEG='skills'; } try{ history.pushState({qadamChest:1},''); CH_PUSHED=true; }catch(e){ CH_PUSHED=false; } render(); window.scrollTo(0,0); vAnim('fromr'); }
+function chestClose(){ if(CH_PUSHED){ CH_PUSHED=false; try{ history.back(); return; }catch(e){} } CHEST=WCHEST=null; render(); window.scrollTo(0,0); vAnim('froml'); }
+window.addEventListener('popstate',()=>{ CH_PUSHED=false; if(CHEST||WCHEST){ CHEST=WCHEST=null; if(!modal.hidden) closeModal(); if(LS.hidden){ render(); vAnim('froml'); } } });
 function unitInfo(u){ const ls=LESSONS.filter(l=>l.unit===u); const done=ls.filter(l=>S.lessons[l.id]).length; const open=ls.some(l=>S.lessons[l.id])||unlocked(ls[0]);
   const fresh=coreDone(u)?ls.filter(l=>l.deep&&!S.lessons[l.id]).length:0;
   return {ls, done, open, fresh, st:!open?'locked':done===ls.length?'open':'closed', lv:mLevel(u)}; }
@@ -925,7 +961,8 @@ function continueCard(){ const l=currentLesson(); if(!l) return '';
   const t=toneOf(l.unit); const first=l.n===0;
   return `<button class="cont" id="contGo" style="--tone:var(--${t});--toned:var(--${t}d)"><span class="ci">${chestSvg('closed')}</span><span class="ct"><small>${first?'Start here':'Continue'}</small><b>${l.unit.title}</b><span>Lesson ${l.li+1} of ${l.unit.lessons.length} · ${l.items.length} questions</span></span><span class="cgo">${I.star}</span></button>`; }
 function learnHead(){ return `<div><h1 style="font-size:28px">Learn</h1></div><div class="lseg" role="tablist" aria-label="What to learn">${[['skills','Skills'],['words','Words'],['grammar','Grammar'],['reading','Reading'],...(IE&&WS?[['ws','Write &amp; Speak']]:[])].map(([k,l])=>`<button role="tab" data-lseg="${k}" aria-selected="${LSEG===k}">${l}</button>`).join('')}</div>`; }
-function wireLseg(){ view.querySelectorAll('[data-lseg]').forEach(b=>b.onclick=()=>{ LSEG=b.dataset.lseg; vLearn(); window.scrollTo(0,0); }); }
+const LORDER=['skills','words','grammar','reading','ws'];
+function wireLseg(){ view.querySelectorAll('[data-lseg]').forEach(b=>b.onclick=()=>{ const d=LSEG===b.dataset.lseg?'':LORDER.indexOf(b.dataset.lseg)>LORDER.indexOf(LSEG)?'fromr':'froml'; LSEG=b.dataset.lseg; vLearn(); window.scrollTo(0,0); vAnim(d); }); }
 function vLearn(){
   if(WCHEST && UNIT[WCHEST]) return vWChest(UNIT[WCHEST]);
   if(CHEST && UNIT[CHEST]) return vChest(UNIT[CHEST]);
@@ -1005,6 +1042,8 @@ function lessonSheet(l){
 
 /* ---------- session engine ---------- */
 let SES=null; const LS=document.getElementById('lesson');
+new MutationObserver(()=>{ if(!LS.hidden){ LS.classList.remove('lsin'); void LS.offsetWidth; LS.classList.add('lsin'); } }).observe(LS,{attributes:true,attributeFilter:['hidden']});
+LS.addEventListener('animationend',e=>{ if(e.target===LS) LS.classList.remove('lsin'); });
 function startSession(mode, items, lesson, opts){
   SES={mode, lesson, queue:items.slice(), total:items.length, done:0, firstTry:0, tries:0, wrongOnce:new Set(), start:Date.now(), sel:null, checked:false, energy0:S.energy, score0:scoreShown(), sN0:S.sN, run:0, eBonus:0};
   if(mode!=='lesson' && mode!=='reading' && mode!=='duel') SES.queue=shuffle(SES.queue);
@@ -1044,7 +1083,7 @@ function showItem(){
     const ix=it.c.map((x,i)=>i); SES.order=it.keep?ix:shuffle(ix);
     body=`<div class="qtype">${u.title}${dBadge(it)}</div>${it.au?auBox(it):''}${it.p?`<div class="passage">${it.p.startsWith('<')?fmt(it.p):'<p>'+fmt(it.p)+'</p>'}</div>`:''}<div class="qtext">${it.q}</div><div class="choices">${SES.order.map((ci,k)=>`<button class="choice" data-k="${k}" aria-pressed="false"><span class="letter">${'ABCDEFGH'[k]}</span><span>${escI(it.c[ci])}</span></button>`).join('')}</div>`;
   }
-  LS.innerHTML=head()+`<div class="bd"><div class="in" style="--tone:var(--${tone})">${(S.relaxed&&!SES.forceT)||SES.mode==='speed'?'':`<div class="timer" id="tmr" role="timer"><span>${I.clock.replace('<svg','<svg width="18" height="18"')}</span><span class="tb"><i style="width:100%"></i></span><span id="tmrT"></span></div>`}${body}</div></div><div class="ft" id="lsFt"><div class="in">${it.t==='m'?'<p class="muted" style="margin:0;text-align:center">Tap a word, then its meaning.</p>':'<button class="btn" id="lsCheck" disabled>Check</button>'}</div></div>`;
+  LS.innerHTML=head()+`<div class="bd"><div class="in qin" style="--tone:var(--${tone})">${(S.relaxed&&!SES.forceT)||SES.mode==='speed'?'':`<div class="timer" id="tmr" role="timer"><span>${I.clock.replace('<svg','<svg width="18" height="18"')}</span><span class="tb"><i style="width:100%"></i></span><span id="tmrT"></span></div>`}${body}</div></div><div class="ft" id="lsFt"><div class="in">${it.t==='m'?'<p class="muted" style="margin:0;text-align:center">Tap a word, then its meaning.</p>':'<button class="btn" id="lsCheck" disabled>Check</button>'}</div></div>`;
   LS.querySelector('.bd').scrollTop=0;
   document.getElementById('lsX').onclick=quitAsk;
   if((!S.relaxed||SES.forceT) && SES.mode!=='speed'){ const tick=()=>{ const el=document.getElementById('tmr'); if(!el||!SES){ stopTimer(); return; } const left=SES.limit-(Date.now()-SES.qStart)/1000;

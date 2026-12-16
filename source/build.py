@@ -333,7 +333,9 @@ def page(exam, content, up, src='app.html'):
     if exam == 'sat':
         pre += "try{var qe=localStorage.getItem('qadam-exam');if((qe==='ielts'||qe==='english')&&!/[?&]sat\\b/.test(location.search))location.replace(qe+'/'+location.hash);else if(/[?&]sat\\b/.test(location.search))history.replaceState(null,'',location.pathname+location.hash);}catch(e){}"
     pre += "try{localStorage.setItem('qadam-exam','" + exam + "');}catch(e){}</script>\n"
-    fb = ''.join(f'<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-{m}-compat.js"></script>\n' for m in ('app', 'auth', 'firestore'))
+    # Firebase, config.js and boot.js are deferred: they download while the browser reads the (large) content and app scripts,
+    # instead of holding them up, and still run in this order once the page is read. Nothing before boot.js needs them.
+    fb = ''.join(f'<script defer src="https://www.gstatic.com/firebasejs/10.12.2/firebase-{m}-compat.js"></script>\n' for m in ('app', 'auth', 'firestore'))
     out = ('<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n'
            '<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">\n'
            + pre +
@@ -341,11 +343,11 @@ def page(exam, content, up, src='app.html'):
            f'<link rel="icon" href="{up}icon.svg" type="image/svg+xml">\n<link rel="apple-touch-icon" href="{up}icon-192.png">\n'
            '<meta name="apple-mobile-web-app-capable" content="yes">\n<meta name="mobile-web-app-capable" content="yes">\n'
            + head + '</head>\n<body>\n' + gate
-           + body.replace('<script>\n', fb + f'<script src="{up}config.js"></script>\n<script>\n', 1))
+           + body.replace('<script>\n', fb + f'<script defer src="{up}config.js"></script>\n<script>\n', 1))
     # boot.js must run after the app script defines startQadam
     bp = os.path.join(root, 'boot.js')
     bv = hashlib.sha1(open(bp, 'rb').read()).hexdigest()[:8] if os.path.exists(bp) else '1'
-    return out.rstrip() + f'\n<script src="{up}boot.js?v=' + bv + '"></script>\n</body>\n</html>\n'
+    return out.rstrip() + f'\n<script defer src="{up}boot.js?v=' + bv + '"></script>\n</body>\n</html>\n'
 
 
 sat = rd('content.js')
