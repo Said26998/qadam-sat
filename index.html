@@ -402,6 +402,11 @@ details.deck[open] summary{margin-bottom:10px}
 .crown{width:96px;color:var(--saffron)}.crown.off{color:var(--line)}.crown svg{width:100%;height:auto}
 .mkclk{border:2px solid var(--line);background:var(--surface);border-radius:12px;padding:6px 10px;font-weight:800;font-variant-numeric:tabular-nums;min-width:74px}
 .mkclk.low{border-color:var(--bad);color:var(--bad)}
+.mkpz{display:inline-flex;align-items:center;gap:6px;border:2px solid var(--line);background:var(--surface);border-radius:12px;padding:6px 10px;font-weight:800;color:var(--ink)}
+.mkpz svg{width:14px;height:14px}
+.mkpz:hover{border-color:var(--cobalt);color:var(--cobalt)}
+@media (max-width:380px){.mkpz span{display:none}}
+.pzhero .crown svg{width:46px;height:46px}
 .mkq{display:flex;justify-content:space-between;align-items:center;gap:10px}
 .mknum{min-width:34px;height:34px;padding:0 8px;border-radius:10px;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-weight:800}
 .mkflag{display:flex;align-items:center;gap:6px;border:2px solid var(--line);background:var(--surface);border-radius:12px;padding:6px 10px;font-weight:700;font-size:14px;color:var(--muted)}
@@ -7210,13 +7215,14 @@ const I = {
   medal:'<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" opacity=".55" d="M7 2h4l2 5-3 2zM17 2h-4l-1.2 3 2.2 4z"/><circle cx="12" cy="15" r="7" fill="currentColor"/><path fill="#fff" d="M12 10.8l1.3 2.7 2.9.4-2.1 2 .5 2.9-2.6-1.4-2.6 1.4.5-2.9-2.1-2 2.9-.4z"/></svg>',
   swords:'<svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 17.5 3 6V3h3l11.5 11.5M13 19l6-6M16 16l4 4M19 21l2-2"/><path d="M9.5 17.5 21 6V3h-3L6.5 14.5M11 19l-6-6M8 16l-4 4M5 21l-2-2"/></g></svg>',
   clock:'<svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></g></svg>',
+  pause:'<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.5 4h3.5v16H6.5zM14 4h3.5v16H14z"/></svg>',
 };
 
 /* ---------- course: this page is Qadam SAT or Qadam IELTS (set by build.py), same app for both ---------- */
 const EXAM=window.QADAM_EXAM==='ielts'?'ielts':'sat', XN=EXAM==='ielts'?'IELTS':'SAT';
 const IE=EXAM==='ielts', MOCK_ON=!IE;
 /* App version and release notes: filled in by build.py from CHANGELOG.md (newest first: [version, date, [bullets]]). */
-const APP_VERSION="2.12.0", CHANGES=[["2.12.0", "2026-12-16", ["Qadam opens much faster. After the first visit, the app starts from the copy saved on your phone instead of waiting for the internet, and checks for updates in the background. When an update is ready, a small bar at the bottom offers to reload.", "Your progress loads sooner when you open the app, and the leaderboards and class news appear sooner too.", "Smooth transitions: tabs slide in from the side you tap toward, lessons rise into place, each new question slides in, and results fade up. If your phone is set to reduce motion, Qadam stays still."]], ["2.11.7", "2026-12-16", ["On some devices and networks your progress could get stuck while saving to your class or loading from it. If the normal connection doesn't answer within a few seconds, the app now uses a second way to reach the database, so your progress still saves."]]];
+const APP_VERSION="2.13.0", CHANGES=[["2.13.0", "2026-12-19", ["Mock tests now have a **Pause** button next to the clock. If something urgent comes up, tap Pause: the clock stops and the questions are hidden until you tap Resume. Your answers stay saved, even if you close the app.", "On the real test the clock never stops, so use Pause only for emergencies. Your mock result shows how often and how long you paused, and paused time is not counted.", "Works in the SAT mock test and in the IELTS mock test. In IELTS Listening, pausing during a recording stops it, and that part plays again from the start when you resume."]], ["2.12.0", "2026-12-16", ["Qadam opens much faster. After the first visit, the app starts from the copy saved on your phone instead of waiting for the internet, and checks for updates in the background. When an update is ready, a small bar at the bottom offers to reload.", "Your progress loads sooner when you open the app, and the leaderboards and class news appear sooner too.", "Smooth transitions: tabs slide in from the side you tap toward, lessons rise into place, each new question slides in, and results fade up. If your phone is set to reduce motion, Qadam stays still."]]];
 const vShort=v=>String(v).replace(/\.0$/,'');
 const COURSE_URL={sat:EXAM==='ielts'?'../?sat':'./', ielts:EXAM==='ielts'?'./':'ielts/', english:EXAM==='ielts'?'../english/':'english/'};
 function courseSeg(){ return `<nav class="course" aria-label="Course">${[['sat','SAT'],['ielts','IELTS'],['english','English']].map(([k,l])=>`<a href="${COURSE_URL[k]}"${k===EXAM?' aria-current="page"':''}>${l}</a>`).join('')}</nav>`; }
@@ -8747,17 +8753,34 @@ function mockStartAsk(){ const lk=mockLock(); if(lk){ openModal(`<h2>Mock test $
   document.getElementById('mkYes').onclick=()=>{ closeModal(); const M={ts:Date.now(), mod:1, stage:'m1', route:null, no:mockNo()}; mockModule(M,'m1'); S.mockLive=M; save(false); mockOpen(); }; }
 function mockResume(){ const M=S.mockLive; if(!M) return; if(M.stage==='break'){ LS.hidden=false; document.body.style.overflow='hidden'; mockBreak(false); } else mockOpen(); }
 function mockOpen(){ LS.hidden=false; document.body.style.overflow='hidden'; clearInterval(MOCKT); MOCKT=setInterval(mockTick,500); mockShow(); mockTick(); }
-function mockLeft(){ const M=S.mockLive; return M?Math.max(0,Math.ceil((M.deadline-Date.now())/1000)):0; }
-function mockTick(){ const M=S.mockLive; if(!M||LS.hidden||M.stage==='break'){ clearInterval(MOCKT); return; } const s=mockLeft(); const el=document.getElementById('mkClk');
+function mockLeft(){ const M=S.mockLive; if(!M) return 0; if(M.pz) return Math.max(0,Math.ceil(M.pz.left/1000)); return Math.max(0,Math.ceil((M.deadline-Date.now())/1000)); }
+function mockTick(){ const M=S.mockLive; if(!M||LS.hidden||M.stage==='break'||M.pz){ clearInterval(MOCKT); return; } const s=mockLeft(); const el=document.getElementById('mkClk');
   if(el){ el.textContent=MKHIDE?'Show time':mmss(s); el.classList.toggle('low', s<=300); }
   if(s<=0){ clearInterval(MOCKT); mockSubmit(true); } }
-function mockHead(){ const M=S.mockLive; return `<div class="hd"><button class="x" id="mkX" aria-label="Pause and leave">${I.x}</button><div style="flex:1;min-width:0;line-height:1.2"><b>Module ${M.mod} of 2</b><small class="muted" style="display:block;font-size:12px">Reading and Writing</small></div><button class="mkclk" id="mkClk" aria-label="Time left. Tap to hide or show.">${MKHIDE?'Show time':mmss(mockLeft())}</button></div>`; }
-function mockWireHead(){ document.getElementById('mkX').onclick=mockPause; document.getElementById('mkClk').onclick=()=>{ MKHIDE=!MKHIDE; mockTick(); }; }
-function mockPause(){ openModal(`<h2>Leave the test?</h2><p class="muted">Your answers are saved and you can come back from the Practice tab. The clock keeps running while you are away, just like the real test.</p>
+function mockHead(){ const M=S.mockLive; return `<div class="hd"><button class="x" id="mkX" aria-label="Pause and leave">${I.x}</button><div style="flex:1;min-width:0;line-height:1.2"><b>Module ${M.mod} of 2</b><small class="muted" style="display:block;font-size:12px">Reading and Writing</small></div><button class="mkpz" id="mkP" aria-label="Pause the test">${I.pause}<span>Pause</span></button><button class="mkclk" id="mkClk" aria-label="Time left. Tap to hide or show.">${MKHIDE?'Show time':mmss(mockLeft())}</button></div>`; }
+function mockWireHead(){ document.getElementById('mkX').onclick=mockPause; document.getElementById('mkP').onclick=mockHoldAsk; document.getElementById('mkClk').onclick=()=>{ MKHIDE=!MKHIDE; mockTick(); }; }
+/* Pause, for emergencies: the clock stops and the questions are hidden until the student resumes. M.pz = {at, left} while paused;
+   M.pzn / M.pzs count the pauses and paused seconds, which go into the result so the teacher can see them. */
+const PZ_NOTE='On the real test the clock never stops, so pause only for an emergency. Your result will show how often and how long you paused.';
+function pzStr(x){ return x&&x.pz?`paused ${x.pz.n}×, ${mmss(x.pz.s)}`:''; }
+function mockHoldAsk(){ openModal(`<h2>Pause the test?</h2><p class="muted">The clock stops and the questions are hidden until you resume. ${PZ_NOTE}</p>
+  <div class="row"><button class="btn ghost" data-close>Keep going</button><button class="btn" id="mkPz">Pause</button></div>`);
+  document.getElementById('mkPz').onclick=()=>{ closeModal(); mockHold(); }; }
+function mockHold(){ const M=S.mockLive; if(!M||M.pz||M.stage==='break') return; const now=Date.now(); if(M.deadline-now<=0) return mockTick();
+  clearInterval(MOCKT); M.pz={at:now, left:M.deadline-now}; M.pzn=(M.pzn||0)+1; save(); mockShow(); }
+function mockUnhold(){ const M=S.mockLive; if(!M||!M.pz) return; const now=Date.now();
+  M.pzs=(M.pzs||0)+Math.max(0,Math.round((now-M.pz.at)/1000)); M.deadline=now+M.pz.left; delete M.pz; save(false); mockOpen(); }
+function mockPaused(){ const M=S.mockLive;
+  LS.innerHTML=`<div class="hd"><button class="x" id="mkX" aria-label="Leave the test">${I.x}</button><div style="flex:1;min-width:0;line-height:1.2"><b>Module ${M.mod} of 2 · paused</b><small class="muted" style="display:block;font-size:12px">Reading and Writing</small></div><span class="mkclk" aria-label="Time left">${mmss(mockLeft())}</span></div>
+   <div class="bd"><div class="in"><div class="done-hero pzhero"><div class="crown" style="color:var(--cobalt)">${I.pause}</div><h1 style="color:var(--cobalt)">Test paused</h1><p class="muted" style="margin:0">The clock is stopped with <b>${mmss(mockLeft())}</b> left in Module ${M.mod}. Your answers are saved, even if you close the app.</p></div>
+   <div class="tipbox" style="--tone:var(--cobalt)"><b>Ready when you are</b>The questions come back when you tap Resume. ${PZ_NOTE}</div></div></div>
+   <div class="ft"><div class="in"><button class="btn" id="mkRes">Resume Module ${M.mod}</button></div></div>`;
+  LS.querySelector('.bd').scrollTop=0; document.getElementById('mkX').onclick=mockPause; document.getElementById('mkRes').onclick=mockUnhold; }
+function mockPause(){ const pz=S.mockLive&&S.mockLive.pz; openModal(`<h2>Leave the test?</h2><p class="muted">Your answers are saved and you can come back from the Practice tab. ${pz?'The test stays paused while you are away.':'The clock keeps running while you are away, just like the real test. To stop the clock, use Pause instead.'}</p>
   <div class="stack" style="gap:10px"><button class="btn" data-close>Keep going</button><button class="btn ghost" id="mkL">Leave for now</button><button class="btn ghost" id="mkD" style="color:var(--bad)">Discard this test</button></div>`);
   document.getElementById('mkL').onclick=()=>{ closeModal(); clearInterval(MOCKT); save(); closeSession(); };
   document.getElementById('mkD').onclick=()=>{ closeModal(); clearInterval(MOCKT); delete S.mockLive; save(); closeSession(); }; }
-function mockShow(){ const M=S.mockLive; if(M.cur>=M.ids.length) return mockReview(); const id=M.ids[M.cur], it=ITEM[id];
+function mockShow(){ const M=S.mockLive; if(M.pz) return mockPaused(); if(M.cur>=M.ids.length) return mockReview(); const id=M.ids[M.cur], it=ITEM[id];
   if(!it){ M.ids.splice(M.cur,1); save(false); return mockShow(); }
   const ord=M.ord[id]||[0,1,2,3], fl=M.flag.includes(id);
   LS.innerHTML=mockHead()+`<div class="bd"><div class="in" style="--tone:var(--cobalt)"><div class="mkq"><span class="mknum">${M.cur+1}</span><button class="mkflag" id="mkF" aria-pressed="${fl}">${I.flag}<span>${fl?'Marked for review':'Mark for review'}</span></button></div>
@@ -8783,7 +8806,7 @@ function mockReview(){ const M=S.mockLive; const n=M.ids.filter(id=>M.ans[id]!=n
     openModal(`<h2>Submit with ${left} unanswered?</h2><p class="muted">There is no penalty for guessing on the SAT, so it is better to answer every question.</p><div class="row"><button class="btn ghost" data-close>Go back</button><button class="btn" id="mkS2">Submit</button></div>`);
     document.getElementById('mkS2').onclick=()=>mockSubmit(false); };
 }
-function mockSubmit(auto){ const M=S.mockLive; if(!M||M.stage==='break') return; clearInterval(MOCKT); closeModal();
+function mockSubmit(auto){ const M=S.mockLive; if(!M||M.stage==='break'||M.pz) return; clearInterval(MOCKT); closeModal();
   const right=M.ids.filter(id=>ITEM[id] && M.ans[id]===(ITEM[id].a||0)).length;
   const secs=Math.min(MOCK_MIN*60, Math.round((Date.now()-(M.deadline-MOCK_MIN*60000))/1000));
   const rec={ids:M.ids, ans:M.ans, ord:M.ord, right, secs};
@@ -8811,6 +8834,7 @@ function mockFinish(){ const M=S.mockLive; if(!M) return; clearInterval(MOCKT); 
   const secs=(M.m1?M.m1.secs:0)+(M.m2?M.m2.secs:0); S.secs+=secs;
   const prevBest=Math.max(0,...(S.mocks||[]).filter(x=>x.mods===2).map(x=>x.score));
   const entry={ts:Date.now(), no:M.no||mockNo(), score, r:all.filter(x=>x.ok).length, n:all.length, mods, route:M.m2?M.route:null, secs, dom, m1:M.m1?M.m1.right:0, m2:M.m2?M.m2.right:null};
+  if(M.pzn) entry.pz={n:M.pzn, s:M.pzs||0};
   if(mods===2) S.mockDone=mocksDone()+1;
   (S.mocks=S.mocks||[]).unshift(entry); S.mocks=S.mocks.slice(0,20);
   S.mockUsed=M.ids.concat(M.m1?M.m1.ids:[]).concat(S.mockUsed||[]).filter((v,i,a)=>a.indexOf(v)===i).slice(0,300);
@@ -8827,6 +8851,7 @@ function mockReport(rec, extra){ const e=rec.entry, all=mockRows(rec); LS.hidden
    <div class="done-hero" style="padding-top:8px"><p class="lbl" style="margin:0">Estimated SAT Reading and Writing</p><h1 class="mkscore">${e.score}</h1><p class="muted" style="margin:0">Likely range ${lo} to ${hi} · ${band(e.score)}${e.mods<2?' · Module 1 only, so this is a rough estimate':''}</p>
     ${extra&&extra.pb?`<p style="font-weight:800;color:var(--good);margin:0">New personal best!</p>`:''}</div>
    <div class="res" style="grid-template-columns:repeat(${e.mods<2?2:3},minmax(0,1fr))"><div style="--c:var(--cobalt)"><span>Module 1</span><b>${e.m1}/27</b></div>${e.mods>1?`<div style="--c:var(--plum)"><span>Module 2 · ${e.route==='hard'?'harder':'standard'}</span><b>${e.m2}/27</b></div>`:''}<div style="--c:var(--saffron)"><span>${extra?'XP earned':'Time'}</span><b>${extra?'+'+extra.xp:mmss(e.secs)}</b></div></div>
+   ${e.pz?`<p class="muted" style="margin:0;font-size:14px">You paused ${e.pz.n===1?'once':e.pz.n+' times'} for ${mmss(e.pz.s)} in all. Paused time is not counted.</p>`:''}
    ${e.mods>1?`<p class="muted" style="margin:0;font-size:14px">${e.route==='hard'?'You did well enough on Module 1 to get the harder Module 2, which unlocks the top of the score range.':'Module 2 was the standard version. Get about 17 or more right in Module 1 next time to unlock the harder Module 2 and a higher score range.'}</p>`:''}
    <div class="card"><p class="lbl">By domain</p>${sec}</div>
    <div class="card"><p class="lbl">Review every question</p><div class="mkrev">${all.map((x,i)=>{ const u=UNIT[x.u]||UNIT[x.it.unit]; const L=k=>'ABCD'[x.ord.indexOf(k)];
@@ -8839,7 +8864,7 @@ function mockReport(rec, extra){ const e=rec.entry, all=mockRows(rec); LS.hidden
   document.getElementById('mrX').onclick=closeSession; document.getElementById('mrC').onclick=closeSession;
   LS.querySelectorAll('[data-tut]').forEach(b=>b.onclick=()=>{ const x=all[+b.dataset.tut]; openTutor(x.it, x.ord, x.a); });
 }
-function mockHist(h){ return `<div class="mkhist">${h.slice(0,6).map(x=>`<span><b>${x.score}</b><small>${x.no?'#'+x.no+' · ':''}${new Date(x.ts).toLocaleDateString(undefined,{month:'short',day:'numeric'})}${x.mods<2?' · M1 only':''}</small></span>`).join('')}</div>`; }
+function mockHist(h){ return `<div class="mkhist">${h.slice(0,6).map(x=>`<span><b>${x.score}</b><small>${x.no?'#'+x.no+' · ':''}${new Date(x.ts).toLocaleDateString(undefined,{month:'short',day:'numeric'})}${x.mods<2?' · M1 only':''}${x.pz?' · '+pzStr(x):''}</small></span>`).join('')}</div>`; }
 function mockLockTxt(lk){ return `Mock test ${lk.n} opens when every unit reaches <strong>Level ${lk.n} · ${LVN[lk.n]}</strong>. You have ${lk.at} of ${UNITS.length} there. Next up: <strong>${esc(lk.low.title)}</strong>${unitDone(lk.low)?'':' (finish its lessons first)'}.`; }
 function mockSteps(){ const d=mocksDone(); return `<div class="mksteps">${Array.from({length:MOCK_SEQ},(_,i)=>{ const n=i+1; const st=n<=d?'done':n===d+1?(mockLock()?'lock':'cur'):'lock';
     return `<span class="${st}">${st==='done'?I.check:st==='lock'?I.lock:''}<b>${n}</b><small>${n===1?'Start':'All Level '+n}</small></span>`; }).join('')}<span class="${d>=MOCK_SEQ?'cur':'lock'}"><b>${MOCK_SEQ+1}+</b><small>Free</small></span></div>`; }
@@ -8849,7 +8874,7 @@ function mockCard(){ if(!MOCK_ON) return IEM_ON?ieMockCard():''; const M=S.mockL
    ${mockSteps()}
    <p style="margin:0;font-size:14px" class="muted">${mocksDone()>=MOCK_SEQ?'You have finished the first '+MOCK_SEQ+' mock tests, so you can take as many more as you like.':`Mock tests unlock in order. Mock 1 is open to everyone. Mock 2 and Mock 3 each open when every unit reaches that skill level. After Mock ${MOCK_SEQ}, take as many as you like.`}</p>
    ${h.length?mockHist(h):''}
-   ${M?`<button class="btn saff" id="mkGo">${M.stage==='break'?'Continue to Module 2':'Resume Module '+M.mod+' · '+mmss(mockLeft())+' left'}</button>`:lk?`<div class="tipbox" style="--tone:var(--cobalt)"><b>Locked</b>${mockLockTxt(lk)}</div><button class="btn ghost" id="mkGo">${I.lock}<span>Mock test ${lk.n} locked</span></button>`:`<button class="btn" id="mkGo">Start mock test ${no}</button>`}
+   ${M?`<button class="btn saff" id="mkGo">${M.stage==='break'?'Continue to Module 2':'Resume Module '+M.mod+' · '+mmss(mockLeft())+' left'+(M.pz?' (paused)':'')}</button>`:lk?`<div class="tipbox" style="--tone:var(--cobalt)"><b>Locked</b>${mockLockTxt(lk)}</div><button class="btn ghost" id="mkGo">${I.lock}<span>Mock test ${lk.n} locked</span></button>`:`<button class="btn" id="mkGo">Start mock test ${no}</button>`}
    ${S.mockRev&&!M?`<button class="btn ghost" id="mkRv">Review my last test</button>`:''}</div>`; }
 function wireMock(){ if(IE){ ieWire(); return; } const g=document.getElementById('mkGo'); if(g) g.onclick=()=>S.mockLive?mockResume():mockStartAsk(); const r=document.getElementById('mkRv'); if(r) r.onclick=()=>mockReport(S.mockRev); }
 /* ---------- IELTS mock test: Listening (4 parts, paced by the recording, like the real test) then Academic Reading
@@ -8930,8 +8955,8 @@ function ieOpen(){ LS.hidden=false; document.body.style.overflow='hidden'; clear
   if(M.sec==='L'&&M.lp.ph==='play'&&TTS) M.lp.stopped=1;   // the recording cannot continue after leaving the app
   if(M.sec==='brk') ieBreak(); else ieShow(); ieTick(); }
 function ieResume(){ if(S.ieLive) ieOpen(); }
-function ieLeft(){ const M=S.ieLive; if(!M) return 0; const u=M.sec==='R'?M.rdl:M.lp&&M.lp.until; return u?Math.max(0,Math.ceil((u-Date.now())/1000)):0; }
-function ieTick(){ const M=S.ieLive; if(!M||LS.hidden||M.sec==='brk'){ clearInterval(IET); return; }
+function ieLeft(){ const M=S.ieLive; if(!M) return 0; if(M.pz) return M.pz.left==null?0:Math.max(0,Math.ceil(M.pz.left/1000)); const u=M.sec==='R'?M.rdl:M.lp&&M.lp.until; return u?Math.max(0,Math.ceil((u-Date.now())/1000)):0; }
+function ieTick(){ const M=S.ieLive; if(!M||LS.hidden||M.sec==='brk'||M.pz){ clearInterval(IET); return; }
   const s=ieLeft(), el=document.getElementById('iemClk');
   if(M.sec==='R'){ if(el){ el.textContent=IEHIDE?'Show time':mmss(s); el.classList.toggle('low', s<=300); } if(s<=0){ clearInterval(IET); ieSubmit('R', true); } return; }
   const lp=M.lp; if(el) el.textContent=lp.ph==='play'&&!lp.until?'Listening':(lp.ph==='chk'||lp.ph==='gap'?'Check ':'Read ')+mmss(s);
@@ -8943,17 +8968,34 @@ function ieNext(){ const M=S.ieLive, lp=M.lp, last=lp.part>=3;
   if(lp.ph==='gap'){ M.lp={part:lp.part+1, ph:'prep', until:Date.now()+IE_PREP*1000}; save(false); return ieShow(); }
   if(lp.ph==='chk'){ clearInterval(IET); return ieSubmit('L', true); } }
 function iePlay(){ const M=S.ieLive, lp=M.lp, P=ieT(M.tid).L[lp.part]; lp.ph='play'; delete lp.stopped;
-  if(TTS){ lp.until=0; save(false); ieShow(); const id=M.ts; auPlay(P.au, ()=>{ const N=S.ieLive; if(N&&N.ts===id&&N.sec==='L'&&N.lp.ph==='play'&&N.lp.part===lp.part&&!LS.hidden) ieNext(); }); }
+  if(TTS){ lp.until=0; save(false); ieShow(); const id=M.ts; auPlay(P.au, ()=>{ const N=S.ieLive; if(N&&N.ts===id&&N.sec==='L'&&N.lp.ph==='play'&&N.lp.part===lp.part&&!LS.hidden&&!N.pz) ieNext(); }); }
   else { lp.until=Date.now()+Math.round(auWords(P)/2.4+10)*1000; save(false); ieShow(); } }
-function ieHead(title, sub){ return `<div class="hd iemw"><button class="x" id="iemX" aria-label="Pause and leave">${I.x}</button><div style="flex:1;min-width:0;line-height:1.2"><b>${title}</b><small class="muted" style="display:block;font-size:12px">${sub}</small></div><button class="mkclk" id="iemClk" aria-label="Time left">&nbsp;</button></div>`; }
-function ieWireHead(){ document.getElementById('iemX').onclick=iePause; const c=document.getElementById('iemClk'); c.onclick=()=>{ if(S.ieLive&&S.ieLive.sec==='R'){ IEHIDE=!IEHIDE; ieTick(); } }; }
-function iePause(){ openModal(`<h2>Leave the test?</h2><p class="muted">Your answers are saved and you can come back from the Practice tab. The clock keeps running while you are away, just like the real test.${S.ieLive&&S.ieLive.sec==='L'?' If you leave during a recording, it starts again from the beginning of that part when you come back.':''}</p>
+function ieHead(title, sub){ return `<div class="hd iemw"><button class="x" id="iemX" aria-label="Pause and leave">${I.x}</button><div style="flex:1;min-width:0;line-height:1.2"><b>${title}</b><small class="muted" style="display:block;font-size:12px">${sub}</small></div><button class="mkpz" id="iemP" aria-label="Pause the test">${I.pause}<span>Pause</span></button><button class="mkclk" id="iemClk" aria-label="Time left">&nbsp;</button></div>`; }
+function ieHoldAsk(){ const M=S.ieLive, play=M&&M.sec==='L'&&M.lp.ph==='play'&&!M.lp.until;
+  openModal(`<h2>Pause the test?</h2><p class="muted">The clock stops and the questions are hidden until you resume.${play?' The recording stops too, and Part '+(M.lp.part+1)+' plays again from the beginning when you resume.':''} ${PZ_NOTE}</p>
+  <div class="row"><button class="btn ghost" data-close>Keep going</button><button class="btn" id="iePz">Pause</button></div>`);
+  document.getElementById('iePz').onclick=()=>{ closeModal(); ieHold(); }; }
+function ieHold(){ const M=S.ieLive; if(!M||M.pz||M.sec==='brk') return; const now=Date.now(); let left=null;
+  if(M.sec==='R') left=M.rdl-now; else if(M.lp.until) left=M.lp.until-now; else if(M.lp.ph==='play') M.lp.stopped=1;
+  if(left!=null&&left<=0) return ieTick();
+  M.pz={at:now, left}; M.pzn=(M.pzn||0)+1; clearInterval(IET); auStop(); save(); ieShow(); }
+function ieUnhold(){ const M=S.ieLive; if(!M||!M.pz) return; const now=Date.now(), left=M.pz.left;
+  const d=Math.max(0,Math.round((now-M.pz.at)/1000)); M.pzs=(M.pzs||0)+d; if(M.sec==='L') M.lpzs=(M.lpzs||0)+d;
+  if(left!=null){ if(M.sec==='R') M.rdl=now+left; else M.lp.until=now+left; } delete M.pz; save(false); ieOpen(); }
+function iePaused(){ const M=S.ieLive, T=ieT(M.tid), sec=M.sec==='R'?'Reading':'Listening', s=ieLeft();
+  LS.innerHTML=`<div class="hd iemw"><button class="x" id="iemX" aria-label="Leave the test">${I.x}</button><div style="flex:1;min-width:0;line-height:1.2"><b>${sec} · paused</b><small class="muted" style="display:block;font-size:12px">${esc(T?T.name:'')}</small></div>${M.pz.left!=null?`<span class="mkclk" aria-label="Time left">${mmss(s)}</span>`:''}</div>
+   <div class="bd"><div class="in"><div class="done-hero pzhero"><div class="crown" style="color:var(--cobalt)">${I.pause}</div><h1 style="color:var(--cobalt)">Test paused</h1><p class="muted" style="margin:0">${M.pz.left!=null?`The clock is stopped with <b>${mmss(s)}</b> left. `:`The recording is stopped. Part ${M.lp.part+1} plays again from the beginning when you resume. `}Your answers are saved, even if you close the app.</p></div>
+   <div class="tipbox" style="--tone:var(--cobalt)"><b>Ready when you are</b>The questions come back when you tap Resume. ${PZ_NOTE}</div></div></div>
+   <div class="ft"><div class="in"><button class="btn" id="ieRes">Resume ${sec}</button></div></div>`;
+  LS.querySelector('.bd').scrollTop=0; document.getElementById('iemX').onclick=iePause; document.getElementById('ieRes').onclick=ieUnhold; }
+function ieWireHead(){ document.getElementById('iemX').onclick=iePause; document.getElementById('iemP').onclick=ieHoldAsk; const c=document.getElementById('iemClk'); c.onclick=()=>{ if(S.ieLive&&S.ieLive.sec==='R'){ IEHIDE=!IEHIDE; ieTick(); } }; }
+function iePause(){ const pz=S.ieLive&&S.ieLive.pz; openModal(`<h2>Leave the test?</h2><p class="muted">Your answers are saved and you can come back from the Practice tab. ${pz?'The test stays paused while you are away.':'The clock keeps running while you are away, just like the real test. To stop the clock, use Pause instead.'}${!pz&&S.ieLive&&S.ieLive.sec==='L'?' If you leave during a recording, it starts again from the beginning of that part when you come back.':''}</p>
   <div class="stack" style="gap:10px"><button class="btn" data-close>Keep going</button><button class="btn ghost" id="ieLv">Leave for now</button><button class="btn ghost" id="ieDs" style="color:var(--bad)">Discard this test</button></div>`);
   document.getElementById('ieLv').onclick=()=>{ closeModal(); clearInterval(IET); auStop(); save(); closeSession(); };
   document.getElementById('ieDs').onclick=()=>{ closeModal(); clearInterval(IET); auStop(); delete S.ieLive; save(); closeSession(); }; }
 
 /* ---------- Listening ---------- */
-function ieShow(){ const M=S.ieLive; if(!M) return; return M.sec==='R'?ieRShow():ieLShow(); }
+function ieShow(){ const M=S.ieLive; if(!M) return; if(M.pz) return iePaused(); return M.sec==='R'?ieRShow():ieLShow(); }
 function ieLShow(){ const M=S.ieLive, T=ieT(M.tid), lp=M.lp, P=T.L[lp.part]; const qs=ieQs(T,'L'), mine=qs.filter(x=>x.pi===lp.part);
   const rng=`${mine[0].n}–${mine[mine.length-1].n}`;
   let banner='', parts=[lp.part];
@@ -9004,9 +9046,9 @@ function ieRShow(){ const M=S.ieLive, T=ieT(M.tid), qs=ieQs(T,'R'), n=qs.filter(
   document.getElementById('ieRG').onclick=()=>{ M.rview='grid'; ieRShow(); }; }
 
 /* ---------- submitting, the break, the result ---------- */
-function ieSubmit(sec, auto){ const M=S.ieLive; if(!M||M.sec!==sec) return; clearInterval(IET); auStop(); closeModal();
+function ieSubmit(sec, auto){ const M=S.ieLive; if(!M||M.sec!==sec||M.pz) return; clearInterval(IET); auStop(); closeModal();
   const T=ieT(M.tid), qs=ieQs(T,sec), r=qs.filter(x=>ieOk(x,M.ans)).length;
-  const secs=sec==='R'?Math.min(IE_RMIN*60, Math.round((Date.now()-(M.rdl-IE_RMIN*60000))/1000)):Math.round((Date.now()-M.lt)/1000);
+  const secs=sec==='R'?Math.min(IE_RMIN*60, Math.round((Date.now()-(M.rdl-IE_RMIN*60000))/1000)):Math.round((Date.now()-M.lt)/1000)-(M.lpzs||0);
   M[sec+'res']={r, band:ieBand(sec,r), secs, auto:!!auto};
   if(M.mode==='full'&&sec==='L'){ M.sec='brk'; save(); return ieBreak(); }
   ieFinish(); }
@@ -9021,6 +9063,7 @@ function ieFinish(){ const M=S.ieLive; if(!M) return; clearInterval(IET); auStop
   const score=both?ieOverall(L.band,R.band):(L||R).band, secs=(L?L.secs:0)+(R?R.secs:0);
   const prev=(S.mocks||[]).filter(x=>x.ie&&x.mods===2).map(x=>x.score), pb=both&&prev.length&&score>Math.max(...prev);
   const entry={ie:1, ts:Date.now(), no:M.no, test:M.tid, name:T?T.name:'', score, mods:both?2:1, L:L?L.band:null, R:R?R.band:null, lr:L?L.r:null, rr:R?R.r:null, r:(L?L.r:0)+(R?R.r:0), n:(L?40:0)+(R?40:0), secs};
+  if(M.pzn) entry.pz={n:M.pzn, s:M.pzs||0};
   (S.mocks=S.mocks||[]).unshift(entry); S.mocks=S.mocks.slice(0,20); S.secs+=secs;
   S.ieRev={tid:M.tid, ans:M.ans, entry}; delete S.ieLive;
   const xp=15*entry.mods+(pb?10:0), bumped=addXp(xp);
@@ -9041,6 +9084,7 @@ function ieReport(rec, extra){ const e=rec.entry, T=ieT(rec.tid); LS.hidden=fals
     ${extra&&extra.pb?`<p style="font-weight:800;color:var(--good);margin:0">New personal best!</p>`:''}</div>
    <div class="res" style="grid-template-columns:repeat(${(e.L!=null)+(e.R!=null)+1},minmax(0,1fr))">${tile('L','cobalt')}${tile('R','plum')}<div style="--c:var(--saffron)"><span>${extra?'XP earned':'Time'}</span><b>${extra?'+'+extra.xp:mmss(e.secs)}</b></div></div>
    <p class="muted" style="margin:0;font-size:14px">Bands come from the raw-score tables usually used for IELTS Listening and Academic Reading${e.lr!=null?`: Listening ${e.lr}/40`:''}${e.rr!=null?`${e.lr!=null?',':':'} Reading ${e.rr}/40`:''}. It is a practice estimate, not an official IELTS result. Writing and Speaking are not included.</p>
+   ${e.pz?`<p class="muted" style="margin:0;font-size:14px">You paused ${e.pz.n===1?'once':e.pz.n+' times'} for ${mmss(e.pz.s)} in all. Paused time is not counted.</p>`:''}
    ${secRev('L')}${secRev('R')}
    ${extra&&extra.bumped?`<p style="color:var(--saffron);font-weight:800;text-align:center;margin:0">${S.streak}-day streak!</p>`:''}
   </div></div><div class="ft"><div class="in"><button class="btn" id="iemRC">Done</button></div></div>`;
@@ -9049,7 +9093,7 @@ function ieReport(rec, extra){ const e=rec.entry, T=ieT(rec.tid); LS.hidden=fals
 
 /* ---------- Practice tab card ---------- */
 function ieMockCard(){ const M=S.ieLive, h=(S.mocks||[]).filter(x=>x.ie), full=h.filter(x=>x.mods===2), best=full.length?Math.max(...full.map(x=>x.score)):null;
-  const cur=M&&ieT(M.tid), st=M?(M.sec==='brk'?'Continue to Reading':M.sec==='R'?`Resume Reading · ${mmss(ieLeft())} left`:`Resume Listening · Part ${M.lp.part+1}`):'';
+  const cur=M&&ieT(M.tid), st=M?(M.sec==='brk'?'Continue to Reading':M.sec==='R'?`Resume Reading · ${mmss(ieLeft())} left`:`Resume Listening · Part ${M.lp.part+1}`)+(M.pz?' (paused)':''):'';
   return `<div class="card stack" style="gap:10px;border-color:var(--cobalt)"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h2 style="font-size:20px">IELTS mock test</h2>${best!=null?`<span class="pill good">Best ${fmtSc(best)}</span>`:''}</div>
    <p style="margin:0" class="muted">A full timed test like the real one: Listening (4 parts, each recording played once) and Academic Reading (3 passages in 60 minutes), 80 questions in all. You get a band for each section and an overall band.</p>
    ${h.length?`<div class="mkhist">${h.slice(0,6).map(x=>`<span><b>${fmtSc(x.score)}</b><small>${esc(x.name||'')} · ${new Date(x.ts).toLocaleDateString(undefined,{month:'short',day:'numeric'})}${x.mods<2?' · '+(x.L!=null?'L':'R')+' only':''}</small></span>`).join('')}</div>`:''}

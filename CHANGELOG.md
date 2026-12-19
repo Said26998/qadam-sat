@@ -20,6 +20,16 @@ A version with no student bullets (for example a quiet fix) does not pop up "Wha
 
 Versions before 2.1 were numbered afterwards from the project history.
 
+## 2.13.0 (2026-12-19)
+
+- Mock tests now have a **Pause** button next to the clock. If something urgent comes up, tap Pause: the clock stops and the questions are hidden until you tap Resume. Your answers stay saved, even if you close the app.
+- On the real test the clock never stops, so use Pause only for emergencies. Your mock result shows how often and how long you paused, and paused time is not counted.
+- Works in the SAT mock test and in the IELTS mock test. In IELTS Listening, pausing during a recording stops it, and that part plays again from the start when you resume.
+
+### Teacher
+
+- Each mock result in a student's history (Class tab › student) shows "paused N×, m:ss" when the student paused. The old "Leave for now" (clock keeps running) is unchanged.
+
 ## 2.12.0 (2026-12-16)
 
 - Qadam opens much faster. After the first visit, the app starts from the copy saved on your phone instead of waiting for the internet, and checks for updates in the background. When an update is ready, a small bar at the bottom offers to reload.
