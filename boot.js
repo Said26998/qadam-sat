@@ -194,16 +194,14 @@
       const t = setTimeout(go, restFirst ? 0 : ms);
       sdk().then(ok, e => { clearTimeout(t); if (e && e.code === 'permission-denied') { if (!done) { done = true; rej(e); } } else { bad(e); go(); } });
     });
-    // A path that starts with / skips the course prefix, so the English and IELTS Class tabs can read the shared student list.
-    const ns = p => p[0] === '/' ? p.slice(1) : PFX + p;
     const dbNs = {
-      doc: p => (p = ns(p), {
+      doc: p => (p = PFX + p, {
         get: () => either(() => fs.doc(p).get().then(s => ({ exists: s.exists, data: () => s.data() })),
           () => rest(p).then(j => j ? (data => ({ exists: true, data: () => data }))(decF(j.fields)) : { exists: false, data: () => undefined })),
         set: d => either(() => fs.doc(p).set(clean(d)), () => rest(p, { method: 'PATCH', body: JSON.stringify({ fields: encF(clean(d)) }) }), 10000),
         delete: () => either(() => fs.doc(p).delete(), () => rest(p, { method: 'DELETE' }), 10000),
       }),
-      collection: p => (p = ns(p), {
+      collection: p => (p = PFX + p, {
         onSnapshot: (next, err) => {
           let live = false, stop = false;
           const off = fs.collection(p).onSnapshot(s => { live = true; next({ docs: s.docs.map(d => ({ id: d.id, data: () => d.data() })) }); }, e => { if (live || (e && e.code === 'permission-denied')) { stop = true; err && err(e); } });
