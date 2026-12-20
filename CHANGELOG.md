@@ -20,6 +20,12 @@ A version with no student bullets (for example a quiet fix) does not pop up "Wha
 
 Versions before 2.1 were numbered afterwards from the project history.
 
+## 2.13.2 (2026-12-20)
+
+### Teacher
+
+- The AI tutor worker no longer needs an npm package, so `worker/src/index.js` can be pasted straight into the Cloudflare dashboard editor (Edit code) when `wrangler deploy` is not available.
+
 ## 2.13.1 (2026-12-20)
 
 - Qadam has a new, shorter address: **qadam-sat.github.io**. Old links and home-screen icons still work and open the new address.
