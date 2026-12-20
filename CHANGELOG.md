@@ -20,6 +20,12 @@ A version with no student bullets (for example a quiet fix) does not pop up "Wha
 
 Versions before 2.1 were numbered afterwards from the project history.
 
+## 2.13.3 (2026-12-20)
+
+### Teacher
+
+- Qadam English's Class tab is now a list of the students doing English lessons, not only placement results. Each row shows their level, latest lesson and score, lessons passed, average, unit tests, words and last active day. Sort by recent, name, level or lessons, and tap a row to see every lesson's best score, their placement and Set level.
+
 ## 2.13.2 (2026-12-20)
 
 ### Teacher
