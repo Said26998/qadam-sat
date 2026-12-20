@@ -5,7 +5,6 @@
 // Two providers:
 //   free (default): Cloudflare Workers AI, an open model run by Cloudflare. No API key, no card: 10,000 free "neurons" a day.
 //   paid: Claude through the Anthropic API, when MODEL is a claude-* id and the ANTHROPIC_API_KEY secret is set.
-import Anthropic from '@anthropic-ai/sdk';
 
 const SYSTEM = `You are a patient tutor for the digital SAT Reading and Writing section. Your students are teenagers in Uzbekistan who are learning English.
 
@@ -176,14 +175,22 @@ async function askWorkersAI(env, model, system, user, maxTokens = 900, check = x
 
 // Paid: Claude.
 async function askClaude(env, model, system, user, maxTokens = 4000, check = x => x) {
-  const client = new Anthropic({ apiKey: env.ANTHROPIC_API_KEY });
-  const msg = await client.beta.messages.create({
-    model, max_tokens: Math.max(4000, maxTokens * 2),
-    betas: ['server-side-fallback-2026-07-01'], fallbacks: 'default',
-    output_config: { effort: 'low' },
-    system,
-    messages: [{ role: 'user', content: user }],
+  // Plain fetch (no npm package), so this file also works when pasted into the Cloudflare dashboard editor.
+  const r = await fetch('https://api.anthropic.com/v1/messages', {
+    method: 'POST',
+    headers: {
+      'content-type': 'application/json', 'x-api-key': env.ANTHROPIC_API_KEY,
+      'anthropic-version': '2023-06-01', 'anthropic-beta': 'server-side-fallback-2026-07-01',
+    },
+    body: JSON.stringify({
+      model, max_tokens: Math.max(4000, maxTokens * 2), fallbacks: 'default',
+      output_config: { effort: 'low' },
+      system,
+      messages: [{ role: 'user', content: user }],
+    }),
   });
+  const msg = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error('claude ' + r.status + ': ' + ((msg.error && msg.error.message) || ''));
   if (msg.stop_reason === 'refusal') throw new Error('refusal');
   const out = check(msg.content.filter(c => c.type === 'text').map(c => c.text).join('\n').trim());
   if (!out) throw new Error('answer not in the expected form');
