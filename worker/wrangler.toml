@@ -9,7 +9,7 @@ binding = "AI"
 
 [vars]
 FIREBASE_PROJECT_ID = "qadam-sat"
-ALLOWED_ORIGINS = "https://said26998.github.io,capacitor://localhost,https://localhost"
+ALLOWED_ORIGINS = "https://qadam-sat.github.io,https://said26998.github.io,capacitor://localhost,https://localhost"
 # AI explanations per student per day (explanations already saved do not count).
 DAILY_LIMIT = "10"
 # IELTS Writing and Speaking feedback per student per day (longer answers, so a separate, smaller limit).

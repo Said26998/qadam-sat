@@ -20,6 +20,15 @@ A version with no student bullets (for example a quiet fix) does not pop up "Wha
 
 Versions before 2.1 were numbered afterwards from the project history.
 
+## 2.13.1 (2026-12-20)
+
+- Qadam has a new, shorter address: **qadam-sat.github.io**. Old links and home-screen icons still work and open the new address.
+- The first time you open the new address, sign in once more with the same email or username. Your progress, streak and XP are saved in your account, so nothing is lost. Your theme and other device settings start fresh.
+
+### Teacher
+
+- The site moved from `said26998.github.io/qadam-sat/` to `qadam-sat.github.io` (repository `qadam-sat/qadam-sat.github.io`). Firebase Auth needs `qadam-sat.github.io` in Authorized domains, and the AI tutor worker needs redeploying so it accepts the new address. The `old-address/` folder holds the forwarding site for the old address.
+
 ## 2.13.0 (2026-12-19)
 
 - Mock tests now have a **Pause** button next to the clock. If something urgent comes up, tap Pause: the clock stops and the questions are hidden until you tap Resume. Your answers stay saved, even if you close the app.
