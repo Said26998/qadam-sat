@@ -8,12 +8,12 @@ The site is plain files (no build step). Students sign in with Google or email; 
 3. **Build > Firestore Database > Create database**. Choose a location (for Tashkent, `eur3 (europe-west)` is a good choice) and **production mode**.
 4. In Firestore, open the **Rules** tab, replace everything with the contents of `firestore.rules`, put the teacher's Google email in place of `teacher-email@gmail.com` (lower case), and click **Publish**. The teacher is whoever these rules allow to read all students, so the email never appears in the website's code.
 5. Click the gear icon > **Project settings** > *Your apps* > the **Web** icon (`</>`). Register an app called `Qadam` (no Firebase Hosting needed). Copy the `firebaseConfig` values into `config.js`,.
-6. **Authentication > Settings > Authorized domains > Add domain**: add the site's address, e.g. `said26998.github.io`.
+6. **Authentication > Settings > Authorized domains > Add domain**: add the site's address, `qadam-sat.github.io`.
 
 ## 2. Hosting on GitHub Pages
 1. Put these files in a **public** GitHub repository (Pages on a private repo needs a paid plan).
 2. Repository **Settings > Pages**: Source = *Deploy from a branch*, branch `main`, folder `/ (root)`.
-3. The site appears at `https://<username>.github.io/<repo>/` within a minute or two.
+3. The site appears within a minute or two. Qadam's repository is named `qadam-sat.github.io` in the free `qadam-sat` organization, so it is served at `https://qadam-sat.github.io/` (a repository named `<name>.github.io` is served at the root; any other name is served at `https://<owner>.github.io/<repo>/`).
 
 ## 3. Students
 - Send them the link (or a QR code). They tap **Continue with Google**, or create an account with their name, email and a password.
