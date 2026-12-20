@@ -20,6 +20,12 @@ A version with no student bullets (for example a quiet fix) does not pop up "Wha
 
 Versions before 2.1 were numbered afterwards from the project history.
 
+## 2.13.3 (2026-12-20)
+
+### Teacher
+
+- Qadam English's Class tab now lists every student with a Qadam account (SAT, IELTS, or a login you created), not only those who took the placement test. Each row shows their English level, placement result, lessons, unit tests, words and last active day; students who haven't opened Qadam English yet show "Not started". Sort by name, recent, level or lessons, and tap a row for placement details and Set level (a level set before they start is applied when they first open English).
+
 ## 2.13.2 (2026-12-20)
 
 ### Teacher

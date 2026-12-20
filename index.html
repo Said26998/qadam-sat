@@ -7222,7 +7222,7 @@ const I = {
 const EXAM=window.QADAM_EXAM==='ielts'?'ielts':'sat', XN=EXAM==='ielts'?'IELTS':'SAT';
 const IE=EXAM==='ielts', MOCK_ON=!IE;
 /* App version and release notes: filled in by build.py from CHANGELOG.md (newest first: [version, date, [bullets]]). */
-const APP_VERSION="2.13.2", CHANGES=[["2.13.1", "2026-12-20", ["Qadam has a new, shorter address: **qadam-sat.github.io**. Old links and home-screen icons still work and open the new address.", "The first time you open the new address, sign in once more with the same email or username. Your progress, streak and XP are saved in your account, so nothing is lost. Your theme and other device settings start fresh."]], ["2.13.0", "2026-12-19", ["Mock tests now have a **Pause** button next to the clock. If something urgent comes up, tap Pause: the clock stops and the questions are hidden until you tap Resume. Your answers stay saved, even if you close the app.", "On the real test the clock never stops, so use Pause only for emergencies. Your mock result shows how often and how long you paused, and paused time is not counted.", "Works in the SAT mock test and in the IELTS mock test. In IELTS Listening, pausing during a recording stops it, and that part plays again from the start when you resume."]]];
+const APP_VERSION="2.13.3", CHANGES=[["2.13.1", "2026-12-20", ["Qadam has a new, shorter address: **qadam-sat.github.io**. Old links and home-screen icons still work and open the new address.", "The first time you open the new address, sign in once more with the same email or username. Your progress, streak and XP are saved in your account, so nothing is lost. Your theme and other device settings start fresh."]], ["2.13.0", "2026-12-19", ["Mock tests now have a **Pause** button next to the clock. If something urgent comes up, tap Pause: the clock stops and the questions are hidden until you tap Resume. Your answers stay saved, even if you close the app.", "On the real test the clock never stops, so use Pause only for emergencies. Your mock result shows how often and how long you paused, and paused time is not counted.", "Works in the SAT mock test and in the IELTS mock test. In IELTS Listening, pausing during a recording stops it, and that part plays again from the start when you resume."]]];
 const vShort=v=>String(v).replace(/\.0$/,'');
 const COURSE_URL={sat:EXAM==='ielts'?'../?sat':'./', ielts:EXAM==='ielts'?'./':'ielts/', english:EXAM==='ielts'?'../english/':'english/'};
 function courseSeg(){ return `<nav class="course" aria-label="Course">${[['sat','SAT'],['ielts','IELTS'],['english','English']].map(([k,l])=>`<a href="${COURSE_URL[k]}"${k===EXAM?' aria-current="page"':''}>${l}</a>`).join('')}</nav>`; }
@@ -9439,6 +9439,6 @@ connect();
 try{ if(window.top===window && location.protocol==='https:' && !/claude\.ai|claudeusercontent/.test(location.host)){ const l=document.createElement('link'); l.rel='manifest'; const up=IE?'../':''; l.href=up+'manifest.webmanifest'; document.head.appendChild(l); if('serviceWorker' in navigator) navigator.serviceWorker.register(up+'sw.js').catch(()=>{}); } }catch(e){}
 };
 </script>
-<script defer src="boot.js?v=2c679c67"></script>
+<script defer src="boot.js?v=e4d780de"></script>
 </body>
 </html>

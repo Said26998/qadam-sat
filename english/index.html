@@ -686,6 +686,12 @@ textarea.field{min-height:200px;resize:vertical;font-family:var(--f-read);font-s
 .stu details summary{cursor:pointer;font-weight:700;color:var(--cobalt);font-size:14px}
 .stu details p{font-family:var(--f-read);font-size:16px;line-height:1.5;margin-top:6px;white-space:pre-wrap}
 .srow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.etbl{overflow-x:auto;margin:0 -4px}
+.eroster{width:100%;border-collapse:collapse;font-size:14px}
+.eroster th{text-align:left;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);padding:6px 8px;border-bottom:2px solid var(--line);white-space:nowrap}
+.eroster td{padding:9px 8px;border-bottom:1px solid var(--line);white-space:nowrap;vertical-align:middle}
+.eroster tr.click{cursor:pointer}.eroster tr.click:hover td,.eroster tr.click:focus td{background:var(--sunk)}
+.eroster tr.det td{white-space:normal;background:var(--sunk)}
 select.field{width:auto;padding:8px 10px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 </style>
@@ -780,7 +786,7 @@ const I = {
   cards:'<svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><rect x="6" y="3" width="13" height="16" rx="2"/><path d="M3.5 7v12.5A1.5 1.5 0 0 0 5 21h10"/></g></svg>',
   play:'<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5.5v13l10.5-6.5z"/></svg>',
 };
-const APP_VERSION="2.13.2", CHANGES=[["2.13.1", "2026-12-20", ["Qadam has a new, shorter address: **qadam-sat.github.io**. Old links and home-screen icons still work and open the new address.", "The first time you open the new address, sign in once more with the same email or username. Your progress, streak and XP are saved in your account, so nothing is lost. Your theme and other device settings start fresh."]], ["2.13.0", "2026-12-19", ["Mock tests now have a **Pause** button next to the clock. If something urgent comes up, tap Pause: the clock stops and the questions are hidden until you tap Resume. Your answers stay saved, even if you close the app.", "On the real test the clock never stops, so use Pause only for emergencies. Your mock result shows how often and how long you paused, and paused time is not counted.", "Works in the SAT mock test and in the IELTS mock test. In IELTS Listening, pausing during a recording stops it, and that part plays again from the start when you resume."]]];
+const APP_VERSION="2.13.3", CHANGES=[["2.13.1", "2026-12-20", ["Qadam has a new, shorter address: **qadam-sat.github.io**. Old links and home-screen icons still work and open the new address.", "The first time you open the new address, sign in once more with the same email or username. Your progress, streak and XP are saved in your account, so nothing is lost. Your theme and other device settings start fresh."]], ["2.13.0", "2026-12-19", ["Mock tests now have a **Pause** button next to the clock. If something urgent comes up, tap Pause: the clock stops and the questions are hidden until you tap Resume. Your answers stay saved, even if you close the app.", "On the real test the clock never stops, so use Pause only for emergencies. Your mock result shows how often and how long you paused, and paused time is not counted.", "Works in the SAT mock test and in the IELTS mock test. In IELTS Listening, pausing during a recording stops it, and that part plays again from the start when you resume."]]];
 const $=id=>document.getElementById(id);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 // A very small Markdown: **bold**, *italic*, "- " bullet lists, blank line = new paragraph.
@@ -1197,29 +1203,56 @@ function setActs(lv){
     return `<button class="act${d?' done':''}${open?'':' locked'}" data-set="${x.id}" data-slv="${lv}"${open?'':' disabled'} style="${tone(lv)}"><span class="ai">${d?I.check:open?I.cards:I.lock}</span><span class="at"><b>${esc(x.title)}</b><small>${x.n} words${d?' · done · best '+pc(r.best):r.attempts?' · best so far '+pc(r.best):open?'':' · reach '+lv+' to open'}</small></span></button>`; }).join('');
 }
 
-/* ---------- teacher: class (placement results and level changes; the full dashboard comes in M5) ---------- */
-const stuName=d=>{ const p=d.profile||{}; return p.name||p.username||p.email||'Student'; };
+/* ---------- teacher: class ----------
+   Everyone who has signed in to Qadam (SAT or IELTS) or has a login from the teacher is listed, with their General English
+   progress next to their name. Students who haven't opened Qadam English yet show "Not started". Tap a row for the details. */
+let CLASS_AT=0, CSORT='name', COPEN=null;
+const stuName=d=>{ const p=d.profile||{}, s=d.summary||{}; return p.name||s.nick||p.username||p.email||d.loginName||'Student'; };
 async function loadClass(){
-  try{ const [s,r]=await Promise.all([DB.collection('students').get(), DB.collection('reviews').get().catch(()=>({docs:[]}))]);
-    CLASS=s.docs.map(d=>Object.assign({id:d.id},d.data())); REVIEWS=Object.fromEntries(r.docs.map(d=>[d.id,d.data()])); CLASS_ERR=''; }
+  const all=p=>DB.collection(p).get().then(s=>s.docs.map(d=>Object.assign({id:d.id},d.data())),()=>[]);
+  try{ const [e,r,sat,ie,lg]=await Promise.all([DB.collection('students').get(), DB.collection('reviews').get().catch(()=>({docs:[]})), all('/students'), all('/ielts_students'), all('/logins')]);
+    const by={};
+    const add=(id,base)=>{ if(!id||id===UID) return; const c=by[id]||(by[id]={id}); if(base.profile&&!c.profile) c.profile=base.profile; if(base.summary&&base.summary.nick&&!c.nick) c.nick=base.summary.nick; if(base.loginName&&!c.loginName) c.loginName=base.loginName; if(base.seen&&base.seen>(c.seen||0)) c.seen=base.seen; };
+    sat.concat(ie).forEach(d=>add(d.id,{profile:d.profile,summary:d.summary,seen:d.updatedAt||0}));
+    lg.forEach(d=>add(d.uid,{loginName:d.name||d.id}));
+    e.docs.forEach(d=>{ const x=d.data(); if(d.id===UID) return; add(d.id,{}); Object.assign(by[d.id],{eng:true,state:x.state,summary:x.summary,updatedAt:x.updatedAt}); if(x.profile) by[d.id].profile=x.profile; });
+    CLASS=Object.values(by).map(c=>{ if(!c.profile&&c.nick) c.profile={name:c.nick}; return c; });
+    REVIEWS=Object.fromEntries(r.docs.map(d=>[d.id,d.data()])); CLASS_ERR=''; CLASS_AT=Date.now(); }
   catch(e){ CLASS_ERR=(e&&e.code)||'error'; }
   if(TAB==='class'&&LS.hidden) render();
 }
+const agoDay=k=>{ if(!k) return '–'; const t=dkey(); if(k===t) return 'today'; const d=Math.round((new Date(t)-new Date(k))/DAY); return d===1?'yesterday':d>0&&d<60?d+' days ago':fmtDate(new Date(k).getTime()); };
+function stuDetail(d){
+  const st=d.state||{}, pl=st.placement, ls=st.levelSet||{}, rv=REVIEWS[d.id]||{}, sm=d.summary||{};
+  const waiting=rv.level&&(rv.levelAt||0)>(ls.at||0), cur=st.level||'A2', w=(st.subs||[]).filter(x=>x.kind==='placement').pop();
+  const by=!d.eng?'not started Qadam English yet':ls.by==='placement'?'placement test':ls.by==='teacher'?'set by you':ls.by==='exit'?'exit test':ls.by==='self'?'student chose it (no lessons at their level yet)':'not placed yet';
+  return `<div class="stu" style="padding:4px 2px 8px">
+    <p class="muted">Level from: ${by}${pl?` · placement ${esc(pl.level)} on ${fmtDate(pl.at)}`:''}</p>
+    ${pl&&pl.per?`<p>${LEVELS.filter(l=>pl.per[l.id]).map(l=>`${l.id} ${pc(pl.per[l.id].ok/pl.per[l.id].n)} (${pl.per[l.id].n})`).join(' · ')}</p>`:''}
+    ${d.eng?`<p class="muted">${sm.lessonsDone||0} lessons · ${sm.unitsPassed||0} unit test${sm.unitsPassed===1?'':'s'} passed${sm.avg!=null?' · average '+sm.avg+'%':''}${sm.words?' · '+sm.words+' words':''}${sm.pendingWriting?' · '+sm.pendingWriting+' writing to check':''}</p>`:''}
+    ${w?`<details><summary>Placement writing (${w.words} words)</summary><p>${esc(w.text)}</p></details>`:''}
+    <div class="srow"><label class="sr" for="lv-${esc(d.id)}">Level for ${esc(stuName(d))}</label><select class="field" id="lv-${esc(d.id)}" data-uid="${esc(d.id)}">${LEVELS.map(l=>`<option${l.id===(waiting?rv.level:cur)?' selected':''}>${l.id}</option>`).join('')}</select><button class="btn sm" data-set="${esc(d.id)}">Set level</button></div>
+    <p class="muted" data-msg="${esc(d.id)}" role="status">${waiting?'Moves to '+esc(rv.level)+' the next time they open Qadam English.':''}</p></div>`;
+}
 function vClass(){
-  if(!CLASS){ view.innerHTML=`<div class="wrap stack"><h1 style="font-size:28px">Class</h1><p class="muted">${CLASS_ERR?'Could not load the class ('+esc(CLASS_ERR)+'). Paste the new database rules in Firebase, then reload.':'Loading…'}</p></div>`; return; }
-  const list=CLASS.slice().sort((a,b)=>stuName(a).localeCompare(stuName(b)));
-  view.innerHTML=`<div class="wrap stack"><h1 style="font-size:28px">Class</h1><p class="muted" style="margin:0">Placement results and levels. A level you set here reaches the student the next time they open Qadam English.</p>`+
-  (list.map(d=>{ const st=d.state||{}, pl=st.placement, ls=st.levelSet||{}, rv=REVIEWS[d.id]||{}, sm=d.summary||{};
-    const waiting=rv.level&&(rv.levelAt||0)>(ls.at||0), cur=st.level||'A2', w=(st.subs||[]).filter(x=>x.kind==='placement').pop();
-    const by=ls.by==='placement'?'placement test':ls.by==='teacher'?'set by you':ls.by==='exit'?'exit test':ls.by==='self'?'student chose it (no lessons at their level yet)':'not placed yet';
-    return `<section class="card stu"><h2>${esc(stuName(d))} <span class="pill">${esc(cur)}</span>${waiting?`<span class="pill good">→ ${esc(rv.level)} next time</span>`:''}</h2>
-      <p class="muted">Level from: ${by}${pl?` · placement ${esc(pl.level)} on ${fmtDate(pl.at)}`:''}</p>
-      ${pl&&pl.per?`<p>${LEVELS.filter(l=>pl.per[l.id]).map(l=>`${l.id} ${pc(pl.per[l.id].ok/pl.per[l.id].n)} (${pl.per[l.id].n})`).join(' · ')}</p>`:''}
-      <p class="muted">${sm.lessonsDone||0} lessons · ${sm.unitsPassed||0} unit test${sm.unitsPassed===1?'':'s'} passed${sm.words?' · '+sm.words+' words':''}${sm.lastDay?' · last active '+esc(sm.lastDay):''}</p>
-      ${w?`<details><summary>Placement writing (${w.words} words)</summary><p>${esc(w.text)}</p></details>`:''}
-      <div class="srow"><label class="sr" for="lv-${esc(d.id)}">Level for ${esc(stuName(d))}</label><select class="field" id="lv-${esc(d.id)}" data-uid="${esc(d.id)}">${LEVELS.map(l=>`<option${l.id===(waiting?rv.level:cur)?' selected':''}>${l.id}</option>`).join('')}</select><button class="btn sm" data-set="${esc(d.id)}">Set level</button></div>
-      <p class="muted" data-msg="${esc(d.id)}" role="status"></p></section>`; }).join('')||'<p class="muted">No students have opened Qadam English yet.</p>')+`</div>`;
-  view.querySelectorAll('[data-set]').forEach(b=>b.onclick=()=>{ const id=b.dataset.set; setLevel(id,view.querySelector(`select[data-uid="${CSS.escape(id)}"]`).value,view.querySelector(`[data-msg="${CSS.escape(id)}"]`)); });
+  if(!CLASS){ view.innerHTML=`<div class="wrap stack"><h1 style="font-size:28px">Class</h1><p class="muted">${CLASS_ERR?'Could not load the class ('+esc(CLASS_ERR)+'). Paste the new database rules in Firebase, then reload.':'Loading your students…'}</p></div>`; return; }
+  if(Date.now()-CLASS_AT>60000){ CLASS_AT=Date.now(); loadClass(); }
+  const t=dkey(), rank=Object.fromEntries(LEVELS.map((l,i)=>[l.id,i]));
+  const rows=CLASS.map(d=>{ const st=d.state||{}, sm=d.summary||{}, rv=REVIEWS[d.id]||{}, ls=st.levelSet||{};
+    return {d, name:stuName(d), eng:!!d.eng, lv:d.eng?(st.level||'A2'):null, next:rv.level&&(rv.levelAt||0)>(ls.at||0)?rv.level:null, placed:!!st.placement, pl:st.placement, sm, last:d.eng?sm.lastDay||'':''}; });
+  const sorters={name:(a,b)=>a.name.localeCompare(b.name), active:(a,b)=>(b.last||'').localeCompare(a.last||'')||a.name.localeCompare(b.name), level:(a,b)=>((b.lv?rank[b.lv]:-1)-(a.lv?rank[a.lv]:-1))||a.name.localeCompare(b.name), lessons:(a,b)=>((b.sm.lessonsDone||0)-(a.sm.lessonsDone||0))||a.name.localeCompare(b.name)};
+  rows.sort(sorters[CSORT]||sorters.name);
+  const started=rows.filter(r=>r.eng).length, placed=rows.filter(r=>r.placed).length, today=rows.filter(r=>r.last===t).length;
+  const tile=(n,l)=>`<div class="card" style="padding:12px 14px;flex:1 1 120px"><b style="font-family:var(--f-disp);font-size:26px">${n}</b><p class="muted" style="margin:0;font-size:13px">${l}</p></div>`;
+  view.innerHTML=`<div class="wrap stack"><div><h1 style="font-size:28px">Class</h1><p class="muted" style="margin:4px 0 0">Every student with a Qadam account, and how far they are in General English. Tap a name for placement details or to set their level. Only you can see this tab.</p></div>
+   <div style="display:flex;gap:10px;flex-wrap:wrap">${tile(rows.length,'students')}${tile(started,'started English')}${tile(placed,'took the placement test')}${tile(today,'practised today')}</div>
+   <div class="card"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px"><h2 style="margin:0">Students</h2><div class="srow" id="cSort">${[['name','Name'],['active','Recent'],['level','Level'],['lessons','Lessons']].map(([k,l])=>`<button class="btn sm${CSORT===k?'':' ghost'}" data-s="${k}" aria-pressed="${CSORT===k}">${l}</button>`).join('')}</div></div>
+   ${rows.length?`<div class="etbl"><table class="eroster"><thead><tr><th>Student</th><th>Level</th><th>Placement</th><th>Lessons</th><th>Unit tests</th><th>Words</th><th>Last active</th></tr></thead><tbody>${rows.map(r=>`<tr class="click" data-st="${esc(r.d.id)}" tabindex="0" aria-expanded="${COPEN===r.d.id}"><td><b>${esc(r.name)}</b></td><td>${r.lv?`<span class="pill">${esc(r.lv)}</span>`:'<span class="muted">Not started</span>'}${r.next?` <span class="pill good">→ ${esc(r.next)}</span>`:''}</td><td>${r.pl?`${esc(r.pl.level)} · ${fmtDate(r.pl.at)}`:'–'}</td><td>${r.eng?r.sm.lessonsDone||0:'–'}</td><td>${r.eng?r.sm.unitsPassed||0:'–'}</td><td>${r.eng?r.sm.words||0:'–'}</td><td>${r.eng?agoDay(r.last):'–'}</td></tr>${COPEN===r.d.id?`<tr class="det"><td colspan="7">${stuDetail(r.d)}</td></tr>`:''}`).join('')}</tbody></table></div>`:'<p class="muted">No students have signed in to Qadam yet. Share the link with your class; each student appears here after they sign in.</p>'}
+   </div></div>`;
+  view.querySelectorAll('#cSort [data-s]').forEach(b=>b.onclick=()=>{ CSORT=b.dataset.s; vClass(); });
+  view.querySelectorAll('tr[data-st]').forEach(tr=>{ const go=()=>{ COPEN=COPEN===tr.dataset.st?null:tr.dataset.st; vClass(); }; tr.onclick=go; tr.onkeydown=e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); go(); } }; });
+  view.querySelectorAll('button[data-set]').forEach(b=>b.onclick=e=>{ e.stopPropagation(); const id=b.dataset.set; setLevel(id,view.querySelector(`select[data-uid="${CSS.escape(id)}"]`).value,view.querySelector(`[data-msg="${CSS.escape(id)}"]`)); });
+  view.querySelectorAll('tr.det select').forEach(x=>x.onclick=e=>e.stopPropagation());
 }
 async function setLevel(uid,lv,msg){
   msg.textContent='Saving…';
@@ -1558,6 +1591,6 @@ render();
 })();
 };
 </script>
-<script defer src="../boot.js?v=2c679c67"></script>
+<script defer src="../boot.js?v=e4d780de"></script>
 </body>
 </html>
