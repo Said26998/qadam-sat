@@ -260,6 +260,12 @@ function carryOver(){ LEVELS.forEach(l=>l.units.forEach(u=>{ if(!u.was) return;
   const p=u.was+'/test/'; Object.keys(S.items).forEach(k=>{ if(k.startsWith(p)){ const n=u.id+'/test/'+k.slice(p.length); if(!S.items[n]) S.items[n]=S.items[k]; } }); })); }
 carryOver();
 let DB=null, USER=null, UID=null, OWNER=false, SYNC='local', writing=false, again=false, retryT=0;
+// Nothing is written online until this device has read the account's online progress (LOADED), so an empty
+// start-up state on a new device or address can never replace real progress. The copy with more progress wins.
+let LOADED=false;
+const progKey=s=>s?[Object.values(s.lessons||{}).filter(x=>x&&x.done).length, Object.keys(s.items||{}).length, Object.keys(s.cards||{}).length, s.updatedAt||0]:[-1];
+const ahead=(a,b)=>{ const x=progKey(a), y=progKey(b); for(let i=0;i<x.length;i++){ if((x[i]||0)!==(y[i]||0)) return (x[i]||0)>(y[i]||0); } return false; };
+function mergeIn(base,o){ if(!o) return base; ['lessons','units','levels','items','tags','cards','sets'].forEach(k=>{ if(o[k]&&typeof o[k]==='object'&&!Array.isArray(o[k])) base[k]=Object.assign({},o[k],base[k]||{}); }); return base; }
 function saveLocal(){ try{ localStorage.setItem(KEY,JSON.stringify(S)); }catch(e){} }
 function save(){ S.updatedAt=Date.now(); S.lastDay=dkey(); saveLocal(); push(); }
 function summary(){
@@ -270,7 +276,7 @@ function summary(){
 }
 // Answers are kept in this browser first; if saving online fails (no signal mid-lesson), it tries again later.
 async function push(){
-  if(!DB||!UID) return; if(writing){ again=true; return; } writing=true; clearTimeout(retryT);
+  if(!DB||!UID||!LOADED) return; if(writing){ again=true; return; } writing=true; clearTimeout(retryT);
   try{ const doc={summary:summary(), state:S, updatedAt:S.updatedAt}; if(window.QADAM_PROFILE) doc.profile=window.QADAM_PROFILE; await DB.doc('students/'+UID).set(doc); SYNC='ok'; }
   catch(e){ SYNC='err'; retryT=setTimeout(push,30000); }
   writing=false; if(again){ again=false; push(); }
@@ -943,10 +949,16 @@ render();
   window.QADAM_TEACHER_UPDATE=()=>{ if(TAB==='me'&&LS.hidden) vMe(); };
   window.QADAM_TEACHER_FOUND=()=>{ if(OWNER) return; OWNER=true; loadClass(); if(LS.hidden) render(); else renderNav(); };
   USER.isOwner().then(ok=>{ if(ok) window.QADAM_TEACHER_FOUND(); },()=>{});
-  try{ const snap=await DB.doc('students/'+UID).get(), d=snap.exists?snap.data():null;
-    if(d&&d.state&&(d.state.updatedAt||0)>(S.updatedAt||0)){ S=Object.assign(fresh(),d.state); if(!LV[S.level]) S.level='A2'; carryOver(); syncCards(); saveLocal(); SYNC='ok'; }
-    else if(S.updatedAt) push(); else SYNC='ok';
-  }catch(e){ SYNC='err'; }
+  // Keep the copy with the most progress: this device's, the online one, or one carried over from the old website address.
+  const syncIn=async()=>{ try{ await (window.QADAM_RESCUE||Promise.resolve()); }catch(e){}
+    const snap=await DB.doc('students/'+UID).get(), d=snap.exists?snap.data():null, cloud=d&&d.state?JSON.parse(JSON.stringify(d.state)):null;
+    let rescued=null; try{ const r=localStorage.getItem('qadam-rescue:'+KEY); if(r) rescued=JSON.parse(r); }catch(e){}
+    const cands=[S,cloud,rescued].filter(Boolean); let best=cands[0]; cands.forEach(c=>{ if(ahead(c,best)) best=c; });
+    const next=Object.assign(fresh(),JSON.parse(JSON.stringify(best))); cands.forEach(c=>{ if(c!==best) mergeIn(next,c); });
+    const same=cloud&&JSON.stringify(next)===JSON.stringify(Object.assign(fresh(),cloud));
+    S=next; if(!LV[S.level]) S.level='A2'; carryOver(); syncCards(); LOADED=true;
+    if(same){ saveLocal(); SYNC='ok'; } else if(cloud||S.updatedAt){ S.updatedAt=Date.now(); saveLocal(); push(); } else SYNC='ok'; };
+  for(let i=0;;i++){ try{ await syncIn(); break; }catch(e){ SYNC='err'; if(TAB==='me'&&LS.hidden) render(); await new Promise(r=>setTimeout(r,Math.min(60000,5000*(i+1)))); } }
   // A level the teacher set in the Class tab (english_reviews/{uid}) wins if it is newer than the student's own.
   try{ const r=await DB.doc('reviews/'+UID).get(), d=r.exists?r.data():null;
     if(d&&d.level&&LV[d.level]&&(d.levelAt||0)>((S.levelSet||{}).at||0)){ S.level=d.level; S.levelSet={by:'teacher',at:d.levelAt}; save(); } }catch(e){}

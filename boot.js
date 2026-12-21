@@ -5,6 +5,31 @@
   const cfg = window.QADAM_CONFIG || {};
   const $ = id => document.getElementById(id);
   const PFX = window.QADAM_EXAM === 'ielts' ? 'ielts_' : window.QADAM_EXAM === 'english' ? 'english_' : '';
+  // Progress carried over from the old address. Saved progress lives in each website's own browser storage, and the old
+  // address (said26998.github.io/qadam-sat/) is a different website, so its forwarding page packs this browser's Qadam
+  // progress into the link (#qadam-carry=..., after the #, so it never reaches any server). Unpack it here, keep it under
+  // "qadam-rescue:<old key>", and put the address back as it was. The app compares it with the account's online progress
+  // once the student has signed in (see connect() in app.html), and keeps whichever has more.
+  window.QADAM_RESCUE = (async () => {
+    const m = /(?:^#|&)qadam-carry=([^&]*)(?:&h=(.*))?$/.exec(location.hash);
+    if (!m) return;
+    try { history.replaceState(history.state, '', location.pathname + location.search + (m[2] ? decodeURIComponent(m[2]) : '')); } catch (e) {}
+    try {
+      const b64 = m[1].slice(2).replace(/-/g, '+').replace(/_/g, '/');
+      const bin = Uint8Array.from(atob(b64), c => c.charCodeAt(0));
+      const text = m[1][0] === 'z'
+        ? await new Response(new Blob([bin]).stream().pipeThrough(new DecompressionStream('gzip'))).text()
+        : new TextDecoder().decode(bin);
+      const got = JSON.parse(text) || {};
+      for (const k in got) {
+        if (!/^qadam-(sat|ielts|english)-v1-[\w-]+$|^qadam-ielts-ws-[\w-]+$/.test(k) || typeof got[k] !== 'string') continue;
+        const rk = 'qadam-rescue:' + k;
+        // Keep the newer copy if this browser was already carried over once before.
+        let keep = false; try { keep = (JSON.parse(localStorage.getItem(rk) || '{}').updatedAt || 0) > (JSON.parse(got[k]).updatedAt || 0); } catch (e) {}
+        if (!keep) try { localStorage.setItem(rk, got[k]); } catch (e) {}
+      }
+    } catch (e) {}
+  })();
   const msg = (t, bad) => { const m = $('gMsg'); m.textContent = t || ''; m.className = 'gmsg' + (bad ? ' bad' : ''); };
   // sw.js opens the app from the offline copy straight away and looks for a newer version in the background. When it finds
   // one it says so here, and a small bar offers to reload (no surprise reload in the middle of a lesson).
