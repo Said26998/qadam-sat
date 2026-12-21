@@ -20,6 +20,16 @@ A version with no student bullets (for example a quiet fix) does not pop up "Wha
 
 Versions before 2.1 were numbered afterwards from the project history.
 
+## 2.14.0 (2026-12-21)
+
+- Fixed a bug that could replace your progress with a fresh start when you opened Qadam at the new address or on a new phone.
+- Lost your progress after the move? On the phone or computer you used before, open the old link said26998.github.io/qadam-sat in the same browser and sign in. Qadam brings back what was saved there.
+
+### Teacher
+
+- Cause: a new device (and the new address, which browsers treat as a new website) saved its empty start-up state before reading the student's online progress, stamped it newer, and wrote it over the real progress. Now nothing is written online until the online progress has been read, and the copy with more progress (XP, then answers) wins.
+- Recovery: the old address now carries the progress saved in that browser along to the new address (after the # in the link, never sent to a server). The app keeps it if it has more progress than the online copy and adds back any lessons, days and mocks done since.
+
 ## 2.13.3 (2026-12-20)
 
 ### Teacher

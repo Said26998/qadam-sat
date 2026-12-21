@@ -786,7 +786,7 @@ const I = {
   cards:'<svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><rect x="6" y="3" width="13" height="16" rx="2"/><path d="M3.5 7v12.5A1.5 1.5 0 0 0 5 21h10"/></g></svg>',
   play:'<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5.5v13l10.5-6.5z"/></svg>',
 };
-const APP_VERSION="2.13.3", CHANGES=[["2.13.1", "2026-12-20", ["Qadam has a new, shorter address: **qadam-sat.github.io**. Old links and home-screen icons still work and open the new address.", "The first time you open the new address, sign in once more with the same email or username. Your progress, streak and XP are saved in your account, so nothing is lost. Your theme and other device settings start fresh."]], ["2.13.0", "2026-12-19", ["Mock tests now have a **Pause** button next to the clock. If something urgent comes up, tap Pause: the clock stops and the questions are hidden until you tap Resume. Your answers stay saved, even if you close the app.", "On the real test the clock never stops, so use Pause only for emergencies. Your mock result shows how often and how long you paused, and paused time is not counted.", "Works in the SAT mock test and in the IELTS mock test. In IELTS Listening, pausing during a recording stops it, and that part plays again from the start when you resume."]]];
+const APP_VERSION="2.14.0", CHANGES=[["2.14.0", "2026-12-21", ["Fixed a bug that could replace your progress with a fresh start when you opened Qadam at the new address or on a new phone.", "Lost your progress after the move? On the phone or computer you used before, open the old link said26998.github.io/qadam-sat in the same browser and sign in. Qadam brings back what was saved there."]], ["2.13.1", "2026-12-20", ["Qadam has a new, shorter address: **qadam-sat.github.io**. Old links and home-screen icons still work and open the new address.", "The first time you open the new address, sign in once more with the same email or username. Your progress, streak and XP are saved in your account, so nothing is lost. Your theme and other device settings start fresh."]]];
 const $=id=>document.getElementById(id);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 // A very small Markdown: **bold**, *italic*, "- " bullet lists, blank line = new paragraph.
@@ -893,6 +893,12 @@ function carryOver(){ LEVELS.forEach(l=>l.units.forEach(u=>{ if(!u.was) return;
   const p=u.was+'/test/'; Object.keys(S.items).forEach(k=>{ if(k.startsWith(p)){ const n=u.id+'/test/'+k.slice(p.length); if(!S.items[n]) S.items[n]=S.items[k]; } }); })); }
 carryOver();
 let DB=null, USER=null, UID=null, OWNER=false, SYNC='local', writing=false, again=false, retryT=0;
+// Nothing is written online until this device has read the account's online progress (LOADED), so an empty
+// start-up state on a new device or address can never replace real progress. The copy with more progress wins.
+let LOADED=false;
+const progKey=s=>s?[Object.values(s.lessons||{}).filter(x=>x&&x.done).length, Object.keys(s.items||{}).length, Object.keys(s.cards||{}).length, s.updatedAt||0]:[-1];
+const ahead=(a,b)=>{ const x=progKey(a), y=progKey(b); for(let i=0;i<x.length;i++){ if((x[i]||0)!==(y[i]||0)) return (x[i]||0)>(y[i]||0); } return false; };
+function mergeIn(base,o){ if(!o) return base; ['lessons','units','levels','items','tags','cards','sets'].forEach(k=>{ if(o[k]&&typeof o[k]==='object'&&!Array.isArray(o[k])) base[k]=Object.assign({},o[k],base[k]||{}); }); return base; }
 function saveLocal(){ try{ localStorage.setItem(KEY,JSON.stringify(S)); }catch(e){} }
 function save(){ S.updatedAt=Date.now(); S.lastDay=dkey(); saveLocal(); push(); }
 function summary(){
@@ -903,7 +909,7 @@ function summary(){
 }
 // Answers are kept in this browser first; if saving online fails (no signal mid-lesson), it tries again later.
 async function push(){
-  if(!DB||!UID) return; if(writing){ again=true; return; } writing=true; clearTimeout(retryT);
+  if(!DB||!UID||!LOADED) return; if(writing){ again=true; return; } writing=true; clearTimeout(retryT);
   try{ const doc={summary:summary(), state:S, updatedAt:S.updatedAt}; if(window.QADAM_PROFILE) doc.profile=window.QADAM_PROFILE; await DB.doc('students/'+UID).set(doc); SYNC='ok'; }
   catch(e){ SYNC='err'; retryT=setTimeout(push,30000); }
   writing=false; if(again){ again=false; push(); }
@@ -1576,10 +1582,16 @@ render();
   window.QADAM_TEACHER_UPDATE=()=>{ if(TAB==='me'&&LS.hidden) vMe(); };
   window.QADAM_TEACHER_FOUND=()=>{ if(OWNER) return; OWNER=true; loadClass(); if(LS.hidden) render(); else renderNav(); };
   USER.isOwner().then(ok=>{ if(ok) window.QADAM_TEACHER_FOUND(); },()=>{});
-  try{ const snap=await DB.doc('students/'+UID).get(), d=snap.exists?snap.data():null;
-    if(d&&d.state&&(d.state.updatedAt||0)>(S.updatedAt||0)){ S=Object.assign(fresh(),d.state); if(!LV[S.level]) S.level='A2'; carryOver(); syncCards(); saveLocal(); SYNC='ok'; }
-    else if(S.updatedAt) push(); else SYNC='ok';
-  }catch(e){ SYNC='err'; }
+  // Keep the copy with the most progress: this device's, the online one, or one carried over from the old website address.
+  const syncIn=async()=>{ try{ await (window.QADAM_RESCUE||Promise.resolve()); }catch(e){}
+    const snap=await DB.doc('students/'+UID).get(), d=snap.exists?snap.data():null, cloud=d&&d.state?JSON.parse(JSON.stringify(d.state)):null;
+    let rescued=null; try{ const r=localStorage.getItem('qadam-rescue:'+KEY); if(r) rescued=JSON.parse(r); }catch(e){}
+    const cands=[S,cloud,rescued].filter(Boolean); let best=cands[0]; cands.forEach(c=>{ if(ahead(c,best)) best=c; });
+    const next=Object.assign(fresh(),JSON.parse(JSON.stringify(best))); cands.forEach(c=>{ if(c!==best) mergeIn(next,c); });
+    const same=cloud&&JSON.stringify(next)===JSON.stringify(Object.assign(fresh(),cloud));
+    S=next; if(!LV[S.level]) S.level='A2'; carryOver(); syncCards(); LOADED=true;
+    if(same){ saveLocal(); SYNC='ok'; } else if(cloud||S.updatedAt){ S.updatedAt=Date.now(); saveLocal(); push(); } else SYNC='ok'; };
+  for(let i=0;;i++){ try{ await syncIn(); break; }catch(e){ SYNC='err'; if(TAB==='me'&&LS.hidden) render(); await new Promise(r=>setTimeout(r,Math.min(60000,5000*(i+1)))); } }
   // A level the teacher set in the Class tab (english_reviews/{uid}) wins if it is newer than the student's own.
   try{ const r=await DB.doc('reviews/'+UID).get(), d=r.exists?r.data():null;
     if(d&&d.level&&LV[d.level]&&(d.levelAt||0)>((S.levelSet||{}).at||0)){ S.level=d.level; S.levelSet={by:'teacher',at:d.levelAt}; save(); } }catch(e){}
@@ -1587,6 +1599,6 @@ render();
 })();
 };
 </script>
-<script defer src="../boot.js?v=2c679c67"></script>
+<script defer src="../boot.js?v=a7d7c8cb"></script>
 </body>
 </html>

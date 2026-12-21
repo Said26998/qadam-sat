@@ -7222,7 +7222,7 @@ const I = {
 const EXAM=window.QADAM_EXAM==='ielts'?'ielts':'sat', XN=EXAM==='ielts'?'IELTS':'SAT';
 const IE=EXAM==='ielts', MOCK_ON=!IE;
 /* App version and release notes: filled in by build.py from CHANGELOG.md (newest first: [version, date, [bullets]]). */
-const APP_VERSION="2.13.3", CHANGES=[["2.13.1", "2026-12-20", ["Qadam has a new, shorter address: **qadam-sat.github.io**. Old links and home-screen icons still work and open the new address.", "The first time you open the new address, sign in once more with the same email or username. Your progress, streak and XP are saved in your account, so nothing is lost. Your theme and other device settings start fresh."]], ["2.13.0", "2026-12-19", ["Mock tests now have a **Pause** button next to the clock. If something urgent comes up, tap Pause: the clock stops and the questions are hidden until you tap Resume. Your answers stay saved, even if you close the app.", "On the real test the clock never stops, so use Pause only for emergencies. Your mock result shows how often and how long you paused, and paused time is not counted.", "Works in the SAT mock test and in the IELTS mock test. In IELTS Listening, pausing during a recording stops it, and that part plays again from the start when you resume."]]];
+const APP_VERSION="2.14.0", CHANGES=[["2.14.0", "2026-12-21", ["Fixed a bug that could replace your progress with a fresh start when you opened Qadam at the new address or on a new phone.", "Lost your progress after the move? On the phone or computer you used before, open the old link said26998.github.io/qadam-sat in the same browser and sign in. Qadam brings back what was saved there."]], ["2.13.1", "2026-12-20", ["Qadam has a new, shorter address: **qadam-sat.github.io**. Old links and home-screen icons still work and open the new address.", "The first time you open the new address, sign in once more with the same email or username. Your progress, streak and XP are saved in your account, so nothing is lost. Your theme and other device settings start fresh."]]];
 const vShort=v=>String(v).replace(/\.0$/,'');
 const COURSE_URL={sat:EXAM==='ielts'?'../?sat':'./', ielts:EXAM==='ielts'?'./':'ielts/', english:EXAM==='ielts'?'../english/':'english/'};
 function courseSeg(){ return `<nav class="course" aria-label="Course">${[['sat','SAT'],['ielts','IELTS'],['english','English']].map(([k,l])=>`<a href="${COURSE_URL[k]}"${k===EXAM?' aria-current="page"':''}>${l}</a>`).join('')}</nav>`; }
@@ -7357,12 +7357,25 @@ const sfx={ good:()=>tone([[660,.12],[880,.18]]), bad:()=>tone([[220,.22,'triang
 /* ---------- shared tracking (claude.ai db) ---------- */
 let DB=null, USER=null, UID=null, OWNER=false, SYNC='local', CLASS=null, CLASS_ERR='', CLASS_NAMES={};
 let writing=false, again=false;
+// Nothing is written online until this device has read the account's online progress (LOADED). Before 2.13.4 a new
+// device (or the new website address) saved its empty start-up state first, stamped it newer, and wrote it over the
+// student's real progress. Which copy wins is now decided by progress (XP, then answers), not only by the save time.
+let LOADED=false;
+const progKey=s=>s?[s.xp||0, s.ans||0, s.updatedAt||0]:[-1];
+const ahead=(a,b)=>{ const x=progKey(a), y=progKey(b); for(let i=0;i<x.length;i++){ if((x[i]||0)!==(y[i]||0)) return (x[i]||0)>(y[i]||0); } return false; };
+// Fill in what only the other copy has: finished lessons, badges, readings, articles, unit records, and days practised.
+function mergeIn(base, o){ if(!o) return base;
+  ['lessons','badges','reads','arts','unit','mast','cards','qs'].forEach(k=>{ if(o[k]&&typeof o[k]==='object'&&!Array.isArray(o[k])) base[k]=Object.assign({}, o[k], base[k]||{}); });
+  if(o.hist){ base.hist=Object.assign({}, base.hist||{}); for(const d in o.hist) base.hist[d]=Math.max(base.hist[d]||0, o.hist[d]||0); }
+  if(Array.isArray(o.mocks)&&o.mocks.length){ const have=new Set((base.mocks||[]).map(m=>m&&m.ts)); base.mocks=(base.mocks||[]).concat(o.mocks.filter(m=>m&&m.ts&&!have.has(m.ts))).sort((a,b)=>(b.ts||0)-(a.ts||0)).slice(0,20); }
+  base.best=Math.max(base.best||0, o.best||0);
+  return base; }
 let BANK=null, ACCESS=null, BANK_MSG='';
 let LOGINS=null, LOGIN_MSG='', LOGIN_SHOW=new Set(), LFORM=null;
 function summary(){ const wk=[...Array(7)].map((_,i)=>{const d=new Date();d.setDate(d.getDate()-i);return S.hist[dkey(d)]||0}).reduce((a,b)=>a+b,0);
   return {xp:S.xp, streak:S.streak, lastDay:S.lastDay, best:S.best, weekXp:wk, lessonsDone:LESSONS.filter(l=>S.lessons[l.id]).length, lessonsTotal:LESSONS.length, vocabDone:VLESSONS.filter(l=>S.lessons[l.id]).length,
     ans:S.ans, right:S.right, secs:S.secs, words:mastered(), mistakes:S.mistakes.length, nick:S.nick||'', score:scoreShown(), sN:S.sN, dstat:S.dstat, wpm:avgWpm(), reads:Object.keys(S.reads||{}).length, grammarDone:GRAMMAR.filter(g=>S.lessons['gr-'+g.id]).length, lv:totalLv(), freeze:S.freeze||0, badges:Object.keys(S.badges||{}).length, dcN:S.dcN||0, mock:(S.mocks||[])[0]?S.mocks[0].score:null, mocks:(S.mocks||[]).length}; }
-async function push(){ if(!DB||!UID) return; if(writing){again=true;return;} writing=true;
+async function push(){ if(!DB||!UID||!LOADED) return; if(writing){again=true;return;} writing=true;
   try{ const doc={summary:summary(), state:S, updatedAt:S.updatedAt}; if(window.QADAM_PROFILE) doc.profile=window.QADAM_PROFILE; await DB.doc('students/'+UID).set(doc); SYNC='ok'; }
   catch(e){ SYNC='err'; }
   writing=false; paintSync(); pushBoard(); if(again){again=false; push();} }
@@ -7370,7 +7383,7 @@ let BOARD=null, BOARD_LAST='';
 function boardName(){ const n=String(S.nick||((window.QADAM_PROFILE||{}).name)||'').trim(); if(!n) return 'Student'; const p=n.split(/\s+/); return p.length>1 ? p[0]+' '+p[p.length-1][0].toUpperCase()+'.' : p[0]; }
 function boardDays(){ const o={}; for(let i=0;i<7;i++){ const d=new Date(); d.setDate(d.getDate()-i); const k=dkey(d); if(S.hist[k]) o[k]=S.hist[k]; } return o; }
 let OWNCHK=false; // true once the teacher check has answered; the teacher never goes on the leaderboard
-async function pushBoard(){ if(!DB||!UID||OWNER||!OWNCHK) return; const ref=DB.doc('board/'+UID);
+async function pushBoard(){ if(!DB||!UID||OWNER||!OWNCHK||!LOADED) return; const ref=DB.doc('board/'+UID);
   try{ if(S.board===false){ if(BOARD_LAST!=='off' && ref.delete){ await ref.delete(); BOARD_LAST='off'; } return; }
     const d={name:boardName(), days:boardDays(), score:scoreShown(), streak:streakNow(), lastDay:S.lastDay, xp:S.xp, dc:S.dc||null, ga:gBoardData(), lb:lbData()}; const j=JSON.stringify(d); if(j===BOARD_LAST) return; d.at=Date.now(); await ref.set(d); BOARD_LAST=j; }catch(e){} }
 function watchBoard(){ try{ DB.collection('board').onSnapshot(s=>{ BOARD=s.docs.map(d=>Object.assign({id:d.id},d.data())); if(LS.hidden && TAB==='home') vHome(); else if(LS.hidden && modal.hidden && TAB==='compete') vPlay(); renderNav(); }, ()=>{ BOARD=null; }); }catch(e){} }
@@ -7401,13 +7414,31 @@ async function connect(){
     DB = await window.claude.use('db');
     ownerP.then(ok=>{ OWNCHK=true; if(ok) window.QADAM_TEACHER_FOUND(); });
     if(!DB || !UID){ paintSync(); return; }
-    const snap = await DB.doc('students/'+UID).get();
-    if(snap.exists){ const d=snap.data(); if(d && d.state && (d.updatedAt||0) > (S.updatedAt||0)){ S = Object.assign(fresh(), JSON.parse(JSON.stringify(d.state))); save(false); render(); } else push(); SYNC='ok'; }
-    else { await push(); }
-    paintSync();
     loadBank(); watchBoard(); loadClassDoc();
     ownerP.then(ok=>{ if(!ok) pushBoard(); });
+    await syncIn();
   }catch(e){ SYNC='err'; paintSync(); }
+}
+// Read the account's online progress and keep the copy with the most progress: this device's, the online one, or one
+// carried over from the old website address (boot.js keeps it under qadam-rescue:<key>). Tries again until it works.
+async function syncIn(){
+  try{ await (window.QADAM_RESCUE||Promise.resolve()); }catch(e){}
+  let cloud=null;
+  try{ const snap=await DB.doc('students/'+UID).get(); const d=snap.exists?snap.data():null; cloud=d&&d.state?JSON.parse(JSON.stringify(d.state)):null; }
+  catch(e){ SYNC='err'; paintSync(); const again=()=>{ removeEventListener('online',again); clearTimeout(t); syncIn(); }; const t=setTimeout(again,30000); addEventListener('online',again); return; }
+  let rescued=null; try{ const r=localStorage.getItem('qadam-rescue:'+KEY); if(r) rescued=JSON.parse(r); }catch(e){}
+  if(IE) try{ const w=localStorage.getItem('qadam-rescue:'+WSKEY); if(w && !localStorage.getItem(WSKEY)) localStorage.setItem(WSKEY,w); }catch(e){}
+  const cands=[S, cloud, rescued].filter(Boolean);
+  let best=cands[0]; cands.forEach(c=>{ if(ahead(c,best)) best=c; });
+  const next=Object.assign(fresh(), JSON.parse(JSON.stringify(best)));
+  cands.forEach(c=>{ if(c!==best) mergeIn(next, c); });
+  const same=cloud && JSON.stringify(next)===JSON.stringify(Object.assign(fresh(), cloud));
+  const shown=JSON.stringify(S);
+  S=next; LOADED=true;
+  if(same){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} SYNC='ok'; pushBoard(); }
+  else save();
+  paintSync();
+  if(JSON.stringify(S)!==shown && LS.hidden) render();
 }
 // The sign-in page found teacher access late (slow connection): show the Class tab now.
 window.QADAM_TEACHER_UPDATE=()=>{ if(TAB==='me'&&LS.hidden) vMe(); };
@@ -9439,6 +9470,6 @@ connect();
 try{ if(window.top===window && location.protocol==='https:' && !/claude\.ai|claudeusercontent/.test(location.host)){ const l=document.createElement('link'); l.rel='manifest'; const up=IE?'../':''; l.href=up+'manifest.webmanifest'; document.head.appendChild(l); if('serviceWorker' in navigator) navigator.serviceWorker.register(up+'sw.js').catch(()=>{}); } }catch(e){}
 };
 </script>
-<script defer src="boot.js?v=2c679c67"></script>
+<script defer src="boot.js?v=a7d7c8cb"></script>
 </body>
 </html>
