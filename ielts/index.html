@@ -4253,7 +4253,7 @@ const I = {
 const EXAM=window.QADAM_EXAM==='ielts'?'ielts':'sat', XN=EXAM==='ielts'?'IELTS':'SAT';
 const IE=EXAM==='ielts', MOCK_ON=!IE;
 /* App version and release notes: filled in by build.py from CHANGELOG.md (newest first: [version, date, [bullets]]). */
-const APP_VERSION="2.17.0", CHANGES=[["2.17.0", "2026-12-22", ["**New questions first.** Weak spot, topic practice, Mixed practice, level challenges, mock tests, duels, the arena and homework now give you questions you have never seen. When a topic runs out, the ones you saw longest ago come back.", "Spaced review is shorter: a question you get right the first time comes back after a week, not the next day. Questions you missed still come back tomorrow, and they come first.", "The daily challenge no longer repeats a question until the whole class has worked through all of them.", "The vocabulary quiz mixes your words instead of asking the same ones each time."]], ["2.16.2", "2026-12-22", ["Qadam now looks for progress, duels and arena scores left at the old address by itself. Just open Qadam on the phone or computer you used before the move. The page may blink once the first time."]]];
+const APP_VERSION="2.17.1", CHANGES=[["2.17.1", "2026-12-22", ["Duel wins now show even if your classmate's record was lost in the move, when your own history proves the win.", "From now on both players keep the full result of a duel, so it stays on your list even if one of you loses your progress."]], ["2.17.0", "2026-12-22", ["**New questions first.** Weak spot, topic practice, Mixed practice, level challenges, mock tests, duels, the arena and homework now give you questions you have never seen. When a topic runs out, the ones you saw longest ago come back.", "Spaced review is shorter: a question you get right the first time comes back after a week, not the next day. Questions you missed still come back tomorrow, and they come first.", "The daily challenge no longer repeats a question until the whole class has worked through all of them.", "The vocabulary quiz mixes your words instead of asking the same ones each time."]]];
 const vShort=v=>String(v).replace(/\.0$/,'');
 const COURSE_URL={sat:EXAM==='ielts'?'../?sat':'./', ielts:EXAM==='ielts'?'./':'ielts/', english:EXAM==='ielts'?'../english/':'english/'};
 function courseSeg(){ return `<nav class="course" aria-label="Course">${[['sat','SAT'],['ielts','IELTS'],['english','English']].map(([k,l])=>`<a href="${COURSE_URL[k]}"${k===EXAM?' aria-current="page"':''}>${l}</a>`).join('')}</nav>`; }
@@ -4405,8 +4405,10 @@ function mergeIn(base, o){ if(!o) return base;
 // Compete records. A duel shows only while both players' copies have it, so a lost copy hides it for the classmate too.
 function mergeGames(base, o){ const a=base.games, b=o.games; if(!b) return; const g=base.games=Object.assign({}, a||{}), fresh14=x=>x&&gAge(x.at)<GKEEP;
   const ids=new Set((g.out||[]).map(x=>x.id)); g.out=(g.out||[]).concat((b.out||[]).filter(x=>fresh14(x)&&!ids.has(x.id))).sort((x,y)=>y.at-x.at).slice(0,25);
+  const theirs={}; (b.out||[]).forEach(x=>{ theirs[x.id]=x; }); g.out=g.out.map(x=>!x.rs&&theirs[x.id]&&theirs[x.id].rs?Object.assign({}, x, {rs:theirs[x.id].rs}):x);
   // The same duel answered on both copies: a played answer beats "Not now", and the first try is the one that counts.
-  const res=g.res=Object.assign({}, g.res||{}); Object.entries(b.res||{}).forEach(([id,r])=>{ if(!fresh14(r)) return; const m=res[id]; if(!m || (r.p!=null&&(m.p==null||r.at<m.at))) res[id]=r; });
+  const res=g.res=Object.assign({}, g.res||{}); Object.entries(b.res||{}).forEach(([id,r])=>{ if(!fresh14(r)) return; const m=res[id]; if(!m || (r.p!=null&&(m.p==null||r.at<m.at))) res[id]=r; else if(m.at===r.at) res[id]=Object.assign({}, r, m); });
+  Object.keys(res).forEach(id=>{ res[id]=gProve(res[id], o.log, base.log); });
   const seen=g.seen=Object.assign({}, g.seen||{}); Object.entries(b.seen||{}).forEach(([id,at])=>{ if(!seen[id]&&gAge(at)<GKEEP) seen[id]=at; });
   const wk=wkKey(), x=(a||{}).ar||{}, y=b.ar||{}; if(y.wk===wk){ const best=x.wk===wk?Object.assign({}, x.b||{}):{}; Object.entries(y.b||{}).forEach(([c,p])=>{ best[c]=Math.max(best[c]||0, p); }); g.ar={wk, b:best}; } }
 // Daily challenge: the latest result, how many were done, and one unbroken run if the two copies' runs meet.
@@ -4436,7 +4438,7 @@ let OWNCHK=false; // true once the teacher check has answered; the teacher never
 async function pushBoard(){ if(!DB||!UID||OWNER||!OWNCHK||!LOADED) return; const ref=DB.doc('board/'+UID);
   try{ if(S.board===false){ if(BOARD_LAST!=='off' && ref.delete){ await ref.delete(); BOARD_LAST='off'; } return; }
     const d={name:boardName(), days:boardDays(), score:scoreShown(), streak:streakNow(), lastDay:S.lastDay, xp:S.xp, dc:S.dc||null, ga:gBoardData(), lb:lbData()}; const j=JSON.stringify(d); if(j===BOARD_LAST) return; d.at=Date.now(); await ref.set(d); BOARD_LAST=j; }catch(e){} }
-function watchBoard(){ try{ DB.collection('board').onSnapshot(s=>{ BOARD=s.docs.map(d=>Object.assign({id:d.id},d.data())); if(LS.hidden && TAB==='home') vHome(); else if(LS.hidden && modal.hidden && TAB==='compete') vPlay(); renderNav(); }, ()=>{ BOARD=null; }); }catch(e){} }
+function watchBoard(){ try{ DB.collection('board').onSnapshot(s=>{ BOARD=s.docs.map(d=>Object.assign({id:d.id},d.data())); gKeepBoth(); if(LS.hidden && TAB==='home') vHome(); else if(LS.hidden && modal.hidden && TAB==='compete') vPlay(); renderNav(); }, ()=>{ BOARD=null; }); }catch(e){} }
 function boardRows(kind){ const t=today(), y=yday(); const wk=weekKeys();
   return (BOARD||[]).map(b=>({id:b.id, name:b.name||'Student', week:Object.entries(b.days||{}).reduce((a,[k,v])=>a+(wk.has(k)?v:0),0), score:b.score, streak:(b.lastDay===t||b.lastDay===y)?(b.streak||0):0}))
     .filter(r=>kind==='score'?r.score!=null:kind==='streak'?r.streak>0:r.week>0)
@@ -4488,6 +4490,7 @@ async function syncIn(){
   S=next; LOADED=true;
   if(same){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} SYNC='ok'; pushBoard(); }
   else save();
+  gKeepBoth();
   paintSync();
   if(JSON.stringify(S)!==shown && LS.hidden) render();
 }
@@ -6244,7 +6247,7 @@ function growCard(st){ const h=st.mocks||[];
 
 /* ---------- Play: 1v1 duels and the weekly category arena ----------
    Everything travels through each student's own board/{uid} doc (field ga), so no database rule change is needed.
-   ga.out = duels I started (with the question ids and my points), ga.res = my answers to duels sent to me, ga.ar = my best arena points this week. */
+   ga.out = duels I started (with the question ids and my points), ga.res = my answers to duels sent to me (each also keeps the other player's score), ga.ar = my best arena points this week. */
 const GN={duel:6, arena:6, voc:10}, DUEL_DAYS=3, GKEEP=14;
 const GCATS=UNITS.map(u=>({id:u.id, title:u.title, tone:toneOf(u)})).concat([{id:'voc', title:'Vocabulary', tone:'jade'},{id:'mix', title:'Mixed '+XN, tone:'saffron'}]);
 const GCAT={}; GCATS.forEach(c=>GCAT[c.id]=c);
@@ -6266,22 +6269,47 @@ function gScore(ok, first, onTime, secs){ if(!first) return null; if(!ok){ SES.g
   const p=onTime ? 100+Math.round(50*Math.max(0,SES.limit-secs)/SES.limit)+Math.min(40,10*(SES.gRun-1)) : 50; SES.pts+=p; return p; }
 
 /* ----- duel bookkeeping from the class board ----- */
-function gIncoming(){ const g=G(); const out=[]; (BOARD||[]).forEach(b=>{ if(b.id===UID||!b.ga) return; (b.ga.out||[]).forEach(o=>{ if(o.to===UID && !g.res[o.id] && gAge(o.at)<DUEL_DAYS) out.push(Object.assign({from:b.id, fn:b.name||'Student'}, o)); }); });
+function gIncoming(){ const g=G(); const out=[]; (BOARD||[]).forEach(b=>{ if(b.id===UID||!b.ga) return; (b.ga.out||[]).forEach(o=>{ if(o.to===UID && !g.res[o.id] && !o.rs && gAge(o.at)<DUEL_DAYS) out.push(Object.assign({from:b.id, fn:b.name||'Student'}, o)); }); });
   return out.sort((a,b)=>b.at-a.at); }
-function gTheirRes(uid, id){ const b=(BOARD||[]).find(x=>x.id===uid); return b&&b.ga&&b.ga.res?b.ga.res[id]||null:null; }
 const gWin=(a,b)=>a.p!==b.p?(a.p>b.p?1:-1):a.r!==b.r?(a.r>b.r?1:-1):(a.secs||0)!==(b.secs||0)?((a.secs||0)<(b.secs||0)?1:-1):0;
-// All my duels, newest first: {id, opp, on, cat, me, them, st:'wait'|'done'|'declined'|'expired', mine:true if I started it}
-function gMyDuels(){ const g=G(); const list=[];
-  g.out.forEach(o=>{ const r=gTheirRes(o.to,o.id); list.push({id:o.id, opp:o.to, on:gName(o.to)||o.tn||'Classmate', cat:o.cat, at:o.at, me:o, them:r&&r.p!=null?r:null, mine:true,
-    st:r?(r.x?'declined':'done'):gAge(o.at)>=DUEL_DAYS?'expired':'wait'}); });
-  (BOARD||[]).forEach(b=>{ if(b.id===UID||!b.ga) return; (b.ga.out||[]).forEach(o=>{ const r=g.res[o.id]; if(o.to===UID && r && !r.x) list.push({id:o.id, opp:b.id, on:b.name||'Student', cat:o.cat, at:r.at, me:r, them:o, mine:false, st:'done'}); }); });
-  return list.sort((a,b)=>b.at-a.at); }
+/* Both players keep the whole result: out[].rs = the classmate's answer to my duel, res[id].o = the score I was playing against.
+   So a duel still shows, and counts, when one player's copy is lost. */
+const gSide=(x,more)=>Object.assign({p:x.p, r:x.r, n:x.n, secs:x.secs||0, at:x.at}, more);
+const gSideOf=(o,from,fn)=>gSide(o,{from, fn, cat:o.cat});
+// Duels answered before 2.17.1 have only my own score, but the activity log shows who won: a win gave 5 XP more.
+// w: 1 = I won, -1 = I lost (a draw needs the same points, right answers and seconds, so it is not worth a case of its own).
+function gProve(r, ...logs){ if(!r||r.p==null||r.o||r.w) return r; const e=logs.flatMap(l=>l||[]).find(x=>x&&x.k==='duel'&&Math.abs(x.ts-r.at)<2000&&String(x.l).startsWith('Duel: '));
+  if(!e||(e.xp!==10+r.r&&e.xp!==5+r.r)) return r; const c=GCATS.find(c=>'Duel: '+c.title===e.l); return Object.assign({}, r, {w:e.xp===10+r.r?1:-1}, c?{cat:c.id}:{}); }
+// Copy the other half of each finished duel into my own record while the class board still has it.
+function gKeepBoth(){ if(!LOADED||OWNER||!BOARD||!S.games) return; const g=G(); let ch=false; const find=id=>BOARD.find(b=>b.id===id);
+  g.out.forEach(o=>{ if(o.rs) return; const b=find(o.to), r=b&&b.ga&&(b.ga.res||{})[o.id]; if(r&&r.p!=null){ o.rs=gSide(r); ch=true; } });
+  BOARD.forEach(b=>{ if(b.id===UID||!b.ga) return; (b.ga.out||[]).forEach(o=>{ const r=g.res[o.id]; if(o.to===UID&&r&&r.p!=null&&!r.o){ r.o=gSideOf(o,b.id,b.name||'Student'); ch=true; } }); });
+  Object.keys(g.res).forEach(id=>{ const r=gProve(g.res[id], S.log); if(r!==g.res[id]){ g.res[id]=r; ch=true; } });
+  if(ch) save(); }
+// Every duel found in these players' records, put together from whichever side still has it: a = who started it, b = who answered.
+function gPairs(players){ const m=new Map(); const at=id=>m.get(id)||(m.set(id,{id}),m.get(id));
+  players.forEach(P=>{ const ga=P.ga||{}, name=P.name||'Student';
+    (ga.out||[]).forEach(o=>{ const d=at(o.id); d.a=P.id; d.an=name; d.b=o.to; d.bn=d.bn||gName(o.to)||o.tn||'Student'; d.cat=o.cat; d.o=o; d.r=d.r||o.rs||null; });
+    Object.entries(ga.res||{}).forEach(([id,r])=>{ const d=at(id); d.b=P.id; d.bn=name; d.r=r;
+      if(r.o){ d.a=d.a||r.o.from; d.an=d.an||gName(r.o.from)||r.o.fn; d.o=d.o||r.o; }
+      d.cat=d.cat||(r.o||r).cat; }); });
+  const ids=(BOARD||[]).map(b=>b.id).concat(UID||[]);
+  // A duel's id starts with the first 6 characters of the id of the student who started it.
+  m.forEach(d=>{ if(!d.a){ const f=[...new Set(ids)].filter(x=>d.id.startsWith(x.slice(0,6))); if(f.length===1&&f[0]!==d.b){ d.a=f[0]; d.an=gName(f[0]); } }
+    d.an=d.an||'Classmate'; d.played=!!(d.r&&d.r.p!=null); d.w=d.played?(d.o?gWin(d.o,d.r):d.r.w?-d.r.w:null):null; }); // w: 1 = a won, -1 = b won, 0 = draw, null = not known
+  return [...m.values()]; }
+// All my duels, newest first: {id, opp, on, cat, me, them, w, st:'wait'|'done'|'declined'|'expired'|'half', mine:true if I started it}.
+// 'half' = played, but the classmate's score is missing and nothing shows who won.
+function gMyDuels(){ const g=G(); const all=gPairs((BOARD||[]).filter(b=>b.id!==UID).concat({id:UID, name:'', ga:g}));
+  return all.filter(d=>d.a===UID||(d.b===UID&&d.played)).map(d=>{ const mine=d.a===UID, x=d.r&&d.r.x;
+    return {id:d.id, opp:mine?d.b:d.a, on:mine?d.bn:d.an, cat:d.cat, at:mine&&d.o?d.o.at:(d.r||{}).at, me:mine?d.o:d.r, them:mine?(d.played?d.r:null):d.o, mine, w:d.w==null?null:mine?d.w:-d.w,
+      st:x?'declined':d.played?(d.w==null?'half':'done'):g.seen[d.id]?'half':gAge(d.o.at)>=DUEL_DAYS?'expired':'wait'}; }).filter(d=>d.me||d.them).sort((a,b)=>b.at-a.at); }
 // Every finished duel in the class (last two weeks), for the duel leaderboard and the teacher.
-function gAllDuels(){ const all=[]; (BOARD||[]).forEach(b=>{ if(!b.ga) return; (b.ga.out||[]).forEach(o=>{ const r=gTheirRes(o.to,o.id); if(r&&r.p!=null) all.push({a:b.id, an:b.name||'Student', b:o.to, bn:gName(o.to)||o.tn||'Student', cat:o.cat, w:gWin(o,r), at:r.at, pa:o.p, pb:r.p}); }); }); return all; }
+function gAllDuels(){ return gPairs(BOARD||[]).filter(d=>d.w!=null&&d.a&&d.b).map(d=>({a:d.a, an:d.an, b:d.b, bn:d.bn, cat:d.cat, w:d.w, at:d.r.at})); }
 function gDuelRows(){ const t={}; const row=(id,n)=>t[id]||(t[id]={id, name:n, w:0, l:0, d:0});
   gAllDuels().forEach(x=>{ const A=row(x.a,x.an), B=row(x.b,x.bn); if(x.w>0){A.w++;B.l++;} else if(x.w<0){B.w++;A.l++;} else {A.d++;B.d++;} });
   return Object.values(t).sort((a,b)=>b.w-a.w||a.l-b.l||a.name.localeCompare(b.name)); }
-function gNewResults(){ const g=G(); return gMyDuels().filter(d=>d.mine&&d.st==='done'&&!g.seen[d.id]); }
+function gNewResults(){ const g=G(); return gMyDuels().filter(d=>d.mine&&d.st==='done'&&d.me&&!g.seen[d.id]); }
 function gBadge(){ return gIncoming().length+gNewResults().length; }
 
 /* ----- arena ----- */
@@ -6294,15 +6322,15 @@ const gTone=c=>`--tone:var(--${(GCAT[c]||{}).tone||'cobalt'})`;
 const gCatT=c=>esc((GCAT[c]||{}).title||'Mixed');
 function gInviteCards(){ return gIncoming().map(o=>`<div class="card stack gcard" style="gap:10px;${gTone(o.cat)}"><div class="gvs"><span class="gsw">${I.swords}</span><div><b>${esc(o.fn)} challenged you</b><small>${gCatT(o.cat)} · ${o.q.length} questions · ${o.p} points to beat</small></div></div>
    <div class="row"><button class="btn ghost" data-gno="${o.id}">Not now</button><button class="btn" data-gyes="${o.id}">Play duel</button></div></div>`).join(''); }
-function gResultCards(){ const g=G(); return gMyDuels().filter(d=>d.mine&&d.st==='done'&&(!g.seen[d.id]||Date.now()-g.seen[d.id]<6e5)).slice(0,3).map(d=>{ const w=gWin(d.me,d.them); return `<div class="card gcard" style="${gTone(d.cat)}"><div class="gvs"><span class="gsw" style="color:var(--${w>0?'good':w<0?'coral':'muted'})">${w>0?I.crown:I.swords}</span><div><b>${esc(d.on)} answered your duel: ${w>0?'you won!':w<0?'you lost':'a draw'}</b><small>${gCatT(d.cat)} · you ${d.me.p} · ${esc(d.on)} ${d.them.p}</small></div></div></div>`; }).join(''); }
+function gResultCards(){ const g=G(); return gMyDuels().filter(d=>d.mine&&d.st==='done'&&d.me&&(!g.seen[d.id]||Date.now()-g.seen[d.id]<6e5)).slice(0,3).map(d=>{ const w=d.w; return `<div class="card gcard" style="${gTone(d.cat)}"><div class="gvs"><span class="gsw" style="color:var(--${w>0?'good':w<0?'coral':'muted'})">${w>0?I.crown:I.swords}</span><div><b>${esc(d.on)} answered your duel: ${w>0?'you won!':w<0?'you lost':'a draw'}</b><small>${gCatT(d.cat)} · you ${d.me.p} · ${esc(d.on)} ${d.them.p}</small></div></div></div>`; }).join(''); }
 function gLearnCard(){ const n=gIncoming().length, r=gNewResults().length; if(!n&&!r) return '';
   return `<button class="trow" id="gGoPlay" style="--tone:var(--coral);border-color:var(--coral)"><span style="display:flex;gap:10px;align-items:center"><span class="gsw" style="width:30px">${I.swords}</span><span><b>${n?`${n} duel${n>1?'s':''} waiting for you`:`${r} duel result${r>1?'s':''} in`}</b><small>Open Play to ${n?'answer the challenge':'see who won'}.</small></span></span><span class="pill" style="background:var(--coral);color:#fff">Play</span></button>`; }
-function gDuelRow(d){ const w=d.st==='done'?gWin(d.me,d.them):null;
-  const right=d.st==='wait'?'<span class="pill">Waiting</span>':d.st==='declined'?'<span class="pill">Declined</span>':d.st==='expired'?'<span class="pill">Expired</span>'
-    :`<span class="pill ${w>0?'good':''}" style="${w<0?'background:var(--bad-bg);color:var(--bad)':''}">${w>0?'Won':w<0?'Lost':'Draw'} ${d.me.p}–${d.them.p}${w&&d.me.p===d.them.p?' on time':''}</span>`;
+function gDuelRow(d){ const w=d.st==='done'?d.w:null;
+  const right=d.st==='wait'?'<span class="pill">Waiting</span>':d.st==='declined'?'<span class="pill">Declined</span>':d.st==='expired'?'<span class="pill">Expired</span>':d.st==='half'?`<span class="pill">${d.me?`${d.me.p} pts · no score from ${esc(d.on)}`:'Your score was lost'}</span>`
+    :`<span class="pill ${w>0?'good':''}" style="${w<0?'background:var(--bad-bg);color:var(--bad)':''}">${w>0?'Won':w<0?'Lost':'Draw'} ${d.me&&d.them?`${d.me.p}–${d.them.p}${w&&d.me.p===d.them.p?' on time':''}`:d.me?`· ${d.me.p} pts`:''}</span>`;
   return `<div class="grow" style="${gTone(d.cat)}"><span><b>${d.mine?'You vs ':''}${esc(d.on)}${d.mine?'':' vs you'}</b><small>${gCatT(d.cat)} · ${ago(d.at)}</small></span>${right}${d.st!=='wait'&&d.opp&&gName(d.opp)?`<button class="glink2" data-grm="${d.opp}|${d.cat}">Rematch</button>`:''}</div>`; }
 function vPlay(){
-  const g=G(); const duels=gMyDuels(); const rec=duels.filter(d=>d.st==='done').reduce((a,d)=>{ const w=gWin(d.me,d.them); w>0?a.w++:w<0?a.l++:a.d++; return a; },{w:0,l:0,d:0});
+  const g=G(); const duels=gMyDuels(); const rec=duels.filter(d=>d.st==='done').reduce((a,d)=>{ const w=d.w; w>0?a.w++:w<0?a.l++:a.d++; return a; },{w:0,l:0,d:0});
   const can=!!BOARD && !OWNER && S.board!==false; const mates=(BOARD||[]).filter(b=>b.id!==UID).length; const dr=gDuelRows();
   view.innerHTML=`<div class="wrap stack"><div><h1 style="font-size:28px">Compete</h1><p class="muted" style="margin:4px 0 0">Climb the class leaderboards, duel a classmate, or top this week's arena.</p></div>
    ${gInviteCards()}${gResultCards()}<div class="pcols"><div class="pcol">${lbCard()}</div><div class="pcol">
@@ -6349,7 +6377,7 @@ function gArenaSheet(cat){ const rows=gArenaRows(cat), mb=gMyBest(cat);
 function gHead(){ return `<span class="pill" style="font-size:14px">${SES.mode==='duel'?'Duel'+(SES.reply?' vs '+esc(SES.reply.fn):SES.duel?' vs '+esc(SES.duel.tn):''):gCatT(SES.cat)} · ${SES.pts} pts</span>`; }
 function gDone(){ const secs=Math.round((Date.now()-SES.start)/1000); S.secs+=secs; const g=G(); const r=SES.firstTry, n=SES.total, p=SES.pts; const now=Date.now();
   let title='', sub='', extra='', xp=5+r, win=null;
-  if(SES.mode==='duel' && SES.reply){ const o=SES.reply; g.res[o.id]={p, r, n, secs, at:now}; win=gWin({p,r,secs},o); if(win>0) xp+=5;
+  if(SES.mode==='duel' && SES.reply){ const o=SES.reply; g.res[o.id]={p, r, n, secs, at:now, o:gSideOf(o, o.from, o.fn)}; win=gWin({p,r,secs},o); if(win>0) xp+=5;
     title=win>0?'You win!':win<0?`${esc(o.fn)} wins`:'A draw!'; sub=`${gCatT(o.cat)} duel`;
     extra=`<div class="gscore"><div class="${win>=0?'w':''}"><span>You</span><b>${p}</b><small>${r}/${n} · ${mmss(secs)}</small></div><i>vs</i><div class="${win<=0?'w':''}"><span>${esc(o.fn)}</span><b>${o.p}</b><small>${o.r}/${o.n} · ${mmss(o.secs||0)}</small></div></div>`; }
   else if(SES.mode==='duel'){ const d=SES.duel; g.out.unshift({id:d.id, to:d.to, tn:d.tn, cat:SES.cat, q:SES.ids, p, r, n, secs, at:now});
