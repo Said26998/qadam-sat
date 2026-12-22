@@ -4146,7 +4146,7 @@ const I = {
 const EXAM=window.QADAM_EXAM==='ielts'?'ielts':'sat', XN=EXAM==='ielts'?'IELTS':'SAT';
 const IE=EXAM==='ielts', MOCK_ON=!IE;
 /* App version and release notes: filled in by build.py from CHANGELOG.md (newest first: [version, date, [bullets]]). */
-const APP_VERSION="2.14.0", CHANGES=[["2.14.0", "2026-12-21", ["Fixed a bug that could replace your progress with a fresh start when you opened Qadam at the new address or on a new phone.", "Lost your progress after the move? On the phone or computer you used before, open the old link said26998.github.io/qadam-sat in the same browser and sign in. Qadam brings back what was saved there."]], ["2.13.1", "2026-12-20", ["Qadam has a new, shorter address: **qadam-sat.github.io**. Old links and home-screen icons still work and open the new address.", "The first time you open the new address, sign in once more with the same email or username. Your progress, streak and XP are saved in your account, so nothing is lost. Your theme and other device settings start fresh."]]];
+const APP_VERSION="2.15.0", CHANGES=[["2.15.0", "2026-12-22", ["Qadam SAT: no test for a few months? Learn › Reading now has a short guide to books, articles and videos that keep your reading strong between tests."]], ["2.14.0", "2026-12-21", ["Fixed a bug that could replace your progress with a fresh start when you opened Qadam at the new address or on a new phone.", "Lost your progress after the move? On the phone or computer you used before, open the old link said26998.github.io/qadam-sat in the same browser and sign in. Qadam brings back what was saved there."]]];
 const vShort=v=>String(v).replace(/\.0$/,'');
 const COURSE_URL={sat:EXAM==='ielts'?'../?sat':'./', ielts:EXAM==='ielts'?'./':'ielts/', english:EXAM==='ielts'?'../english/':'english/'};
 function courseSeg(){ return `<nav class="course" aria-label="Course">${[['sat','SAT'],['ielts','IELTS'],['english','English']].map(([k,l])=>`<a href="${COURSE_URL[k]}"${k===EXAM?' aria-current="page"':''}>${l}</a>`).join('')}</nav>`; }
@@ -4940,10 +4940,24 @@ function vReading(){
   view.innerHTML=`<div class="wrap stack">${learnHead()}
    <div class="tiles"><div class="tile" style="color:var(--plum)">${I.clock}<div><b style="color:var(--ink)">${aw??'–'}</b><span>words per minute (last 5)</span></div></div><div class="tile" style="color:var(--good)">${I.target}<div><b style="color:var(--ink)">${aa==null?'–':aa+'%'}</b><span>comprehension</span></div></div></div>
    <p class="muted" style="margin:0;font-size:14px">Read the passage at your normal pace, then answer five questions. The goal is to get faster <b>without</b> losing understanding. ${IE?'IELTS Reading gives you 60 minutes for three long passages, so aim for about 200 to 250 words per minute with good comprehension.':'Most SAT passages need about 200 to 250 words per minute with good comprehension.'}</p>
+   ${IE?'':`<button class="trow2" id="offGo" style="--tone:var(--good)"><span class="tn">${I.plan.replace('<svg','<svg width="20" height="20"')}</span><span class="tt"><b>No SAT for a few months?</b><small>Books, articles and videos that build your reading between tests</small></span><span class="tg">›</span></button>`}
    <div class="stack" style="gap:8px">${READS.map(r=>{ const x=rd[r.id]; return `<button class="trow" data-rd="${r.id}" style="--tone:var(--plum)"><span><b>${r.title}</b><small>${r.genre} · ${r.words} words · ${DNAME[r.d]}</small></span><span class="pill ${x?'good':''}">${x?`${x.wpm} wpm · ${x.acc}%`:'New'}</span></button>`; }).join('')}</div>
   </div>`;
   wireLseg();
+  const og=document.getElementById('offGo'); if(og) og.onclick=offSeasonSheet;
   view.querySelectorAll('[data-rd]').forEach(b=>b.onclick=()=>startReading(READS.find(r=>r.id===b.dataset.rd)));
+}
+/* Off-season tips (SAT only): what to read and watch when no test is close. */
+const OFFSEASON=[
+  ['Read a book every day','SAT passages are short but dense. A little daily reading makes long, difficult sentences feel normal.',[['Fiction, for classic prose and complex sentences','<i>1984</i> by George Orwell, <i>Frankenstein</i> by Mary Shelley'],['Nonfiction, for how an argument is built','<i>Sapiens</i> by Yuval Noah Harari, <i>Outliers</i> by Malcolm Gladwell']]],
+  ['Read 1 or 2 long articles a week','Many SAT passages sound like academic journals and cultural commentary. After each article, ask yourself: <b>What is the author\'s main claim?</b>',[['Where to read','The Atlantic, Scientific American, The New Yorker']]],
+  ['Watch smart videos','Screen time can build vocabulary and critical thinking too, if you choose well. Follow how each claim is backed by evidence.',[['YouTube, for science and history','Kurzgesagt, Veritasium, Vox, TED-Ed'],['Documentaries, for arguments built on evidence','<i>Explained</i> (Netflix), <i>NOVA</i> (PBS)']]]];
+function offSeasonSheet(){
+  openModal(`<div style="--tone:var(--good)"><div class="qtype">Between tests</div></div><h2>No SAT for a few months?</h2><p>Keep building your score without opening a practice test.</p>
+   ${OFFSEASON.map(([t,x,ls],i)=>`<div class="rulebox" style="border-color:var(--good)"><span class="rt">${i+1}. ${t}</span>${x}${ls.map(([a,b])=>`<p style="margin:8px 0 0"><small class="muted">${a}</small><br><b>${b}</b></p>`).join('')}</div>`).join('')}
+   <p class="muted" style="font-size:13px">Tips adapted from @learnhausofficial.</p>
+   <button class="btn" data-close>Got it</button>`);
+  const sh=modal.querySelector('.sheet'); if(sh) sh.scrollTop=0;
 }
 function vGrammar(){
   const gd=GRAMMAR.filter(g=>S.lessons['gr-'+g.id]).length;
@@ -5543,6 +5557,7 @@ function srIndex(){ const r=[]; const f=(k,t,s,tone,go,kw)=>r.push({k,t,s,tone,g
   f('Me','Settings','Me · theme, winter look, sound, timer','cobalt',()=>goTab('me'),'dark mode light nickname relaxed');
   f('New',"What's new",'Version '+vShort(APP_VERSION)+' · latest updates','plum',whatsNew,'update version changelog release notes');
   f('Me','Badges and stats','Me','saffron',()=>goTab('me'),'score accuracy streak');
+  if(!IE) f('Tips','No SAT for a few months?','Learn · Reading · books, articles, videos','good',()=>{ goTab('learn','reading'); offSeasonSheet(); },'off-season offseason between tests break holiday book article video watch documentary youtube recommendations');
   UNITS.forEach(u=>f('Unit',u.title,'Learn · Skills · '+SECTIONS[u.sec].name,toneOf(u),()=>chestOpen('u',u.id)));
   GRAMMAR.forEach(g=>f('Grammar',g.title,'Learn · Grammar · '+GRP[g.grp],'coral',()=>{ goTab('learn','grammar'); grammarSheet(UNIT[g.id]); }));
   READS.forEach(x=>f('Read',x.title,'Learn · Reading · '+x.genre,'plum',()=>{ goTab('learn','reading'); startReading(x); }));

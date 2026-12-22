@@ -20,6 +20,10 @@ A version with no student bullets (for example a quiet fix) does not pop up "Wha
 
 Versions before 2.1 were numbered afterwards from the project history.
 
+## 2.15.0 (2026-12-22)
+
+- Qadam SAT: no test for a few months? Learn › Reading now has a short guide to books, articles and videos that keep your reading strong between tests.
+
 ## 2.14.0 (2026-12-21)
 
 - Fixed a bug that could replace your progress with a fresh start when you opened Qadam at the new address or on a new phone.
