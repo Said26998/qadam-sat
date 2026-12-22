@@ -4253,7 +4253,7 @@ const I = {
 const EXAM=window.QADAM_EXAM==='ielts'?'ielts':'sat', XN=EXAM==='ielts'?'IELTS':'SAT';
 const IE=EXAM==='ielts', MOCK_ON=!IE;
 /* App version and release notes: filled in by build.py from CHANGELOG.md (newest first: [version, date, [bullets]]). */
-const APP_VERSION="2.16.0", CHANGES=[["2.16.0", "2026-12-22", ["**New: Study mode.** Turn it on in Me › Settings for a calmer Qadam: warm paper colors, no snow, no question timer, and no XP or score on screen while you work. It has a dark version too.", "Your XP, score and streak still count in Study mode. Mock tests, duels, the word speed round and Level 4–5 challenges keep their timer."]], ["2.15.0", "2026-12-22", ["**Qadam now fits your computer.** On a laptop or PC there is a menu on the left, pages use the whole screen in two columns, and the text sits next to the question, like on the real test.", "Use your keyboard: press 1–4 (or A–D) to choose an answer and Enter to check it. In a mock test, the ← and → keys move between questions. On flashcards, Space shows the meaning. Press / to search and Esc to close.", "On phones: buttons at the top are easier to tap, small screens are tidier, and the Check button stays above the keyboard on Android. Turn your phone sideways to see the text and the question side by side.", "Works in SAT, IELTS and English."]]];
+const APP_VERSION="2.16.1", CHANGES=[["2.16.1", "2026-12-22", ["Your duels, arena scores, daily challenge streak and leaderboard counts now come back together with the rest of your progress.", "Still missing duels? On the phone or computer you used before the move, open the old link said26998.github.io/qadam-sat in the same browser and sign in. Do it soon: duels are kept for two weeks. A duel shows up again once both players have done this."]], ["2.16.0", "2026-12-22", ["**New: Study mode.** Turn it on in Me › Settings for a calmer Qadam: warm paper colors, no snow, no question timer, and no XP or score on screen while you work. It has a dark version too.", "Your XP, score and streak still count in Study mode. Mock tests, duels, the word speed round and Level 4–5 challenges keep their timer."]]];
 const vShort=v=>String(v).replace(/\.0$/,'');
 const COURSE_URL={sat:EXAM==='ielts'?'../?sat':'./', ielts:EXAM==='ielts'?'./':'ielts/', english:EXAM==='ielts'?'../english/':'english/'};
 function courseSeg(){ return `<nav class="course" aria-label="Course">${[['sat','SAT'],['ielts','IELTS'],['english','English']].map(([k,l])=>`<a href="${COURSE_URL[k]}"${k===EXAM?' aria-current="page"':''}>${l}</a>`).join('')}</nav>`; }
@@ -4400,7 +4400,26 @@ function mergeIn(base, o){ if(!o) return base;
   if(o.hist){ base.hist=Object.assign({}, base.hist||{}); for(const d in o.hist) base.hist[d]=Math.max(base.hist[d]||0, o.hist[d]||0); }
   if(Array.isArray(o.mocks)&&o.mocks.length){ const have=new Set((base.mocks||[]).map(m=>m&&m.ts)); base.mocks=(base.mocks||[]).concat(o.mocks.filter(m=>m&&m.ts&&!have.has(m.ts))).sort((a,b)=>(b.ts||0)-(a.ts||0)).slice(0,20); }
   base.best=Math.max(base.best||0, o.best||0);
+  mergeGames(base, o); mergeDaily(base, o); mergeBoardStats(base, o);
   return base; }
+// Compete records. A duel shows only while both players' copies have it, so a lost copy hides it for the classmate too.
+function mergeGames(base, o){ const a=base.games, b=o.games; if(!b) return; const g=base.games=Object.assign({}, a||{}), fresh14=x=>x&&gAge(x.at)<GKEEP;
+  const ids=new Set((g.out||[]).map(x=>x.id)); g.out=(g.out||[]).concat((b.out||[]).filter(x=>fresh14(x)&&!ids.has(x.id))).sort((x,y)=>y.at-x.at).slice(0,25);
+  // The same duel answered on both copies: a played answer beats "Not now", and the first try is the one that counts.
+  const res=g.res=Object.assign({}, g.res||{}); Object.entries(b.res||{}).forEach(([id,r])=>{ if(!fresh14(r)) return; const m=res[id]; if(!m || (r.p!=null&&(m.p==null||r.at<m.at))) res[id]=r; });
+  const seen=g.seen=Object.assign({}, g.seen||{}); Object.entries(b.seen||{}).forEach(([id,at])=>{ if(!seen[id]&&gAge(at)<GKEEP) seen[id]=at; });
+  const wk=wkKey(), x=(a||{}).ar||{}, y=b.ar||{}; if(y.wk===wk){ const best=x.wk===wk?Object.assign({}, x.b||{}):{}; Object.entries(y.b||{}).forEach(([c,p])=>{ best[c]=Math.max(best[c]||0, p); }); g.ar={wk, b:best}; } }
+// Daily challenge: the latest result, how many were done, and one unbroken run if the two copies' runs meet.
+function mergeDaily(base, o){ base.dcN=Math.max(base.dcN||0, o.dcN||0); base.dcPerfect=Math.max(base.dcPerfect||0, o.dcPerfect||0); if(!o.dc) return;
+  if(!base.dc){ base.dc=o.dc; base.dcStreak=o.dcStreak||1; return; }
+  const run=s=>{ const e=dnum(s.dc.day); return [e-Math.max(1,s.dcStreak||1)+1, e]; }; const m=run(base), n=run(o), [old,late]=m[1]>=n[1]?[n,m]:[m,n];
+  if(n[1]>m[1]) base.dc=o.dc;
+  base.dcStreak=late[1]-(old[1]>=late[0]-1?Math.min(old[0],late[0]):late[0])+1; }
+// What the weekly, monthly and all-time leaderboards are counted from.
+function mergeBoardStats(base, o){
+  if(o.ds){ base.ds=Object.assign({}, base.ds||{}); for(const d in o.ds){ const t=base.ds[d]=Object.assign({}, base.ds[d]||{}); for(const k in o.ds[d]) t[k]=Math.max(t[k]||0, o.ds[d][k]||0); } }
+  if(Array.isArray(o.wpmLog)&&o.wpmLog.length){ const have=new Set((base.wpmLog||[]).map(x=>x.ts)); const add=o.wpmLog.filter(x=>x&&!have.has(x.ts)); if(add.length) base.wpmLog=(base.wpmLog||[]).concat(add).sort((a,b)=>b.ts-a.ts).slice(0,30); }
+  if(o.bestSc) base.bestSc=Math.max(base.bestSc||0, o.bestSc); }
 let BANK=null, ACCESS=null, BANK_MSG='';
 let LOGINS=null, LOGIN_MSG='', LOGIN_SHOW=new Set(), LFORM=null;
 function summary(){ const wk=[...Array(7)].map((_,i)=>{const d=new Date();d.setDate(d.getDate()-i);return S.hist[dkey(d)]||0}).reduce((a,b)=>a+b,0);

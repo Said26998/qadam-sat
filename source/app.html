@@ -893,7 +893,26 @@ function mergeIn(base, o){ if(!o) return base;
   if(o.hist){ base.hist=Object.assign({}, base.hist||{}); for(const d in o.hist) base.hist[d]=Math.max(base.hist[d]||0, o.hist[d]||0); }
   if(Array.isArray(o.mocks)&&o.mocks.length){ const have=new Set((base.mocks||[]).map(m=>m&&m.ts)); base.mocks=(base.mocks||[]).concat(o.mocks.filter(m=>m&&m.ts&&!have.has(m.ts))).sort((a,b)=>(b.ts||0)-(a.ts||0)).slice(0,20); }
   base.best=Math.max(base.best||0, o.best||0);
+  mergeGames(base, o); mergeDaily(base, o); mergeBoardStats(base, o);
   return base; }
+// Compete records. A duel shows only while both players' copies have it, so a lost copy hides it for the classmate too.
+function mergeGames(base, o){ const a=base.games, b=o.games; if(!b) return; const g=base.games=Object.assign({}, a||{}), fresh14=x=>x&&gAge(x.at)<GKEEP;
+  const ids=new Set((g.out||[]).map(x=>x.id)); g.out=(g.out||[]).concat((b.out||[]).filter(x=>fresh14(x)&&!ids.has(x.id))).sort((x,y)=>y.at-x.at).slice(0,25);
+  // The same duel answered on both copies: a played answer beats "Not now", and the first try is the one that counts.
+  const res=g.res=Object.assign({}, g.res||{}); Object.entries(b.res||{}).forEach(([id,r])=>{ if(!fresh14(r)) return; const m=res[id]; if(!m || (r.p!=null&&(m.p==null||r.at<m.at))) res[id]=r; });
+  const seen=g.seen=Object.assign({}, g.seen||{}); Object.entries(b.seen||{}).forEach(([id,at])=>{ if(!seen[id]&&gAge(at)<GKEEP) seen[id]=at; });
+  const wk=wkKey(), x=(a||{}).ar||{}, y=b.ar||{}; if(y.wk===wk){ const best=x.wk===wk?Object.assign({}, x.b||{}):{}; Object.entries(y.b||{}).forEach(([c,p])=>{ best[c]=Math.max(best[c]||0, p); }); g.ar={wk, b:best}; } }
+// Daily challenge: the latest result, how many were done, and one unbroken run if the two copies' runs meet.
+function mergeDaily(base, o){ base.dcN=Math.max(base.dcN||0, o.dcN||0); base.dcPerfect=Math.max(base.dcPerfect||0, o.dcPerfect||0); if(!o.dc) return;
+  if(!base.dc){ base.dc=o.dc; base.dcStreak=o.dcStreak||1; return; }
+  const run=s=>{ const e=dnum(s.dc.day); return [e-Math.max(1,s.dcStreak||1)+1, e]; }; const m=run(base), n=run(o), [old,late]=m[1]>=n[1]?[n,m]:[m,n];
+  if(n[1]>m[1]) base.dc=o.dc;
+  base.dcStreak=late[1]-(old[1]>=late[0]-1?Math.min(old[0],late[0]):late[0])+1; }
+// What the weekly, monthly and all-time leaderboards are counted from.
+function mergeBoardStats(base, o){
+  if(o.ds){ base.ds=Object.assign({}, base.ds||{}); for(const d in o.ds){ const t=base.ds[d]=Object.assign({}, base.ds[d]||{}); for(const k in o.ds[d]) t[k]=Math.max(t[k]||0, o.ds[d][k]||0); } }
+  if(Array.isArray(o.wpmLog)&&o.wpmLog.length){ const have=new Set((base.wpmLog||[]).map(x=>x.ts)); const add=o.wpmLog.filter(x=>x&&!have.has(x.ts)); if(add.length) base.wpmLog=(base.wpmLog||[]).concat(add).sort((a,b)=>b.ts-a.ts).slice(0,30); }
+  if(o.bestSc) base.bestSc=Math.max(base.bestSc||0, o.bestSc); }
 let BANK=null, ACCESS=null, BANK_MSG='';
 let LOGINS=null, LOGIN_MSG='', LOGIN_SHOW=new Set(), LFORM=null;
 function summary(){ const wk=[...Array(7)].map((_,i)=>{const d=new Date();d.setDate(d.getDate()-i);return S.hist[dkey(d)]||0}).reduce((a,b)=>a+b,0);
