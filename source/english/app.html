@@ -116,7 +116,7 @@ select.field{width:auto;padding:8px 10px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 </style>
 <script>try{var qt=localStorage.getItem('qadam-theme');if(qt==='light'||qt==='dark')document.documentElement.setAttribute('data-theme',qt);}catch(e){}
-try{var qs=localStorage.getItem('qadam-season'),qm=new Date().getMonth();if(qs==='on'||(qs!=='off'&&(qm===11||qm<2)))document.documentElement.classList.add('winter');}catch(e){}</script>
+try{var qs=localStorage.getItem('qadam-season'),qm=new Date().getMonth();if(localStorage.getItem('qadam-study')==='on')document.documentElement.classList.add('study');else if(qs==='on'||(qs!=='off'&&(qm===11||qm<2)))document.documentElement.classList.add('winter');}catch(e){}</script>
 
 <div class="app" id="app">
   <header class="top">
@@ -359,6 +359,10 @@ new MutationObserver(()=>{ if(!LS.hidden){ LS.classList.remove('lsin'); void LS.
 LS.addEventListener('animationend',e=>{ if(e.target===LS) LS.classList.remove('lsin'); });
 let TAB='home', OPENU=null, CLASS=null, CLASS_ERR='', REVIEWS={};
 function themeNow(){ const t=document.documentElement.getAttribute('data-theme'); if(t) return t; try{ return matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'; }catch(e){ return 'light'; } }
+// Study mode (see its CSS block): kept on the device, like the theme, and shared by all courses.
+const studyOn=()=>document.documentElement.classList.contains('study');
+function winterPref(){ let v=null; try{ v=localStorage.getItem('qadam-season'); }catch(e){} const m=new Date().getMonth(); return v==='on'||(v!=='off'&&(m===11||m<2)); }
+function setStudy(on){ const c=document.documentElement.classList; c.toggle('study',on); c.toggle('winter',!on&&winterPref()); try{ on?localStorage.setItem('qadam-study','on'):localStorage.removeItem('qadam-study'); }catch(e){} }
 function setTheme(t){ document.documentElement.setAttribute('data-theme',t); try{ localStorage.setItem('qadam-theme',t); }catch(e){} renderTop(); }
 function renderTop(){ const dark=themeNow()==='dark'; $('cTheme').innerHTML=dark?I.sun:I.moon; $('cTheme').setAttribute('aria-label',dark?'Switch to light theme':'Switch to dark theme'); $('cLevel').textContent=S.level; $('cLevel').setAttribute('aria-label','Your level: '+S.level); }
 $('cTheme').onclick=()=>setTheme(themeNow()==='dark'?'light':'dark');
@@ -454,9 +458,11 @@ function vMe(){
   <div class="pcols"><div class="pcol">${PL?`<div class="card stack" style="gap:8px"><h2>Placement test</h2>${S.placement?`<p style="margin:0">Last result: <b>${S.placement.level}</b> on ${fmtDate(S.placement.at)}.</p>`:`<p class="muted" style="margin:0">You haven't taken it yet. It finds your level, from A1 to C1.</p>`}${canRetake()?`<button class="btn ghost" id="plGo">${S.placement?'Take it again':'Take the placement test'}</button>`:`<p class="muted" style="margin:0;font-size:14px">You can take it again on ${fmtDate(S.placement.at+PL.retake_days*DAY)}.</p>`}</div>`:''}
   </div><div class="pcol"><div class="card stack" style="gap:10px"><div><p style="margin:0 0 8px;font-weight:700">Course</p>${courseSeg()}
     <p class="muted" style="margin:6px 0 0;font-size:13px">Same account for all courses. Each course keeps its own progress.</p></div>
+    <label class="switch" for="stu"><span><b>Study mode</b><small class="muted" style="display:block">Warm paper colors and no snow. In SAT and IELTS it also turns off the question timer and hides points while you work.</small></span><input type="checkbox" id="stu" ${studyOn()?'checked':''}></label>
     <p class="muted" style="margin:0;font-size:14px">${SYNC==='ok'?'Progress saved online.':SYNC==='err'?'Saved on this device. It will be saved online when you are connected.':'Saved on this device.'}</p>
     ${window.QADAM_SIGNOUT?`<p class="muted" style="margin:0;font-size:14px">Signed in as ${esc(p.email||('username '+(p.username||'')))}</p><p style="margin:0;font-size:14px;font-weight:700;color:${OWNER?'var(--good)':'var(--muted)'}">Teacher access: ${OWNER?'yes':window.QADAM_TEACHER_ERR===undefined?'checking…':'no'}${!OWNER&&window.QADAM_TEACHER_ERR?' ('+esc(window.QADAM_TEACHER_ERR)+')':''}</p><button class="btn ghost" id="sgo">Sign out</button>`:''}
     <p class="muted" style="margin:0;font-size:13px">Qadam English · version ${esc(APP_VERSION)}</p></div></div></div></div>`;
+  $('stu').onchange=e=>setStudy(e.target.checked);
   const so=$('sgo'); if(so) so.onclick=()=>window.QADAM_SIGNOUT();
   wirePlace();
 }

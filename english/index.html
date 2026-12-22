@@ -218,7 +218,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .course a[aria-current]{background:var(--surface);color:var(--cobalt);box-shadow:0 2px 0 var(--line)}
 .field{width:100%;font:inherit;padding:12px;border-radius:12px;border:2px solid var(--line);background:var(--surface);color:var(--ink)}
 .switch{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:8px}
-.switch input{width:22px;height:22px;accent-color:var(--cobalt)}
+.switch input{flex:none;width:22px;height:22px;accent-color:var(--cobalt)}
 .sync{font-size:13px;color:var(--muted);display:flex;gap:6px;align-items:center}
 .sync i{width:8px;height:8px;border-radius:50%;background:var(--muted);display:inline-block}
 .sync.ok i{background:var(--good)} .sync.err i{background:var(--bad)}
@@ -528,6 +528,27 @@ textarea.field{resize:vertical;min-height:70px}
 .winter .nav{border-top-color:var(--ice);box-shadow:inset 0 3px 0 -1px var(--ice)}
 .winter .brand svg{filter:drop-shadow(0 0 4px var(--frost))}
 
+/* ---------- Study mode: a calm, paper-like look ----------
+   Turned on by class "study" on <html> (Me > Settings > Study mode; localStorage qadam-study = on). While it is on, the "winter" class stays off.
+   The script does the rest: calm() turns the question timer off, and points (XP, score) stay out of lessons. Tiles marked .pts are the points. */
+:root.study{
+  --bg:#F5EFE2; --surface:#FFFCF5; --sunk:#EBE2CF; --ink:#2F2719; --muted:#695C46; --line:#DDD0B7;
+  --cobalt:#2F5AA8; --cobalt-d:#22437F; --turq:#1C756E; --turq-d:#13534E; --saffron:#C27C14; --saffron-d:#8F5A0B;
+  --plum:#7A4A94; --plum-d:#5A346F; --coral:#AF4A38; --coral-d:#833527; --good:#2B764A; --good-bg:#E2EFD8; --bad:#B23C32; --bad-bg:#F6DED3;
+}
+@media (prefers-color-scheme: dark){:root.study:not([data-theme="light"]){
+  --bg:#1B1712; --surface:#27211A; --sunk:#352D23; --ink:#F0E7D7; --muted:#B9AA91; --line:#483E30;
+  --cobalt:#5F85D6; --cobalt-d:#41619C; --turq:#4DB3A8; --turq-d:#33827A; --saffron:#E0A648; --saffron-d:#AD7C2C;
+  --plum:#B08AC8; --plum-d:#805F96; --coral:#DB7C68; --coral-d:#A95846; --good:#5DBB84; --good-bg:#24392A; --bad:#EE8273; --bad-bg:#46251F;
+}}
+:root.study[data-theme="dark"]{
+  --bg:#1B1712; --surface:#27211A; --sunk:#352D23; --ink:#F0E7D7; --muted:#B9AA91; --line:#483E30;
+  --cobalt:#5F85D6; --cobalt-d:#41619C; --turq:#4DB3A8; --turq-d:#33827A; --saffron:#E0A648; --saffron-d:#AD7C2C;
+  --plum:#B08AC8; --plum-d:#805F96; --coral:#DB7C68; --coral-d:#A95846; --good:#5DBB84; --good-bg:#24392A; --bad:#EE8273; --bad-bg:#46251F;
+}
+.study .res{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
+.study .res .pts,.study #rClk{display:none}
+
 /* ---------- Organized layout (Home, Learn sections, Practice, Compete, plan, search, articles) ---------- */
 .top .srch svg{width:22px;height:22px}
 .top .chip[hidden]{display:none}
@@ -782,7 +803,7 @@ select.field{width:auto;padding:8px 10px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 </style>
 <script>try{var qt=localStorage.getItem('qadam-theme');if(qt==='light'||qt==='dark')document.documentElement.setAttribute('data-theme',qt);}catch(e){}
-try{var qs=localStorage.getItem('qadam-season'),qm=new Date().getMonth();if(qs==='on'||(qs!=='off'&&(qm===11||qm<2)))document.documentElement.classList.add('winter');}catch(e){}</script>
+try{var qs=localStorage.getItem('qadam-season'),qm=new Date().getMonth();if(localStorage.getItem('qadam-study')==='on')document.documentElement.classList.add('study');else if(qs==='on'||(qs!=='off'&&(qm===11||qm<2)))document.documentElement.classList.add('winter');}catch(e){}</script>
 
 </head>
 <body>
@@ -872,7 +893,7 @@ const I = {
   cards:'<svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><rect x="6" y="3" width="13" height="16" rx="2"/><path d="M3.5 7v12.5A1.5 1.5 0 0 0 5 21h10"/></g></svg>',
   play:'<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5.5v13l10.5-6.5z"/></svg>',
 };
-const APP_VERSION="2.15.0", CHANGES=[["2.15.0", "2026-12-22", ["**Qadam now fits your computer.** On a laptop or PC there is a menu on the left, pages use the whole screen in two columns, and the text sits next to the question, like on the real test.", "Use your keyboard: press 1–4 (or A–D) to choose an answer and Enter to check it. In a mock test, the ← and → keys move between questions. On flashcards, Space shows the meaning. Press / to search and Esc to close.", "On phones: buttons at the top are easier to tap, small screens are tidier, and the Check button stays above the keyboard on Android. Turn your phone sideways to see the text and the question side by side.", "Works in SAT, IELTS and English."]], ["2.14.0", "2026-12-21", ["Fixed a bug that could replace your progress with a fresh start when you opened Qadam at the new address or on a new phone.", "Lost your progress after the move? On the phone or computer you used before, open the old link said26998.github.io/qadam-sat in the same browser and sign in. Qadam brings back what was saved there."]]];
+const APP_VERSION="2.16.0", CHANGES=[["2.16.0", "2026-12-22", ["**New: Study mode.** Turn it on in Me › Settings for a calmer Qadam: warm paper colors, no snow, no question timer, and no XP or score on screen while you work. It has a dark version too.", "Your XP, score and streak still count in Study mode. Mock tests, duels, the word speed round and Level 4–5 challenges keep their timer."]], ["2.15.0", "2026-12-22", ["**Qadam now fits your computer.** On a laptop or PC there is a menu on the left, pages use the whole screen in two columns, and the text sits next to the question, like on the real test.", "Use your keyboard: press 1–4 (or A–D) to choose an answer and Enter to check it. In a mock test, the ← and → keys move between questions. On flashcards, Space shows the meaning. Press / to search and Esc to close.", "On phones: buttons at the top are easier to tap, small screens are tidier, and the Check button stays above the keyboard on Android. Turn your phone sideways to see the text and the question side by side.", "Works in SAT, IELTS and English."]]];
 const $=id=>document.getElementById(id);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 // A very small Markdown: **bold**, *italic*, "- " bullet lists, blank line = new paragraph.
@@ -1078,6 +1099,10 @@ new MutationObserver(()=>{ if(!LS.hidden){ LS.classList.remove('lsin'); void LS.
 LS.addEventListener('animationend',e=>{ if(e.target===LS) LS.classList.remove('lsin'); });
 let TAB='home', OPENU=null, CLASS=null, CLASS_ERR='', REVIEWS={};
 function themeNow(){ const t=document.documentElement.getAttribute('data-theme'); if(t) return t; try{ return matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'; }catch(e){ return 'light'; } }
+// Study mode (see its CSS block): kept on the device, like the theme, and shared by all courses.
+const studyOn=()=>document.documentElement.classList.contains('study');
+function winterPref(){ let v=null; try{ v=localStorage.getItem('qadam-season'); }catch(e){} const m=new Date().getMonth(); return v==='on'||(v!=='off'&&(m===11||m<2)); }
+function setStudy(on){ const c=document.documentElement.classList; c.toggle('study',on); c.toggle('winter',!on&&winterPref()); try{ on?localStorage.setItem('qadam-study','on'):localStorage.removeItem('qadam-study'); }catch(e){} }
 function setTheme(t){ document.documentElement.setAttribute('data-theme',t); try{ localStorage.setItem('qadam-theme',t); }catch(e){} renderTop(); }
 function renderTop(){ const dark=themeNow()==='dark'; $('cTheme').innerHTML=dark?I.sun:I.moon; $('cTheme').setAttribute('aria-label',dark?'Switch to light theme':'Switch to dark theme'); $('cLevel').textContent=S.level; $('cLevel').setAttribute('aria-label','Your level: '+S.level); }
 $('cTheme').onclick=()=>setTheme(themeNow()==='dark'?'light':'dark');
@@ -1173,9 +1198,11 @@ function vMe(){
   <div class="pcols"><div class="pcol">${PL?`<div class="card stack" style="gap:8px"><h2>Placement test</h2>${S.placement?`<p style="margin:0">Last result: <b>${S.placement.level}</b> on ${fmtDate(S.placement.at)}.</p>`:`<p class="muted" style="margin:0">You haven't taken it yet. It finds your level, from A1 to C1.</p>`}${canRetake()?`<button class="btn ghost" id="plGo">${S.placement?'Take it again':'Take the placement test'}</button>`:`<p class="muted" style="margin:0;font-size:14px">You can take it again on ${fmtDate(S.placement.at+PL.retake_days*DAY)}.</p>`}</div>`:''}
   </div><div class="pcol"><div class="card stack" style="gap:10px"><div><p style="margin:0 0 8px;font-weight:700">Course</p>${courseSeg()}
     <p class="muted" style="margin:6px 0 0;font-size:13px">Same account for all courses. Each course keeps its own progress.</p></div>
+    <label class="switch" for="stu"><span><b>Study mode</b><small class="muted" style="display:block">Warm paper colors and no snow. In SAT and IELTS it also turns off the question timer and hides points while you work.</small></span><input type="checkbox" id="stu" ${studyOn()?'checked':''}></label>
     <p class="muted" style="margin:0;font-size:14px">${SYNC==='ok'?'Progress saved online.':SYNC==='err'?'Saved on this device. It will be saved online when you are connected.':'Saved on this device.'}</p>
     ${window.QADAM_SIGNOUT?`<p class="muted" style="margin:0;font-size:14px">Signed in as ${esc(p.email||('username '+(p.username||'')))}</p><p style="margin:0;font-size:14px;font-weight:700;color:${OWNER?'var(--good)':'var(--muted)'}">Teacher access: ${OWNER?'yes':window.QADAM_TEACHER_ERR===undefined?'checking…':'no'}${!OWNER&&window.QADAM_TEACHER_ERR?' ('+esc(window.QADAM_TEACHER_ERR)+')':''}</p><button class="btn ghost" id="sgo">Sign out</button>`:''}
     <p class="muted" style="margin:0;font-size:13px">Qadam English · version ${esc(APP_VERSION)}</p></div></div></div></div>`;
+  $('stu').onchange=e=>setStudy(e.target.checked);
   const so=$('sgo'); if(so) so.onclick=()=>window.QADAM_SIGNOUT();
   wirePlace();
 }
