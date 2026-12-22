@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Qadam</title>
+<meta name="robots" content="noindex">
+<!-- Way back from the old address (see QADAM_FETCH_OLD in boot.js). There is no carry.html at the old address on purpose:
+     asking for it there always reaches the forwarding page, never the old app's saved offline copy, which could change the
+     old progress before it is picked up. The forwarding page then opens this page with the progress after the #. -->
+<script>
+(function () {
+  var back = '/';
+  try { localStorage.setItem('qadam-old-check', 'done'); } catch (e) {}
+  try { back = sessionStorage.getItem('qadam-old-back') || '/'; sessionStorage.removeItem('qadam-old-back'); } catch (e) {}
+  if (!/^\/(?![\/\\])/.test(back)) back = '/';
+  var i = back.indexOf('#'), page = i < 0 ? back : back.slice(0, i), hash = i < 0 ? '' : back.slice(i);
+  var got = /^#(qadam-carry=[^&]*)/.exec(location.hash);
+  location.replace(page + (got ? '#' + got[1] + (hash ? '&h=' + encodeURIComponent(hash) : '') : hash));
+})();
+</script>
+<style>body{font-family:system-ui,sans-serif;max-width:28rem;margin:20vh auto;padding:0 1rem;text-align:center;color:#1b2440}a{color:#1F45C8;font-weight:600}</style>
+</head>
+<body><p>Opening <a href="/">Qadam</a>…</p></body>
+</html>

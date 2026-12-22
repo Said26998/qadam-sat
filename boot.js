@@ -30,6 +30,34 @@
       }
     } catch (e) {}
   })();
+  // Fetch progress from the old address without the student doing anything. Browsers only let a website read its own storage,
+  // so the page itself goes to the old address once and comes straight back through carry.html with what was saved there.
+  // It goes only when the old address answers, and never once the student has touched the page. carry.html marks the check
+  // as done; a trip that never came back is tried again after an hour, three times at most, so it cannot loop.
+  // Skipped in the Android app (it would open the browser) and the iPhone home-screen app (its storage started empty).
+  const QADAM_FETCH_OLD = async () => {
+    const OLD = 'https://said26998.github.io/qadam-sat/', K = 'qadam-old-check';
+    if (location.hostname !== 'qadam-sat.github.io' || Date.now() > Date.UTC(2027, 2, 1) || navigator.onLine === false) return;
+    if (window.Capacitor || window.QADAM_NATIVE || navigator.standalone === true || /; wv\)/.test(navigator.userAgent)) return;
+    if (/qadam-carry=/.test(location.hash) || window.top !== window) return;
+    let tries = 0;
+    try {
+      const v = localStorage.getItem(K) || '';
+      if (v === 'done' || Object.keys(localStorage).some(k => k.startsWith('qadam-rescue:'))) return;
+      const m = /^(\d+):(\d+)$/.exec(v); if (m) { tries = +m[1]; if (tries >= 3 || Date.now() - m[2] < 36e5) return; }
+    } catch (e) { return; }
+    let touched = false; const evs = ['pointerdown', 'keydown', 'input'], mark = () => { touched = true; };
+    evs.forEach(e => addEventListener(e, mark, true));
+    try {
+      const c = new AbortController(), t = setTimeout(() => c.abort(), 4000);
+      const r = await fetch(OLD + 'carry.js', { cache: 'no-store', credentials: 'omit', signal: c.signal }); const js = r.ok ? await r.text() : ''; clearTimeout(t);
+      if (touched || document.hidden || !js.includes('qadam-carry=')) return;
+      const next = (tries + 1) + ':' + Date.now(); localStorage.setItem(K, next); if (localStorage.getItem(K) !== next) return;
+      sessionStorage.setItem('qadam-old-back', location.pathname + location.search + location.hash);
+      location.replace(OLD + 'carry.html');
+    } catch (e) {} finally { evs.forEach(e => removeEventListener(e, mark, true)); }
+  };
+  QADAM_FETCH_OLD();
   const msg = (t, bad) => { const m = $('gMsg'); m.textContent = t || ''; m.className = 'gmsg' + (bad ? ' bad' : ''); };
   // sw.js opens the app from the offline copy straight away and looks for a newer version in the background. When it finds
   // one it says so here, and a small bar offers to reload (no surprise reload in the middle of a lesson).
