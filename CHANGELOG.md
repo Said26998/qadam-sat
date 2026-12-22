@@ -20,6 +20,19 @@ A version with no student bullets (for example a quiet fix) does not pop up "Wha
 
 Versions before 2.1 were numbered afterwards from the project history.
 
+## 2.17.0 (2026-12-22)
+
+- **New questions first.** Weak spot, topic practice, Mixed practice, level challenges, mock tests, duels, the arena and homework now give you questions you have never seen. When a topic runs out, the ones you saw longest ago come back.
+- Spaced review is shorter: a question you get right the first time comes back after a week, not the next day. Questions you missed still come back tomorrow, and they come first.
+- The daily challenge no longer repeats a question until the whole class has worked through all of them.
+- The vocabulary quiz mixes your words instead of asking the same ones each time.
+
+### Teacher
+
+- Weak spot and topic practice include at most 2 questions the student missed before, while new ones last. Fix mistakes and Spaced review still repeat questions on purpose.
+- Mixed practice used to draw only from finished lessons, so every question in it was a repeat. It now draws new questions from the topics a student has started, plus one word question.
+- What a student has seen is read from the saved spaced-review record. A student whose progress from before the move has not come back yet (see 2.16.2) looks new to the app, so older questions can still come back for them.
+
 ## 2.16.2 (2026-12-22)
 
 - Qadam now looks for progress, duels and arena scores left at the old address by itself. Just open Qadam on the phone or computer you used before the move. The page may blink once the first time.
