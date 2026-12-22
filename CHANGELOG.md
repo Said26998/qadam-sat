@@ -20,6 +20,14 @@ A version with no student bullets (for example a quiet fix) does not pop up "Wha
 
 Versions before 2.1 were numbered afterwards from the project history.
 
+## 2.17.2 (2026-12-22)
+
+### Teacher
+
+- Students who already use Qadam see a short notice, "Missing duels are fixed", with a **Check my duels** button. One tap updates and reloads Qadam, sends the student's records to the class, reads everyone else's, and lists the duels found. Where no record shows who won, it says so and offers a rematch.
+- A win may appear only after the classmate has opened the new version too, so the same button stays on the Compete tab for checking again.
+- The notice goes away after "Got it" or a finished check, and stops on 5 January. Its text is `NOTICE` in `source/app.html`.
+
 ## 2.17.1 (2026-12-22)
 
 - Duel wins now show even if your classmate's record was lost in the move, when your own history proves the win.
@@ -28,7 +36,7 @@ Versions before 2.1 were numbered afterwards from the project history.
 ### Teacher
 
 - Between 21 December (2.14.0) and 22 December (2.16.1), bringing old progress back could drop duels played at the new address, because the copy with more XP replaced the other one's duels. 2.16.1 stopped that. A saved copy of an older version could still do it once, so the offline copy is now cleared (`sw.js`, qadam-v9).
-- Where only one player's score is left and nothing shows who won, the duel says so ("no score from …") instead of being hidden or marked Expired. It fills in by itself if the classmate's record comes back.
+- Where only one player's score is left and nothing shows who won, the duel says "No result" instead of being hidden or marked Expired. It fills in by itself if the classmate's record comes back.
 
 ## 2.17.0 (2026-12-22)
 

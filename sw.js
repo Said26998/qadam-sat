@@ -15,6 +15,7 @@ const tell = () => self.clients.matchAll({ type: 'window' }).then(cs => cs.forEa
 self.addEventListener('fetch', e => {
   const req = e.request, u = new URL(req.url);
   if (req.method !== 'GET') return;
+  if (u.origin === location.origin && u.searchParams.has('fresh')) return; // "Check my duels" asks the network for the newest page itself
   if (u.origin !== location.origin) {
     // Firebase library (versioned) and Google Fonts files: saved once, then served from the device.
     if ((u.hostname === 'www.gstatic.com' && u.pathname.startsWith('/firebasejs/')) || u.hostname === 'fonts.gstatic.com' || u.hostname === 'fonts.googleapis.com')
