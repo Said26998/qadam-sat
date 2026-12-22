@@ -20,6 +20,15 @@ A version with no student bullets (for example a quiet fix) does not pop up "Wha
 
 Versions before 2.1 were numbered afterwards from the project history.
 
+## 2.16.2 (2026-12-22)
+
+- Qadam now looks for progress, duels and arena scores left at the old address by itself. Just open Qadam on the phone or computer you used before the move. The page may blink once the first time.
+
+### Teacher
+
+- Browsers do not let one website read what another saved, so the app visits the old address once per browser and comes straight back (`boot.js` and `carry.html`). It only goes if the old address answers and the student has not started tapping, and never more than three times.
+- It cannot reach a browser the student no longer uses or has cleared, or an old Qadam icon on an iPhone home screen: that icon has to be opened once.
+
 ## 2.16.1 (2026-12-22)
 
 - Your duels, arena scores, daily challenge streak and leaderboard counts now come back together with the rest of your progress.
