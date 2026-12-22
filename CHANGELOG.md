@@ -20,6 +20,12 @@ A version with no student bullets (for example a quiet fix) does not pop up "Wha
 
 Versions before 2.1 were numbered afterwards from the project history.
 
+## 2.17.2 (2026-12-22)
+
+### Teacher
+
+- Students who already use Qadam see a short notice at the bottom of the screen: missing duels are fixed, tell your teacher if one is still missing, and the old link is no longer needed. It goes away for good after one tap and stops on 5 January. The text is `NOTICE` in `source/app.html`.
+
 ## 2.17.1 (2026-12-22)
 
 - Duel wins now show even if your classmate's record was lost in the move, when your own history proves the win.

@@ -349,6 +349,9 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .updbar{position:fixed;left:0;right:0;margin-inline:auto;width:fit-content;bottom:calc(92px + env(safe-area-inset-bottom,0px));z-index:45;display:flex;align-items:center;gap:10px;
   max-width:calc(100% - 32px);padding:10px 12px 10px 16px;border-radius:14px;background:var(--ink);color:var(--bg);font-weight:700;font-size:14px;box-shadow:0 6px 20px rgba(10,14,40,.3);animation:updin .3s ease-out}
 .updbar button{border:0;border-radius:10px;padding:8px 12px;background:var(--cobalt);color:var(--on);font-weight:800;font-size:13px;text-transform:uppercase;letter-spacing:.04em}
+.updbar.note{width:min(440px,calc(100% - 32px));max-width:none;border-radius:16px;padding:14px 16px;display:block}
+.updbar.note p{margin:4px 0 12px;font-weight:400;font-size:14px;line-height:1.45}.updbar.note div{display:flex;gap:8px;justify-content:flex-end}
+.updbar.note button{min-height:44px;padding:8px 14px}.updbar.note .n2{background:none;color:inherit}
 .updbar .x2{background:none;color:inherit;padding:6px;font-size:18px;line-height:1}
 @keyframes updin{from{opacity:0;transform:translateY(16px)}}
 
@@ -7329,7 +7332,7 @@ const I = {
 const EXAM=window.QADAM_EXAM==='ielts'?'ielts':'sat', XN=EXAM==='ielts'?'IELTS':'SAT';
 const IE=EXAM==='ielts', MOCK_ON=!IE;
 /* App version and release notes: filled in by build.py from CHANGELOG.md (newest first: [version, date, [bullets]]). */
-const APP_VERSION="2.17.1", CHANGES=[["2.17.1", "2026-12-22", ["Duel wins now show even if your classmate's record was lost in the move, when your own history proves the win.", "From now on both players keep the full result of a duel, so it stays on your list even if one of you loses your progress."]], ["2.17.0", "2026-12-22", ["**New questions first.** Weak spot, topic practice, Mixed practice, level challenges, mock tests, duels, the arena and homework now give you questions you have never seen. When a topic runs out, the ones you saw longest ago come back.", "Spaced review is shorter: a question you get right the first time comes back after a week, not the next day. Questions you missed still come back tomorrow, and they come first.", "The daily challenge no longer repeats a question until the whole class has worked through all of them.", "The vocabulary quiz mixes your words instead of asking the same ones each time."]]];
+const APP_VERSION="2.17.2", CHANGES=[["2.17.1", "2026-12-22", ["Duel wins now show even if your classmate's record was lost in the move, when your own history proves the win.", "From now on both players keep the full result of a duel, so it stays on your list even if one of you loses your progress."]], ["2.17.0", "2026-12-22", ["**New questions first.** Weak spot, topic practice, Mixed practice, level challenges, mock tests, duels, the arena and homework now give you questions you have never seen. When a topic runs out, the ones you saw longest ago come back.", "Spaced review is shorter: a question you get right the first time comes back after a week, not the next day. Questions you missed still come back tomorrow, and they come first.", "The daily challenge no longer repeats a question until the whole class has worked through all of them.", "The vocabulary quiz mixes your words instead of asking the same ones each time."]]];
 const vShort=v=>String(v).replace(/\.0$/,'');
 const COURSE_URL={sat:EXAM==='ielts'?'../?sat':'./', ielts:EXAM==='ielts'?'./':'ielts/', english:EXAM==='ielts'?'../english/':'english/'};
 function courseSeg(){ return `<nav class="course" aria-label="Course">${[['sat','SAT'],['ielts','IELTS'],['english','English']].map(([k,l])=>`<a href="${COURSE_URL[k]}"${k===EXAM?' aria-current="page"':''}>${l}</a>`).join('')}</nav>`; }
@@ -7472,7 +7475,7 @@ const progKey=s=>s?[s.xp||0, s.ans||0, s.updatedAt||0]:[-1];
 const ahead=(a,b)=>{ const x=progKey(a), y=progKey(b); for(let i=0;i<x.length;i++){ if((x[i]||0)!==(y[i]||0)) return (x[i]||0)>(y[i]||0); } return false; };
 // Fill in what only the other copy has: finished lessons, badges, readings, articles, unit records, and days practised.
 function mergeIn(base, o){ if(!o) return base;
-  ['lessons','badges','reads','arts','unit','mast','cards','qs'].forEach(k=>{ if(o[k]&&typeof o[k]==='object'&&!Array.isArray(o[k])) base[k]=Object.assign({}, o[k], base[k]||{}); });
+  ['lessons','badges','noted','reads','arts','unit','mast','cards','qs'].forEach(k=>{ if(o[k]&&typeof o[k]==='object'&&!Array.isArray(o[k])) base[k]=Object.assign({}, o[k], base[k]||{}); });
   if(o.hist){ base.hist=Object.assign({}, base.hist||{}); for(const d in o.hist) base.hist[d]=Math.max(base.hist[d]||0, o.hist[d]||0); }
   if(Array.isArray(o.mocks)&&o.mocks.length){ const have=new Set((base.mocks||[]).map(m=>m&&m.ts)); base.mocks=(base.mocks||[]).concat(o.mocks.filter(m=>m&&m.ts&&!have.has(m.ts))).sort((a,b)=>(b.ts||0)-(a.ts||0)).slice(0,20); }
   base.best=Math.max(base.best||0, o.best||0);
@@ -7543,7 +7546,7 @@ async function connect(){
     ownerP.then(ok=>{ OWNCHK=true; if(ok) window.QADAM_TEACHER_FOUND(); });
     if(!DB || !UID){ paintSync(); return; }
     loadBank(); watchBoard(); loadClassDoc();
-    ownerP.then(ok=>{ if(!ok) pushBoard(); });
+    ownerP.then(ok=>{ if(!ok) pushBoard(); noticeCheck(); });
     await syncIn();
   }catch(e){ SYNC='err'; paintSync(); }
 }
@@ -7568,7 +7571,7 @@ async function syncIn(){
   else save();
   gKeepBoth();
   paintSync();
-  if(JSON.stringify(S)!==shown && LS.hidden) render();
+  if(JSON.stringify(S)!==shown && LS.hidden) render(); else noticeCheck();
 }
 // The sign-in page found teacher access late (slow connection): show the Class tab now.
 window.QADAM_TEACHER_UPDATE=()=>{ if(TAB==='me'&&LS.hidden) vMe(); };
@@ -7675,13 +7678,13 @@ document.getElementById('cTheme').onclick=()=>{ setTheme(themeNow()==='dark'?'li
 document.getElementById('cScore').onclick=()=>scoreSheet();
 document.getElementById('cStreak').onclick=()=>{ const st=streakNow(); openModal(`<h2>${st} day streak</h2><p class="muted">${todayXp()>0?'You have practiced today. Come back tomorrow to keep it going.':'Earn XP today to extend your streak.'} Longest streak: ${S.best} days.</p><button class="btn" data-close>Got it</button>`); };
 document.getElementById('cXp').onclick=()=>goTab('me');
-function render(){ renderTop(); renderNav(); ({home:vHome,plan:vPlan,learn:vLearn,practice:vReview,compete:vPlay,me:vMe,class:vClass}[TAB]||vHome)(); paintSync(); }
+function render(){ renderTop(); renderNav(); ({home:vHome,plan:vPlan,learn:vLearn,practice:vReview,compete:vPlay,me:vMe,class:vClass}[TAB]||vHome)(); paintSync(); noticeCheck(); }
 document.getElementById('cSearch').onclick=()=>openSearch();
 
 /* ---------- modal ---------- */
 const modal=document.getElementById('modal');
 function openModal(html){ modal.hidden=false; modal.innerHTML=`<div class="scrim" data-close-scrim><div class="sheet" role="dialog" aria-modal="true">${html}</div></div>`; const f=modal.querySelector('button'); if(f) f.focus({preventScroll:true}); }
-function closeModal(){ modal.hidden=true; modal.innerHTML=''; }
+function closeModal(){ modal.hidden=true; modal.innerHTML=''; setTimeout(noticeCheck); }
 modal.addEventListener('click',e=>{ if(e.target.hasAttribute('data-close-scrim')||e.target.closest('[data-close]')) closeModal(); });
 /* Keyboard, for computers. Anywhere: Esc closes, / searches. Questions: 1-9 or A-H choose, Enter checks and continues.
    Mock test: 1-4 or A-D choose, arrows move between questions. Flashcards: Space shows the meaning, 1 still learning, 2 learned. */
@@ -9660,6 +9663,19 @@ function whatsNew(){
 }
 /* Once per new version with student notes, for students who were already using the app. New students get the welcome instead. */
 { const v=document.getElementById('appVer'); if(v && APP_VERSION!=='0'){ v.textContent='v'+vShort(APP_VERSION); v.setAttribute('aria-label',"What's new in version "+vShort(APP_VERSION)); v.onclick=whatsNew; } }
+/* A short notice at the bottom of the screen, once per student: it goes away for good when they tap a button (S.noted, saved with
+   their progress, so it does not come back on another device). For the next notice, change id, until and the text. */
+const NOTICE={id:'duels-2026-12', until:'2027-01-05', title:'Missing duels are fixed',
+  text:'If a duel you played is still missing, tell your teacher who you played and when. You no longer need the old Qadam link.', go:'See my duels', tab:'compete'};
+function noticeCheck(){ const old=document.getElementById('noteBar'), LK='qadam-noted-'+NOTICE.id+'-'+UID;
+  let seen=!!(S.noted||{})[NOTICE.id]; try{ seen=seen||!!localStorage.getItem(LK); }catch(e){} // the device copy covers SAT and IELTS together
+  const show=LOADED && OWNCHK && !OWNER && !seen && S.xp>0 && today()<=NOTICE.until && LS.hidden && modal.hidden && !document.getElementById('updBar');
+  if(!show){ if(old) old.remove(); return; } if(old) return;
+  const b=document.createElement('div'); b.className='updbar note'; b.id='noteBar'; b.setAttribute('role','status');
+  b.innerHTML=`<b>${NOTICE.title}</b><p>${NOTICE.text}</p><div><button type="button" class="n2">Got it</button><button type="button">${NOTICE.go}</button></div>`;
+  const done=()=>{ S.noted=Object.assign({}, S.noted, {[NOTICE.id]:1}); try{ localStorage.setItem(LK,'1'); }catch(e){} b.remove(); save(); };
+  const [ok,go]=b.querySelectorAll('button'); ok.onclick=done; go.onclick=()=>{ done(); TAB=NOTICE.tab; render(); scrollTo(0,0); };
+  document.body.appendChild(b); }
 function whatsNewCheck(){
   const seen=seenVersion(); if(seen===APP_VERSION || APP_VERSION==='0') return false;
   const fresh=CHANGES.find(c=>c[0]===APP_VERSION); if(!fresh||!fresh[2].length){ markVersionSeen(); return false; }
