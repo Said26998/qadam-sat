@@ -6329,9 +6329,9 @@ function gResultCards(){ const g=G(); return gMyDuels().filter(d=>d.mine&&d.st==
 function gLearnCard(){ const n=gIncoming().length, r=gNewResults().length; if(!n&&!r) return '';
   return `<button class="trow" id="gGoPlay" style="--tone:var(--coral);border-color:var(--coral)"><span style="display:flex;gap:10px;align-items:center"><span class="gsw" style="width:30px">${I.swords}</span><span><b>${n?`${n} duel${n>1?'s':''} waiting for you`:`${r} duel result${r>1?'s':''} in`}</b><small>Open Play to ${n?'answer the challenge':'see who won'}.</small></span></span><span class="pill" style="background:var(--coral);color:#fff">Play</span></button>`; }
 function gDuelRow(d){ const w=d.st==='done'?d.w:null;
-  const right=d.st==='wait'?'<span class="pill">Waiting</span>':d.st==='declined'?'<span class="pill">Declined</span>':d.st==='expired'?'<span class="pill">Expired</span>':d.st==='half'?`<span class="pill">${d.me?`${d.me.p} pts · no score from ${esc(d.on)}`:'Your score was lost'}</span>`
+  const right=d.st==='wait'?'<span class="pill">Waiting</span>':d.st==='declined'?'<span class="pill">Declined</span>':d.st==='expired'?'<span class="pill">Expired</span>':d.st==='half'?`<span class="pill">${d.me?'No result':'Your score was lost'}</span>`
     :`<span class="pill ${w>0?'good':''}" style="${w<0?'background:var(--bad-bg);color:var(--bad)':''}">${w>0?'Won':w<0?'Lost':'Draw'} ${d.me&&d.them?`${d.me.p}–${d.them.p}${w&&d.me.p===d.them.p?' on time':''}`:d.me?`· ${d.me.p} pts`:''}</span>`;
-  return `<div class="grow" style="${gTone(d.cat)}"><span><b>${d.mine?'You vs ':''}${esc(d.on)}${d.mine?'':' vs you'}</b><small>${gCatT(d.cat)} · ${ago(d.at)}</small></span>${right}${d.st!=='wait'&&d.opp&&gName(d.opp)?`<button class="glink2" data-grm="${d.opp}|${d.cat}">Rematch</button>`:''}</div>`; }
+  return `<div class="grow" style="${gTone(d.cat)}"><span><b>${d.mine?'You vs ':''}${esc(d.on)}${d.mine?'':' vs you'}</b><small>${d.cat?gCatT(d.cat)+' · ':''}${ago(d.at)}${d.st==='half'&&d.me?` · you ${d.me.p}, no score from ${esc(d.on)}`:''}</small></span>${right}${d.st!=='wait'&&d.opp&&gName(d.opp)?`<button class="glink2" data-grm="${d.opp}|${d.cat||''}">Rematch</button>`:''}</div>`; }
 function vPlay(){
   const g=G(); const duels=gMyDuels(); const rec=duels.filter(d=>d.st==='done').reduce((a,d)=>{ const w=d.w; w>0?a.w++:w<0?a.l++:a.d++; return a; },{w:0,l:0,d:0});
   const can=!!BOARD && !OWNER && S.board!==false; const mates=(BOARD||[]).filter(b=>b.id!==UID).length; const dr=gDuelRows();
@@ -6341,7 +6341,7 @@ function vPlay(){
     <p style="margin:0">Pick a classmate and a question type. You both answer the same ${GN.duel} questions against the clock. Right answers score 100 points, plus up to 50 for speed and a bonus for answers in a row.</p>
     ${can?`<button class="btn" id="gNew" style="background:var(--coral);box-shadow:0 4px 0 var(--coral-d)" ${mates?'':'disabled'}>${mates?'Challenge a classmate':'No classmates on the board yet'}</button>`
       :`<p class="muted" style="margin:0;font-size:14px">${OWNER?'Teachers are not on the class board, so you can watch the games here but not duel.':S.board===false?'Duels use the class leaderboard. Turn on "Show me on the class leaderboard" in Me › Settings to duel.':'Duels need a connection to your class.'}</p>`}
-    ${duels.length?`<div class="stack" style="gap:6px">${duels.slice(0,8).map(gDuelRow).join('')}</div>`:''}</div></div></div>
+    ${duels.length?`<div class="stack" style="gap:6px">${duels.slice(0,8).map(gDuelRow).join('')}</div>`:''}${can?`<button class="glink2" id="gChk" style="align-self:flex-start">Missing a duel? Check my duels</button>`:''}</div></div></div>
    <div><h2 style="font-size:20px;margin:6px 0 0">Category arena</h2><p class="muted" style="margin:4px 0 0;font-size:14px">Play ${GN.arena} quick questions in one category. Your best score this week goes on that category's board, and the leader wears the crown. ${leagueLeft()}.${!OWNER&&BOARD?` You hold <b>${gCrowns()}</b> crown${gCrowns()===1?'':'s'}.`:''}</p></div>
    <div class="gcats">${GCATS.map(c=>{ const rows=gArenaRows(c.id), mb=gMyBest(c.id), top=rows[0];
      return `<button class="gcat" data-gar="${c.id}" style="${gTone(c.id)}"><b>${esc(c.title)}</b><small>${mb!=null?`Your best ${mb}`:'Not played this week'}</small><small class="gtop">${top?`${I.crown}${esc(top.id===UID?'You lead':top.name)} · ${top.p}`:'No leader yet'}</small></button>`; }).join('')}</div>
@@ -6349,7 +6349,7 @@ function vPlay(){
   </div>`;
   // Seeing the Play tab counts as seeing new results.
   let ch=false; gNewResults().forEach(d=>{ g.seen[d.id]=Date.now(); ch=true; }); if(ch){ save(); renderNav(); }
-  const n=document.getElementById('gNew'); if(n) n.onclick=()=>gNewSheet();
+  const n=document.getElementById('gNew'); if(n) n.onclick=()=>gNewSheet(); const ck=document.getElementById('gChk'); if(ck) ck.onclick=dkStart;
   view.querySelectorAll('[data-gyes]').forEach(b=>b.onclick=()=>gAccept(b.dataset.gyes));
   view.querySelectorAll('[data-gno]').forEach(b=>b.onclick=()=>{ G().res[b.dataset.gno]={x:1, at:Date.now()}; save(); vPlay(); renderNav(); });
   view.querySelectorAll('[data-grm]').forEach(b=>b.onclick=()=>{ const [o,c]=b.dataset.grm.split('|'); gNewSheet(o,c); });
@@ -6588,17 +6588,46 @@ function whatsNew(){
 /* Once per new version with student notes, for students who were already using the app. New students get the welcome instead. */
 { const v=document.getElementById('appVer'); if(v && APP_VERSION!=='0'){ v.textContent='v'+vShort(APP_VERSION); v.setAttribute('aria-label',"What's new in version "+vShort(APP_VERSION)); v.onclick=whatsNew; } }
 /* A short notice at the bottom of the screen, once per student: it goes away for good when they tap a button (S.noted, saved with
-   their progress, so it does not come back on another device). For the next notice, change id, until and the text. */
+   their progress, so it does not come back on another device).
+   For the next notice, change id, until, the text and act (what the second button does). */
 const NOTICE={id:'duels-2026-12', until:'2027-01-05', title:'Missing duels are fixed',
-  text:'If a duel you played is still missing, tell your teacher who you played and when. You no longer need the old Qadam link.', go:'See my duels', tab:'compete'};
+  text:'Tap the button to update Qadam and look for your duels. You no longer need the old link.', go:'Check my duels', act:()=>dkStart()};
+function noticeDone(){ S.noted=Object.assign({}, S.noted, {[NOTICE.id]:1}); try{ localStorage.setItem('qadam-noted-'+NOTICE.id+'-'+UID,'1'); }catch(e){} save(); }
+/* "Check my duels": reloads Qadam (newest version, online progress, this student's records sent to the class), waits for the
+   class records, then lists every duel found. DKEY carries the request over the reload; the notice stays if the check fails. */
+const DKEY='qadam-duel-check'; let DKON=false;
+const dkAsked=()=>{ try{ return !!sessionStorage.getItem(DKEY); }catch(e){ return false; } };
+function dkStart(){ if(navigator.onLine===false) return dkFail(); try{ sessionStorage.setItem(DKEY,'1'); }catch(e){ return dkRun(); }
+  openModal(`<h2>Updating Qadam…</h2><p class="muted">Your page will reload.</p>`);
+  // Save the newest version of this page as the offline copy, so the reload opens it. Never waits more than 5 seconds.
+  const at=location.pathname.replace(/index\.html$/,'');
+  const page=(async()=>{ if(!window.caches) return; const r=await fetch(at+'?fresh='+Date.now(),{cache:'no-store'}); if(!r.ok) return;
+    for(const k of await caches.keys()) if(/^qadam-v\d+$/.test(k)) await (await caches.open(k)).put(location.origin+at, r.clone()); })().catch(()=>{});
+  Promise.race([page, new Promise(r=>setTimeout(r,5000))]).then(()=>location.reload()); }
+function dkFail(){ openModal(`<h2>Could not check your duels</h2><p>Qadam could not reach your class. Check your internet connection and try again.</p>
+   <div class="row"><button class="btn ghost" data-close>Close</button><button class="btn" id="dkAgain">Try again</button></div>`); document.getElementById('dkAgain').onclick=dkStart; }
+function dkRun(){ if(DKON) return; DKON=true; openModal(`<h2>Checking your duels…</h2><p class="muted" role="status">Sending your records and reading your class's.</p>`); const t0=Date.now();
+  const tick=()=>{ const read=LOADED&&BOARD&&SYNC==='ok', sent=BOARD_LAST!=='', late=Date.now()-t0>20000;
+    if(!(read&&sent)&&!late) return setTimeout(tick,250);
+    try{ sessionStorage.removeItem(DKEY); }catch(e){} DKON=false; if(!LS.hidden) return; if(OWNER) return closeModal(); if(!read) return dkFail();
+    gKeepBoth(); noticeDone(); dkShow(); }; tick(); }
+function dkShow(){ const all=gMyDuels().filter(d=>d.st!=='declined'), done=all.filter(d=>d.st==='done'), half=all.filter(d=>d.st==='half'), wait=all.filter(d=>d.st==='wait'), won=done.filter(d=>d.w>0).length;
+  const can=S.board!==false && BOARD.some(b=>b.id!==UID), list=(t,l)=>l.length?`<p class="lbl" style="margin:12px 0 6px">${t}</p><div class="stack" style="gap:6px">${l.map(gDuelRow).join('')}</div>`:'';
+  openModal(`<h2>${done.length?`${done.length} finished duel${done.length===1?'':'s'}, ${won} won`:half.length?'Some scores are missing':'No finished duels found'}</h2>
+   <p class="muted" style="font-size:14px">Duels from the last ${GKEEP} days.</p>
+   ${list('Finished',done)}${list('No record of who won',half)}${list('Waiting for an answer',wait)}
+   <div class="tipbox" style="margin-top:12px"><b>Still missing one?</b>Your classmate may not have opened the new Qadam yet, so check again later. If neither of you has the result, it cannot be brought back, and you can play a rematch.</div>
+   <div class="row" style="margin-top:12px"><button class="btn ghost" data-close>Close</button>${can?'<button class="btn" id="dkNew">Play a rematch</button>':''}</div>`);
+  modal.querySelectorAll('[data-grm]').forEach(b=>b.onclick=()=>{ const [o,c]=b.dataset.grm.split('|'); gNewSheet(o,c); });
+  const n=document.getElementById('dkNew'); if(n) n.onclick=()=>gNewSheet(); }
 function noticeCheck(){ const old=document.getElementById('noteBar'), LK='qadam-noted-'+NOTICE.id+'-'+UID;
   let seen=!!(S.noted||{})[NOTICE.id]; try{ seen=seen||!!localStorage.getItem(LK); }catch(e){} // the device copy covers SAT and IELTS together
   const show=LOADED && OWNCHK && !OWNER && !seen && S.xp>0 && today()<=NOTICE.until && LS.hidden && modal.hidden && !document.getElementById('updBar');
   if(!show){ if(old) old.remove(); return; } if(old) return;
   const b=document.createElement('div'); b.className='updbar note'; b.id='noteBar'; b.setAttribute('role','status');
   b.innerHTML=`<b>${NOTICE.title}</b><p>${NOTICE.text}</p><div><button type="button" class="n2">Got it</button><button type="button">${NOTICE.go}</button></div>`;
-  const done=()=>{ S.noted=Object.assign({}, S.noted, {[NOTICE.id]:1}); try{ localStorage.setItem(LK,'1'); }catch(e){} b.remove(); save(); };
-  const [ok,go]=b.querySelectorAll('button'); ok.onclick=done; go.onclick=()=>{ done(); TAB=NOTICE.tab; render(); scrollTo(0,0); };
+  const done=()=>{ noticeDone(); b.remove(); };
+  const [ok,go]=b.querySelectorAll('button'); ok.onclick=done; go.onclick=()=>NOTICE.act(done);
   document.body.appendChild(b); }
 function whatsNewCheck(){
   const seen=seenVersion(); if(seen===APP_VERSION || APP_VERSION==='0') return false;
@@ -6624,7 +6653,7 @@ function welcome(){
 /* ---------- boot ---------- */
 qsSeed(); qsSpread(S); checkBadges(true);
 render();
-if(!S.welcomed) welcome(); else if(!whatsNewCheck()) recapCheck();
+if(!S.welcomed) welcome(); else if(dkAsked()) dkRun(); else if(!whatsNewCheck()) recapCheck();
 setInterval(()=>{ if(LS.hidden) renderTop(); }, 60000);
 connect();
 try{ if(window.top===window && location.protocol==='https:' && !/claude\.ai|claudeusercontent/.test(location.host)){ const l=document.createElement('link'); l.rel='manifest'; const up=IE?'../':''; l.href=up+'manifest.webmanifest'; document.head.appendChild(l); if('serviceWorker' in navigator) navigator.serviceWorker.register(up+'sw.js').catch(()=>{}); } }catch(e){}
