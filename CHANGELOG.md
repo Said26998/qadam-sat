@@ -20,6 +20,20 @@ A version with no student bullets (for example a quiet fix) does not pop up "Wha
 
 Versions before 2.1 were numbered afterwards from the project history.
 
+## 2.18.0 (2026-12-22)
+
+- **533 new SAT grammar and transitions questions.** In the SAT course, Learn › Grammar now has a drill for every topic: rounds of 10 questions, easy ones first, with the ones you missed coming back.
+- **Become an Expert.** Get 90% of a topic's questions right and it is marked Expert. There is a new badge for doing it in every topic.
+- Six new topics teach transitions: contrast, cause and effect, adding and comparing, examples and emphasis, time and order, and a mixed set at the level of the SAT.
+- Two mixed drills, one for grammar and one for transitions, give you questions without telling you the rule, like the real test.
+
+### Teacher
+
+- The new questions are in `source/drills.js` (SAT only) and also feed topic practice, levels, homework, mock tests, duels and the arena. The daily challenge keeps its old question list, so its order does not change.
+- In the Class tab, a student's reading and grammar card shows how many topics they are Expert in.
+- The Complete study plan counts the new questions, so its finish date moves later (about 15 more hours in total). The Core plan grows by about one hour.
+- "What's new" now shows bold text instead of asterisks.
+
 ## 2.17.2 (2026-12-22)
 
 ### Teacher

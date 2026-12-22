@@ -1,5 +1,5 @@
 """Build the three courses.
-   ../index.html         -> Qadam SAT   (app.html + content.js)
+   ../index.html         -> Qadam SAT   (app.html + content.js, plus the grammar and transition drills in drills.js)
    ../ielts/index.html   -> Qadam IELTS (app.html + ielts/content.js and ielts/plus.js, plus the shared vocabulary, grammar and Reading Gym from content.js, and the mock tests in ielts/mock.js)
    ../english/index.html -> Qadam General English (english/app.html, which borrows app.html's styles; unit files from english/content/ are
                             checked and copied to ../english/content/, and loaded by the page only when a student opens a unit)
@@ -351,7 +351,7 @@ def page(exam, content, up, src='app.html'):
 
 
 sat = rd('content.js')
-for exam, content, up, dest, src in (('sat', sat, '', 'index.html', 'app.html'), ('ielts', ielts_content(sat), '../', 'ielts/index.html', 'app.html'),
+for exam, content, up, dest, src in (('sat', sat + '\n' + rd('drills.js'), '', 'index.html', 'app.html'), ('ielts', ielts_content(sat), '../', 'ielts/index.html', 'app.html'),
                                      ('english', english_content(), '../', 'english/index.html', 'english/app.html')):
     html = page(exam, content, up, src)
     path = os.path.join(root, dest)
