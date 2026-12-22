@@ -31,7 +31,16 @@ Versions before 2.1 were numbered afterwards from the project history.
 
 - Weak spot and topic practice include at most 2 questions the student missed before, while new ones last. Fix mistakes and Spaced review still repeat questions on purpose.
 - Mixed practice used to draw only from finished lessons, so every question in it was a repeat. It now draws new questions from the topics a student has started, plus one word question.
-- What a student has seen is read from the saved spaced-review record. A student who lost progress in the move and has not opened the old link looks new to the app, so older questions can still come back for them.
+- What a student has seen is read from the saved spaced-review record. A student whose progress from before the move has not come back yet (see 2.16.2) looks new to the app, so older questions can still come back for them.
+
+## 2.16.2 (2026-12-22)
+
+- Qadam now looks for progress, duels and arena scores left at the old address by itself. Just open Qadam on the phone or computer you used before the move. The page may blink once the first time.
+
+### Teacher
+
+- Browsers do not let one website read what another saved, so the app visits the old address once per browser and comes straight back (`boot.js` and `carry.html`). It only goes if the old address answers and the student has not started tapping, and never more than three times.
+- It cannot reach a browser the student no longer uses or has cleared, or an old Qadam icon on an iPhone home screen: that icon has to be opened once.
 
 ## 2.16.1 (2026-12-22)
 

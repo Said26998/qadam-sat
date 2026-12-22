@@ -4253,7 +4253,7 @@ const I = {
 const EXAM=window.QADAM_EXAM==='ielts'?'ielts':'sat', XN=EXAM==='ielts'?'IELTS':'SAT';
 const IE=EXAM==='ielts', MOCK_ON=!IE;
 /* App version and release notes: filled in by build.py from CHANGELOG.md (newest first: [version, date, [bullets]]). */
-const APP_VERSION="2.17.0", CHANGES=[["2.17.0", "2026-12-22", ["**New questions first.** Weak spot, topic practice, Mixed practice, level challenges, mock tests, duels, the arena and homework now give you questions you have never seen. When a topic runs out, the ones you saw longest ago come back.", "Spaced review is shorter: a question you get right the first time comes back after a week, not the next day. Questions you missed still come back tomorrow, and they come first.", "The daily challenge no longer repeats a question until the whole class has worked through all of them.", "The vocabulary quiz mixes your words instead of asking the same ones each time."]], ["2.16.1", "2026-12-22", ["Your duels, arena scores, daily challenge streak and leaderboard counts now come back together with the rest of your progress.", "Still missing duels? On the phone or computer you used before the move, open the old link said26998.github.io/qadam-sat in the same browser and sign in. Do it soon: duels are kept for two weeks. A duel shows up again once both players have done this."]]];
+const APP_VERSION="2.17.0", CHANGES=[["2.17.0", "2026-12-22", ["**New questions first.** Weak spot, topic practice, Mixed practice, level challenges, mock tests, duels, the arena and homework now give you questions you have never seen. When a topic runs out, the ones you saw longest ago come back.", "Spaced review is shorter: a question you get right the first time comes back after a week, not the next day. Questions you missed still come back tomorrow, and they come first.", "The daily challenge no longer repeats a question until the whole class has worked through all of them.", "The vocabulary quiz mixes your words instead of asking the same ones each time."]], ["2.16.2", "2026-12-22", ["Qadam now looks for progress, duels and arena scores left at the old address by itself. Just open Qadam on the phone or computer you used before the move. The page may blink once the first time."]]];
 const vShort=v=>String(v).replace(/\.0$/,'');
 const COURSE_URL={sat:EXAM==='ielts'?'../?sat':'./', ielts:EXAM==='ielts'?'./':'ielts/', english:EXAM==='ielts'?'../english/':'english/'};
 function courseSeg(){ return `<nav class="course" aria-label="Course">${[['sat','SAT'],['ielts','IELTS'],['english','English']].map(([k,l])=>`<a href="${COURSE_URL[k]}"${k===EXAM?' aria-current="page"':''}>${l}</a>`).join('')}</nav>`; }
@@ -6586,6 +6586,6 @@ connect();
 try{ if(window.top===window && location.protocol==='https:' && !/claude\.ai|claudeusercontent/.test(location.host)){ const l=document.createElement('link'); l.rel='manifest'; const up=IE?'../':''; l.href=up+'manifest.webmanifest'; document.head.appendChild(l); if('serviceWorker' in navigator) navigator.serviceWorker.register(up+'sw.js').catch(()=>{}); } }catch(e){}
 };
 </script>
-<script defer src="../boot.js?v=a7d7c8cb"></script>
+<script defer src="../boot.js?v=6da7ff3b"></script>
 </body>
 </html>
