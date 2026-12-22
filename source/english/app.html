@@ -395,7 +395,7 @@ function vHome(){
   const pct=st.n?Math.round(100*st.d/st.n):0;
   let h=`<div class="wrap stack">${courseSeg()}`;
   if(PL&&isNew()) h+=`<section class="card stack" style="gap:10px;border-color:var(--saffron)"><h2>Find your level</h2><p class="muted" style="margin:0">A short test puts you at the right level, from A1 to C1: ${PL.n} questions, about 20–25 minutes.</p><button class="btn saff" id="plGo">Take the placement test</button><button class="glink2" id="plSkip">Skip for now and start at ${S.level}</button></section>`;
-  h+=`<section class="gelv" style="${tone(lv.id)}"><span class="k">Stage ${lv.stage} · ${STAGE[lv.stage]}</span><h1>${lv.id} · ${esc(lv.title)}</h1>${levelFrom()?`<p>${esc(levelFrom())}</p>`:''}
+  h+=`<div class="pcols"><div class="pcol"><section class="gelv" style="${tone(lv.id)}"><span class="k">Stage ${lv.stage} · ${STAGE[lv.stage]}</span><h1>${lv.id} · ${esc(lv.title)}</h1>${levelFrom()?`<p>${esc(levelFrom())}</p>`:''}
     ${st.n?`<div><span class="cbar" role="progressbar" aria-label="Stage progress" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100"><i style="width:${pct}%"></i></span><p>${st.d} of ${st.n} lesson${st.n===1?'':'s'} in this stage done</p></div>`:''}</section>`;
   if(nx&&nx.t==='lesson') h+=`<button class="cont" id="goNext" style="${tone(S.level)}"><span class="ci">${I.book}</span><span class="ct"><small>${lrec(nx.u.lessons[nx.li][0])||nx.li||nx.ui?'Continue':'Start'} · Unit ${nx.ui+1}</small><b>${esc(nx.u.lessons[nx.li][1])}</b><span>Lesson ${nx.li+1} of ${nx.u.lessons.length} · ${esc(nx.u.title)}</span></span><span class="cgo">${I.play}</span></button>`;
   else if(nx&&nx.t==='test') h+=`<button class="cont" id="goNext" style="--tone:var(--saffron);--toned:var(--saffron-d)"><span class="ci">${I.flag}</span><span class="ct"><small>Unit ${nx.ui+1} test</small><b>${esc(nx.u.title)}</b><span>${nx.u.test} questions · pass with ${pc(nx.u.pass||0.8)} to open the next unit</span></span><span class="cgo">${I.play}</span></button>`;
@@ -407,10 +407,11 @@ function vHome(){
   const nd=dueToday(), dk=deckStats();
   if(nd) h+=`<button class="cont" id="goWords" style="--tone:var(--cobalt);--toned:var(--cobalt-d)"><span class="ci">${I.cards}</span><span class="ct"><small>Words to review today</small><b>${nd} word${nd===1?'':'s'}</b><span>About ${Math.max(1,Math.round(nd/6))} minute${Math.round(nd/6)>1?'s':''} · Keep them fresh</span></span><span class="cgo">${I.play}</span></button>`;
   else if(dk.n) h+=`<div class="card row" style="gap:10px;align-items:center"><span class="pill good">Words</span><p style="margin:0">Words to review today: 0. ${reviewedToday()?'Well done!':'Come back tomorrow.'}</p></div>`;
+  h+='</div><div class="pcol">';
   const ui=nx&&nx.u?nx.ui:Math.max(0,lv.units.findIndex((u,i)=>!unitOpen(lv.id,i+1)));
   if(lv.units[ui]){ const u=lv.units[ui];
     h+=`<div class="sechead"><h3>This unit</h3><span>Unit ${ui+1} of ${lv.units.length}</span></div><section class="unitc" style="${tone(lv.id)}"><span class="k">Unit ${ui+1}${unitDone(u)?' · done':''}</span><h2>${esc(u.title)}</h2><p>Grammar: ${esc(u.grammar)}</p>${unitActs(lv.id,ui)}</section>`; }
-  h+=`<button class="btn ghost" id="toPath">See the whole path</button></div>`;
+  h+=`<button class="btn ghost" id="toPath">See the whole path</button></div></div></div>`;
   view.innerHTML=h;
   const g=$('goNext'); if(g) g.onclick=()=>nx.t==='lesson'?openLesson(nx.u,nx.li):nx.t==='test'?openTest('unit',nx.u):openTest('exit',LV[nx.lv]);
   $('toPath').onclick=()=>goTab('path');
@@ -422,7 +423,7 @@ function vHome(){
 // Path map: every level and unit as a vertical path (locked / open / done), with lessons and the unit test inside.
 function vPath(){
   const nx=nextStep(); if(OPENU===null&&nx&&nx.u) OPENU=nx.u.id;
-  let h=`<div class="wrap"><h1 style="font-size:28px">Your path</h1><p class="muted" style="margin:4px 0 0">A1 to C1. Pass each unit test to open the next unit.</p>`;
+  let h=`<div class="wrap narrow"><h1 style="font-size:28px">Your path</h1><p class="muted" style="margin:4px 0 0">A1 to C1. Pass each unit test to open the next unit.</p>`;
   LEVELS.forEach(lv=>{
     const a=levelIdx(lv.id), b=levelIdx(S.level), lr=S.levels[lv.id]||{};
     const state=lr.passed||a<b?'done':a===b?'yours':'locked';
@@ -450,12 +451,12 @@ function vMe(){
   view.innerHTML=`<div class="wrap stack">
   <h1 style="font-size:28px">${esc(p.name||'Me')}</h1>
   <div class="tiles"><div class="tile"><div><b>${S.level}</b><span>Your level</span></div></div><div class="tile"><div><b>${sm.lessonsDone}</b><span>Lessons done</span></div></div><div class="tile"><div><b>${sm.unitsPassed}</b><span>Unit tests passed</span></div></div><div class="tile"><div><b>${sm.pendingWriting}</b><span>Writing with teacher</span></div></div></div>
-  ${PL?`<div class="card stack" style="gap:8px"><h2>Placement test</h2>${S.placement?`<p style="margin:0">Last result: <b>${S.placement.level}</b> on ${fmtDate(S.placement.at)}.</p>`:`<p class="muted" style="margin:0">You haven't taken it yet. It finds your level, from A1 to C1.</p>`}${canRetake()?`<button class="btn ghost" id="plGo">${S.placement?'Take it again':'Take the placement test'}</button>`:`<p class="muted" style="margin:0;font-size:14px">You can take it again on ${fmtDate(S.placement.at+PL.retake_days*DAY)}.</p>`}</div>`:''}
-  <div class="card stack" style="gap:10px"><div><p style="margin:0 0 8px;font-weight:700">Course</p>${courseSeg()}
+  <div class="pcols"><div class="pcol">${PL?`<div class="card stack" style="gap:8px"><h2>Placement test</h2>${S.placement?`<p style="margin:0">Last result: <b>${S.placement.level}</b> on ${fmtDate(S.placement.at)}.</p>`:`<p class="muted" style="margin:0">You haven't taken it yet. It finds your level, from A1 to C1.</p>`}${canRetake()?`<button class="btn ghost" id="plGo">${S.placement?'Take it again':'Take the placement test'}</button>`:`<p class="muted" style="margin:0;font-size:14px">You can take it again on ${fmtDate(S.placement.at+PL.retake_days*DAY)}.</p>`}</div>`:''}
+  </div><div class="pcol"><div class="card stack" style="gap:10px"><div><p style="margin:0 0 8px;font-weight:700">Course</p>${courseSeg()}
     <p class="muted" style="margin:6px 0 0;font-size:13px">Same account for all courses. Each course keeps its own progress.</p></div>
-    <p class="muted" style="margin:0;font-size:14px">${SYNC==='ok'?'Progress saved online.':SYNC==='err'?'Saved on this phone. It will be saved online when you are connected.':'Saved on this phone.'}</p>
+    <p class="muted" style="margin:0;font-size:14px">${SYNC==='ok'?'Progress saved online.':SYNC==='err'?'Saved on this device. It will be saved online when you are connected.':'Saved on this device.'}</p>
     ${window.QADAM_SIGNOUT?`<p class="muted" style="margin:0;font-size:14px">Signed in as ${esc(p.email||('username '+(p.username||'')))}</p><p style="margin:0;font-size:14px;font-weight:700;color:${OWNER?'var(--good)':'var(--muted)'}">Teacher access: ${OWNER?'yes':window.QADAM_TEACHER_ERR===undefined?'checking…':'no'}${!OWNER&&window.QADAM_TEACHER_ERR?' ('+esc(window.QADAM_TEACHER_ERR)+')':''}</p><button class="btn ghost" id="sgo">Sign out</button>`:''}
-    <p class="muted" style="margin:0;font-size:13px">Qadam English · version ${esc(APP_VERSION)}</p></div></div>`;
+    <p class="muted" style="margin:0;font-size:13px">Qadam English · version ${esc(APP_VERSION)}</p></div></div></div></div>`;
   const so=$('sgo'); if(so) so.onclick=()=>window.QADAM_SIGNOUT();
   wirePlace();
 }
@@ -475,7 +476,7 @@ function vWords(){
   const order=[S.level].concat(LEVELS.slice(0,levelIdx(S.level)).reverse().map(l=>l.id), LEVELS.slice(levelIdx(S.level)+1).map(l=>l.id)).filter(l=>LV[l].sets);
   if(order.length){ h+=`<div class="sechead"><h3>Word sets</h3><span>Extra words for each level</span></div><p class="muted" style="margin:0">Learn a set of 15 words, practise them, and they join your review.</p>`;
     order.forEach(l=>{ const done=LV[l].sets.list.filter(x=>((S.sets||{})[x.id]||{}).done).length;
-      h+=`<details class="card"${l===S.level?' open':''}><summary style="cursor:pointer;font-weight:800">${l} word sets · ${done} of ${LV[l].sets.list.length} done${setOpen(l)?'':' · reach '+l+' to open'}</summary><div class="stack" style="gap:10px;margin-top:10px">${setActs(l)}</div></details>`; }); }
+      h+=`<details class="card"${l===S.level?' open':''}><summary style="cursor:pointer;font-weight:800">${l} word sets · ${done} of ${LV[l].sets.list.length} done${setOpen(l)?'':' · reach '+l+' to open'}</summary><div class="stack g2" style="gap:10px;margin-top:10px">${setActs(l)}</div></details>`; }); }
   if(ds.n){
     h+=`<div class="sechead"><h3>Your words</h3><span>${ds.n} in your deck</span></div>`;
     lvs.slice().reverse().forEach(lv=>{ const keys=Object.keys(S.cards).filter(k=>cardLevel(k)===lv);
@@ -731,7 +732,7 @@ function draw(first){
   const pct=Math.round(100*(place?Math.min(L.i/(L.P.total+1),1):L.i/L.steps.length));
   const pill=place?(s.k==='pintro'?'':s.k==='pwrite'?'Last step':`${L.i} / ${L.P.total}`):test?`${L.i+1} / ${L.steps.length}`:'';
   const hd=`<div class="hd"><button class="x" id="lsX" aria-label="Leave">${I.x}</button><div class="prog" role="progressbar" aria-label="Progress" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100"><i style="width:${pct}%"></i></div>${pill?`<span class="pill" style="font-size:14px">${pill}</span>`:''}</div>`;
-  let body=`<p class="steplbl">${KIND[s.k]}</p>`, foot='', ftc='';
+  let body=`<p class="steplbl">${KIND[s.k]}</p>`, foot='', ftc='', split=false;
   const lesson=L.lesson, u=L.u, fb=L.phase==='fb', btn=test?(L.i===L.steps.length-1?'Finish':'Next'):'Check';
   if(s.k==='pintro'){
     const p=L.src;
@@ -751,7 +752,7 @@ function draw(first){
     if(ws.length) body+=`<h2 style="font-size:20px;margin-top:4px">Words</h2><div class="wlist">${ws.map(v=>`<div><b>${esc(v.term)}</b><em>${esc(v.pos)}</em><p>${esc(v.meaning)}</p><i>${esc(v.example)}</i></div>`).join('')}</div>`;
     foot=`<button class="btn" id="go">Start practice</button>`;
   } else {
-    const it=s.it; body+=passageHtml(s);
+    const it=s.it, pass=passageHtml(s); split=pass.includes('<details class="psg" open>'); body+=split?`<div class="qsplit"><div class="qpass">${pass}</div><div class="qans">`:pass;
     if(it.type==='mcq'){
       body+=`<p class="qtext">${blanks(inl(it.prompt))}</p><div class="choices" role="group" aria-label="Answers">${L.cur.order.map((oi,k)=>{
         const sel=L.cur.sel===oi, cls=fb?(oi===it.answer?' right':sel?' wrong':''):'';
@@ -788,11 +789,16 @@ function draw(first){
       body+=`<div class="card"><p style="margin:0">This kind of activity (${esc(it.type)}) arrives in a later update. Tap Continue to go on.</p></div>`;
       foot=`<button class="btn" id="skip">Continue</button>`;
     }
+    if(split) body+='</div></div>';
+    if(!fb&&(it.type==='mcq'||it.type==='tfng')) foot=`<p class="kbd"><b>1</b>–<b>${it.type==='tfng'?3:it.options.length}</b> choose · <b>Enter</b> ${btn.toLowerCase()}</p>`+foot;
     if(fb){ const r=L.cur.res; ftc=r.ok||r.type==='sent'?'good':'bad';
       foot=`<div class="fb" role="status"><h3>${r.type==='sent'?small(I.check)+' Sent to your teacher':r.ok?'Correct!':r.part?'Nearly!':'Not quite'}</h3>${r.ans?`<p class="ans">${r.ans}</p>`:''}${it.explanation?`<p>${esc(it.explanation)}</p>`:''}</div><button class="btn${ftc==='bad'?' bad':' good'}" id="go">Continue</button>`; }
   }
   if(L.quit) foot=`<div class="quitask"><p>${place?'Leave the placement test? Your answers will not count.':test?'Leave the test? Your answers will not count.':"Leave this lesson? You'll start it again next time."}</p><div class="two"><button class="btn ghost" id="qNo">Keep going</button><button class="btn bad" id="qYes">Leave</button></div></div>`, ftc='';
-  LS.innerHTML=hd+`<div class="bd"><div class="in">${body}</div></div><div class="ft${ftc?' '+ftc:''}"><div class="in">${foot}</div></div>`;
+  // Redrawing after a tap must not jump back to the top of the text.
+  const tops=first?[]:['.bd','.qpass','.qans'].map(q=>{ const e=LS.querySelector(q); return [q,e?e.scrollTop:0]; });
+  LS.innerHTML=hd+`<div class="bd${split?' split':''}"><div class="in">${body}</div></div><div class="ft${ftc?' '+ftc:''}"><div class="in">${foot}</div></div>`;
+  tops.forEach(([q,y])=>{ const e=LS.querySelector(q); if(e) e.scrollTop=y; });
   wire(first);
 }
 function wire(first){
@@ -934,10 +940,12 @@ function drawTestDone(){
 }
 // Keyboard: Enter presses the main button; 1–5 picks a multiple-choice or True/False/Not Given answer.
 addEventListener('keydown',e=>{
-  if(!L||LS.hidden||L.done||L.quit) return; const t=e.target, typing=t&&(t.tagName==='TEXTAREA'||t.tagName==='INPUT');
+  if(e.key==='Escape'&&!LS.hidden){ const x=$('qNo')||$('lsX'); if(x){ e.preventDefault(); x.click(); } return; }
+  if(!L||LS.hidden||L.done||L.quit||e.ctrlKey||e.metaKey||e.altKey) return; const t=e.target, typing=t&&(t.tagName==='TEXTAREA'||t.tagName==='INPUT');
   const s=L.steps[L.i];
+  if(e.key==='Enter'&&e.repeat&&!typing){ e.preventDefault(); return; }
   if(!typing&&/^[1-5]$/.test(e.key)&&s.it&&(s.it.type==='mcq'||s.it.type==='tfng')&&L.phase==='ask'){ const b=LS.querySelectorAll('[data-o]')[+e.key-1]; if(b){ b.click(); e.preventDefault(); } }
-  if(e.key==='Enter'&&!typing&&!(t&&t.tagName==='BUTTON')){ const g=$('go')||$('skip'); if(g&&!g.disabled){ e.preventDefault(); g.click(); } }
+  if(e.key==='Enter'&&!typing&&(!(t&&t.tagName==='BUTTON')||(t.matches('[data-o]')&&t.getAttribute('aria-pressed')==='true'))){ const g=$('go')||$('skip'); if(g&&!g.disabled){ e.preventDefault(); g.click(); } }
 });
 
 /* ---------- start ---------- */
