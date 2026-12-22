@@ -20,6 +20,18 @@ A version with no student bullets (for example a quiet fix) does not pop up "Wha
 
 Versions before 2.1 were numbered afterwards from the project history.
 
+## 2.15.0 (2026-12-22)
+
+- **Qadam now fits your computer.** On a laptop or PC there is a menu on the left, pages use the whole screen in two columns, and the text sits next to the question, like on the real test.
+- Use your keyboard: press 1–4 (or A–D) to choose an answer and Enter to check it. In a mock test, the ← and → keys move between questions. On flashcards, Space shows the meaning. Press / to search and Esc to close.
+- On phones: buttons at the top are easier to tap, small screens are tidier, and the Check button stays above the keyboard on Android. Turn your phone sideways to see the text and the question side by side.
+- Works in SAT, IELTS and English.
+
+### Teacher
+
+- On a PC the Class tab shows the whole student table without scrolling sideways, and a student's details now open at the top instead of the bottom.
+- The layout rules are in the "Wide screens" block at the end of the styles in `source/app.html`; the English course uses the same block.
+
 ## 2.14.0 (2026-12-21)
 
 - Fixed a bug that could replace your progress with a fresh start when you opened Qadam at the new address or on a new phone.

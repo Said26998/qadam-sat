@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <script>window.QADAM_EXAM='english';try{localStorage.setItem('qadam-exam','english');}catch(e){}</script>
 <meta name="description" content="Self-paced General English from A1 to C1">
 <link rel="icon" href="../icon.svg" type="image/svg+xml">
@@ -17,7 +17,8 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;600;700;800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;600;700;800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap"></noscript>
 <style>
-/* Layout: one phone-width column; sticky stats bar, grid of topic chests, fixed tab bar. Lessons open as a full-screen sheet.
+/* Layout: phones get one column with a fixed tab bar at the bottom; wide screens get a side menu and two columns (see "Wide screens" at the end).
+   Lessons open as a full-screen sheet.
    Palette: Rishtan ceramic cobalt + turquoise on porcelain, saffron for streak/XP. */
 :root{
   --bg:#F2F4FA; --surface:#FFFFFF; --sunk:#E7EBF5; --ink:#141B46; --muted:#59618A; --line:#D7DDEE;
@@ -43,7 +44,7 @@
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html,body{height:100%}
-body{background:var(--bg);color:var(--ink);font-family:var(--f-ui);font-size:16px;line-height:1.45;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-ui);font-size:16px;line-height:1.45;-webkit-tap-highlight-color:transparent}
 button{font:inherit;color:inherit;cursor:pointer}
 button:focus-visible,input:focus-visible{outline:3px solid var(--saffron);outline-offset:2px}
 h1,h2,h3{font-family:var(--f-disp);text-wrap:balance;margin:0;letter-spacing:-.01em}
@@ -588,6 +589,91 @@ textarea.wsta{font-family:var(--f-read,inherit);font-size:17px;line-height:1.6}
 .aw[aria-expanded="true"]{background:var(--sunk)}
 .adef{position:sticky;bottom:0;background:var(--surface);border:2px solid var(--plum);border-radius:14px;padding:12px 14px;margin-top:4px}
 
+/* ---------- Wide screens ----------
+   The markup is written in phone order. .pcols/.pcol (two columns), .g2 (two-column lists) and .qsplit (passage | question)
+   do nothing on a phone and turn into columns when there is room.
+   700px+: a wider single column (tablets). 1024px+: side menu, two columns, centered dialogs (laptops, PCs, tablets on their side).
+   Questions sit beside their passage from 900px, and on a phone turned sideways. */
+.pcols,.pcol,.qsplit,.qpass,.qans{display:contents}
+.kbd{display:none;margin:0;color:var(--muted);font-size:13px}
+.kbd b{display:inline-block;min-width:22px;padding:1px 6px;border:1.5px solid var(--line);border-bottom-width:3px;border-radius:6px;background:var(--surface);color:var(--ink);font-size:12px;text-align:center}
+.tile>div{min-width:0}.tile span{overflow-wrap:anywhere}
+@media (pointer:coarse){.top .chip,.ls .hd .x{min-width:40px;min-height:44px;justify-content:center}.seg button,.lseg button,.backb{min-height:44px}}
+@media (max-width:400px){.iemtabs{gap:4px;flex-wrap:wrap}.iemtabs button,.iemjump{padding:5px 7px;font-size:12px}}
+@media (max-width:360px){.tile{padding:10px 8px;gap:8px}.tile span{font-size:12px}.tile svg{width:22px;height:22px}.row .btn{padding-inline:10px;font-size:15px;letter-spacing:.02em}.lseg button{font-size:13px;padding:2px}}
+
+@media (min-width:700px){
+  .app,.nav .in{max-width:720px}
+  .g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+  .chests{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+  .sheet{max-width:600px}
+}
+
+@media (min-width:900px),(min-width:640px) and (max-height:480px){
+  .ls .hd,.ls .ft>.in,.ls .bd.split>.in{max-width:1180px}
+  .ls .bd.split{overflow:hidden;display:flex;flex-direction:column;padding-bottom:0}
+  .ls .bd.split>.in{width:100%;flex:1;min-height:0}
+  .qsplit{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
+  .qpass,.qans{display:flex;flex-direction:column;gap:14px;min-height:0;overflow-y:auto;padding:2px 4px 20px 2px}
+  .qpass>*,.qans>*{flex:none}
+  .ls .ft>.in{flex-direction:row;align-items:center;justify-content:flex-end}
+  .ls .ft>.in>.btn{width:auto;min-width:200px}
+  .ls .ft>.in>.row,.ls .ft>.in>.mkft,.ls .ft>.in>.rate,.ls .ft>.in>.quitask{width:100%;max-width:640px;margin-inline:auto}
+  .ls .ft>.in>p{flex:1}
+  .ls .ft>.in>.kbd{order:-1;flex:none}
+  .ls .ft .fb{flex:1}
+}
+/* phone on its side: little height, so the bars get slimmer */
+@media (max-height:480px) and (orientation:landscape){
+  .nav button{flex-direction:row;justify-content:center;gap:6px;padding:4px}
+  .app{padding-bottom:calc(56px + env(safe-area-inset-bottom,0px))}
+  .ls .hd{padding-block:4px}.ls .ft{padding-block:8px calc(8px + env(safe-area-inset-bottom,0px))}
+  .ls .btn{padding:10px 14px}.ls .ft>.in>.btn{min-width:110px;font-size:13px;letter-spacing:.02em}.ls .ft .fb{min-width:50%}.ls .ft .fb h3{font-size:18px}
+  .ls .timer{margin:0}.ls .bd>.in{gap:8px}
+  .fc{height:190px}
+}
+
+@media (min-width:1024px){
+  :root{--side:224px}
+  .app{max-width:none;margin-left:var(--side);padding-bottom:40px}
+  .top{padding-inline:max(32px,calc((100vw - var(--side) - 1120px)/2 + 32px));justify-content:flex-end;gap:12px}
+  .wrap{max-width:1120px;margin-inline:auto;padding:24px 32px}
+  .wrap.narrow{max-width:760px}
+  .wrap.stack{gap:18px}
+  /* side menu; the logo from the top bar sits above it */
+  .nav{right:auto;top:0;width:var(--side);z-index:19;border-top:0;border-right:2px solid var(--line);padding:84px 14px 20px;overflow-y:auto}
+  .nav .in{max-width:none;flex-direction:column;gap:6px}
+  .nav button{flex:none;flex-direction:row;gap:12px;padding:8px 10px;border-radius:14px;font-size:16px}
+  .nav button:hover{background:var(--bg)}
+  .nav button[aria-current="page"]{background:var(--sunk)}
+  .top .brand{position:fixed;left:26px;top:22px;margin:0;font-size:26px}
+  .top .brand svg{width:28px;height:28px}
+  .top .chip{padding:6px 10px}
+  .top .srch{order:-1;margin-right:auto;width:300px;justify-content:flex-start;gap:10px;padding:9px 14px;border:2px solid var(--line);border-radius:12px;background:var(--surface);color:var(--muted)}
+  .top .srch::after{content:"Search";font-weight:600}
+  .winter .top::after{left:0}
+  .winter .nav{border-right-color:var(--ice);box-shadow:none}
+  .pcols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:start}
+  .pcol{display:flex;flex-direction:column;gap:14px;min-width:0}
+  .pcol:empty{display:none}.pcol:only-child{grid-column:1/-1}
+  .pcol .chests{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .wrap>.tiles,.wrap>.qgrid,.gcats{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .wrap>.course,.wrap>.lseg{max-width:560px;width:100%}
+  .wrap>p.muted{max-width:76ch}
+  .deck .wl{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .urow:hover,.trow2:hover,.qtile:not(:disabled):hover,.gcat:hover,.hstat:hover,.popt:hover{border-color:var(--tone,var(--cobalt))}
+  .choice:not(:disabled):hover,.mt:not(:disabled):hover{border-color:var(--cobalt)}
+  .btn:not([disabled]):hover{filter:brightness(1.06)}
+  .ls .bd>.in{max-width:720px}
+  .ls .bd{padding-top:16px}
+  .fc{height:360px}
+  .updbar{bottom:24px}
+  /* dialogs open in the middle instead of sliding up from the bottom */
+  .scrim{align-items:center;padding:24px}
+  .sheet{border-radius:22px;padding:24px 26px}
+}
+@media (min-width:1024px) and (hover:hover) and (pointer:fine){.kbd{display:block}.ls .ft>.in>.kbd{margin-right:auto}.ls .ft>.in>.row,.ls .ft>.in>.mkft{margin-inline:0}}
+
 /* ---------- Qadam General English: additions on top of the main app's styles (copied in by build.py) ---------- */
 .gek{font-family:var(--f-ui);font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--turq);align-self:center;margin-left:4px}
 .chip.lvl{color:var(--plum);font-family:var(--f-disp);font-size:17px}
@@ -786,7 +872,7 @@ const I = {
   cards:'<svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><rect x="6" y="3" width="13" height="16" rx="2"/><path d="M3.5 7v12.5A1.5 1.5 0 0 0 5 21h10"/></g></svg>',
   play:'<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5.5v13l10.5-6.5z"/></svg>',
 };
-const APP_VERSION="2.14.0", CHANGES=[["2.14.0", "2026-12-21", ["Fixed a bug that could replace your progress with a fresh start when you opened Qadam at the new address or on a new phone.", "Lost your progress after the move? On the phone or computer you used before, open the old link said26998.github.io/qadam-sat in the same browser and sign in. Qadam brings back what was saved there."]], ["2.13.1", "2026-12-20", ["Qadam has a new, shorter address: **qadam-sat.github.io**. Old links and home-screen icons still work and open the new address.", "The first time you open the new address, sign in once more with the same email or username. Your progress, streak and XP are saved in your account, so nothing is lost. Your theme and other device settings start fresh."]]];
+const APP_VERSION="2.15.0", CHANGES=[["2.15.0", "2026-12-22", ["**Qadam now fits your computer.** On a laptop or PC there is a menu on the left, pages use the whole screen in two columns, and the text sits next to the question, like on the real test.", "Use your keyboard: press 1–4 (or A–D) to choose an answer and Enter to check it. In a mock test, the ← and → keys move between questions. On flashcards, Space shows the meaning. Press / to search and Esc to close.", "On phones: buttons at the top are easier to tap, small screens are tidier, and the Check button stays above the keyboard on Android. Turn your phone sideways to see the text and the question side by side.", "Works in SAT, IELTS and English."]], ["2.14.0", "2026-12-21", ["Fixed a bug that could replace your progress with a fresh start when you opened Qadam at the new address or on a new phone.", "Lost your progress after the move? On the phone or computer you used before, open the old link said26998.github.io/qadam-sat in the same browser and sign in. Qadam brings back what was saved there."]]];
 const $=id=>document.getElementById(id);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 // A very small Markdown: **bold**, *italic*, "- " bullet lists, blank line = new paragraph.
@@ -1028,7 +1114,7 @@ function vHome(){
   const pct=st.n?Math.round(100*st.d/st.n):0;
   let h=`<div class="wrap stack">${courseSeg()}`;
   if(PL&&isNew()) h+=`<section class="card stack" style="gap:10px;border-color:var(--saffron)"><h2>Find your level</h2><p class="muted" style="margin:0">A short test puts you at the right level, from A1 to C1: ${PL.n} questions, about 20–25 minutes.</p><button class="btn saff" id="plGo">Take the placement test</button><button class="glink2" id="plSkip">Skip for now and start at ${S.level}</button></section>`;
-  h+=`<section class="gelv" style="${tone(lv.id)}"><span class="k">Stage ${lv.stage} · ${STAGE[lv.stage]}</span><h1>${lv.id} · ${esc(lv.title)}</h1>${levelFrom()?`<p>${esc(levelFrom())}</p>`:''}
+  h+=`<div class="pcols"><div class="pcol"><section class="gelv" style="${tone(lv.id)}"><span class="k">Stage ${lv.stage} · ${STAGE[lv.stage]}</span><h1>${lv.id} · ${esc(lv.title)}</h1>${levelFrom()?`<p>${esc(levelFrom())}</p>`:''}
     ${st.n?`<div><span class="cbar" role="progressbar" aria-label="Stage progress" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100"><i style="width:${pct}%"></i></span><p>${st.d} of ${st.n} lesson${st.n===1?'':'s'} in this stage done</p></div>`:''}</section>`;
   if(nx&&nx.t==='lesson') h+=`<button class="cont" id="goNext" style="${tone(S.level)}"><span class="ci">${I.book}</span><span class="ct"><small>${lrec(nx.u.lessons[nx.li][0])||nx.li||nx.ui?'Continue':'Start'} · Unit ${nx.ui+1}</small><b>${esc(nx.u.lessons[nx.li][1])}</b><span>Lesson ${nx.li+1} of ${nx.u.lessons.length} · ${esc(nx.u.title)}</span></span><span class="cgo">${I.play}</span></button>`;
   else if(nx&&nx.t==='test') h+=`<button class="cont" id="goNext" style="--tone:var(--saffron);--toned:var(--saffron-d)"><span class="ci">${I.flag}</span><span class="ct"><small>Unit ${nx.ui+1} test</small><b>${esc(nx.u.title)}</b><span>${nx.u.test} questions · pass with ${pc(nx.u.pass||0.8)} to open the next unit</span></span><span class="cgo">${I.play}</span></button>`;
@@ -1040,10 +1126,11 @@ function vHome(){
   const nd=dueToday(), dk=deckStats();
   if(nd) h+=`<button class="cont" id="goWords" style="--tone:var(--cobalt);--toned:var(--cobalt-d)"><span class="ci">${I.cards}</span><span class="ct"><small>Words to review today</small><b>${nd} word${nd===1?'':'s'}</b><span>About ${Math.max(1,Math.round(nd/6))} minute${Math.round(nd/6)>1?'s':''} · Keep them fresh</span></span><span class="cgo">${I.play}</span></button>`;
   else if(dk.n) h+=`<div class="card row" style="gap:10px;align-items:center"><span class="pill good">Words</span><p style="margin:0">Words to review today: 0. ${reviewedToday()?'Well done!':'Come back tomorrow.'}</p></div>`;
+  h+='</div><div class="pcol">';
   const ui=nx&&nx.u?nx.ui:Math.max(0,lv.units.findIndex((u,i)=>!unitOpen(lv.id,i+1)));
   if(lv.units[ui]){ const u=lv.units[ui];
     h+=`<div class="sechead"><h3>This unit</h3><span>Unit ${ui+1} of ${lv.units.length}</span></div><section class="unitc" style="${tone(lv.id)}"><span class="k">Unit ${ui+1}${unitDone(u)?' · done':''}</span><h2>${esc(u.title)}</h2><p>Grammar: ${esc(u.grammar)}</p>${unitActs(lv.id,ui)}</section>`; }
-  h+=`<button class="btn ghost" id="toPath">See the whole path</button></div>`;
+  h+=`<button class="btn ghost" id="toPath">See the whole path</button></div></div></div>`;
   view.innerHTML=h;
   const g=$('goNext'); if(g) g.onclick=()=>nx.t==='lesson'?openLesson(nx.u,nx.li):nx.t==='test'?openTest('unit',nx.u):openTest('exit',LV[nx.lv]);
   $('toPath').onclick=()=>goTab('path');
@@ -1055,7 +1142,7 @@ function vHome(){
 // Path map: every level and unit as a vertical path (locked / open / done), with lessons and the unit test inside.
 function vPath(){
   const nx=nextStep(); if(OPENU===null&&nx&&nx.u) OPENU=nx.u.id;
-  let h=`<div class="wrap"><h1 style="font-size:28px">Your path</h1><p class="muted" style="margin:4px 0 0">A1 to C1. Pass each unit test to open the next unit.</p>`;
+  let h=`<div class="wrap narrow"><h1 style="font-size:28px">Your path</h1><p class="muted" style="margin:4px 0 0">A1 to C1. Pass each unit test to open the next unit.</p>`;
   LEVELS.forEach(lv=>{
     const a=levelIdx(lv.id), b=levelIdx(S.level), lr=S.levels[lv.id]||{};
     const state=lr.passed||a<b?'done':a===b?'yours':'locked';
@@ -1083,12 +1170,12 @@ function vMe(){
   view.innerHTML=`<div class="wrap stack">
   <h1 style="font-size:28px">${esc(p.name||'Me')}</h1>
   <div class="tiles"><div class="tile"><div><b>${S.level}</b><span>Your level</span></div></div><div class="tile"><div><b>${sm.lessonsDone}</b><span>Lessons done</span></div></div><div class="tile"><div><b>${sm.unitsPassed}</b><span>Unit tests passed</span></div></div><div class="tile"><div><b>${sm.pendingWriting}</b><span>Writing with teacher</span></div></div></div>
-  ${PL?`<div class="card stack" style="gap:8px"><h2>Placement test</h2>${S.placement?`<p style="margin:0">Last result: <b>${S.placement.level}</b> on ${fmtDate(S.placement.at)}.</p>`:`<p class="muted" style="margin:0">You haven't taken it yet. It finds your level, from A1 to C1.</p>`}${canRetake()?`<button class="btn ghost" id="plGo">${S.placement?'Take it again':'Take the placement test'}</button>`:`<p class="muted" style="margin:0;font-size:14px">You can take it again on ${fmtDate(S.placement.at+PL.retake_days*DAY)}.</p>`}</div>`:''}
-  <div class="card stack" style="gap:10px"><div><p style="margin:0 0 8px;font-weight:700">Course</p>${courseSeg()}
+  <div class="pcols"><div class="pcol">${PL?`<div class="card stack" style="gap:8px"><h2>Placement test</h2>${S.placement?`<p style="margin:0">Last result: <b>${S.placement.level}</b> on ${fmtDate(S.placement.at)}.</p>`:`<p class="muted" style="margin:0">You haven't taken it yet. It finds your level, from A1 to C1.</p>`}${canRetake()?`<button class="btn ghost" id="plGo">${S.placement?'Take it again':'Take the placement test'}</button>`:`<p class="muted" style="margin:0;font-size:14px">You can take it again on ${fmtDate(S.placement.at+PL.retake_days*DAY)}.</p>`}</div>`:''}
+  </div><div class="pcol"><div class="card stack" style="gap:10px"><div><p style="margin:0 0 8px;font-weight:700">Course</p>${courseSeg()}
     <p class="muted" style="margin:6px 0 0;font-size:13px">Same account for all courses. Each course keeps its own progress.</p></div>
-    <p class="muted" style="margin:0;font-size:14px">${SYNC==='ok'?'Progress saved online.':SYNC==='err'?'Saved on this phone. It will be saved online when you are connected.':'Saved on this phone.'}</p>
+    <p class="muted" style="margin:0;font-size:14px">${SYNC==='ok'?'Progress saved online.':SYNC==='err'?'Saved on this device. It will be saved online when you are connected.':'Saved on this device.'}</p>
     ${window.QADAM_SIGNOUT?`<p class="muted" style="margin:0;font-size:14px">Signed in as ${esc(p.email||('username '+(p.username||'')))}</p><p style="margin:0;font-size:14px;font-weight:700;color:${OWNER?'var(--good)':'var(--muted)'}">Teacher access: ${OWNER?'yes':window.QADAM_TEACHER_ERR===undefined?'checking…':'no'}${!OWNER&&window.QADAM_TEACHER_ERR?' ('+esc(window.QADAM_TEACHER_ERR)+')':''}</p><button class="btn ghost" id="sgo">Sign out</button>`:''}
-    <p class="muted" style="margin:0;font-size:13px">Qadam English · version ${esc(APP_VERSION)}</p></div></div>`;
+    <p class="muted" style="margin:0;font-size:13px">Qadam English · version ${esc(APP_VERSION)}</p></div></div></div></div>`;
   const so=$('sgo'); if(so) so.onclick=()=>window.QADAM_SIGNOUT();
   wirePlace();
 }
@@ -1108,7 +1195,7 @@ function vWords(){
   const order=[S.level].concat(LEVELS.slice(0,levelIdx(S.level)).reverse().map(l=>l.id), LEVELS.slice(levelIdx(S.level)+1).map(l=>l.id)).filter(l=>LV[l].sets);
   if(order.length){ h+=`<div class="sechead"><h3>Word sets</h3><span>Extra words for each level</span></div><p class="muted" style="margin:0">Learn a set of 15 words, practise them, and they join your review.</p>`;
     order.forEach(l=>{ const done=LV[l].sets.list.filter(x=>((S.sets||{})[x.id]||{}).done).length;
-      h+=`<details class="card"${l===S.level?' open':''}><summary style="cursor:pointer;font-weight:800">${l} word sets · ${done} of ${LV[l].sets.list.length} done${setOpen(l)?'':' · reach '+l+' to open'}</summary><div class="stack" style="gap:10px;margin-top:10px">${setActs(l)}</div></details>`; }); }
+      h+=`<details class="card"${l===S.level?' open':''}><summary style="cursor:pointer;font-weight:800">${l} word sets · ${done} of ${LV[l].sets.list.length} done${setOpen(l)?'':' · reach '+l+' to open'}</summary><div class="stack g2" style="gap:10px;margin-top:10px">${setActs(l)}</div></details>`; }); }
   if(ds.n){
     h+=`<div class="sechead"><h3>Your words</h3><span>${ds.n} in your deck</span></div>`;
     lvs.slice().reverse().forEach(lv=>{ const keys=Object.keys(S.cards).filter(k=>cardLevel(k)===lv);
@@ -1364,7 +1451,7 @@ function draw(first){
   const pct=Math.round(100*(place?Math.min(L.i/(L.P.total+1),1):L.i/L.steps.length));
   const pill=place?(s.k==='pintro'?'':s.k==='pwrite'?'Last step':`${L.i} / ${L.P.total}`):test?`${L.i+1} / ${L.steps.length}`:'';
   const hd=`<div class="hd"><button class="x" id="lsX" aria-label="Leave">${I.x}</button><div class="prog" role="progressbar" aria-label="Progress" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100"><i style="width:${pct}%"></i></div>${pill?`<span class="pill" style="font-size:14px">${pill}</span>`:''}</div>`;
-  let body=`<p class="steplbl">${KIND[s.k]}</p>`, foot='', ftc='';
+  let body=`<p class="steplbl">${KIND[s.k]}</p>`, foot='', ftc='', split=false;
   const lesson=L.lesson, u=L.u, fb=L.phase==='fb', btn=test?(L.i===L.steps.length-1?'Finish':'Next'):'Check';
   if(s.k==='pintro'){
     const p=L.src;
@@ -1384,7 +1471,7 @@ function draw(first){
     if(ws.length) body+=`<h2 style="font-size:20px;margin-top:4px">Words</h2><div class="wlist">${ws.map(v=>`<div><b>${esc(v.term)}</b><em>${esc(v.pos)}</em><p>${esc(v.meaning)}</p><i>${esc(v.example)}</i></div>`).join('')}</div>`;
     foot=`<button class="btn" id="go">Start practice</button>`;
   } else {
-    const it=s.it; body+=passageHtml(s);
+    const it=s.it, pass=passageHtml(s); split=pass.includes('<details class="psg" open>'); body+=split?`<div class="qsplit"><div class="qpass">${pass}</div><div class="qans">`:pass;
     if(it.type==='mcq'){
       body+=`<p class="qtext">${blanks(inl(it.prompt))}</p><div class="choices" role="group" aria-label="Answers">${L.cur.order.map((oi,k)=>{
         const sel=L.cur.sel===oi, cls=fb?(oi===it.answer?' right':sel?' wrong':''):'';
@@ -1421,11 +1508,16 @@ function draw(first){
       body+=`<div class="card"><p style="margin:0">This kind of activity (${esc(it.type)}) arrives in a later update. Tap Continue to go on.</p></div>`;
       foot=`<button class="btn" id="skip">Continue</button>`;
     }
+    if(split) body+='</div></div>';
+    if(!fb&&(it.type==='mcq'||it.type==='tfng')) foot=`<p class="kbd"><b>1</b>–<b>${it.type==='tfng'?3:it.options.length}</b> choose · <b>Enter</b> ${btn.toLowerCase()}</p>`+foot;
     if(fb){ const r=L.cur.res; ftc=r.ok||r.type==='sent'?'good':'bad';
       foot=`<div class="fb" role="status"><h3>${r.type==='sent'?small(I.check)+' Sent to your teacher':r.ok?'Correct!':r.part?'Nearly!':'Not quite'}</h3>${r.ans?`<p class="ans">${r.ans}</p>`:''}${it.explanation?`<p>${esc(it.explanation)}</p>`:''}</div><button class="btn${ftc==='bad'?' bad':' good'}" id="go">Continue</button>`; }
   }
   if(L.quit) foot=`<div class="quitask"><p>${place?'Leave the placement test? Your answers will not count.':test?'Leave the test? Your answers will not count.':"Leave this lesson? You'll start it again next time."}</p><div class="two"><button class="btn ghost" id="qNo">Keep going</button><button class="btn bad" id="qYes">Leave</button></div></div>`, ftc='';
-  LS.innerHTML=hd+`<div class="bd"><div class="in">${body}</div></div><div class="ft${ftc?' '+ftc:''}"><div class="in">${foot}</div></div>`;
+  // Redrawing after a tap must not jump back to the top of the text.
+  const tops=first?[]:['.bd','.qpass','.qans'].map(q=>{ const e=LS.querySelector(q); return [q,e?e.scrollTop:0]; });
+  LS.innerHTML=hd+`<div class="bd${split?' split':''}"><div class="in">${body}</div></div><div class="ft${ftc?' '+ftc:''}"><div class="in">${foot}</div></div>`;
+  tops.forEach(([q,y])=>{ const e=LS.querySelector(q); if(e) e.scrollTop=y; });
   wire(first);
 }
 function wire(first){
@@ -1567,10 +1659,12 @@ function drawTestDone(){
 }
 // Keyboard: Enter presses the main button; 1–5 picks a multiple-choice or True/False/Not Given answer.
 addEventListener('keydown',e=>{
-  if(!L||LS.hidden||L.done||L.quit) return; const t=e.target, typing=t&&(t.tagName==='TEXTAREA'||t.tagName==='INPUT');
+  if(e.key==='Escape'&&!LS.hidden){ const x=$('qNo')||$('lsX'); if(x){ e.preventDefault(); x.click(); } return; }
+  if(!L||LS.hidden||L.done||L.quit||e.ctrlKey||e.metaKey||e.altKey) return; const t=e.target, typing=t&&(t.tagName==='TEXTAREA'||t.tagName==='INPUT');
   const s=L.steps[L.i];
+  if(e.key==='Enter'&&e.repeat&&!typing){ e.preventDefault(); return; }
   if(!typing&&/^[1-5]$/.test(e.key)&&s.it&&(s.it.type==='mcq'||s.it.type==='tfng')&&L.phase==='ask'){ const b=LS.querySelectorAll('[data-o]')[+e.key-1]; if(b){ b.click(); e.preventDefault(); } }
-  if(e.key==='Enter'&&!typing&&!(t&&t.tagName==='BUTTON')){ const g=$('go')||$('skip'); if(g&&!g.disabled){ e.preventDefault(); g.click(); } }
+  if(e.key==='Enter'&&!typing&&(!(t&&t.tagName==='BUTTON')||(t.matches('[data-o]')&&t.getAttribute('aria-pressed')==='true'))){ const g=$('go')||$('skip'); if(g&&!g.disabled){ e.preventDefault(); g.click(); } }
 });
 
 /* ---------- start ---------- */

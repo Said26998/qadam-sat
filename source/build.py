@@ -337,7 +337,7 @@ def page(exam, content, up, src='app.html'):
     # instead of holding them up, and still run in this order once the page is read. Nothing before boot.js needs them.
     fb = ''.join(f'<script defer src="https://www.gstatic.com/firebasejs/10.12.2/firebase-{m}-compat.js"></script>\n' for m in ('app', 'auth', 'firestore'))
     out = ('<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n'
-           '<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">\n'
+           '<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">\n'
            + pre +
            '<meta name="description" content="' + desc + '">\n'
            f'<link rel="icon" href="{up}icon.svg" type="image/svg+xml">\n<link rel="apple-touch-icon" href="{up}icon-192.png">\n'
