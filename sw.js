@@ -2,7 +2,7 @@
 // The app's own files open straight from the saved copy (no waiting on the network), and each open checks for a newer
 // version in the background. When a course page has changed, the open page is told, and boot.js offers a reload.
 // Firebase's library files and the fonts have the version in their address, so once saved they never need the network.
-const C = 'qadam-v8', LIB = 'qadam-lib-v1';
+const C = 'qadam-v9', LIB = 'qadam-lib-v1';
 const CORE = ['./', 'index.html', 'config.js', 'boot.js', 'manifest.webmanifest', 'icon.svg', 'icon-192.png', 'icon-512.png', 'ai-tutor.html', 'ielts/', 'english/', 'english/content/index.json'];
 self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(C).then(c => c.addAll(CORE)).catch(() => {})); });
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== C && k !== LIB && /^qadam-(lib-)?v\d+$/.test(k)).map(k => caches.delete(k)))).then(() => self.clients.claim())));

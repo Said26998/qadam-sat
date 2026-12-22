@@ -20,6 +20,16 @@ A version with no student bullets (for example a quiet fix) does not pop up "Wha
 
 Versions before 2.1 were numbered afterwards from the project history.
 
+## 2.17.1 (2026-12-22)
+
+- Duel wins now show even if your classmate's record was lost in the move, when your own history proves the win.
+- From now on both players keep the full result of a duel, so it stays on your list even if one of you loses your progress.
+
+### Teacher
+
+- Between 21 December (2.14.0) and 22 December (2.16.1), bringing old progress back could drop duels played at the new address, because the copy with more XP replaced the other one's duels. 2.16.1 stopped that. A saved copy of an older version could still do it once, so the offline copy is now cleared (`sw.js`, qadam-v9).
+- Where only one player's score is left and nothing shows who won, the duel says so ("no score from …") instead of being hidden or marked Expired. It fills in by itself if the classmate's record comes back.
+
 ## 2.17.0 (2026-12-22)
 
 - **New questions first.** Weak spot, topic practice, Mixed practice, level challenges, mock tests, duels, the arena and homework now give you questions you have never seen. When a topic runs out, the ones you saw longest ago come back.
