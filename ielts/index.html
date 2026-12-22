@@ -4253,7 +4253,7 @@ const I = {
 const EXAM=window.QADAM_EXAM==='ielts'?'ielts':'sat', XN=EXAM==='ielts'?'IELTS':'SAT';
 const IE=EXAM==='ielts', MOCK_ON=!IE;
 /* App version and release notes: filled in by build.py from CHANGELOG.md (newest first: [version, date, [bullets]]). */
-const APP_VERSION="2.16.1", CHANGES=[["2.16.1", "2026-12-22", ["Your duels, arena scores, daily challenge streak and leaderboard counts now come back together with the rest of your progress.", "Still missing duels? On the phone or computer you used before the move, open the old link said26998.github.io/qadam-sat in the same browser and sign in. Do it soon: duels are kept for two weeks. A duel shows up again once both players have done this."]], ["2.16.0", "2026-12-22", ["**New: Study mode.** Turn it on in Me › Settings for a calmer Qadam: warm paper colors, no snow, no question timer, and no XP or score on screen while you work. It has a dark version too.", "Your XP, score and streak still count in Study mode. Mock tests, duels, the word speed round and Level 4–5 challenges keep their timer."]]];
+const APP_VERSION="2.17.0", CHANGES=[["2.17.0", "2026-12-22", ["**New questions first.** Weak spot, topic practice, Mixed practice, level challenges, mock tests, duels, the arena and homework now give you questions you have never seen. When a topic runs out, the ones you saw longest ago come back.", "Spaced review is shorter: a question you get right the first time comes back after a week, not the next day. Questions you missed still come back tomorrow, and they come first.", "The daily challenge no longer repeats a question until the whole class has worked through all of them.", "The vocabulary quiz mixes your words instead of asking the same ones each time."]], ["2.16.1", "2026-12-22", ["Your duels, arena scores, daily challenge streak and leaderboard counts now come back together with the rest of your progress.", "Still missing duels? On the phone or computer you used before the move, open the old link said26998.github.io/qadam-sat in the same browser and sign in. Do it soon: duels are kept for two weeks. A duel shows up again once both players have done this."]]];
 const vShort=v=>String(v).replace(/\.0$/,'');
 const COURSE_URL={sat:EXAM==='ielts'?'../?sat':'./', ielts:EXAM==='ielts'?'./':'ielts/', english:EXAM==='ielts'?'../english/':'english/'};
 function courseSeg(){ return `<nav class="course" aria-label="Course">${[['sat','SAT'],['ielts','IELTS'],['english','English']].map(([k,l])=>`<a href="${COURSE_URL[k]}"${k===EXAM?' aria-current="page"':''}>${l}</a>`).join('')}</nav>`; }
@@ -4482,6 +4482,7 @@ async function syncIn(){
   let best=cands[0]; cands.forEach(c=>{ if(ahead(c,best)) best=c; });
   const next=Object.assign(fresh(), JSON.parse(JSON.stringify(best)));
   cands.forEach(c=>{ if(c!==best) mergeIn(next, c); });
+  qsSpread(next);
   const same=cloud && JSON.stringify(next)===JSON.stringify(Object.assign(fresh(), cloud));
   const shown=JSON.stringify(S);
   S=next; LOADED=true;
@@ -4702,9 +4703,10 @@ function vChest(u){
   const to=view.querySelector('[data-to]'); if(to) to.onclick=()=>startOfficial(u.id);
 }
 function startTopic(u){ const mis=new Set(S.mistakes); const done=new Set(LESSONS.filter(l=>l.unit===u&&S.lessons[l.id]).flatMap(l=>l.items.map(i=>i.id)));
-  // questions from finished lessons first, then the topic's extra questions, missed ones on top
-  const pool=unitPool(u,false,true).filter(it=>done.has(it.id)||!LESSONS.some(l=>l.unit===u&&l.items.includes(it)));
-  const items=shuffle(pool).sort((a,b)=>(mis.has(b.id)?1:0)-(mis.has(a.id)?1:0)).slice(0,8); if(items.length) startSession('weak', items, null, {weakU:u, topic:true}); }
+  // finished lessons and the topic's extra questions; once fewer than 8 of those are new, the lessons not opened yet join in (last ones first)
+  const all=unitPool(u,false,true), rank=newRank(); let pool=all.filter(it=>done.has(it.id)||!LESSONS.some(l=>l.unit===u&&l.items.includes(it)));
+  if(pool.filter(it=>rank(it)<=0).length<8) pool=all;
+  const items=newFirst(pool, 8, mis, rank); if(items.length) startSession('weak', items, null, {weakU:u, topic:true}); }
 function setTile(u){ const ls=VLESSONS.filter(l=>l.unit===u); const ws=VSETS[u.n].words; const mm=ws.filter(w=>(S.cards[w[0]]||{}).box>=4).length; const dn=ls.filter(l=>S.lessons[l.id]).length;
   return chestTile({id:u.id, attr:'data-wchest', tone:'s5', st:dn===ls.length?'open':'closed', k:'Set '+(u.n+1), title:u.title, done:dn, total:ls.length, meta:`${mm}/${ws.length} mastered`}); }
 function vWChest(u){
@@ -4742,9 +4744,13 @@ function startSession(mode, items, lesson, opts){
   LS.hidden=false; document.body.style.overflow='hidden'; showItem();
 }
 function startPractice(){
-  const pool = LESSONS.concat(VLESSONS).filter(l=>S.lessons[l.id]).flatMap(l=>l.items);
-  const src = pool.length>=6 ? pool : LESSONS.slice(0,2).flatMap(l=>l.items);
-  startSession('practice', shuffle(src).slice(0,6));
+  // new questions from up to 5 topics the student has started, plus one word question from a finished word set
+  const words=shuffle(VLESSONS.filter(l=>S.lessons[l.id]).flatMap(l=>l.items)).slice(0,1);
+  const us=UNITS.filter(u=>LESSONS.some(l=>l.unit===u&&S.lessons[l.id])), n=6-words.length;
+  if(!us.length&&!words.length) return startSession('practice', shuffle(LESSONS.slice(0,2).flatMap(l=>l.items)).slice(0,6));
+  const rank=newRank(), lists=shuffle(us.length?us:UNITS.slice(0,2)).map(u=>newFirst(unitPool(u,false), n, null, rank)); const items=[];
+  for(let i=0;items.length<n&&i<n;i++) lists.forEach(l=>{ if(l[i]&&items.length<n&&!items.includes(l[i])) items.push(l[i]); });
+  startSession('practice', items.concat(words));
 }
 function startMistakes(){ const items=S.mistakes.map(id=>ITEM[id]).filter(Boolean).slice(0,8); if(items.length) startSession('mistakes', items); }
 function stopTimer(){ if(SES&&SES.tmr){ clearInterval(SES.tmr); SES.tmr=null; } }
@@ -5335,7 +5341,7 @@ function wotd(){ return WORDS[Math.floor(Date.now()/864e5) % WORDS.length]; }
 function trw(w){ const t=typeof IELTS_TR!=='undefined'&&IELTS_TR[w]; return t?`<p class="trw" lang="ru"><b>RU</b>${esc(t[0])} &nbsp; <b>UZ</b><span lang="uz">${esc(t[1])}</span></p>`:''; }
 function wotdCard(link){ const w=wotd(); return `<div class="card wotd"><p class="lbl">Word of the day</p><div class="wd">${w[0]} <span>${w[1]}</span></div><p style="margin:4px 0 0">${esc(w[2])}</p>${trw(w[0])}<p class="ex">“${esc(w[3])}”</p>${link?'<button class="btn ghost" id="wotdGo" style="margin-top:12px">Practice vocabulary</button>':''}</div>`; }
 function startQuiz(){
-  const seen=WORDS.filter(w=>S.cards[w[0]]).sort((a,b)=>S.cards[a[0]].box-S.cards[b[0]].box);
+  const seen=shuffle(WORDS.filter(w=>S.cards[w[0]])).sort((a,b)=>S.cards[a[0]].box-S.cards[b[0]].box);
   const base=(seen.length>=6?seen:WORDS.slice(0,10)).slice(0,12);
   startSession('quiz', shuffle(base.map(w=>CLOZE[w[0]]).filter(Boolean)).slice(0,8));
 }
@@ -5413,7 +5419,7 @@ function vReview(){
     <button class="qtile" id="qM" style="--tone:var(--coral)" ${m.length?'':'disabled'}><span class="n">${m.length}</span><b>Fix mistakes</b><small>${m.length?'Questions you missed':'None waiting'}</small></button>
     <button class="qtile" id="qS" style="--tone:var(--turq)" ${dq?'':'disabled'}><span class="n">${dq}</span><b>Spaced review</b><small>${dq?'Due today':nextDueIn()?'Next in '+nextDueIn()+' day'+(nextDueIn()>1?'s':''):'Nothing due yet'}</small></button>
     <button class="qtile" id="qW" style="--tone:var(--saffron)" ${w0?'':'disabled'}><span class="n">${w0?w0.p+'%':'–'}</span><b>Weak spot</b><small>${w0?esc(w0.u.title):'Answer more to find it'}</small></button>
-    <button class="qtile" id="qP" style="--tone:var(--cobalt)"><span class="n">6</span><b>Mixed practice</b><small>From finished lessons</small></button>
+    <button class="qtile" id="qP" style="--tone:var(--cobalt)"><span class="n">6</span><b>Mixed practice</b><small>New questions first</small></button>
    </div>
    <div class="pcols"><div class="pcol">${mockCard()}
    </div><div class="pcol">${dailyCard()}
@@ -5800,8 +5806,24 @@ function unitPool(u, mc, pub){ const ok=it=>it.d && (mc ? (!it.t && it.c && (IE?
   (GMAP[u.id]||[]).forEach(g=>GRAMMAR.filter(x=>x.grp===g).forEach(x=>{ p=p.concat(x.items.filter(ok)); }));
   if(BANK && !pub) p=p.concat(BANK.filter(x=>x.unit===u.id && ok(x)));
   return p; }
-function pickD(pool, want, avoid, taken=new Set()){ const out=[];
-  want.forEach(d=>{ for(const x of [d,d+1,d-1,d+2,d-2].filter(x=>x>=1&&x<=3)){ const c=shuffle(pool.filter(it=>it.d===x && !taken.has(it.id))).sort((a,b)=>(avoid.has(a.id)?1:0)-(avoid.has(b.id)?1:0))[0];
+/* ---------- New questions first ----------
+   Every practice mode except Fix mistakes and Spaced review picks through newRank: questions the student has never seen come first,
+   then the ones seen longest ago. No extra field is saved: the last day comes from the spaced-review record S.qs (due day minus its interval).
+   Ranks: below 0 = new, in a lesson not opened yet (the further ahead the lesson, the earlier, so the next lessons stay fresh);
+   0 = new; 1 = seen, day unknown; above 1 = day number of the last answer. */
+const LPOS={}; UNITS.forEach(u=>u.lessons.forEach((l,i)=>l.forEach(it=>{ LPOS[it.id]=i+1; })));
+function seenDays(){ const m=new Map(), old=ids=>ids.forEach(id=>m.set(id,1));
+  LESSONS.forEach(l=>{ if(S.lessons[l.id]) old(l.items.map(it=>it.id)); });
+  old(S.mockUsed||[]); Object.values(S.mSeen||{}).forEach(old); old(Object.keys(S.bank||{})); old(S.mistakes);
+  Object.entries(S.qs||{}).forEach(([id,c])=>{ m.set(id, Math.max(1, dnum(c.due)-QINT[c.b||1])); });
+  return m; }
+function newRank(anyLesson){ const m=seenDays(); return it=>m.get(it.id)||(anyLesson?0:-(LPOS[it.id]||999)); }
+// Up to n questions, new ones first. With `mis`, at most 2 of them are questions the student missed before (the rest wait in Fix mistakes).
+function newFirst(pool, n, mis, rank=newRank()){ const all=shuffle(pool).sort((a,b)=>rank(a)-rank(b)); const again=mis?all.filter(it=>mis.has(it.id)).slice(0,2):[];
+  return again.concat(all.filter(it=>!again.includes(it)&&!(mis&&mis.has(it.id))), all.filter(it=>!again.includes(it)&&mis&&mis.has(it.id))).slice(0,n); }
+// One question for each difficulty in `want` (the nearest difficulty if that one runs out), lowest rank first.
+function pickD(pool, want, rank, taken=new Set()){ const out=[];
+  want.forEach(d=>{ for(const x of [d,d+1,d-1,d+2,d-2].filter(x=>x>=1&&x<=3)){ const c=shuffle(pool.filter(it=>it.d===x && !taken.has(it.id))).sort((a,b)=>rank(a)-rank(b))[0];
       if(c){ out.push(c); taken.add(c.id); return; } } });
   return out; }
 const pipsHtml=(lv,big)=>[1,2,3,4,5].map(i=>big?`<span class="pip ${i<=lv?'on':''}"><b>${i}</b><small>${LVN[i]}</small></span>`:`<i class="${i<=lv?'on':''}"></i>`).join('');
@@ -5820,7 +5842,7 @@ function masterySheet(u){ const lv=mLevel(u), m=(S.mast||{})[u.id]||{}; const nx
   const g=document.getElementById('mvGo'); if(g) g.onclick=()=>{ closeModal(); startMastery(u, nx); };
 }
 function startMastery(u, L){ const spec=MLV[L]; const want=[]; spec.mix.forEach((n,i)=>{ for(let k=0;k<n;k++) want.push(i+1); });
-  S.mSeen=S.mSeen||{}; const recent=new Set(S.mSeen[u.id]||[]); const items=pickD(unitPool(u,false), want, recent);
+  S.mSeen=S.mSeen||{}; const recent=new Set(S.mSeen[u.id]||[]); const items=pickD(unitPool(u,false), want, newRank());
   S.mSeen[u.id]=items.map(i=>i.id).concat([...recent].filter(id=>!items.some(i=>i.id===id))).slice(0,24);
   startSession('mastery', items, {id:'mv-'+u.id, unit:u, li:0, items, mlv:L}, {tf:spec.tf, forceT:!!spec.force, pass:0, need:Math.min(spec.pass, items.length-1)});
 }
@@ -5853,9 +5875,9 @@ const MOCK_BP=[['wic',4],['ts',2],['ct',2],['ci',2],['ev',2],['qe',1],['inf',2],
 const MOCK_MIN=32, MOCK_W={m1:[.3,.4,.3], hard:[0,.4,.6], easy:[.45,.45,.1]};
 let MOCKT=null, MKHIDE=false;
 const mmss=s=>Math.floor(s/60)+':'+pad(s%60);
-function buildModule(key, taken, uof){ const used=new Set(S.mockUsed||[]); const ids=[];
+function buildModule(key, taken, uof){ const rank=newRank(); const ids=[];
   MOCK_BP.forEach(([uid,n])=>{ const w=MOCK_W[key]; const want=[...Array(n)].map(()=>{ const r=Math.random(); return r<w[0]?1:r<w[0]+w[1]?2:3; }).sort();
-    pickD(unitPool(UNIT[uid],true), want, used, taken).sort((a,b)=>a.d-b.d).forEach(it=>{ ids.push(it.id); uof[it.id]=uid; }); });
+    pickD(unitPool(UNIT[uid],true), want, rank, taken).sort((a,b)=>a.d-b.d).forEach(it=>{ ids.push(it.id); uof[it.id]=uid; }); });
   return ids; }
 function mockModule(M, key){ const taken=new Set(M.taken||[]); M.uof=M.uof||{}; const ids=buildModule(key, taken, M.uof); M.taken=[...taken];
   M.ids=ids; M.ans={}; M.flag=[]; M.cur=0; M.ord={}; ids.forEach(id=>{ M.ord[id]=shuffle([0,1,2,3]); }); M.deadline=Date.now()+MOCK_MIN*60000; }
@@ -6234,7 +6256,7 @@ function gBoardData(){ if(!S.games) return null; gPrune(); const g=G(); const wk
 function gItem(id){ if(String(id).startsWith('w:')){ const w=id.slice(2); return WORDS.some(x=>x[0]===w)?meanItem(w):null; } return ITEM[id]||null; }
 function gPick(cat){ if(cat==='voc') return shuffle(WORDS).slice(0,GN.voc).map(w=>'w:'+w[0]);
   const us=cat==='mix'?UNITS:UNITS.filter(u=>u.id===cat); const seen=new Set(); const pool=us.flatMap(u=>unitPool(u,true,true)).filter(it=>!seen.has(it.id)&&seen.add(it.id));
-  return pickD(pool, [1,2,2,3,3,3].slice(0,GN.duel), new Set(S.mistakes)).map(it=>it.id); }
+  return pickD(pool, [1,2,2,3,3,3].slice(0,GN.duel), newRank(true)).map(it=>it.id); }
 function gPlay(mode, cat, ids, opts){ const items=ids.map(gItem).filter(Boolean);
   if(items.length<Math.min(3,ids.length)){ openModal(`<h2>Update the app</h2><p class="muted">Some of these questions are not on your device yet. Reload the page (or reopen the app) to get the newest questions, then try again.</p><button class="btn" data-close>OK</button>`); return; }
   closeModal(); startSession(mode, items, null, Object.assign({forceT:true, pts:0, gRun:0, cat, ids}, opts)); }
@@ -6361,11 +6383,17 @@ function freezeSheet(){ const f=S.freeze||0;
 
 /* ---------- Daily challenge (same 5 questions for the whole class) ---------- */
 function hashStr(s){ let h=1779033703^s.length; for(let i=0;i<s.length;i++){ h=Math.imul(h^s.charCodeAt(i),3432918353); h=h<<13|h>>>19; } return h>>>0; }
-function rng(seed){ return ()=>{ seed|=0; seed=seed+0x6D2B79F5|0; let t=Math.imul(seed^seed>>>15,1|seed); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; }
-function dailyItems(day=today()){ const r=rng(hashStr('qadam-'+day));
-  const pool=UNITS.flatMap(u=>unitPool(u,true,true).map(it=>[u.id,it])).sort((a,b)=>a[1].id<b[1].id?-1:1); const out=[], used=new Set();
-  for(const d of [2,2,3,3,3]){ const c=pool.filter(([u,it])=>it.d===d && !used.has(u)); if(!c.length) continue; const [u,it]=c[Math.floor(r()*c.length)]; out.push(it); used.add(u); }
-  return out; }
+// The class works through one fixed order of the Medium and Hard questions, so a daily question returns only after all of that difficulty were used.
+// The order depends only on the question ids, so every phone gets the same five; each day also uses five different topics.
+const DC_START='2026-12-22'; let DCMEMO={};
+function dailyItems(day=today()){ if(DCMEMO.day===day) return DCMEMO.items;
+  const pool=UNITS.flatMap(u=>unitPool(u,true,true).map(it=>[u.id,it])), round={2:0,3:0}, q={2:[],3:[]}; let items=[];
+  const refill=d=>{ const k=++round[d]; q[d]=q[d].concat(pool.filter(([,it])=>it.d===d).map(x=>[hashStr(k+'-'+x[1].id),x]).sort((a,b)=>a[0]-b[0]||(a[1][1].id<b[1][1].id?-1:1)).map(x=>x[1])); };
+  const n=Math.max(0,dnum(day)-dnum(DC_START));
+  for(let i=0;i<=n;i++){ const used=new Set(); items=[];
+    for(const d of [2,2,3,3,3]){ let j=q[d].findIndex(([u])=>!used.has(u)); if(j<0){ refill(d); j=q[d].findIndex(([u])=>!used.has(u)); } if(j<0) continue;
+      const [[u,it]]=q[d].splice(j,1); items.push(it); used.add(u); } }
+  DCMEMO={day, items}; return items; }
 function dailyRows(){ const t=today(); return (BOARD||[]).filter(b=>b.dc&&b.dc.day===t).map(b=>({id:b.id, name:b.name||'Student', r:b.dc.r, n:b.dc.n, secs:b.dc.secs||0})).sort((a,b)=>b.r-a.r||a.secs-b.secs); }
 function dailyCard(){ const done=S.dc&&S.dc.day===today(); const rows=dailyRows(); const me=rows.findIndex(r=>r.id===UID); const others=rows.filter(r=>r.id!==UID).length;
   return `<div class="card stack" style="gap:10px;border-color:var(--plum)"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><p class="lbl" style="margin:0;color:var(--plum)">Daily challenge</p>${(S.dcStreak||0)>1&&S.dc&&(S.dc.day===today()||S.dc.day===yday())?`<span class="pill">${S.dcStreak} days in a row</span>`:''}</div>
@@ -6388,17 +6416,22 @@ function dailyDone(){ const secs=Math.round((Date.now()-SES.start)/1000); S.secs
 /* ---------- Spaced review of questions ---------- */
 const QINT=[0,1,3,7,14,30];
 const qsOk=it=>it && it.id && (it.c||it.t==='tap'||it.t==='gap') && it.stat!=='voc' && !it.word && (!it.t || it.t==='tap' || it.t==='gap' || it.t==='two');
-function qsMark(it, ok){ if(!qsOk(it)) return; S.qs=S.qs||{}; const c=S.qs[it.id]||{b:0}; const b=ok?Math.min(5,(c.b||0)+1):1; const d=new Date(); d.setDate(d.getDate()+QINT[b]); S.qs[it.id]={b, due:dkey(d)}; }
+// Right the first time a question is seen: it comes back after a week. Missed: tomorrow, then after 3, 7, 14 and 30 days.
+function qsMark(it, ok){ if(!qsOk(it)) return; S.qs=S.qs||{}; const c=S.qs[it.id]; const b=!ok?1:c?Math.min(5,(c.b||0)+1):3; const d=new Date(); d.setDate(d.getDate()+QINT[b]); S.qs[it.id]={b, due:dkey(d)}; }
 function qsSeed(){ if(S.qsInit) return; S.qsInit=1; S.qs=S.qs||{}; let k=0;
   LESSONS.filter(l=>S.lessons[l.id]).forEach(l=>l.items.forEach(it=>{ if(qsOk(it) && !S.qs[it.id]){ const d=new Date(); d.setDate(d.getDate()+(k++%14)); S.qs[it.id]={b:1, due:dkey(d)}; } })); }
-function dueQs(){ const t=today(); return Object.entries(S.qs||{}).filter(([id,c])=>c.due<=t && ITEM[id]).sort((a,b)=>a[1].due<b[1].due?-1:1).map(([id])=>id); }
+// Once per student: before 2.17.0 a right answer also came back the next day. A box-1 question that is not in the mistakes list was answered right, so move it to a week.
+function qsSpread(st){ if(st.qsV) return; st.qsV=2; const mis=new Set(st.mistakes||[]);
+  Object.entries(st.qs||{}).forEach(([id,c])=>{ if(c.b!==1||mis.has(id)) return; const d=new Date(c.due+'T12:00:00'); d.setDate(d.getDate()-QINT[1]+QINT[3]); st.qs[id]={b:3, due:dkey(d)}; }); }
+// Missed questions (lowest box) first, then the longest overdue.
+function dueQs(){ const t=today(); return Object.entries(S.qs||{}).filter(([id,c])=>c.due<=t && ITEM[id]).sort((a,b)=>(a[1].b||1)-(b[1].b||1)||(a[1].due<b[1].due?-1:1)).map(([id])=>id); }
 function nextDueIn(){ const ds=Object.values(S.qs||{}).map(c=>c.due).sort(); return ds.length?Math.max(1,dnum(ds[0])-dnum(today())):null; }
 function startSpaced(){ const ids=dueQs().slice(0,10); if(ids.length) startSession('spaced', ids.map(id=>ITEM[id])); }
 
 /* ---------- Fix my weak spot ---------- */
 function weakUnit(st=S){ return UNITS.map(u=>{ const s=(st.unit||{})[u.id]; return {u, p:s&&s.n>=5?Math.round(s.r/s.n*100):null}; }).filter(x=>x.p!=null).sort((a,b)=>a.p-b.p)[0]||null; }
 function startWeak(){ const w=weakUnit(); const u=w?w.u:UNITS[0]; const mis=new Set(S.mistakes);
-  const items=shuffle(unitPool(u,false)).sort((a,b)=>(mis.has(b.id)?1:0)-(mis.has(a.id)?1:0)).slice(0,8); if(items.length) startSession('weak', items, null, {weakU:u}); }
+  const items=newFirst(unitPool(u,false), 8, mis); if(items.length) startSession('weak', items, null, {weakU:u}); }
 
 /* ---------- Badges ---------- */
 const BADGES=[
@@ -6463,7 +6496,7 @@ function hwCard(){ const hw=CLS&&CLS.hw; if(!hw||!hw.id||OWNER) return ''; const
    <p style="margin:0"><b>${hw.n} questions</b> on ${hwUnits(hw).map(u=>u.title).join(', ')}${hw.due?` · due ${fmtDay(hw.due)}`:''}${late?' · <b style="color:var(--bad)">late</b>':''}</p>${hw.note?`<p class="muted" style="margin:0">${esc(hw.note)}</p>`:''}
    ${d?`<p style="margin:0;color:var(--good);font-weight:800">Done · ${d.r}/${d.n} right on the first try</p>`:`<button class="btn saff" id="hwGo">Start homework</button>`}</div>`; }
 function startHw(){ const hw=CLS&&CLS.hw; if(!hw) return; const us=hwUnits(hw); if(!us.length) return; const per=Math.ceil(hw.n/us.length);
-  const items=shuffle(us.flatMap(u=>shuffle(unitPool(u,false)).slice(0,per))).slice(0,hw.n); if(items.length) startSession('hw', items, null, {hw}); }
+  const rank=newRank(); const items=shuffle(us.flatMap(u=>newFirst(unitPool(u,false), per, null, rank))).slice(0,hw.n); if(items.length) startSession('hw', items, null, {hw}); }
 function attention(rows){ const now=Date.now(), hw=CLS&&CLS.hw; const out=[];
   rows.forEach(r=>{ const s=r.s, why=[]; const days=r.upd?Math.floor((now-r.upd)/864e5):99;
     if(days>=3) why.push(['away', days>=99?'Never practiced':`No practice for ${days} days`]);
@@ -6545,7 +6578,7 @@ function welcome(){
 }
 
 /* ---------- boot ---------- */
-qsSeed(); checkBadges(true);
+qsSeed(); qsSpread(S); checkBadges(true);
 render();
 if(!S.welcomed) welcome(); else if(!whatsNewCheck()) recapCheck();
 setInterval(()=>{ if(LS.hidden) renderTop(); }, 60000);
