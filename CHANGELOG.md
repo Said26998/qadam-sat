@@ -20,6 +20,17 @@ A version with no student bullets (for example a quiet fix) does not pop up "Wha
 
 Versions before 2.1 were numbered afterwards from the project history.
 
+## 2.16.1 (2026-12-22)
+
+- Your duels, arena scores, daily challenge streak and leaderboard counts now come back together with the rest of your progress.
+- Still missing duels? On the phone or computer you used before the move, open the old link said26998.github.io/qadam-sat in the same browser and sign in. Do it soon: duels are kept for two weeks. A duel shows up again once both players have done this.
+
+### Teacher
+
+- Cause: the 2.14.0 recovery put back lessons, XP and mocks, but when it combined two copies of a student's progress it skipped the Compete records (duels, arena, daily challenge run, and the word, question and reading counts behind the leaderboards). Only the copy with more XP kept its own.
+- Students who already opened the old link after 2.14.0 don't need to do it again on that device: the saved copy is still there and is combined the next time they open Qadam.
+- Not a bug: arena boards start over every Monday, and duels leave the list after 14 days.
+
 ## 2.16.0 (2026-12-22)
 
 - **New: Study mode.** Turn it on in Me › Settings for a calmer Qadam: warm paper colors, no snow, no question timer, and no XP or score on screen while you work. It has a dark version too.
