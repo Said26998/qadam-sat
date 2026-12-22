@@ -20,6 +20,15 @@ A version with no student bullets (for example a quiet fix) does not pop up "Wha
 
 Versions before 2.1 were numbered afterwards from the project history.
 
+## 2.16.0 (2026-12-22)
+
+- **New: Study mode.** Turn it on in Me › Settings for a calmer Qadam: warm paper colors, no snow, no question timer, and no XP or score on screen while you work. It has a dark version too.
+- Your XP, score and streak still count in Study mode. Mock tests, duels, the word speed round and Level 4–5 challenges keep their timer.
+
+### Teacher
+
+- Study mode is saved on each device and is off until a student turns it on. It works in all three courses. Relaxed mode is still there for students who only want the timer off.
+
 ## 2.15.0 (2026-12-22)
 
 - **Qadam now fits your computer.** On a laptop or PC there is a menu on the left, pages use the whole screen in two columns, and the text sits next to the question, like on the real test.
