@@ -277,6 +277,9 @@ def english_content():
             'const GE_PLACE = ' + json.dumps(ge_placement(src, dst)) + ';')
 
 
+# Proves to Google Search Console that the site is ours. Google checks it again from time to time, so it has to stay on the home page.
+GOOGLE_VERIFY = 'iI2-_DhZOv41sEf6OpUYJPwktFlno9E0I0VNIWxG3gU'
+
 COURSES = {  # page name, sign-in subtitle, meta description, folder
     'sat': ('Qadam SAT', 'A few minutes of SAT Reading &amp; Writing every day.', 'Daily SAT Reading and Writing practice', ''),
     'ielts': ('Qadam IELTS', 'A few minutes of IELTS Reading, Listening, Writing, Speaking and vocabulary every day.', 'Daily IELTS Reading, Listening, Writing and Speaking practice', 'ielts/'),
@@ -340,6 +343,7 @@ def page(exam, content, up, src='app.html'):
            '<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">\n'
            + pre +
            '<meta name="description" content="' + desc + '">\n'
+           + ('<meta name="google-site-verification" content="' + GOOGLE_VERIFY + '">\n' if exam == 'sat' else '') +
            f'<link rel="icon" href="{up}icon.svg" type="image/svg+xml">\n<link rel="apple-touch-icon" href="{up}icon-192.png">\n'
            '<meta name="apple-mobile-web-app-capable" content="yes">\n<meta name="mobile-web-app-capable" content="yes">\n'
            + head + '</head>\n<body>\n' + gate

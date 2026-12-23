@@ -20,6 +20,12 @@ A version with no student bullets (for example a quiet fix) does not pop up "Wha
 
 Versions before 2.1 were numbered afterwards from the project history.
 
+## 2.18.1 (2026-12-23)
+
+### Teacher
+
+- The home page carries the Google Search Console verification tag, so Google can confirm who owns the site. Leave it in place: Google checks it again from time to time.
+
 ## 2.18.0 (2026-12-22)
 
 - **533 new SAT grammar and transitions questions.** In the SAT course, Learn › Grammar now has a drill for every topic: rounds of 10 questions, easy ones first, with the ones you missed coming back.
