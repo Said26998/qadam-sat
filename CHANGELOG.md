@@ -20,6 +20,31 @@ A version with no student bullets (for example a quiet fix) does not pop up "Wha
 
 Versions before 2.1 were numbered afterwards from the project history.
 
+## 2.20.0 (2026-12-23)
+
+- **Your SAT score estimate is now closer to the real test.** It uses the College Board's own score tables, so your number may move once after this update.
+- You now see a likely range, not only one number. New questions and mock tests make it narrower.
+- Only your first answer to a new question counts. Repeating a question no longer moves your score, and mock tests count double.
+- Took the real SAT or a Bluebook test? Tap your estimated score and add your result. Your estimate will use it.
+
+### Teacher
+
+- The old estimate ran high: compared with the College Board tables, a student with the same share of right answers was shown about 50 to 90 points too much. That assumes Qadam's questions are as hard as real ones with the same label, which real student scores will confirm or correct. Expect most scores to go down when students open this version. Score history and best scores are shifted by the same step, so charts and the "score down" alert show no false drop.
+- Mock test scores use the same tables and the real difficulty of the questions in that test. Past mock results keep their old scores.
+- The Class tab has a new card, "Real scores and Qadam's estimate". It lists the real scores students add and how far off Qadam was.
+- The first estimate now needs 20 new questions instead of 10. IELTS bands work as before.
+- The model and its sources are described in `source/app.html` (search for SCORE MODEL). No change to the Firebase rules.
+
+## 2.19.0 (2026-12-23)
+
+### Teacher
+
+- New **SAT-style practice**, separate from Official practice: original questions from the practice agent, chosen by you. Students see it in the Practice tab and on a skill's page only after you import questions and give them access. There is no "What's new" note about it.
+- SAT-style questions stay in their own section. They are not used in mock tests, levels, homework, duels or topic practice. If a student misses one and it comes back in Fix mistakes or Review, it carries a "SAT-style · not official" tag.
+- The import box sorts files by kind: questions from the practice agent (`qid` is `practice-agent`, or the id starts with `ag-`) go to SAT-style practice, everything else to Official practice. One access switch covers both.
+- The step-by-step tutor shows apostrophes and quotation marks in imported questions correctly (they could appear as codes such as `&#39;`).
+- No change to the Firebase rules.
+
 ## 2.18.2 (2026-12-23)
 
 ### Teacher
