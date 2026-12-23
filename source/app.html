@@ -778,7 +778,8 @@ const NQ = Object.values(ITEM).filter(it=>it.stat!=='voc').length; const NW = VS
 
 /* ---------- state ---------- */
 const KEY='qadam-'+EXAM+'-v1'+(window.QADAM_UID?'-'+window.QADAM_UID:''), MAXE=25, EREGEN=6*60*1000, INTV=[0,1,3,7,14,30];
-const DR={1:450,2:580,3:700}, DNAME={1:'Easy',2:'Medium',3:'Hard'}, CAL=10;
+// DR: the level each difficulty matches. SAT: the score at which about two in three students get it right, which is how the College Board places questions.
+const DR=IE?{1:450,2:580,3:700}:{1:400,2:550,3:700}, DNAME={1:'Easy',2:'Medium',3:'Hard'}, CAL=IE?10:20;
 function fresh(){ return {v:1, nick:'', xp:0, hist:{}, streak:0, lastDay:'', best:0, energy:MAXE, energyTs:Date.now(), score:450, sN:0, sHist:{}, dstat:{}, relaxed:false, goal:20,
   lessons:{}, unit:{}, ans:0, right:0, secs:0, mistakes:[], cards:{}, log:[], sound:true, openAll:false, updatedAt:0}; }
 let S = fresh();
@@ -795,7 +796,8 @@ function nextEnergyMin(){ return Math.max(1,Math.ceil((EREGEN-(Date.now()-S.ener
 function useEnergy(n){ if(S.energy>=MAXE) S.energyTs=Date.now(); S.energy=Math.max(0,S.energy-n); }
 function addEnergy(n){ S.energy=Math.min(MAXE,S.energy+n); if(S.energy>=MAXE) S.energyTs=Date.now(); }
 /* ---------- estimated score: SAT R&W 200-800, or IELTS band 3-8.5 ----------
-   One internal rating (S.score, 200-800) drives both. IELTS shows it as a band: (rating-200)/100+2.5, rounded to the half band. */
+   S.score (200-800) holds both. IELTS: a rating that moves with each answer, shown as a band: (rating-200)/100+2.5, rounded to the half band.
+   SAT: worked out again from the evidence after every answer (SCORE MODEL below). */
 const pRight=(th,R)=>.25+.75/(1+Math.pow(10,(R-th)/250));
 const kOf=n=>Math.max(10,40-.5*n);
 const bandOf=r=>Math.max(3,Math.min(8.5,Math.round(((r-200)/100+2.5)*2)/2));
@@ -806,15 +808,62 @@ const fmtGain=d=>IE?(Math.round(Math.abs(d)*2)/2).toFixed(1)+' band':Math.abs(d)
 const SC_MAX=IE?9:800, SC_NAME=IE?'IELTS band':'SAT score', SC_LONG=IE?'Estimated IELTS band (Reading and Listening)':'Estimated SAT Reading and Writing';
 function band(s){ if(s==null) return 'Calibrating'; if(IE) return s>=9?'Expert':s>=8?'Very good':s>=7?'Good':s>=6?'Competent':s>=5?'Modest':s>=4?'Limited':'Extremely limited';
   return s>=700?'Top tier':s>=600?'Strong':s>=500?'Solid':s>=400?'Building':'Getting started'; }
-function rate(it, ok){ if(!it.d || it.t==='m' || it.t==='mean' || it.t==='type') return null; const before=scoreShown();
-  S.score=Math.max(200,Math.min(800,S.score+kOf(S.sN)*((ok?1:0)-pRight(S.score,DR[it.d])))); S.sN++;
+/* ---- SCORE MODEL (SAT) ----
+   Item response model, the method the real SAT uses: chance of a right answer = SM.c + (1-SM.c)/(1+e^((b-ability)/SM.s)), b by difficulty.
+   Its numbers are fitted to the raw-score tables in the College Board's scoring guides for SAT Practice Tests 5, 7 and 11 (paper forms, 66 questions):
+   SM_REF = [right out of 66, middle of the published score range, averaged over the three tests]. Ability is turned into a score by asking how many
+   of 66 a student would get right on such a test. Mock tests use the same curve (mockScale).
+   Evidence: S.ev = first answers to questions never seen before, newest last: [day, domain 0-3, difficulty, right 1/0, from a mock test 1/0].
+   Repeats do not count, because remembering an answer is not skill. Mock answers count double: they are timed and mixed, like the test.
+   Old answers fade (half as strong after 30 days or 80 newer answers). The four domains are weighed as on the real test.
+   S.real = the student's own real results [{d, s, k:'sat'|'bb', e: Qadam's estimate that day}]; they pull the estimate, less as they get older. */
+const SM={c:.2, s:70, b:{1:370,2:520,3:670}, w:[.26,.28,.20,.26], mu:540, sd:160, dsd:45, model:35, keep:250, lo:100, hi:1100, step:10};
+const SM_REF=[[0,200],[5,215],[10,250],[15,295],[20,350],[25,390],[30,427],[35,470],[40,513],[45,563],[50,620],[53,657],[56,690],[58,713],[60,737],[62,757],[63,767],[64,777],[65,790],[66,800]];
+const smP=(th,d)=>SM.c+(1-SM.c)/(1+Math.exp((SM.b[d]-th)/SM.s));
+const smRef=th=>(smP(th,1)+smP(th,2)+smP(th,3))/3;
+function smScale(share){ const x=Math.max(0,Math.min(1,share))*66; for(let i=1;i<SM_REF.length;i++) if(x<=SM_REF[i][0]){ const [a,A]=SM_REF[i-1],[b,B]=SM_REF[i]; return A+(B-A)*(x-a)/(b-a); } return 800; }
+const SM_TH=[]; for(let t=SM.lo;t<=SM.hi;t+=SM.step) SM_TH.push(t);
+const SM_L={}; [1,2,3].forEach(d=>{ SM_L[d]=[SM_TH.map(t=>Math.log(1-smP(t,d))), SM_TH.map(t=>Math.log(smP(t,d)))]; });
+const SM_SH=SM_TH.map(smRef);
+function smPost(rows, mu, sd){ const L=SM_TH.map(t=>-.5*((t-mu)/sd)**2); rows.forEach(r=>{ const l=SM_L[r.d][r.ok]; for(let i=0;i<L.length;i++) L[i]+=r.w*l[i]; });
+  const mx=Math.max(...L), P=L.map(x=>Math.exp(x-mx)), z=P.reduce((a,b)=>a+b,0); const mean=f=>P.reduce((a,p,i)=>a+p*f(i),0)/z;
+  const m=mean(i=>SM_TH[i]); return {m, sd:Math.sqrt(mean(i=>(SM_TH[i]-m)**2)), sh:mean(i=>SM_SH[i])}; }
+// Score and its uncertainty from answers only (no real results). Practice answers enter at half weight, which widens the spread by about the square root of 2; undone here.
+function smAnswers(ev){ if(!ev||!ev.length) return null; const n=ev.length, last=Math.max(...ev.map(e=>e[0]));
+  const rows=ev.map((e,i)=>({d:e[2], ok:e[3]?1:0, sec:e[1], w:(e[4]?1:.5)*Math.pow(.5,(last-e[0])/30+(n-1-i)/80)}));
+  // Balance the domains first, so a week of grammar drills does not turn the estimate into a grammar score.
+  const tot=[0,0,0,0]; let all=0; rows.forEach(r=>{ tot[r.sec]+=r.w; all+=r.w; });
+  const bal=rows.map(r=>Object.assign({},r,{w:r.w*Math.max(.5,Math.min(1,SM.w[r.sec]*all/tot[r.sec]))}));
+  const g=smPost(bal, SM.mu, SM.sd); let share=0; SM.w.forEach((w,k)=>{ share+=w*smPost(rows.filter(r=>r.sec===k), g.m, SM.dsd).sh; });
+  return {s:smScale(share), se:Math.hypot(g.sd*Math.SQRT1_2, SM.model), last}; }
+function smEstimate(ev, real){ const a=smAnswers(ev); if(!a) return null; let p=1/a.se**2, x=a.s*p;
+  (real||[]).forEach(r=>{ const days=Math.max(0,a.last-dnum(r.d)); const v=(r.k==='sat'?35:40)**2+64*days; p+=1/v; x+=r.s/v; });
+  return {s:Math.max(200,Math.min(800,x/p)), se:Math.max(30,Math.sqrt(1/p))}; }
+const smSec=it=>{ const u=UNIT[it.stat||it.unit]||UNIT[it.unit]; const k=u?u.sec:null; return k>=0&&k<=3?k:3; };
+function smUpdate(st=S){ const e=smEstimate(st.ev, st.real); if(!e) return; st.score=Math.round(e.s*10)/10; st.scSe=Math.round(e.se); }
+// Likely range, about two chances in three. Never narrower than 30 either way: real SAT section scores vary by about that much from one sitting to the next.
+function scoreRange(st=S){ const s=scoreShown(st); if(IE||s==null||!st.scSe) return null; const r=Math.round(st.scSe/10)*10; return [Math.max(200,s-r), Math.min(800,s+r)]; }
+const rangeTxt=(st=S)=>{ const r=scoreRange(st); return r?`Likely ${r[0]} to ${r[1]}`:''; };
+/* Once per student, when moving to this model (2.20.0): rebuild the evidence from the spaced-review record (box 1 or 2 = missed the first time; the
+   answer day is the due day minus its interval), and shift the old history and best score by the same step so charts show no false drop. */
+function smInit(st=S){ if(IE) return; if(st.ev){ smUpdate(st); return; }
+  st.ev=Object.entries(st.qs||{}).map(([id,c])=>({it:ITEM[id],c})).filter(x=>x.it&&x.it.d&&x.c.due).map(({it,c})=>[Math.min(dnum(today()),dnum(c.due)-QINT[c.b||1]), smSec(it), it.d, (c.b||1)>=3?1:0, 0]).sort((a,b)=>a[0]-b[0]).slice(-SM.keep);
+  if(st.ev.length<CAL && (st.sN||0)>=CAL){ const t=dnum(today()); st.ev=[]; [1,2,3].forEach(d=>{ const x=(st.dstat||{})[d]; if(!x||!x.n) return; const n=Math.min(30,x.n), r=Math.round(x.r/x.n*n); for(let i=0;i<n;i++) st.ev.push([t,i%4,d,Math.floor((i+1)*r/n)>Math.floor(i*r/n)?1:0,0]); }); }
+  const old=st.score, had=(st.sN||0)>0; st.sN=st.ev.length; if(!st.ev.length){ st.score=450; st.sHist={}; return; } smUpdate(st);
+  if(had){ const mv=v=>Math.round(Math.max(200,Math.min(800,v+st.score-old))); Object.keys(st.sHist||{}).forEach(k=>{ st.sHist[k]=mv(st.sHist[k]); }); if(st.bestSc) st.bestSc=Math.round(mv(st.bestSc)/10)*10; } }
+/* ---- END SCORE MODEL ---- */
+function rate(it, ok, mock){ if(!it.d || it.t==='m' || it.t==='mean' || it.t==='type') return null; const before=scoreShown();
   const ds=S.dstat[it.d]||(S.dstat[it.d]={r:0,n:0}); ds.n++; if(ok) ds.r++;
+  if(IE){ S.score=Math.max(200,Math.min(800,S.score+kOf(S.sN)*((ok?1:0)-pRight(S.score,DR[it.d])))); S.sN++; }
+  else { if((S.qs||{})[it.id]) return null; S.ev=S.ev||[]; S.ev.push([dnum(today()), smSec(it), it.d, ok?1:0, mock?1:0]); if(S.ev.length>SM.keep) S.ev=S.ev.slice(-SM.keep); S.sN++; smUpdate(); }
   S.sHist[today()]=Math.round(S.score); const k=Object.keys(S.sHist).sort(); if(k.length>90) delete S.sHist[k[0]];
   const after=scoreShown(); return {before, after, d:before!=null&&after!=null?after-before:null}; }
 function nextStep(st=S){ const s=scoreShown(st); if(s==null||(IE?s>=8.5:s>=800)) return null;
-  // IELTS: the rating where the shown band rounds up by half a band
-  const tr=IE?rOfBand(s+.25):Math.min(800,(Math.floor(st.score/50)+1)*50), target=IE?s+.5:tr; let th=st.score, n=st.sN, c=0;
-  while(th<(IE?tr:tr-5) && c<80){ th+=kOf(n)*(1-pRight(th,DR[3])); n++; c++; } return c<80?{target,c}:null; }
+  if(!IE){ if(!st.ev||!st.ev.length) return null; const target=Math.min(800,(Math.floor(s/50)+1)*50), ev=st.ev.slice(), t=dnum(today());
+    for(let c=1;c<=60;c++){ ev.push([t,(c-1)%4,3,1,0]); const e=smEstimate(ev, st.real); if(Math.round(e.s/10)*10>=target) return {target,c}; } return null; }
+  // the rating where the shown band rounds up by half a band
+  const tr=rOfBand(s+.25), target=s+.5; let th=st.score, n=st.sN, c=0;
+  while(th<tr && c<80){ th+=kOf(n)*(1-pRight(th,DR[3])); n++; c++; } return c<80?{target,c}:null; }
 function trend(st=S){ const s=st.score; const ks=Object.keys(st.sHist||{}).sort(); const ago7=dkey(new Date(Date.now()-7*864e5)); const old=ks.filter(k=>k<=ago7).pop(); if(!old||scoreShown(st)==null) return null;
   const g=s-st.sHist[old]; if(IE){ const gb=Math.round(g/100*2)/2; return {g:gb, raw:g, proj:bandOf(Math.min(800,s+4*Math.max(0,g)))}; }
   return {g:Math.round(g), raw:g, proj:Math.min(800,Math.round((s+4*Math.max(0,g))/10)*10)}; }
@@ -895,6 +944,7 @@ function mergeIn(base, o){ if(!o) return base;
   ['lessons','badges','noted','reads','arts','unit','mast','cards','qs'].forEach(k=>{ if(o[k]&&typeof o[k]==='object'&&!Array.isArray(o[k])) base[k]=Object.assign({}, o[k], base[k]||{}); });
   if(o.hist){ base.hist=Object.assign({}, base.hist||{}); for(const d in o.hist) base.hist[d]=Math.max(base.hist[d]||0, o.hist[d]||0); }
   if(Array.isArray(o.mocks)&&o.mocks.length){ const have=new Set((base.mocks||[]).map(m=>m&&m.ts)); base.mocks=(base.mocks||[]).concat(o.mocks.filter(m=>m&&m.ts&&!have.has(m.ts))).sort((a,b)=>(b.ts||0)-(a.ts||0)).slice(0,20); }
+  if(Array.isArray(o.real)&&o.real.length){ const have=new Set((base.real||[]).map(realKey)); base.real=(base.real||[]).concat(o.real.filter(r=>r&&!have.has(realKey(r))&&!(base.realX||[]).includes(realKey(r)))).sort((a,b)=>a.d<b.d?1:-1); }
   base.best=Math.max(base.best||0, o.best||0);
   mergeGames(base, o); mergeDaily(base, o); mergeBoardStats(base, o);
   return base; }
@@ -980,7 +1030,7 @@ async function syncIn(){
   let best=cands[0]; cands.forEach(c=>{ if(ahead(c,best)) best=c; });
   const next=Object.assign(fresh(), JSON.parse(JSON.stringify(best)));
   cands.forEach(c=>{ if(c!==best) mergeIn(next, c); });
-  qsSpread(next);
+  qsSpread(next); smInit(next);
   const same=cloud && JSON.stringify(next)===JSON.stringify(Object.assign(fresh(), cloud));
   const shown=JSON.stringify(S);
   S=next; LOADED=true;
@@ -1123,10 +1173,28 @@ document.addEventListener('keydown',e=>{
 function energySheet(){ regen(); openModal(`<h2 style="color:var(--turq)">${S.energy} of ${MAXE} energy</h2><p>Each lesson question costs 1 energy. Answer it <b>correctly and within the time</b> and you get it back. Get 5 right in a row for a bonus of +2.</p><p class="muted">${S.energy<MAXE?`Energy refills by 1 every 6 minutes. Next one in about ${nextEnergyMin()} min.`:'Your energy is full.'} A practice round in Practice costs nothing and refills 5.</p><div class="row"><button class="btn ghost" data-close>Close</button>${S.energy<MAXE?'<button class="btn" id="mPractice">Practice</button>':''}</div>`);
   const p=document.getElementById('mPractice'); if(p) p.onclick=()=>{closeModal(); startPractice();}; }
 function scoreSheet(){ const s=scoreShown(); const ns=nextStep(); const tr=trend();
-  openModal(`<h2 style="color:var(--plum)">${s==null?'Finding your level':(IE?'Estimated band: ':'Estimated score: ')+fmtSc(s)}</h2><p>${IE?'This is an estimate of your <b>IELTS Reading and Listening</b> level as a band from 3 to 9, based on every first-try answer you give.':'This is an estimate of your <b>SAT Reading and Writing</b> score, on the real 200 to 800 scale, based on every first-try answer you give.'}</p>
+  openModal(`<h2 style="color:var(--plum)">${s==null?'Finding your level':(IE?'Estimated band: ':'Estimated score: ')+fmtSc(s)}</h2><p>${IE?'This is an estimate of your <b>IELTS Reading and Listening</b> level as a band from 3 to 9, based on every first-try answer you give.':'This is an estimate of your <b>SAT Reading and Writing</b> score, on the real 200 to 800 scale.'}</p>${s!=null&&rangeTxt()?`<p><b>${rangeTxt()}.</b> The range gets narrower as you answer more new questions and take mock tests.</p>`:''}${IE?'':`<div class="tipbox" style="--tone:var(--turq)"><b>What counts</b>Your first answer to each new question. Repeats do not change the score. Mock tests count double. All four parts of the test are weighed as on the real SAT.</div>`}
   <div class="stack" style="gap:6px">${[1,2,3].map(d=>`<div class="tipbox" style="--tone:var(--${['','good','cobalt','plum'][d]})"><b>${DNAME[d]} questions</b>Match ${IE?'about '+dLevel(d):'a score of about '+DR[d]}. ${d===3?'Getting these right moves your score up the most.':d===1?'Missing these costs the most.':'The core of the test.'}</div>`).join('')}</div>
-  ${s==null?`<p class="muted">Answer ${CAL-S.sN} more question${CAL-S.sN===1?'':'s'} to see your first estimate.</p>`:`${ns?`<p><b>Next goal:</b> about ${ns.c} more correct Hard answer${ns.c>1?'s':''} would take you to ${fmtSc(ns.target)}.</p>`:''}${tr?`<p class="muted">${tr.g>0?`Up ${fmtGain(tr.g)} in the last week. If you keep this pace, you could reach about ${fmtSc(tr.proj)} in four weeks.`:`Steady this week. Hard questions move your score the fastest.`}</p>`:''}`}
-  <p class="muted" style="font-size:13px">It is a practice estimate${IE?' for Reading and Listening, not an official IELTS score':', not an official College Board score'}. Your real result also depends on timing, stamina and test day.</p><button class="btn" data-close>Got it</button>`); }
+  ${s==null?`<p class="muted">Answer ${CAL-S.sN} more ${IE?'':'new '}question${CAL-S.sN===1?'':'s'} to see your first estimate.</p>`:`${ns?`<p><b>Next goal:</b> about ${ns.c} more correct Hard answer${ns.c>1?'s':''} would take you to ${fmtSc(ns.target)}.</p>`:''}${tr?`<p class="muted">${tr.g>0?`Up ${fmtGain(tr.g)} in the last week. If you keep this pace, you could reach about ${fmtSc(tr.proj)} in four weeks.`:`Steady this week. Hard questions move your score the fastest.`}</p>`:''}`}
+  <p class="muted" style="font-size:13px">It is a practice estimate${IE?' for Reading and Listening, not an official IELTS score':', not an official College Board score'}. Your real result also depends on timing, stamina and test day.</p>${IE?'':realList(S.real)+`<button class="btn ghost" id="rlAdd">Add a real SAT or Bluebook score</button>`}<button class="btn" data-close>Got it</button>`);
+  const ra=document.getElementById('rlAdd'); if(ra) ra.onclick=realAsk;
+  modal.querySelectorAll('[data-rlx]').forEach(b=>b.onclick=()=>{ const r=(S.real||[])[+b.dataset.rlx]; if(!r) return; S.realX=(S.realX||[]).concat(realKey(r)).slice(-20); S.real.splice(+b.dataset.rlx,1); realSaved(); }); }
+/* Real results the student types in. They pull the estimate toward the truth and show the teacher how close Qadam is. */
+const RKIND={sat:'Real SAT', bb:'Bluebook practice test'}, realKey=r=>r.d+'|'+r.k+'|'+r.s;
+function realSaved(){ smUpdate(); S.sHist[today()]=Math.round(S.score); save(); render(); scoreSheet(); }
+function realList(l, own=true){ return l&&l.length?`<div class="stack" style="gap:4px">${l.map((r,i)=>`<div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span>${RKIND[r.k]||''} <span class="muted">· ${esc(r.d)}</span></span><span><b>${+r.s}</b>${own?` <button class="glink2" data-rlx="${i}" aria-label="Remove this score">Remove</button>`:''}</span></div>`).join('')}</div>`:''; }
+function realAsk(){ openModal(`<h2>Add a real score</h2><p class="muted">Enter only your <b>Reading and Writing</b> section score (200 to 800), not the total. Your teacher can see it.</p>
+  <label for="rlK" style="font-weight:700">Which test?</label><select class="field" id="rlK"><option value="sat">Real SAT</option><option value="bb">Bluebook practice test</option></select>
+  <label for="rlD" style="font-weight:700">Test date</label><input class="field" type="date" id="rlD" max="${today()}" value="${today()}">
+  <label for="rlS" style="font-weight:700">Reading and Writing score</label><input class="field" type="number" inputmode="numeric" id="rlS" min="200" max="800" step="10" placeholder="e.g. 620">
+  <p id="rlE" role="alert" style="margin:0;color:var(--bad);font-weight:700"></p><div class="row"><button class="btn ghost" data-close>Cancel</button><button class="btn" id="rlOk">Save</button></div>`);
+  document.getElementById('rlOk').onclick=()=>{ const s=+document.getElementById('rlS').value, d=document.getElementById('rlD').value, k=document.getElementById('rlK').value;
+    const er=!(s>=200&&s<=800&&s%10===0)?'A section score is between 200 and 800 and ends in 0.':!d||d>today()?'Choose the day you took the test.':''; if(er){ document.getElementById('rlE').textContent=er; return; }
+    const a=(S.ev||[]).length>=CAL?smAnswers(S.ev):null, r={d,s,k}; if(a) r.e=Math.round(a.s/10)*10;
+    S.real=(S.real||[]).filter(x=>!(x.d===d&&x.k===k)).concat(r).sort((x,y)=>x.d<y.d?1:-1).slice(0,10); S.realX=(S.realX||[]).filter(x=>x!==realKey(r)); realSaved(); }; }
+// Teacher: real results next to what Qadam said from answers alone on the day the score was entered.
+function realCard(rows){ if(IE) return ''; const l=rows.flatMap(r=>(r.st.real||[]).map(x=>Object.assign({n:r.name},x))).sort((a,b)=>a.d<b.d?1:-1); const c=l.filter(x=>x.e!=null), g=c.map(x=>x.e-x.s), avg=f=>Math.round(g.reduce((a,x)=>a+f(x),0)/g.length), m=g.length?avg(x=>x):0;
+  return `<div class="card"><p class="lbl">Real scores and Qadam's estimate</p>${l.length?`<div class="tblscroll"><table class="roster"><thead><tr><th>Student</th><th>Test</th><th>Date</th><th>Real</th><th>Qadam</th><th>Gap</th></tr></thead><tbody>${l.map(x=>`<tr><td>${esc(x.n)}</td><td>${x.k==='sat'?'SAT':'Bluebook'}</td><td>${esc(x.d)}</td><td><b>${+x.s}</b></td><td>${x.e!=null?+x.e:'–'}</td><td>${x.e!=null?(x.e-x.s>0?'+':'')+(x.e-x.s):'–'}</td></tr>`).join('')}</tbody></table></div>${g.length?`<p style="margin:8px 0 0">On average Qadam is <b>${avg(Math.abs)} points</b> away${m?`, and ${Math.abs(m)} points too ${m>0?'high':'low'} overall`:''}.</p>`:''}`:`<p class="muted" style="margin:0">No real scores yet. Students add theirs by tapping their estimated score, then "Add a real SAT or Bluebook score".</p>`}</div>`; }
 
 /* ---------- Learn ---------- */
 function goalCard(){ const x=todayXp(), g=S.goal, f=Math.min(1,x/g), C=2*Math.PI*24;
@@ -1972,10 +2040,11 @@ function trainCard(st){ const l=st.wpmLog||[]; const g=GRAMMAR.filter(x=>(st.les
 function diffRows(ds){ return [1,2,3].map(d=>{ const s=(ds||{})[d]; const p=s&&s.n?accPct(s.r,s.n):null; const col=p==null?'var(--line)':p>=80?'var(--good)':p>=60?'var(--saffron)':'var(--bad)';
   return `<div class="skill"><span class="nm">${DNAME[d]} <span class="muted" style="font-weight:600">(${dLevel(d)}${IE?'':'-level'})</span></span><span class="tr"><i style="width:${p||0}%;background:${col}"></i></span><span class="pct">${p==null?'–':p+'%'}</span></div>`; }).join(''); }
 function scoreCard(st, mine=true){ const s=scoreShown(st); const ns=nextStep(st); const tr=trend(st); const pos=s==null?0:IE?(s-3)/6*100:(s-200)/6;
-  return `<div class="card scard"><p class="lbl">${SC_LONG}</p><div class="big">${fmtSc(s)}<small>${s==null?`calibrating · ${st.sN||0}/${CAL} answers`:'/ '+SC_MAX+' · '+band(s)}</small></div>
+  return `<div class="card scard"><p class="lbl">${SC_LONG}</p><div class="big">${fmtSc(s)}<small>${s==null?`calibrating · ${st.sN||0}/${CAL} ${IE?'answers':'new questions'}`:'/ '+SC_MAX+' · '+band(s)}</small></div>${rangeTxt(st)?`<p style="margin:0 0 6px;font-weight:700">${rangeTxt(st)}</p>`:''}
    ${s!=null?`<div class="scale" aria-hidden="true"><b style="left:${pos}%"></b></div><div class="scale-l">${IE?'<span>3</span><span>6</span><span>9</span>':'<span>200</span><span>500</span><span>800</span>'}</div>`:''}
    ${mine&&s!=null&&(ns||tr)?`<div class="nextbox">${ns?`<b>If you keep going:</b> about ${ns.c} more correct Hard answer${ns.c>1?'s':''} would take you to <b>${fmtSc(ns.target)}</b>.`:''}${tr?` ${tr.g>0?`You are up ${fmtGain(tr.g)} this week; at this pace, about <b>${fmtSc(tr.proj)}</b> in four weeks.`:'Steady this week. Hard questions move your score the fastest.'}`:''}</div>`:''}
    ${!mine&&tr?`<p class="muted" style="margin:8px 0 0;font-size:14px">${tr.g>=0?'+':'-'}${fmtGain(tr.g)} over the last week</p>`:''}
+   ${mine?'':realList(st.real,false)}
    <div style="margin-top:12px">${diffRows(st.dstat)}</div>
    ${mine?`<p class="muted" style="font-size:13px;margin:8px 0 0">A practice estimate from your first-try answers${IE?' for Reading and Listening, not an official IELTS score':', not an official score'}. <button class="linkbtn" id="scWhy" style="background:none;border:0;padding:0;color:var(--cobalt);font-weight:700;text-decoration:underline">How it works</button></p>`:''}</div>`; }
 function vMe(){
@@ -2127,7 +2196,7 @@ function vPlan(){
     <p class="muted" style="margin:0;font-size:13px">Orange months have a mock test. After each mock the forecast is redrawn from your real result.</p>
     <div class="cbar" style="height:8px"><i style="width:${pct}%;background:var(--good)"></i></div><span class="muted" style="font-size:13px">${pct}% of the ${PNAME[P.path]} path done · about ${Math.round(c.left/60)} hours left</span></div>
    ${S.plan?`<div class="card"><p class="lbl">This week</p><div class="cbar" style="height:8px"><i style="width:${Math.min(100,Math.round(wm/(P.mins*6)*100))}%;background:var(--good)"></i></div><p style="margin:6px 0 0">${wm} of ${P.mins*6} minutes · <b style="color:${st.ok?'var(--good)':'var(--bad)'}">${st.t}</b></p></div>`:''}
-   <div class="card"><p class="lbl">How we forecast</p><p style="margin:0 0 6px;font-size:15px">We start from your estimated score, built from ${S.sN||0} first-try answers${(S.mocks||[]).length?` and ${(S.mocks||[]).length} mock test${(S.mocks||[]).length>1?'s':''}`:''}.</p><p style="margin:0 0 6px;font-size:15px">Our estimate is that finishing the ${PNAME[P.path]} path is worth about +${PGAIN[P.path][0]} to +${PGAIN[P.path][1]} points, less if you are already near the top. Studying faster changes when you finish, not where you end up.</p><p class="muted" style="margin:0;font-size:13px">It is a practice estimate, not a promise or an official score. Skip weeks and the finish date moves later.</p></div>
+   <div class="card"><p class="lbl">How we forecast</p><p style="margin:0 0 6px;font-size:15px">We start from your estimated score, built from ${S.sN||0} ${IE?'first-try answers':'first answers to new questions'}${(S.mocks||[]).length?` and ${(S.mocks||[]).length} mock test${(S.mocks||[]).length>1?'s':''}`:''}.</p><p style="margin:0 0 6px;font-size:15px">Our estimate is that finishing the ${PNAME[P.path]} path is worth about +${PGAIN[P.path][0]} to +${PGAIN[P.path][1]} points, less if you are already near the top. Studying faster changes when you finish, not where you end up.</p><p class="muted" style="margin:0;font-size:13px">It is a practice estimate, not a promise or an official score. Skip weeks and the finish date moves later.</p></div>
    </div><div class="pcol"><p class="lbl" style="margin:4px 0 0">1. Choose your path</p><div class="qgrid">${opt('core')}${opt('full')}</div>
    <p class="lbl" style="margin:4px 0 0">2. Choose your daily time</p><div class="tlist">${PACES.map(m=>{ const fm=planFinish(c,m); return `<button class="popt" data-pm="${m}" aria-pressed="${P.mins===m}" style="flex-direction:row;align-items:center"><span style="flex:1"><b>${m} min a day</b><br><small>Done by ${fmtD(fm.d)}</small></span><b style="color:${P.mins===m?'var(--good)':'var(--ink)'}">${fmtLen(fm.wks)}</b></button>`; }).join('')}</div>
    ${S.plan?'':`<button class="btn" id="plStart" style="background:var(--good);box-shadow:0 4px 0 var(--jade-d)">Start this plan</button>`}
@@ -2285,7 +2354,7 @@ function vClass(){
    </div>
    <div class="pcols"><div class="pcol">${loginCard()}
    ${window.QADAM_SIGNOUT?bankCard(rows):''}
-   </div><div class="pcol">
+   </div><div class="pcol">${realCard(rows)}
    <div class="card"><p class="lbl">Class accuracy by skill</p>${skillRows(classUnit)}</div></div></div></div>`;
   wireLogins(); wireTeach(rows);
   const bf=document.getElementById('bFile'); if(bf) bf.onchange=e=>{ if(e.target.files[0]) importBank(e.target.files[0]); };
@@ -2481,14 +2550,17 @@ function mockBreak(auto){ LS.innerHTML=`<div class="bd"><div class="in"><div cla
   document.getElementById('m2Go').onclick=()=>{ const M=S.mockLive; M.mod=2; M.stage='m2'; mockModule(M, M.route); save(false); mockOpen(); };
   document.getElementById('m2No').onclick=mockFinish;
 }
-const MTAB={hard:[[0,200],[20,480],[28,540],[34,580],[40,640],[44,680],[48,720],[50,740],[52,770],[54,800]], easy:[[0,200],[4,220],[8,270],[12,320],[16,360],[20,400],[24,430],[28,460],[32,490],[36,520],[40,560],[44,600],[54,640]]};
-// Raw score to 200-800, modelled on published digital SAT curves: the harder Module 2 unlocks the top of the range.
-function mockScale(right, n, route){ const x=Math.max(0,Math.min(54,right*54/Math.max(1,n))); const t=MTAB[route]||MTAB.easy;
-  for(let i=1;i<t.length;i++){ if(x<=t[i][0]){ const [a,A]=t[i-1],[b,B]=t[i]; return Math.round((A+(B-A)*(x-a)/(b-a))/10)*10; } } return t[t.length-1][1]; }
+/* Mock score: the ability at which a student would be expected to get this many right on exactly these questions (their real difficulties and route),
+   turned into a score with the College Board tables (SCORE MODEL). The standard Module 2 stops at 640: the College Board does not publish the cap, and outside estimates are 600-650. */
+const MCAP=640;
+function mockScale(right, ds, route){ const n=ds.length; if(!n) return 200; const all=right>=n; let lo=SM.lo-200, hi=1200; const exp=t=>ds.reduce((a,d)=>a+smP(t,d),0);
+  for(let i=0;i<40;i++){ const m=(lo+hi)/2; if(exp(m)<right) lo=m; else hi=m; } let sc=all?800:smScale(smRef(lo));
+  if(right<=n*SM.c+.5) sc=200+(smScale(smRef(SM.lo+100))-200)*right/(n*SM.c+.5);   // at or below blind guessing the curve says nothing
+  return Math.max(200,Math.min(route==='hard'?800:MCAP,Math.round(sc/10)*10)); }
 function mockRows(rec){ const all=[]; [rec.m1,rec.m2].forEach((m,mi)=>{ if(!m) return; m.ids.forEach(id=>{ const it=ITEM[id]; if(it) all.push({it, id, a:m.ans[id], ok:m.ans[id]===(it.a||0), mod:mi+1, ord:m.ord[id]||[0,1,2,3], u:(rec.uof||{})[id]||it.unit}); }); }); return all; }
 function mockFinish(){ const M=S.mockLive; if(!M) return; clearInterval(MOCKT); const all=mockRows(M); const mods=M.m2?2:1;
-  const nr=all.filter(x=>x.ok).length; const score=mockScale(M.m2?nr:nr*2, M.m2?all.length:all.length*2, M.route);
-  all.forEach(x=>{ rate(x.it,x.ok); S.ans++; const sk=x.it.stat||x.it.unit; const us=S.unit[sk]||(S.unit[sk]={r:0,n:0}); us.n++; if(x.ok){S.right++;us.r++; dsAdd('q');}
+  const nr=all.filter(x=>x.ok).length; const score=mockScale(nr, all.map(x=>x.it.d||2), M.route);
+  all.forEach(x=>{ rate(x.it,x.ok,true); S.ans++; const sk=x.it.stat||x.it.unit; const us=S.unit[sk]||(S.unit[sk]={r:0,n:0}); us.n++; if(x.ok){S.right++;us.r++; dsAdd('q');}
     if(x.it.fixed){ S.bank=S.bank||{}; S.bank[x.id]=x.ok?1:0; } qsMark(x.it, x.ok);
     const mi=S.mistakes.indexOf(x.id); if(x.ok){ if(mi>-1) S.mistakes.splice(mi,1); } else if(mi<0) S.mistakes.unshift(x.id); });
   S.mistakes=S.mistakes.slice(0,60);
@@ -2508,7 +2580,7 @@ function mockFinish(){ const M=S.mockLive; if(!M) return; clearInterval(MOCKT); 
 function mockReport(rec, extra){ const e=rec.entry, all=mockRows(rec); LS.hidden=false; document.body.style.overflow='hidden';
   const sec=[1,0,3,2].filter(s=>e.dom[s]).map(s=>{ const [r,n]=e.dom[s]; const p=Math.round(r/n*100); const col=p>=80?'var(--good)':p>=60?'var(--saffron)':'var(--bad)';
     return `<div class="srow"><div style="display:flex;justify-content:space-between;gap:8px"><span>${SECTIONS[s].name}</span><b>${r}/${n}</b></div><div class="sbar"><i style="width:${p}%;background:${col}"></i></div></div>`; }).join('');
-  const lo=Math.max(200,e.score-40), hi=Math.min(800,e.score+40);
+  const pm=e.mods<2?60:40, lo=Math.max(200,e.score-pm), hi=Math.min(800,e.score+pm);
   LS.innerHTML=`<div class="hd"><button class="x" id="mrX" aria-label="Close">${I.x}</button><div style="flex:1;font-weight:800">Mock test${e.no?' '+e.no:''} results</div></div><div class="bd"><div class="in">
    <div class="done-hero" style="padding-top:8px"><p class="lbl" style="margin:0">Estimated SAT Reading and Writing</p><h1 class="mkscore">${e.score}</h1><p class="muted" style="margin:0">Likely range ${lo} to ${hi} · ${band(e.score)}${e.mods<2?' · Module 1 only, so this is a rough estimate':''}</p>
     ${extra&&extra.pb?`<p style="font-weight:800;color:var(--good);margin:0">New personal best!</p>`:''}</div>
@@ -3173,7 +3245,7 @@ function welcome(){
 }
 
 /* ---------- boot ---------- */
-qsSeed(); qsSpread(S); checkBadges(true);
+qsSeed(); qsSpread(S); smInit(S); checkBadges(true);
 render();
 if(!S.welcomed) welcome(); else if(dkAsked()) dkRun(); else if(!whatsNewCheck()) recapCheck();
 setInterval(()=>{ if(LS.hidden) renderTop(); }, 60000);
