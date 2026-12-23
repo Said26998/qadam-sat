@@ -771,7 +771,7 @@ UNITS.forEach(u=>(u.extra||[]).forEach((it,k)=>{ it.id=u.id+'-x'+(k+1); it.unit=
 const UNIT = Object.fromEntries(UNITS.concat(VUNITS).map(u=>[u.id,u]));
 const LESSON = Object.fromEntries(LESSONS.concat(VLESSONS).map(l=>[l.id,l]));
 const SKILLS = UNITS.concat([{id:'voc', title:'Vocabulary'}]);
-GRAMMAR.forEach(g=>{ UNIT[g.id]=g; g.items.forEach(it=>ITEM[it.id]=it); });
+GRAMMAR.forEach(g=>{ g.drill=g.drill||[]; UNIT[g.id]=g; g.items.concat(g.drill).forEach(it=>ITEM[it.id]=it); });
 UNIT.rd={id:'rd', sec:IE?0:1, title:'Reading Gym', tip:''}; READS.forEach(r=>r.qs.forEach(q=>ITEM[q.id]=q));
 /* footer count: real SAT-style questions only (not vocab drill cards, not the private official bank) */
 const NQ = Object.values(ITEM).filter(it=>it.stat!=='voc').length; const NW = VSETS.reduce((n,s)=>n+s.words.length,0);
@@ -1574,7 +1574,8 @@ function finish(){
   else if(SES.mode==='speed'){ xp=5+Math.floor(SES.firstTry/2); const best=S.speedBest||0; S.speedBest=Math.max(best,SES.firstTry); note=`${SES.firstTry} right in 60 seconds${SES.firstTry>best&&best?' · new personal best!':` · best ${S.speedBest}`}`; }
   else if(SES.mode==='article'){ const a=SES.art; const prev=(S.arts=S.arts||{})[a.key]; xp=prev?5:10; S.arts[a.key]={best:Math.max(prev?prev.best:0,acc), n:(prev?prev.n:0)+1, at:Date.now()}; note=`${a.title} · ${acc}% of the words understood in context`; }
   else if(SES.mode==='hw'){ xp=15; (S.hwDone=S.hwDone||{})[SES.hw.id]={r:SES.firstTry, n:SES.total, at:Date.now()}; note='Homework done. Your teacher can see your result.'; }
-  else if(SES.mode!=='official'){ if(S.energy<MAXE){ addEnergy(5); note='+5 energy refilled'; } }
+  else if(SES.mode!=='official'){ if(S.energy<MAXE){ addEnergy(5); note='+5 energy refilled'; }
+    if(SES.drill&&SES.drill.gs.length===1){ const d=drStat(SES.drill.gs[0]); note=(d.ex?`Expert in ${SES.drill.title}: `:`${SES.drill.title}: `)+`${d.r} of ${d.n} questions right`+(note?' · '+note:''); } }
   if(SES.eBonus) note=(note?note+' · ':'')+'+'+SES.eBonus+' bonus energy';
   const sNow=scoreShown(); const sD=(SES.score0!=null&&sNow!=null)?sNow-SES.score0:null;
   const before=todayXp(); const bumped=addXp(xp); const hitGoal=before<S.goal && todayXp()>=S.goal;
@@ -1587,8 +1588,9 @@ function finish(){
     ${studyOn()?`<p class="muted" style="margin:6px 0 0">${SES.firstTry} of ${SES.total} right on the first try. Your XP and score are saved in Me.</p>`:`<p class="muted" style="margin:6px 0 0">${sNow==null?`Answer ${CAL-S.sN} more to unlock your estimated ${SC_NAME}.`:`${IE?'Estimated band':'Estimated R&amp;W score'} ${fmtSc(sNow)} (${band(sNow)})${sD?`, ${sD>0?'up':'down'} ${IE?Math.abs(sD).toFixed(1):Math.abs(sD)} this round`:''}.`} Time ${mm}.</p>`}
     ${bumped?`<p style="color:var(--saffron);font-weight:800;display:flex;gap:6px;align-items:center;margin:8px 0 0"><span style="width:24px;display:inline-block">${I.flame}</span>${S.streak}-day streak!</p>`:''}
     ${hitGoal?`<p style="font-weight:800;color:var(--good);margin:0">Daily goal reached</p>`:''}
-  </div></div></div><div class="ft"><div class="in"><button class="btn" id="fC">Continue</button></div></div>`;
+  </div></div></div><div class="ft"><div class="in">${SES.drill?`<button class="btn" id="fD">${DR_N} more questions</button>`:''}<button class="btn${SES.drill?' ghost':''}" id="fC">Continue</button></div></div>`;
   document.getElementById('fC').onclick=closeSession;
+  const fd=document.getElementById('fD'); if(fd) fd.onclick=()=>{ const d=SES.drill; stopAll(); SES=null; startDrill(d.gs, d.title); };
 }
 
 /* ---------- Train: Reading Gym + Grammar Guide ---------- */
@@ -1607,17 +1609,35 @@ function vReading(){
 function vGrammar(){
   const gd=GRAMMAR.filter(g=>S.lessons['gr-'+g.id]).length;
   view.innerHTML=`<div class="wrap stack">${learnHead()}
-   <p class="muted" style="margin:0;font-size:14px">${gd} of ${GRAMMAR.length} topics practiced. Each topic explains the rule, shows examples, then gives you six practice questions.</p>
-   ${GRP.map((gn,gi)=>`<p class="lbl" style="margin:6px 0 0">${gn}</p><div class="tlist g2">${GRAMMAR.filter(g=>g.grp===gi).map(g=>{ const x=S.lessons['gr-'+g.id]; return `<button class="trow2 ${x?'done':''}" data-gr="${g.id}" style="--tone:var(--coral)"><span class="tn">${x?I.check.replace('<svg','<svg width="18" height="18"'):GRAMMAR.indexOf(g)+1}</span><span class="tt"><b>${g.title}</b><small>${g.rules.length} rules · ${g.items.length} questions</small></span><span class="tg">${x?'Best '+x.best+'%':'New'}</span></button>`; }).join('')}</div>`).join('')}
+   <p class="muted" style="margin:0;font-size:14px">${gd} of ${GRAMMAR.length} topics practiced. Each topic explains the rule, shows examples, then gives you six practice questions.${HAS_DRILL?` After that, drill it until you are an <b>Expert</b>: ${Math.round(DR_PASS*100)}% of its questions right. Expert in ${GRAMMAR.filter(g=>drStat(g).ex).length} so far.`:''}</p>
+   ${HAS_DRILL?`<div class="row"><button class="btn" id="dmG">Mixed grammar</button><button class="btn" id="dmT">Mixed transitions</button></div>`:''}
+   ${GRP.map((gn,gi)=>`<p class="lbl" style="margin:6px 0 0">${gn}</p><div class="tlist g2">${GRAMMAR.filter(g=>g.grp===gi).map(g=>{ const x=S.lessons['gr-'+g.id], d=drStat(g); return `<button class="trow2 ${x||d.ex?'done':''}" data-gr="${g.id}" style="--tone:var(--coral)"><span class="tn">${x?I.check.replace('<svg','<svg width="18" height="18"'):GRAMMAR.indexOf(g)+1}</span><span class="tt"><b>${g.title}</b><small>${g.rules.length} rules · ${d.n} questions</small></span><span class="tg">${d.ex?'Expert':g.drill.length&&d.r?d.r+' of '+d.n:x?'Best '+x.best+'%':'New'}</span></button>`; }).join('')}</div>`).join('')}
   </div>`;
   wireLseg();
   view.querySelectorAll('[data-gr]').forEach(b=>b.onclick=()=>grammarSheet(UNIT[b.dataset.gr]));
+  const dg=document.getElementById('dmG'), dt=document.getElementById('dmT');
+  if(dg) dg.onclick=()=>startDrill(GRAMMAR.filter(g=>g.grp<3), 'Mixed grammar'); if(dt) dt.onclick=()=>startDrill(GRAMMAR.filter(g=>g.grp===3), 'Mixed transitions');
 }
-function grammarSheet(g){
+/* ---------- Grammar drills (SAT page, questions in drills.js) ----------
+   Rounds of 10 on one topic, or mixed. A question counts as done when its last answer was right on the first try, read from the
+   spaced-review record S.qs (box 2 or higher), so nothing extra is saved. Expert = DR_PASS of the topic's questions done. */
+const DR_N=10, DR_PASS=.9, HAS_DRILL=GRAMMAR.some(g=>g.drill.length);
+function drStat(g, st=S){ const all=g.items.concat(g.drill), r=all.filter(it=>(((st.qs||{})[it.id]||{}).b||0)>=2).length; return {n:all.length, r, ex:g.drill.length>0&&r>=Math.ceil(all.length*DR_PASS)}; }
+// Up to 3 questions missed before, then new ones (easy ones first on one topic; any level, spread over the topics, in a mixed drill), then those answered longest ago.
+function drillPick(gs, n=DR_N){ const seen=seenDays(), box=it=>((S.qs||{})[it.id]||{}).b||0, all=gs.map(g=>shuffle(g.items.concat(g.drill)));
+  const miss=shuffle(all.flat().filter(it=>seen.has(it.id)&&box(it)<2)), nw=shuffle(all).map(l=>l.filter(it=>!seen.has(it.id)).sort((a,b)=>gs.length>1?0:a.d-b.d)), out=miss.slice(0,3);
+  for(let i=0;out.length<n&&nw.some(l=>l[i]);i++) nw.forEach(l=>{ if(l[i]&&out.length<n) out.push(l[i]); });
+  const rest=miss.slice(3).concat(all.flat().filter(it=>seen.has(it.id)&&box(it)>=2).sort((a,b)=>seen.get(a.id)-seen.get(b.id)));
+  return out.concat(rest.slice(0,Math.max(0,n-out.length))); }
+function startDrill(gs, title){ const items=drillPick(gs); if(items.length) startSession('weak', items, null, {weakU:{title}, topic:true, drill:{gs, title}}); }
+function grammarSheet(g){ const ds=drStat(g), done=!!S.lessons['gr-'+g.id];
   openModal(`<div style="--tone:var(--coral)"><div class="qtype">${GRP[g.grp]}</div></div><h2>${g.title}</h2><p>${g.intro}</p>
    ${g.rules.map(([t,x])=>`<div class="rulebox"><span class="rt">${t}</span>${x}</div>`).join('')}
    <p class="lbl" style="margin:10px 0 6px">Examples</p>${g.ex.map(([w,r,why])=>`<div class="exbox"><p class="w">${esc(w)}</p><p class="r">${esc(r)}</p><p class="muted" style="font-size:14px">${esc(why)}</p></div>`).join('')}
-   <div class="row"><button class="btn ghost" data-close>Close</button><button class="btn" id="gGo">Practice · ${g.items.length} questions</button></div>`);
+   ${g.drill.length?`<div class="tipbox" style="--tone:var(--coral)"><b>${ds.ex?'You are an Expert here':'Your way to Expert'}</b>${ds.r} of ${ds.n} questions right.${ds.ex?' Drill again any time to stay sharp.':` You need ${Math.ceil(ds.n*DR_PASS)} to be an Expert.`}<div class="lvbar" style="margin-top:8px" role="progressbar" aria-valuenow="${ds.r}" aria-valuemin="0" aria-valuemax="${ds.n}"><i style="width:${ds.r/ds.n*100}%"></i></div></div>
+   <button class="btn${done?'':' ghost'}" id="gDr">Drill · ${DR_N} questions</button>`:''}
+   <div class="row"><button class="btn ghost" data-close>Close</button><button class="btn${g.drill.length&&done?' ghost':''}" id="gGo">Practice · ${g.items.length} questions</button></div>`);
+  const dr=document.getElementById('gDr'); if(dr) dr.onclick=()=>{ closeModal(); startDrill([g], g.title); };
   const sh=modal.querySelector('.sheet'); if(sh) sh.scrollTop=0;
   document.getElementById('gGo').onclick=()=>{ regen(); if(S.energy<=0){ energySheet(); return; } closeModal(); startSession('lesson', g.items, {id:'gr-'+g.id, unit:g, li:0, items:g.items, grammar:true}); };
 }
@@ -1941,7 +1961,7 @@ function logRows(log, n=12){ if(!log||!log.length) return `<div class="empty"><p
 function trainCard(st){ const l=st.wpmLog||[]; const g=GRAMMAR.filter(x=>(st.lessons||{})['gr-'+x.id]);
   if(!l.length && !g.length) return '';
   return `<div class="card"><p class="lbl">Reading and grammar</p>${l.length?`<p style="margin:0 0 8px"><b>${avgWpm(st)}</b> words per minute and <b>${avgAcc(st)}%</b> comprehension over the last ${Math.min(5,l.length)} passages (best ${Math.max(...l.map(x=>x.wpm))} wpm).</p><div class="seg">${l.slice(0,8).reverse().map(x=>`<span class="pill ${x.acc>=80?'good':x.acc<60?'bad':''}">${x.wpm} · ${x.acc}%</span>`).join('')}</div>`:''}
-   ${g.length?`<p style="margin:10px 0 0">Grammar topics practiced: <b>${g.length} of ${GRAMMAR.length}</b>.</p><div class="seg" style="margin-top:6px">${g.map(x=>`<span class="pill ${st.lessons['gr-'+x.id].best>=80?'good':''}">${x.title} · ${st.lessons['gr-'+x.id].best}%</span>`).join('')}</div>`:''}</div>`; }
+   ${g.length?`<p style="margin:10px 0 0">Grammar topics practiced: <b>${g.length} of ${GRAMMAR.length}</b>.${HAS_DRILL?` Expert in <b>${GRAMMAR.filter(x=>drStat(x,st).ex).length}</b>.`:''}</p><div class="seg" style="margin-top:6px">${g.map(x=>`<span class="pill ${st.lessons['gr-'+x.id].best>=80?'good':''}">${x.title} · ${st.lessons['gr-'+x.id].best}%</span>`).join('')}</div>`:''}</div>`; }
 function diffRows(ds){ return [1,2,3].map(d=>{ const s=(ds||{})[d]; const p=s&&s.n?accPct(s.r,s.n):null; const col=p==null?'var(--line)':p>=80?'var(--good)':p>=60?'var(--saffron)':'var(--bad)';
   return `<div class="skill"><span class="nm">${DNAME[d]} <span class="muted" style="font-weight:600">(${dLevel(d)}${IE?'':'-level'})</span></span><span class="tr"><i style="width:${p||0}%;background:${col}"></i></span><span class="pct">${p==null?'–':p+'%'}</span></div>`; }).join(''); }
 function scoreCard(st, mine=true){ const s=scoreShown(st); const ns=nextStep(st); const tr=trend(st); const pos=s==null?0:IE?(s-3)/6*100:(s-200)/6;
@@ -2044,8 +2064,8 @@ let PDRAFT={path:'core', mins:40};
 const qMin=n=>n*1.25;
 function planCalc(path){ const full=path==='full';
   const nSets=full?VUNITS.length:Math.min(50,VUNITS.length); const arts=ARTICLES.filter(a=>full||a.set<nSets); const lv=full?4:2;
-  const qTot=LESSONS.reduce((t,l)=>t+l.items.length,0)+GRAMMAR.reduce((t,g)=>t+g.items.length,0)+READS.reduce((t,r)=>t+r.qs.length,0)+(full?UNITS.reduce((t,u)=>t+(u.extra||[]).length,0):0);
-  const qDone=LESSONS.filter(l=>S.lessons[l.id]).reduce((t,l)=>t+l.items.length,0)+GRAMMAR.filter(g=>S.lessons['gr-'+g.id]).reduce((t,g)=>t+g.items.length,0)+READS.filter(r=>(S.reads||{})[r.id]).reduce((t,r)=>t+r.qs.length,0);
+  const qTot=LESSONS.reduce((t,l)=>t+l.items.length,0)+GRAMMAR.reduce((t,g)=>t+g.items.length,0)+READS.reduce((t,r)=>t+r.qs.length,0)+(full?UNITS.reduce((t,u)=>t+(u.extra||[]).length,0)+GRAMMAR.reduce((t,g)=>t+g.drill.length,0):0);
+  const qDone=LESSONS.filter(l=>S.lessons[l.id]).reduce((t,l)=>t+l.items.length,0)+GRAMMAR.filter(g=>S.lessons['gr-'+g.id]).reduce((t,g)=>t+g.items.length,0)+READS.filter(r=>(S.reads||{})[r.id]).reduce((t,r)=>t+r.qs.length,0)+(full?GRAMMAR.reduce((t,g)=>t+g.drill.filter(it=>((S.qs||{})[it.id]||{}).b>=2).length,0):0);
   const lvTot=UNITS.length*lv*8, lvDone=UNITS.reduce((t,u)=>t+Math.min(lv,Math.max(0,mLevel(u)-1)),0)*8;
   const mk=(S.mocks||[]).filter(x=>x.mods===2).length;
   const setsDone=VUNITS.slice(0,nSets).filter(u=>VLESSONS.filter(l=>l.unit===u).every(l=>S.lessons[l.id])).length;
@@ -2284,7 +2304,7 @@ function studentSheet(r){ if(!r) return; const s=r.s, st=r.st;
 /* ---------- Skill levels (mastery) ---------- */
 const LVN=['Not started','Learned','Practiced','Skilled','Expert','Master'];
 const MLV={2:{mix:[2,4,2],pass:6,tf:1,txt:'a mix of Easy, Medium and Hard'},3:{mix:[0,4,4],pass:6,tf:.9,txt:'Medium and Hard, with 10% less time'},4:{mix:[0,2,6],pass:7,tf:.8,force:1,txt:'mostly Hard, with 20% less time'},5:{mix:[0,0,8],pass:7,tf:.75,force:1,txt:'all Hard, with 25% less time'}};
-const MAXLV=UNITS.length*5, GMAP={bd:[1], fss:[0,2]};
+const MAXLV=UNITS.length*5, GMAP={bd:[1], fss:[0,2], tr:[3]};
 function unitDone(u,st=S){ return coreDone(u,st); }
 function mLevel(u,st=S){ return unitDone(u,st) ? Math.max(1,((st.mast||{})[u.id]||{}).lv||0) : 0; }
 function totalLv(st=S){ return UNITS.reduce((a,u)=>a+mLevel(u,st),0); }
@@ -2302,7 +2322,7 @@ function mockLock(st=S){ const n=mockNo(st); if(OWNER||n<2||n>MOCK_SEQ) return n
   const low=UNITS.find(u=>mLevel(u,st)<n); return low?{n, at, low}:null; }
 function unitPool(u, mc, pub){ const ok=it=>it.d && (mc ? (!it.t && it.c && (IE?it.c.length>=3:it.c.length===4)) || (IE&&it.t==='gap') : (!it.t || it.t==='tap' || it.t==='gap' || it.t==='two'));
   let p=u.lessons.flat().concat(u.extra||[]).filter(ok);
-  (GMAP[u.id]||[]).forEach(g=>GRAMMAR.filter(x=>x.grp===g).forEach(x=>{ p=p.concat(x.items.filter(ok)); }));
+  (GMAP[u.id]||[]).forEach(g=>GRAMMAR.filter(x=>x.grp===g).forEach(x=>{ p=p.concat(x.items.filter(ok), x.drill.filter(ok)); }));
   if(BANK && !pub) p=p.concat(BANK.filter(x=>x.unit===u.id && ok(x)));
   return p; }
 /* ---------- New questions first ----------
@@ -2909,9 +2929,10 @@ function freezeSheet(){ const f=S.freeze||0;
 function hashStr(s){ let h=1779033703^s.length; for(let i=0;i<s.length;i++){ h=Math.imul(h^s.charCodeAt(i),3432918353); h=h<<13|h>>>19; } return h>>>0; }
 // The class works through one fixed order of the Medium and Hard questions, so a daily question returns only after all of that difficulty were used.
 // The order depends only on the question ids, so every phone gets the same five; each day also uses five different topics.
+// Drill questions (drills.js) stay out: adding them would reshuffle the order and bring used questions back.
 const DC_START='2026-12-22'; let DCMEMO={};
 function dailyItems(day=today()){ if(DCMEMO.day===day) return DCMEMO.items;
-  const pool=UNITS.flatMap(u=>unitPool(u,true,true).map(it=>[u.id,it])), round={2:0,3:0}, q={2:[],3:[]}; let items=[];
+  const pool=UNITS.flatMap(u=>unitPool(u,true,true).filter(it=>!it.drill).map(it=>[u.id,it])), round={2:0,3:0}, q={2:[],3:[]}; let items=[];
   const refill=d=>{ const k=++round[d]; q[d]=q[d].concat(pool.filter(([,it])=>it.d===d).map(x=>[hashStr(k+'-'+x[1].id),x]).sort((a,b)=>a[0]-b[0]||(a[1][1].id<b[1][1].id?-1:1)).map(x=>x[1])); };
   const n=Math.max(0,dnum(day)-dnum(DC_START));
   for(let i=0;i<=n;i++){ const used=new Set(); items=[];
@@ -2971,6 +2992,7 @@ const BADGES=[
  ['dc10','Daily regular','Finish 10 daily challenges',s=>(s.dcN||0)>=10],
  ['hw5','Homework hero','Finish 5 homework sets',s=>Object.keys(s.hwDone||{}).length>=5],
  ['gram','Grammar guru','Practice every Grammar Guide topic',s=>GRAMMAR.every(g=>(s.lessons||{})['gr-'+g.id])],
+ ['gexp','Grammar expert','Become an Expert in every grammar and transitions topic',s=>GRAMMAR.every(g=>drStat(g,s).ex)],
  ['read10','Bookworm','Finish 10 Reading Gym passages',s=>Object.keys(s.reads||{}).length>=10],
  ['xp1k','1,000 XP','Earn 1,000 XP',s=>(s.xp||0)>=1000],
  ['st30','Unstoppable','Reach a 30-day streak',s=>(s.best||0)>=30],
@@ -2979,7 +3001,7 @@ const BADGES=[
  ['lv3all','All-rounder','Reach Level 3 in every skill',s=>UNITS.every(u=>mLevel(u,s)>=3)],
  ['w500','Walking dictionary','Learn 500 words',s=>mastered(s)>=500],
  ['xp5k','5,000 XP','Earn 5,000 XP',s=>(s.xp||0)>=5000],
-].filter(b=>MOCK_ON||!/^mock/.test(b[0]));
+].filter(b=>(MOCK_ON||!/^mock/.test(b[0]))&&(HAS_DRILL||b[0]!=='gexp'));
 const BTONE=['cobalt','turq','plum','coral','saffron','jade'];
 function badgeIcon(i, on){ return `<span class="bdg ${on?'on':''}" style="--tone:var(--${BTONE[i%BTONE.length]})">${I.medal}</span>`; }
 function checkBadges(silent){ S.badges=S.badges||{}; const nw=BADGES.filter(b=>!S.badges[b[0]] && b[3](S)); if(!nw.length) return; nw.forEach(b=>S.badges[b[0]]=Date.now()); save();
@@ -3075,7 +3097,7 @@ function whatsNew(){
   const fmt=d=>{ const t=new Date(d+'T12:00:00'); return isNaN(t)?d:t.toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'}); };
   openModal(`<p class="lbl" style="margin:0">What's new</p><h2>Qadam ${esc(vShort(APP_VERSION))}</h2>
    ${CHANGES.filter(c=>c[2].length).map((c,i)=>`<div class="stack" style="gap:6px"><p style="margin:0;font-weight:800${i?';color:var(--muted)':''}">Version ${esc(vShort(c[0]))} <span class="muted" style="font-weight:400;font-size:13px">· ${esc(fmt(c[1]))}</span></p>
-    <ul style="margin:0;padding-left:20px;display:flex;flex-direction:column;gap:4px${i?';color:var(--muted);font-size:14px':''}">${c[2].map(b=>`<li>${esc(b)}</li>`).join('')}</ul></div>`).join('')}
+    <ul style="margin:0;padding-left:20px;display:flex;flex-direction:column;gap:4px${i?';color:var(--muted);font-size:14px':''}">${c[2].map(b=>`<li>${esc(b).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>')}</li>`).join('')}</ul></div>`).join('')}
    <button class="btn" data-close>Got it</button>`);
 }
 /* Once per new version with student notes, for students who were already using the app. New students get the welcome instead. */
