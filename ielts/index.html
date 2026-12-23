@@ -4264,7 +4264,7 @@ const I = {
 const EXAM=window.QADAM_EXAM==='ielts'?'ielts':'sat', XN=EXAM==='ielts'?'IELTS':'SAT';
 const IE=EXAM==='ielts', MOCK_ON=!IE;
 /* App version and release notes: filled in by build.py from CHANGELOG.md (newest first: [version, date, [bullets]]). */
-const APP_VERSION="2.18.2", CHANGES=[["2.18.0", "2026-12-22", ["**533 new SAT grammar and transitions questions.** In the SAT course, Learn › Grammar now has a drill for every topic: rounds of 10 questions, easy ones first, with the ones you missed coming back.", "**Become an Expert.** Get 90% of a topic's questions right and it is marked Expert. There is a new badge for doing it in every topic.", "Six new topics teach transitions: contrast, cause and effect, adding and comparing, examples and emphasis, time and order, and a mixed set at the level of the SAT.", "Two mixed drills, one for grammar and one for transitions, give you questions without telling you the rule, like the real test."]], ["2.17.1", "2026-12-22", ["Duel wins now show even if your classmate's record was lost in the move, when your own history proves the win.", "From now on both players keep the full result of a duel, so it stays on your list even if one of you loses your progress."]]];
+const APP_VERSION="2.19.0", CHANGES=[["2.18.0", "2026-12-22", ["**533 new SAT grammar and transitions questions.** In the SAT course, Learn › Grammar now has a drill for every topic: rounds of 10 questions, easy ones first, with the ones you missed coming back.", "**Become an Expert.** Get 90% of a topic's questions right and it is marked Expert. There is a new badge for doing it in every topic.", "Six new topics teach transitions: contrast, cause and effect, adding and comparing, examples and emphasis, time and order, and a mixed set at the level of the SAT.", "Two mixed drills, one for grammar and one for transitions, give you questions without telling you the rule, like the real test."]], ["2.17.1", "2026-12-22", ["Duel wins now show even if your classmate's record was lost in the move, when your own history proves the win.", "From now on both players keep the full result of a duel, so it stays on your list even if one of you loses your progress."]]];
 const vShort=v=>String(v).replace(/\.0$/,'');
 const COURSE_URL={sat:EXAM==='ielts'?'../?sat':'./', ielts:EXAM==='ielts'?'./':'ielts/', english:EXAM==='ielts'?'../english/':'english/'};
 function courseSeg(){ return `<nav class="course" aria-label="Course">${[['sat','SAT'],['ielts','IELTS'],['english','English']].map(([k,l])=>`<a href="${COURSE_URL[k]}"${k===EXAM?' aria-current="page"':''}>${l}</a>`).join('')}</nav>`; }
@@ -4367,7 +4367,7 @@ function bindAu(it){ const b=document.getElementById('auGo'); if(!b) return; con
     b.dataset.on='1'; n++; b.querySelector('span').textContent='Stop'; st.textContent=n>1?'Playing again…':'Playing…'; sfx.tap();
     auPlay(it.au, ()=>{ delete b.dataset.on; b.querySelector('span').textContent='Play again'; st.textContent='Finished. Play it again if you need to.'; }); }; }
 const dLevel=d=>IE?'band '+bandOf(DR[d]).toFixed(1):DR[d];
-const dBadge=it=>it.d?`<span class="dbadge d${it.d}">${DNAME[it.d]} · ${dLevel(it.d)}</span>`:'';
+const dBadge=it=>(it.d?`<span class="dbadge d${it.d}">${DNAME[it.d]} · ${dLevel(it.d)}</span>`:'')+(it.fixed&&isStyled(it)?`<span class="dbadge" style="color:var(--turq)">${XN}-style · not official</span>`:'');
 function addXp(n){ const t=today(); let bumped=false; if(S.lastDay!==t){ const m=missedDays(S); if(S.lastDay && S.streak && m<=(S.freeze||0)){ if(m>0) S.freeze-=m; S.streak++; } else S.streak=1; S.lastDay=t; bumped=true; S.best=Math.max(S.best,S.streak); if(S.streak%7===0 && (S.freeze||0)<2) S.freeze=(S.freeze||0)+1; } S.xp+=n; S.hist[t]=(S.hist[t]||0)+n; return bumped; }
 function logEvent(e){ S.log.unshift(Object.assign({ts:Date.now()},e)); S.log=S.log.slice(0,60); }
 // Core lessons unlock one after another along the path. "More lessons" (deep) in a unit open once that unit's core lessons are done, then one after another.
@@ -4706,7 +4706,7 @@ function vChest(u){
   h+=`</div><p class="lbl" style="margin:4px 0 0">Practice</p><div class="stack" style="gap:8px">`;
   h+=actRow({attr:'data-tp', st:f.done?'':'locked', icon:I.redo, title:'Topic practice', sub:f.done?'8 mixed questions on this skill · no energy · +5 energy':'Finish Lesson 1 to unlock practice'});
   if(mis.length) h+=actRow({attr:'data-tm', st:'bad', icon:I.target, title:'Fix my mistakes here', sub:`${mis.length} question${mis.length>1?'s':''} you missed in this topic`, pill:String(mis.length)});
-  if(ob.length){ const dn=ob.filter(x=>x.id in (S.bank||{})).length; h+=actRow({attr:'data-to', icon:I.flag, title:'Official '+XN+' questions', sub:IE?'Shared by your teacher · 5 per round':`Real College Board questions · 5 per round`, pill:`${dn}/${ob.length}`}); }
+  for(const k in BKIND){ const its=ob.filter(BKIND[k].has); if(its.length){ const dn=its.filter(x=>x.id in (S.bank||{})).length; h+=actRow({attr:`data-to="${k}"`, icon:I.flag, title:BKIND[k].row, sub:BKIND[k].sub, pill:`${dn}/${its.length}`}); } }
   h+=`</div></div></div></div>`;
   view.innerHTML=h;
   document.getElementById('chBack').onclick=chestClose;
@@ -4714,7 +4714,7 @@ function vChest(u){
   view.querySelectorAll('[data-lv]').forEach(b=>b.onclick=()=>masterySheet(u));
   const tp=view.querySelector('[data-tp]'); if(tp) tp.onclick=()=>{ if(!f.done){ openModal(`<h2>Not yet</h2><p class="muted">Finish Lesson 1 of ${esc(u.title)} first, then practice it here as often as you like.</p><button class="btn ghost" data-close>OK</button>`); return; } startTopic(u); };
   const tm=view.querySelector('[data-tm]'); if(tm) tm.onclick=()=>startSession('mistakes', mis.slice(0,8).map(id=>ITEM[id]));
-  const to=view.querySelector('[data-to]'); if(to) to.onclick=()=>startOfficial(u.id);
+  view.querySelectorAll('[data-to]').forEach(b=>b.onclick=()=>startBank(b.dataset.to,u.id));
 }
 function startTopic(u){ const mis=new Set(S.mistakes); const done=new Set(LESSONS.filter(l=>l.unit===u&&S.lessons[l.id]).flatMap(l=>l.items.map(i=>i.id)));
   // finished lessons and the topic's extra questions; once fewer than 8 of those are new, the lessons not opened yet join in (last ones first)
@@ -4771,7 +4771,7 @@ function stopTimer(){ if(SES&&SES.tmr){ clearInterval(SES.tmr); SES.tmr=null; } 
 function stopAll(){ stopTimer(); auStop(); if(SES){ clearInterval(SES.speedT); clearTimeout(SES.adv); } }
 function closeSession(){ stopAll(); LS.hidden=true; LS.innerHTML=''; document.body.style.overflow=''; SES=null; render(); setTimeout(()=>{ if(LS.hidden && modal.hidden) checkBadges(false); },350); }
 function head(){ const pct=Math.round(SES.done/SES.total*100);
-  return `<div class="hd"><button class="x" id="lsX" aria-label="Quit">${I.x}</button><div class="prog" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100"><i style="width:${pct}%"></i></div>${SES.mode==='duel'||SES.mode==='arena'?gHead():SES.mode==='speed'?`<span class="pill" id="spd" style="font-size:15px">${Math.max(0,Math.ceil((SES.deadline-Date.now())/1000))}s · ${SES.firstTry} ✓</span>`:SES.mode==='mastery'?`<span class="pill" style="font-size:14px">Level ${SES.lesson.mlv} · ${SES.pass}/${SES.need} ✓</span>`:SES.mode==='lesson'?`<span class="chip energy${S.energy<5?' low':''}">${I.battery}${S.energy}</span>`:`<span class="pill">${SES.mode==='mistakes'?'Mistakes':SES.mode==='daily'?'Daily challenge':SES.mode==='spaced'?'Review':SES.mode==='weak'?(SES.topic?'Practice: ':'Weak spot: ')+SES.weakU.title:SES.mode==='hw'?'Homework':SES.mode==='quiz'?'Word quiz':SES.mode==='official'?'Official '+XN:SES.mode==='reading'?'Reading':'Practice'}</span>`}</div>`; }
+  return `<div class="hd"><button class="x" id="lsX" aria-label="Quit">${I.x}</button><div class="prog" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100"><i style="width:${pct}%"></i></div>${SES.mode==='duel'||SES.mode==='arena'?gHead():SES.mode==='speed'?`<span class="pill" id="spd" style="font-size:15px">${Math.max(0,Math.ceil((SES.deadline-Date.now())/1000))}s · ${SES.firstTry} ✓</span>`:SES.mode==='mastery'?`<span class="pill" style="font-size:14px">Level ${SES.lesson.mlv} · ${SES.pass}/${SES.need} ✓</span>`:SES.mode==='lesson'?`<span class="chip energy${S.energy<5?' low':''}">${I.battery}${S.energy}</span>`:`<span class="pill">${SES.mode==='mistakes'?'Mistakes':SES.mode==='daily'?'Daily challenge':SES.mode==='spaced'?'Review':SES.mode==='weak'?(SES.topic?'Practice: ':'Weak spot: ')+SES.weakU.title:SES.mode==='hw'?'Homework':SES.mode==='quiz'?'Word quiz':BKIND[SES.mode]?BKIND[SES.mode].pill:SES.mode==='reading'?'Reading':'Practice'}</span>`}</div>`; }
 // A question with a passage (or a recording) is split in two: .qpass and .qans. Phones show them one under the other;
 // wide screens show them side by side, each with its own scroll. A single short sentence stays in one column.
 const qSplit=it=>!!(it.au||(it.p&&it.p.replace(/<[^>]+>/g,'').length>160));
@@ -4920,7 +4920,7 @@ const TSTOP=new Set('the a an and or but of to in on at for with by from as is a
 const tWords=s=>String(s||'').replace(/<[^>]+>/g,' ').toLowerCase().replace(/[’']/g,'').match(/[a-z0-9]+/g)||[];
 const tStem=w=>w.length>4?w.replace(/(ings|ing|edly|ed|es|s|ly|ies)$/,'').slice(0,7):w;
 const tKeys=s=>[...new Set(tWords(s).filter(w=>w.length>2&&!TSTOP.has(w)).map(tStem))];
-const tPlain=h=>String(h||'').replace(/<(br|\/p|\/li|\/tr|\/figcaption|\/h\d)[^>]*>/gi,' \n ').replace(/<[^>]+>/g,' ').replace(/&nbsp;/g,' ').replace(/&amp;/g,'&').replace(/[ \t]+/g,' ').trim();
+const tPlain=h=>String(h||'').replace(/<(br|\/p|\/li|\/tr|\/figcaption|\/h\d)[^>]*>/gi,' \n ').replace(/<[^>]+>/g,' ').replace(/&nbsp;/g,' ').replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&amp;/g,'&').replace(/[ \t]+/g,' ').trim();
 const tSents=t=>String(t).split(/\n|(?<=[.!?]["”’)]?)\s+(?=["“(]?[A-Z0-9])/).map(s=>s.trim()).filter(s=>s.length>2);
 function tKind(it){ const u=UNIT[it.unit]||{}; const q=String(it.q||'');
   if(it.t==='tap') return 'tap';
@@ -5089,12 +5089,12 @@ function finish(){
   else if(SES.mode==='speed'){ xp=5+Math.floor(SES.firstTry/2); const best=S.speedBest||0; S.speedBest=Math.max(best,SES.firstTry); note=`${SES.firstTry} right in 60 seconds${SES.firstTry>best&&best?' · new personal best!':` · best ${S.speedBest}`}`; }
   else if(SES.mode==='article'){ const a=SES.art; const prev=(S.arts=S.arts||{})[a.key]; xp=prev?5:10; S.arts[a.key]={best:Math.max(prev?prev.best:0,acc), n:(prev?prev.n:0)+1, at:Date.now()}; note=`${a.title} · ${acc}% of the words understood in context`; }
   else if(SES.mode==='hw'){ xp=15; (S.hwDone=S.hwDone||{})[SES.hw.id]={r:SES.firstTry, n:SES.total, at:Date.now()}; note='Homework done. Your teacher can see your result.'; }
-  else if(SES.mode!=='official'){ if(S.energy<MAXE){ addEnergy(5); note='+5 energy refilled'; }
+  else if(!BKIND[SES.mode]){ if(S.energy<MAXE){ addEnergy(5); note='+5 energy refilled'; }
     if(SES.drill&&SES.drill.gs.length===1){ const d=drStat(SES.drill.gs[0]); note=(d.ex?`Expert in ${SES.drill.title}: `:`${SES.drill.title}: `)+`${d.r} of ${d.n} questions right`+(note?' · '+note:''); } }
   if(SES.eBonus) note=(note?note+' · ':'')+'+'+SES.eBonus+' bonus energy';
   const sNow=scoreShown(); const sD=(SES.score0!=null&&sNow!=null)?sNow-SES.score0:null;
   const before=todayXp(); const bumped=addXp(xp); const hitGoal=before<S.goal && todayXp()>=S.goal;
-  logEvent({k:SES.mode, l:SES.mode==='article'?'Article: '+SES.art.title:SES.mode==='reading'?'Reading: '+SES.lesson.read.title+' ('+SES.lesson.wpm+' wpm)':SES.mode==='lesson'?(SES.lesson.grammar?'Grammar: '+SES.lesson.unit.title:(SES.lesson.vocab?'Words: ':'')+SES.lesson.unit.title+' · Part '+(SES.lesson.li+1)):SES.mode==='mistakes'?'Fixed mistakes':SES.mode==='quiz'?'Vocabulary quiz':SES.mode==='official'?'Official '+XN+' practice':SES.mode==='speed'?'Word speed round':SES.mode==='spaced'?'Spaced review':SES.mode==='weak'?(SES.topic?'Practice: ':'Weak spot: ')+SES.weakU.title:SES.mode==='hw'?'Homework':'Mixed practice', xp, acc, dur:secs});
+  logEvent({k:SES.mode, l:SES.mode==='article'?'Article: '+SES.art.title:SES.mode==='reading'?'Reading: '+SES.lesson.read.title+' ('+SES.lesson.wpm+' wpm)':SES.mode==='lesson'?(SES.lesson.grammar?'Grammar: '+SES.lesson.unit.title:(SES.lesson.vocab?'Words: ':'')+SES.lesson.unit.title+' · Part '+(SES.lesson.li+1)):SES.mode==='mistakes'?'Fixed mistakes':SES.mode==='quiz'?'Vocabulary quiz':BKIND[SES.mode]?BKIND[SES.mode].lbl:SES.mode==='speed'?'Word speed round':SES.mode==='spaced'?'Spaced review':SES.mode==='weak'?(SES.topic?'Practice: ':'Weak spot: ')+SES.weakU.title:SES.mode==='hw'?'Homework':'Mixed practice', xp, acc, dur:secs});
   save(); sfx.done();
   const mm=Math.floor(secs/60)+':'+pad(secs%60);
   LS.innerHTML=`<div class="bd"><div class="in"><div class="done-hero"><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path fill="var(--saffron)" d="M12 1.5l2.6 4.2 4.8-1.1-1.1 4.8 4.2 2.6-4.2 2.6 1.1 4.8-4.8-1.1L12 22.5l-2.6-4.2-4.8 1.1 1.1-4.8L1.5 12l4.2-2.6-1.1-4.8 4.8 1.1z"/><circle cx="12" cy="12" r="4" fill="var(--bg)"/></svg>
@@ -5433,17 +5433,24 @@ function cardSession(list){
 }
 
 /* ---------- Official SAT practice (teacher-approved students only) ---------- */
-let OBD=0;
-function officialCard(){ if(!BANK||!BANK.length) return '';
-  const done=S.bank||{}; const units=[...new Set(BANK.map(x=>x.unit))];
-  const row=u=>{ const its=BANK.filter(x=>x.unit===u&&(!OBD||x.d===OBD)); if(!its.length) return ''; const n=its.filter(x=>x.id in done).length, r=its.filter(x=>done[x.id]===1).length;
-    return `<button class="vbtn" data-ob="${u}" style="justify-content:space-between;width:100%"><span>${UNIT[u].title}</span><span class="pill ${n&&r/n>=.8?'good':''}">${n}/${its.length}${n?` · ${Math.round(r/n*100)}%`:''}</span></button>`; };
-  return `<div class="card stack" style="gap:10px;border-color:var(--plum)"><p class="lbl" style="margin:0;color:var(--plum)">Official ${XN} practice</p><p style="margin:0" class="muted">${BANK.length} real questions from the College Board question bank, shared by your teacher. Five per round, in test order, with the official explanations.</p>
-   <div class="seg" id="obD">${[[0,'All'],[1,'Easy'],[2,'Medium'],[3,'Hard']].map(([d,l])=>`<button data-od="${d}" aria-pressed="${OBD===d}">${l}</button>`).join('')}</div>
-   <div class="stack" style="gap:8px">${units.map(row).join('')}</div></div>`; }
-function startOfficial(u){ const done=S.bank||{}; const pool=BANK.filter(x=>x.unit===u&&(!OBD||x.d===OBD));
+/* Imported questions come in two kinds, never mixed on screen: official ones, and original
+   SAT-style ones written by the teacher's practice agent (qid 'practice-agent' or id 'ag-…'). */
+const isStyled=x=>x.qid==='practice-agent'||/^ag-/.test(x.id);
+const BKIND={
+  official:{lbl:'Official '+XN+' practice', pill:'Official '+XN, row:'Official '+XN+' questions', sub:IE?'Shared by your teacher · 5 per round':'Real College Board questions · 5 per round', d:0, has:x=>!isStyled(x), about:n=>`${n} real questions from the College Board question bank, shared by your teacher. Five per round, in test order, with the official explanations.`},
+  styled:{lbl:XN+'-style practice', pill:XN+'-style', row:XN+'-style questions', sub:'Original questions chosen by your teacher · not official', d:0, has:isStyled, about:n=>`${n} original question${n===1?'':'s'} written in the style of the ${XN} and chosen by your teacher. They are not official ${IE?'IELTS':'College Board'} questions. Up to five per round.`}
+};
+const bankOf=k=>(BANK||[]).filter(BKIND[k].has);
+function bankPractice(k){ const K=BKIND[k], all=bankOf(k); if(!all.length) return ''; const tone=k==='official'?'plum':'turq';
+  const done=S.bank||{}; const units=[...new Set(all.map(x=>x.unit))];
+  const row=u=>{ const its=all.filter(x=>x.unit===u&&(!K.d||x.d===K.d)); if(!its.length) return ''; const n=its.filter(x=>x.id in done).length, r=its.filter(x=>done[x.id]===1).length;
+    return `<button class="vbtn" data-ob="${u}" data-kind="${k}" style="justify-content:space-between;width:100%"><span>${UNIT[u].title}</span><span class="pill ${n&&r/n>=.8?'good':''}">${n}/${its.length}${n?` · ${Math.round(r/n*100)}%`:''}</span></button>`; };
+  return `<div class="card stack" style="gap:10px;border-color:var(--${tone})"><p class="lbl" style="margin:0;color:var(--${tone})">${K.lbl}</p><p style="margin:0" class="muted">${K.about(all.length)}</p>
+   <div class="seg" data-dseg="${k}">${[[0,'All'],[1,'Easy'],[2,'Medium'],[3,'Hard']].map(([d,l])=>`<button data-od="${d}" aria-pressed="${K.d===d}">${l}</button>`).join('')}</div>
+   <div class="stack" style="gap:8px">${units.map(row).join('')||'<p class="muted" style="margin:0">No questions at this level yet.</p>'}</div></div>`; }
+function startBank(k,u){ const K=BKIND[k], done=S.bank||{}; const pool=bankOf(k).filter(x=>x.unit===u&&(!K.d||x.d===K.d));
   const next=pool.filter(x=>!(x.id in done)).concat(pool.filter(x=>done[x.id]===0), pool.filter(x=>done[x.id]===1));
-  if(next.length) startSession('official', next.slice(0,5)); }
+  if(next.length) startSession(k, next.slice(0,5)); }
 
 /* ---------- Review ---------- */
 function vReview(){
@@ -5457,13 +5464,13 @@ function vReview(){
    </div>
    <div class="pcols"><div class="pcol">${mockCard()}
    </div><div class="pcol">${dailyCard()}
-   ${officialCard()}
+   ${bankPractice('official')}${bankPractice('styled')}
    ${(window.QADAM_CONFIG||{}).tutorUrl?`<div class="card" style="border-color:var(--cobalt)"><p class="lbl" style="color:var(--cobalt)">${tt('ai')}</p><p style="margin:0 0 8px">After you answer any question, tap <b>${tt('btnAI')}</b>, then <b>${tt('ai')}</b> at the top of the tutor.</p><a class="btn ghost" style="text-align:center;text-decoration:none" href="${IE?"../":""}ai-tutor.html#${TLANG}">${tt('how')}</a></div>`:''}</div></div>
   </div>`;
   const on=(id,f)=>{ const e=document.getElementById(id); if(e) e.onclick=f; };
   on('qM',startMistakes); on('qS',startSpaced); on('qW',startWeak); on('qP',startPractice); on('dcGo',startDaily); on('dcRes',dailySheet); wireMock();
-  view.querySelectorAll('[data-ob]').forEach(b=>b.onclick=()=>startOfficial(b.dataset.ob));
-  const od=document.getElementById('obD'); if(od) od.onclick=e=>{ const b=e.target.closest('[data-od]'); if(!b) return; OBD=+b.dataset.od; vReview(); };
+  view.querySelectorAll('[data-ob]').forEach(b=>b.onclick=()=>startBank(b.dataset.kind,b.dataset.ob));
+  view.querySelectorAll('[data-dseg]').forEach(g=>g.onclick=e=>{ const b=e.target.closest('[data-od]'); if(!b) return; BKIND[g.dataset.dseg].d=+b.dataset.od; vReview(); });
 }
 
 /* ---------- My stats ---------- */
@@ -5760,8 +5767,8 @@ function openSearch(){
 /* ---------- Class (teacher) ---------- */
 let CSORT='active';
 function bankCard(rows){ const n=rows.filter(r=>ACCESS&&ACCESS.has(r.id)).length;
-  return `<div class="card stack" style="gap:10px;border-color:var(--plum)"><p class="lbl" style="margin:0;color:var(--plum)">Official ${XN} questions (private)</p>
-   <p style="margin:0">${BANK&&BANK.length?`<b>${BANK.length}</b> questions loaded.`:'No questions loaded yet.'} ${ACCESS?`<b>${n}</b> of ${rows.length} students have access.`:''}</p>
+  return `<div class="card stack" style="gap:10px;border-color:var(--plum)"><p class="lbl" style="margin:0;color:var(--plum)">Imported ${XN} questions (private)</p>
+   <p style="margin:0">${BANK&&BANK.length?`<b>${bankOf('official').length}</b> official and <b>${bankOf('styled').length}</b> ${XN}-style questions loaded.`:'No questions loaded yet.'} ${ACCESS?`<b>${n}</b> of ${rows.length} students have access.`:''}</p>
    <p class="muted" style="margin:0;font-size:14px">These stay in your Firebase database, not on the public website. Only students you allow can open them, in Practice. Allow or remove one student from their row.</p>
    <label class="btn ghost" style="text-align:center;cursor:pointer">${BANK&&BANK.length?'Import again (replaces matching questions)':'Import question file (.json)'}<input type="file" id="bFile" accept=".json,application/json" hidden></label>
    ${rows.length?'<button class="btn" id="bAll">Allow all current students</button>':''}
@@ -5797,7 +5804,7 @@ function vClass(){
    <div class="card"><p class="lbl">Class accuracy by skill</p>${skillRows(classUnit)}</div></div></div></div>`;
   wireLogins(); wireTeach(rows);
   const bf=document.getElementById('bFile'); if(bf) bf.onchange=e=>{ if(e.target.files[0]) importBank(e.target.files[0]); };
-  const ba=document.getElementById('bAll'); if(ba) ba.onclick=async()=>{ ba.disabled=true; for(const r of rows){ if(!(ACCESS&&ACCESS.has(r.id))) if(!await setAccess(r.id,true)) break; } BANK_MSG=BANK_MSG||'Every student on the list can now open the official questions.'; vClass(); };
+  const ba=document.getElementById('bAll'); if(ba) ba.onclick=async()=>{ ba.disabled=true; for(const r of rows){ if(!(ACCESS&&ACCESS.has(r.id))) if(!await setAccess(r.id,true)) break; } BANK_MSG=BANK_MSG||'Every student on the list can now open the imported questions.'; vClass(); };
   document.getElementById('cSort').onclick=e=>{const b=e.target.closest('[data-s]'); if(!b)return; CSORT=b.dataset.s; vClass();};
   view.querySelectorAll('[data-st]').forEach(tr=>{ const go=()=>studentSheet(rows.find(r=>r.id===tr.dataset.st)); tr.onclick=go; tr.onkeydown=e=>{if(e.key==='Enter')go();}; });
 }
@@ -5811,7 +5818,7 @@ function studentSheet(r){ if(!r) return; const s=r.s, st=r.st;
    <div><p class="lbl">XP, last 7 days</p>${weekBars(st.hist||{})}</div>
    <div><p class="lbl">Accuracy by skill</p>${skillRows(st.unit||{})}</div>
    <div><p class="lbl">Recent activity</p>${logRows(st.log,15)}</div>
-   ${window.QADAM_SIGNOUT&&ACCESS?`<button class="btn ${ACCESS.has(r.id)?'ghost':''}" id="sAcc">${ACCESS.has(r.id)?'Remove access to official questions':'Allow official questions'}</button>`:''}
+   ${window.QADAM_SIGNOUT&&ACCESS?`<button class="btn ${ACCESS.has(r.id)?'ghost':''}" id="sAcc">${ACCESS.has(r.id)?'Remove access to imported questions':'Allow imported questions'}</button>`:''}
    <button class="btn ghost" data-close>Close</button>`);
   const sa=document.getElementById('sAcc'); if(sa) sa.onclick=async()=>{ sa.disabled=true; await setAccess(r.id,!ACCESS.has(r.id)); studentSheet(r); if(TAB==='class') vClass(); };
 }
@@ -5838,7 +5845,7 @@ function mockLock(st=S){ const n=mockNo(st); if(OWNER||n<2||n>MOCK_SEQ) return n
 function unitPool(u, mc, pub){ const ok=it=>it.d && (mc ? (!it.t && it.c && (IE?it.c.length>=3:it.c.length===4)) || (IE&&it.t==='gap') : (!it.t || it.t==='tap' || it.t==='gap' || it.t==='two'));
   let p=u.lessons.flat().concat(u.extra||[]).filter(ok);
   (GMAP[u.id]||[]).forEach(g=>GRAMMAR.filter(x=>x.grp===g).forEach(x=>{ p=p.concat(x.items.filter(ok), x.drill.filter(ok)); }));
-  if(BANK && !pub) p=p.concat(BANK.filter(x=>x.unit===u.id && ok(x)));
+  if(BANK && !pub) p=p.concat(BANK.filter(x=>x.unit===u.id && !isStyled(x) && ok(x))); // SAT-style questions stay in their own section
   return p; }
 /* ---------- New questions first ----------
    Every practice mode except Fix mistakes and Spaced review picks through newRank: questions the student has never seen come first,

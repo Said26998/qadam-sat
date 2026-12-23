@@ -20,6 +20,16 @@ A version with no student bullets (for example a quiet fix) does not pop up "Wha
 
 Versions before 2.1 were numbered afterwards from the project history.
 
+## 2.19.0 (2026-12-23)
+
+### Teacher
+
+- New **SAT-style practice**, separate from Official practice: original questions from the practice agent, chosen by you. Students see it in the Practice tab and on a skill's page only after you import questions and give them access. There is no "What's new" note about it.
+- SAT-style questions stay in their own section. They are not used in mock tests, levels, homework, duels or topic practice. If a student misses one and it comes back in Fix mistakes or Review, it carries a "SAT-style · not official" tag.
+- The import box sorts files by kind: questions from the practice agent (`qid` is `practice-agent`, or the id starts with `ag-`) go to SAT-style practice, everything else to Official practice. One access switch covers both.
+- The step-by-step tutor shows apostrophes and quotation marks in imported questions correctly (they could appear as codes such as `&#39;`).
+- No change to the Firebase rules.
+
 ## 2.18.2 (2026-12-23)
 
 ### Teacher
