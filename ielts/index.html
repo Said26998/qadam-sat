@@ -4,12 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <script>window.QADAM_EXAM='ielts';try{localStorage.setItem('qadam-exam','ielts');}catch(e){}</script>
-<meta name="description" content="Daily IELTS Reading, Listening, Writing and Speaking practice">
+<meta name="description" content="Free daily IELTS practice: Reading, Listening, Writing, Speaking and vocabulary in short lessons, with mock tests.">
+<link rel="canonical" href="https://qadam-sat.github.io/ielts/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Qadam">
+<meta property="og:title" content="Qadam IELTS: free IELTS practice">
+<meta property="og:description" content="Free daily IELTS practice: Reading, Listening, Writing, Speaking and vocabulary in short lessons, with mock tests.">
+<meta property="og:url" content="https://qadam-sat.github.io/ielts/">
+<meta property="og:image" content="https://qadam-sat.github.io/icon-512.png">
+<meta name="apple-mobile-web-app-title" content="Qadam IELTS">
 <link rel="icon" href="../icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<title>Qadam IELTS</title>
+<title>Qadam IELTS: free IELTS practice</title>
 <meta name="theme-color" content="#1F45C8">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -4256,7 +4264,7 @@ const I = {
 const EXAM=window.QADAM_EXAM==='ielts'?'ielts':'sat', XN=EXAM==='ielts'?'IELTS':'SAT';
 const IE=EXAM==='ielts', MOCK_ON=!IE;
 /* App version and release notes: filled in by build.py from CHANGELOG.md (newest first: [version, date, [bullets]]). */
-const APP_VERSION="2.18.1", CHANGES=[["2.18.0", "2026-12-22", ["**533 new SAT grammar and transitions questions.** In the SAT course, Learn › Grammar now has a drill for every topic: rounds of 10 questions, easy ones first, with the ones you missed coming back.", "**Become an Expert.** Get 90% of a topic's questions right and it is marked Expert. There is a new badge for doing it in every topic.", "Six new topics teach transitions: contrast, cause and effect, adding and comparing, examples and emphasis, time and order, and a mixed set at the level of the SAT.", "Two mixed drills, one for grammar and one for transitions, give you questions without telling you the rule, like the real test."]], ["2.17.1", "2026-12-22", ["Duel wins now show even if your classmate's record was lost in the move, when your own history proves the win.", "From now on both players keep the full result of a duel, so it stays on your list even if one of you loses your progress."]]];
+const APP_VERSION="2.18.2", CHANGES=[["2.18.0", "2026-12-22", ["**533 new SAT grammar and transitions questions.** In the SAT course, Learn › Grammar now has a drill for every topic: rounds of 10 questions, easy ones first, with the ones you missed coming back.", "**Become an Expert.** Get 90% of a topic's questions right and it is marked Expert. There is a new badge for doing it in every topic.", "Six new topics teach transitions: contrast, cause and effect, adding and comparing, examples and emphasis, time and order, and a mixed set at the level of the SAT.", "Two mixed drills, one for grammar and one for transitions, give you questions without telling you the rule, like the real test."]], ["2.17.1", "2026-12-22", ["Duel wins now show even if your classmate's record was lost in the move, when your own history proves the win.", "From now on both players keep the full result of a duel, so it stays on your list even if one of you loses your progress."]]];
 const vShort=v=>String(v).replace(/\.0$/,'');
 const COURSE_URL={sat:EXAM==='ielts'?'../?sat':'./', ielts:EXAM==='ielts'?'./':'ielts/', english:EXAM==='ielts'?'../english/':'english/'};
 function courseSeg(){ return `<nav class="course" aria-label="Course">${[['sat','SAT'],['ielts','IELTS'],['english','English']].map(([k,l])=>`<a href="${COURSE_URL[k]}"${k===EXAM?' aria-current="page"':''}>${l}</a>`).join('')}</nav>`; }

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://qadam-sat.github.io/sitemap.xml

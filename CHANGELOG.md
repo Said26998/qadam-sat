@@ -20,6 +20,13 @@ A version with no student bullets (for example a quiet fix) does not pop up "Wha
 
 Versions before 2.1 were numbered afterwards from the project history.
 
+## 2.18.2 (2026-12-23)
+
+### Teacher
+
+- Google and link previews now get a clearer title and description for each course, for example "Qadam SAT: free SAT Reading and Writing practice". The name under the home-screen icon stays the same.
+- New `sitemap.xml` and `robots.txt` tell Google which pages to list. A new public page needs a line in `sitemap.xml`.
+
 ## 2.18.1 (2026-12-23)
 
 ### Teacher
