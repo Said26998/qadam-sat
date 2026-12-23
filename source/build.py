@@ -280,10 +280,17 @@ def english_content():
 # Proves to Google Search Console that the site is ours. Google checks it again from time to time, so it has to stay on the home page.
 GOOGLE_VERIFY = 'iI2-_DhZOv41sEf6OpUYJPwktFlno9E0I0VNIWxG3gU'
 
-COURSES = {  # page name, sign-in subtitle, meta description, folder
-    'sat': ('Qadam SAT', 'A few minutes of SAT Reading &amp; Writing every day.', 'Daily SAT Reading and Writing practice', ''),
-    'ielts': ('Qadam IELTS', 'A few minutes of IELTS Reading, Listening, Writing, Speaking and vocabulary every day.', 'Daily IELTS Reading, Listening, Writing and Speaking practice', 'ielts/'),
-    'english': ('Qadam English', 'General English from A1 to C1, at your own pace.', 'Self-paced General English from A1 to C1', 'english/'),
+COURSES = {  # page name, sign-in subtitle, meta description (Google shows it under the title), folder
+    'sat': ('Qadam SAT', 'A few minutes of SAT Reading &amp; Writing every day.', 'Free daily practice for the digital SAT Reading and Writing section: short lessons, vocabulary, grammar drills and full mock tests.', ''),
+    'ielts': ('Qadam IELTS', 'A few minutes of IELTS Reading, Listening, Writing, Speaking and vocabulary every day.', 'Free daily IELTS practice: Reading, Listening, Writing, Speaking and vocabulary in short lessons, with mock tests.', 'ielts/'),
+    'english': ('Qadam English', 'General English from A1 to C1, at your own pace.', 'Free General English lessons from A1 to C1: grammar, vocabulary and reading, with a placement test to find your level.', 'english/'),
+}
+
+SITE = 'https://qadam-sat.github.io/'
+TITLES = {  # the browser tab and the heading of a Google result; the course name comes first because that is what students search for
+    'sat': 'Qadam SAT: free SAT Reading and Writing practice',
+    'ielts': 'Qadam IELTS: free IELTS practice',
+    'english': 'Qadam English: free English lessons from A1 to C1',
 }
 
 
@@ -322,14 +329,21 @@ def page(exam, content, up, src='app.html'):
     body = body.replace(start, "window.startQadam=function(){\n'use strict';")
     i = body.rfind('})();')
     body = body[:i] + '};' + body[i+5:]
-    name, sub, desc, _ = COURSES[exam]
+    name, sub, desc, folder = COURSES[exam]
     gate = rd('gate.html').replace('{{NAME}}', name).replace('{{SUB}}', sub)
-    for k, (_, _, _, folder) in COURSES.items():
-        href = ('./' if k == exam else (up + '?sat' if up else './') if k == 'sat' else up + folder)
+    for k, (_, _, _, kf) in COURSES.items():
+        href = ('./' if k == exam else (up + '?sat' if up else './') if k == 'sat' else up + kf)
         gate = (gate.replace('{{' + k.upper() + '_HREF}}', href)
                     .replace('{{' + k.upper() + '_CUR}}', ' aria-current="page"' if k == exam else ''))
     assert '{{' not in gate
-    head = head.replace('<title>Qadam SAT</title>', '<title>' + name + '</title>')
+    head, k = re.subn('<title>.*?</title>', '<title>' + TITLES[exam] + '</title>', head)
+    assert k == 1, 'build: page needs exactly one <title>'
+    # For Google and link previews: the page's one true address, the site's name, and the card shown when a link is shared
+    found = f'<link rel="canonical" href="{SITE}{folder}">\n'
+    for prop, val in (('type', 'website'), ('site_name', 'Qadam'), ('title', TITLES[exam]), ('description', desc), ('url', SITE + folder), ('image', SITE + 'icon-512.png')):
+        found += f'<meta property="og:{prop}" content="{val}">\n'
+    if exam == 'sat':
+        found += '<script type="application/ld+json">' + json.dumps({'@context': 'https://schema.org', '@type': 'WebSite', 'name': 'Qadam SAT', 'alternateName': 'Qadam', 'url': SITE}) + '</script>\n'
     head = head.replace('<meta name="claude:viewport-fit-sides" content="cover">\n', '')
     # Which course this page is, set before anything else runs. The SAT page sends a returning IELTS student straight to IELTS.
     pre = "<script>window.QADAM_EXAM='" + exam + "';"
@@ -343,7 +357,9 @@ def page(exam, content, up, src='app.html'):
            '<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">\n'
            + pre +
            '<meta name="description" content="' + desc + '">\n'
-           + ('<meta name="google-site-verification" content="' + GOOGLE_VERIFY + '">\n' if exam == 'sat' else '') +
+           + ('<meta name="google-site-verification" content="' + GOOGLE_VERIFY + '">\n' if exam == 'sat' else '')
+           # iPhones name the home-screen icon after the page title unless told otherwise
+           + found + f'<meta name="apple-mobile-web-app-title" content="{name}">\n' +
            f'<link rel="icon" href="{up}icon.svg" type="image/svg+xml">\n<link rel="apple-touch-icon" href="{up}icon-192.png">\n'
            '<meta name="apple-mobile-web-app-capable" content="yes">\n<meta name="mobile-web-app-capable" content="yes">\n'
            + head + '</head>\n<body>\n' + gate
