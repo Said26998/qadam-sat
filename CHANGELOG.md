@@ -29,7 +29,7 @@ Versions before 2.1 were numbered afterwards from the project history.
 
 ### Teacher
 
-- The topics come from the "2027 SAT Verbal Topics" picture: 26 topics, each with at least five new questions. Grammar and transition questions are at the end of each drill in `source/drills.js`, marked "2027 topics".
+- The topics come from the "2027 SAT Verbal Topics" picture: 25 topics, each with at least five new questions. Grammar and transition questions are at the end of each drill in `source/drills.js`, marked "2027 topics".
 - The daily challenge keeps its order: the new questions are not in it. No change to IELTS or the Firebase rules.
 
 ## 2.20.0 (2026-12-23)
