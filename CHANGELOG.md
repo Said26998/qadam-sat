@@ -20,6 +20,18 @@ A version with no student bullets (for example a quiet fix) does not pop up "Wha
 
 Versions before 2.1 were numbered afterwards from the project history.
 
+## 2.21.0 (2026-12-25)
+
+- **165 new questions on the 2027 SAT verbal topics.** They are in the topics you already know: sentence structure, "however", colons and dashes, "who", "which" and "that", lists, pronouns, possessives, comparisons, agreement, and transitions.
+- The Grammar Guide explains more: direct and indirect questions, where to put "however", names with professions, things owned by two people, unclear pronouns, and plurals such as "data" and "bacteria".
+- Words in Context has two new lessons.
+- Topics with new questions need more right answers for Expert. Your old answers still count, so a few new questions bring it back.
+
+### Teacher
+
+- The topics come from the "2027 SAT Verbal Topics" picture: 26 topics, each with at least five new questions. Grammar and transition questions are at the end of each drill in `source/drills.js`, marked "2027 topics".
+- The daily challenge keeps its order: the new questions are not in it. No change to IELTS or the Firebase rules.
+
 ## 2.20.0 (2026-12-23)
 
 - **Your SAT score estimate is now closer to the real test.** It uses the College Board's own score tables, so your number may move once after this update.
